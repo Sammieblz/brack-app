@@ -2,7 +2,7 @@
 
 Date: 2026-09-27. Baseline commit: `8d3b35ecd778f30d52e40498509dc4beab056e42`.
 
-Current checkpoint: **[F12a catalog search](34-catalog-search.md), implemented and verified within scope; continued delivery authorized.** Baseline `117885a` preserves the committed F11 closeout. This batch reconstructs BookSearch, retains actual AddBook method/query context and corrects tab-panel touch focus in MobileLayout. Verification:57 new browser cases,21 existing regressions,22 units, types/lint/build,19 captures and local Graphify/Obsidian. F12b manual/review, F12c scanner/OCR and F12d import remain open, together with the earlier corrective/native/AT/performance gates. Next child: **F12b manual/review creation**.
+Current checkpoint: **[F12b manual/review entry](35-manual-book-entry.md), implemented and browser-verified within scope; delivery authorized.** F12a is committed as `192749e`. F12b verifies grouped entry, reader-scoped recovery and guarded create/readback:75 new browser cases,105 existing regressions,71 units,types/lint/build,19 captures and local Graphify/Obsidian/census. The user authorized continued work and commits without routine review stops. Continue F12c scanner/OCR, then F12d import and remaining main/corrective tickets. Preserve unrelated native wrapper edits and device/AT/performance gates.
 
 ## Outcome
 
@@ -58,6 +58,7 @@ The user's later instructions supersede this plan. The plan's proposed behavior 
 | [32 - F11b Reading capture](32-reading-capture.md) | Committed in `6e68b57`: custom capture/correction/history, every live entry, persistence guards and verified evidence |
 | [33 - F11c/F11d Sessions and editing](33-timer-and-book-editing.md) | Implementation committed in31ebf35; scoped closeout verified and authorized for delivery2026-12-07; final evidence and continuation |
 | [34 - F12a Catalog search](34-catalog-search.md) | Current child: custom catalog rows, truthful search/cache states, latest-request ownership, query/method continuity and actual parent evidence |
+| [35 - F12b Manual/review entry](35-manual-book-entry.md) | Grouped form, owned draft, validated create/retry lifecycle and next acquisition work |
 | [Fixture evidence](evidence/README.md) | Limited current-state visual inspection with screenshots and explicit limitations |
 
 ## User requirement traceability

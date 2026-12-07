@@ -5,13 +5,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Book } from "@/types";
 
 const mocks = vi.hoisted(() => ({
-  auth: vi.fn(), create: vi.fn(), list: vi.fn(), success: vi.fn(), error: vi.fn(), books: [] as Book[],
+  currentUser: { id: "fixture-reader" } as { id: string } | null, authLoading: false, auth: vi.fn(), create: vi.fn(), list: vi.fn(), success: vi.fn(), error: vi.fn(), books: [] as Book[],
 }));
 const candidate = { googleBooksId: "provider-id", title: "A searched book", author: "A. Reader" };
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: mocks.currentUser, loading: mocks.authLoading }) }));
 vi.mock("@/services/api", () => ({ getCurrentAuthUser: mocks.auth,
   isBookAlreadyExistsError: (error: { code?: string }) => error.code === "book_exists" }));
 vi.mock("@/utils/offlineOperation", () => ({ bookOperations: { create: mocks.create } }));
-vi.mock("@/services/local", () => ({ booksRepo: { list: mocks.list } }));
+vi.mock("@/services/local", () => ({ booksRepo: { list: mocks.list }, createLocalId: () => "fixture-draft" }));
 vi.mock("sonner", () => ({ toast: { success: mocks.success, error: mocks.error } }));
 vi.mock("@/hooks/useReadingProfile", () => ({ useReadingProfile: () => ({ habits: null }) }));
 vi.mock("@/hooks/useBooks", () => ({ useBooks: () => ({ books: mocks.books }) }));
@@ -48,7 +49,7 @@ function submit(title = "A manual book") {
   fireEvent.submit(document.getElementById("add-book-form")!);
 }
 beforeEach(() => {
-  vi.clearAllMocks(); mocks.books = [];
+  vi.clearAllMocks(); localStorage.clear(); mocks.books = []; mocks.currentUser = { id: "fixture-reader" }; mocks.authLoading = false;
   mocks.auth.mockResolvedValue({ id: "fixture-reader" });
   mocks.list.mockRejectedValue(new Error("Ancillary list unavailable"));
 });
@@ -76,24 +77,25 @@ describe("AddBook confirmed feedback", () => {
     expect(screen.getByRole("textbox", { name: "Title" })).toHaveValue("A manual book");
     expect(screen.getByRole("button", { name: "Save Book" })).toBeEnabled();
     expect(mocks.success).not.toHaveBeenCalled();
-    expect(mocks.error).toHaveBeenCalledWith("Local write failed");
+    expect(screen.getByRole("alert")).toHaveTextContent("Local write failed"); expect(mocks.error).not.toHaveBeenCalled();
     mocks.create.mockResolvedValueOnce({ id: "retry-id", title: "A manual book" });
     await act(async () => fireEvent.submit(document.getElementById("add-book-form")!));
     expect(screen.getByTestId("destination")).toHaveTextContent("/my-books:retry-id");
   });
 
   it("opens a known duplicate without creating or celebrating", async () => {
-    mocks.books = [{ id: "existing-id", title: "A manual book", isbn: "9780140328721" } as Book];
+    mocks.books = [{ id: "existing-id", user_id: "fixture-reader", title: "A manual book", isbn: "9780140328721" } as Book];
     await setup(); submit();
     expect(mocks.create).not.toHaveBeenCalled();
     expect(mocks.success).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "View book" }));
     expect(screen.getByTestId("destination")).toHaveTextContent("/book/existing-id");
   });
 
   it("invalid ISBN stays editable without creating", async () => {
     await setup("/add-book?isbn=invalid"); submit();
     expect(mocks.create).not.toHaveBeenCalled();
-    expect(mocks.error).toHaveBeenCalledWith("Enter a valid ISBN-10 or ISBN-13");
+    expect(screen.getByText("Enter a valid ISBN-10 or ISBN-13.")).toBeInTheDocument(); expect(mocks.error).not.toHaveBeenCalled();
     expect(screen.getByRole("button", { name: "Save Book" })).toBeEnabled();
   });
 
@@ -122,10 +124,9 @@ describe("AddBook confirmed feedback", () => {
     expect(mocks.success).not.toHaveBeenCalled(); expect(mocks.error).not.toHaveBeenCalled();
   });
 
-  it("does not redirect when an initial auth read finishes after leaving", async () => {
-    const auth = deferred<null>(); mocks.auth.mockReturnValueOnce(auth.promise);
-    await setup(); fireEvent.click(screen.getByRole("link", { name: "Leave form" }));
-    await act(async () => auth.resolve(null));
-    expect(screen.getByTestId("destination")).toHaveTextContent("/elsewhere:");
+  it("masks the entry while auth resolves and never creates for an anonymous reader", async () => {
+    mocks.authLoading = true;
+    await setup(); expect(screen.getByRole("status")).toHaveTextContent("Loading your book entry"); expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(mocks.create).not.toHaveBeenCalled();
   });
 });

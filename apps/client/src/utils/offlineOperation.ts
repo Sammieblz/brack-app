@@ -12,6 +12,7 @@ import { isConnectivityAvailable } from "@/services/connectivity";
 import { findExistingLibraryBook } from "@/utils/bookIdentity";
 import { trackCoreEvent } from "@/services/telemetry";
 import { BookEditorValidationError, validateEditedBook } from "@/lib/bookEditor";
+import { BookCreateUncertainError } from "@/lib/bookAcquisition";
 
 interface BookUpdateOptions {
   expectedUserId?: string;
@@ -66,6 +67,9 @@ const asBook = (bookData: Record<string, unknown>, userId: string): Book => {
     source_provider: (bookData.source_provider as string | null) ?? null,
     source_id: (bookData.source_id as string | null) ?? null,
     shelf_position: (bookData.shelf_position as number | null) ?? null,
+    series_name: (bookData.series_name as string | null) ?? null,
+    series_position: (bookData.series_position as number | null) ?? null,
+    series_total: (bookData.series_total as number | null) ?? null,
     created_at: (bookData.created_at as string | null) ?? timestamp,
     updated_at: (bookData.updated_at as string | null) ?? timestamp,
     deleted_at: (bookData.deleted_at as string | null) ?? null,
@@ -77,16 +81,49 @@ const syncInBackground = (userId: string) => {
   void readingCoreSync.syncUser(userId).catch(console.error);
 };
 
-/**
- * Book operations with durable local repository + outbox support.
- */
-export const bookOperations = {
-  async create(bookData: Record<string, unknown>) {
+const pendingBookCreates = new Map<string, Promise<Book>>();
+async function persistCreatedBook(bookData: Record<string, unknown>, options: BookUpdateOptions & { recovering?: boolean }): Promise<Book> {
+    const assertCurrent = () => { if (options.isCurrent && !options.isCurrent()) throw new Error("This book entry is no longer active"); };
+    assertCurrent();
     const user = await getCurrentAuthUser();
-    const userId = (bookData.user_id as string | undefined) || user?.id;
-    if (!userId) throw new Error("Not authenticated");
+    assertCurrent();
+    if (!user) throw new Error("Not authenticated");
+    const userId = user.id;
+    if ((bookData.user_id && bookData.user_id !== userId) || (options.expectedUserId && options.expectedUserId !== userId)) throw new Error("This book draft belongs to another reader");
+    const localBook = asBook({ ...bookData, user_id: userId }, userId);
+    const readCommitted = async () => {
+      const canonicalId = await booksRepo.resolveIdentity(userId, localBook.id);
+      assertCurrent();
+      const saved = await booksRepo.get(canonicalId);
+      assertCurrent();
+      if (!saved) return null;
+      const records = await booksRepo.listRecords(userId, { includeDeleted: true });
+      assertCurrent();
+      const deleted = records.some(record => record.id === canonicalId && (record.status === "deleted" || record.deleted_at));
+      if (saved.user_id !== userId || saved.deleted_at || deleted) {
+        const error = new Error("The earlier book save is no longer available for this reader.") as Error & { code: string };
+        error.code = "book_unavailable"; throw error;
+      }
+      const fields = ["title", "author", "isbn", "genre", "pages", "chapters", "cover_url", "description", "series_name", "series_position", "series_total", "source_provider", "source_id"] as const;
+      if (!findExistingLibraryBook(localBook, [saved]) || fields.some(field => (saved[field] ?? null) !== (localBook[field] ?? null))) {
+        const error = new Error("The earlier save has different details. View the saved book or keep this draft.") as Error & { code: string; bookId: string };
+        error.code = "book_exists"; error.bookId = saved.id; throw error;
+      }
+      return saved;
+    };
+    const notifySaved = (savedBook: Book) => {
+      for (const notify of [() => invalidateBooksCache(userId), () => emitBooksChanged({ type: "upsert", userId, book: savedBook }),
+        () => syncInBackground(userId), () => { if (!isConnectivityAvailable()) toast.info("Book saved offline. It will sync when you're back online."); }]) {
+        try { notify(); } catch (error) { console.error(error); }
+      }
+    };
+    let committed: Book | null;
+    try { committed = await readCommitted(); }
+    catch (error) { assertCurrent(); if (options.recovering && !["book_exists", "book_unavailable"].includes((error as { code?: string } | null)?.code ?? "")) throw new BookCreateUncertainError(); throw error; }
+    if (committed) { notifySaved(committed); return committed; }
 
     const existingBooks = await booksRepo.list(userId);
+    assertCurrent();
     const duplicate = findExistingLibraryBook(
       {
         title: String(bookData.title || ""),
@@ -106,15 +143,34 @@ export const bookOperations = {
       throw error;
     }
 
-    const localBook = asBook({ ...bookData, user_id: userId }, userId);
-    await booksRepo.upsertLocal(userId, localBook, "create");
-    invalidateBooksCache(userId);
-    emitBooksChanged({ type: "upsert", userId, book: localBook });
-    syncInBackground(userId);
-    if (!isConnectivityAvailable()) {
-      toast.info("Book saved offline. It will sync when you're back online.");
+    try { await booksRepo.upsertLocal(userId, localBook, "create"); }
+    catch (error) {
+      assertCurrent();
+      try { committed = await readCommitted(); }
+      catch (readError) { assertCurrent(); if (["book_exists", "book_unavailable"].includes((readError as { code?: string } | null)?.code ?? "")) throw readError; throw new BookCreateUncertainError(); }
+      if (!committed) throw Object.assign(new Error(error instanceof Error ? error.message : "This book could not be saved locally."), { code: "book_not_saved" });
     }
-    return localBook;
+    assertCurrent();
+    const savedBook = committed ?? localBook;
+    notifySaved(savedBook);
+    return savedBook;
+  }
+
+/**
+ * Book operations with durable local repository + outbox support.
+ */
+export const bookOperations = {
+  async create(bookData: Record<string, unknown>, options: BookUpdateOptions & { recovering?: boolean } = {}) {
+    const id = typeof bookData.id === "string" ? bookData.id : createLocalId();
+    const key = `${options.expectedUserId || bookData.user_id || "current"}:${id}`;
+    const previous = pendingBookCreates.get(key);
+    const task = (async () => {
+      if (previous) await previous.catch(() => undefined);
+      return persistCreatedBook({ ...bookData, id }, options);
+    })();
+    pendingBookCreates.set(key, task);
+    try { return await task; }
+    finally { if (pendingBookCreates.get(key) === task) pendingBookCreates.delete(key); }
   },
 
   async update(bookId: string, updates: Record<string, unknown>, options: BookUpdateOptions = {}) {

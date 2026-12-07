@@ -12,7 +12,7 @@ import AddBook from '@/screens/AddBook';
 import MyBooks from '@/screens/MyBooks';
 import { useAppViewportHeight } from '@/hooks/useAppViewportHeight';
 import { applyFixtureTheme } from '../adaptive-shell/data';
-import { catalog } from './api';
+import { catalog, useAuth } from './api';
 import '@/index.css';
 applyFixtureTheme();
 if (new URLSearchParams(location.search).get('text') === '200') document.documentElement.style.fontSize = '32px';
@@ -22,4 +22,8 @@ function Fixture() {
   return <><Routes><Route path="/add-book" element={<AddBook />} /><Route path="/my-books" element={<MyBooks />} /><Route path="*" element={<main><h1>Fixture destination</h1><p>{location.pathname}</p></main>} /></Routes><Toaster /></>;
 }
 declare global { interface Window { catalog: typeof catalog } }
-createRoot(document.getElementById('root')!).render(<QueryClientProvider client={new QueryClient()}><TooltipProvider><BrowserRouter><AppNavigationProvider accountScope="shell-reader"><ConfirmDialogProvider><ShellUtilitiesProvider><Fixture /></ShellUtilitiesProvider></ConfirmDialogProvider></AppNavigationProvider></BrowserRouter></TooltipProvider></QueryClientProvider>);
+function AccountBoundary() {
+  const { user, loading } = useAuth();
+  return <AppNavigationProvider accountScope={loading ? undefined : user?.id ?? null}><ConfirmDialogProvider><ShellUtilitiesProvider><Fixture /></ShellUtilitiesProvider></ConfirmDialogProvider></AppNavigationProvider>;
+}
+createRoot(document.getElementById('root')!).render(<QueryClientProvider client={new QueryClient()}><TooltipProvider><BrowserRouter><AccountBoundary /></BrowserRouter></TooltipProvider></QueryClientProvider>);

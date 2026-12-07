@@ -2,7 +2,7 @@
 .acquisition-page__heading { margin-block: .5rem 1.5rem; }
 .acquisition-page__heading h2 { font-family: "Playfair Display", serif; font-size: 1.75rem; line-height: 1.25; }
 .acquisition-page .acquisition-methods { height: auto; min-height: 48px; padding: 0; gap: .25rem; border-radius: 0; background: transparent; box-shadow: none; border-bottom: 1px solid hsl(var(--border)); }
-.acquisition-page .acquisition-methods button { min-height: 48px; padding: .65rem .25rem; white-space: normal; border-radius: 0; border-bottom: 3px solid transparent; box-shadow: none; background: transparent; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
+.acquisition-page .acquisition-methods button { min-height: 48px; gap: .35rem; padding: .65rem .25rem; white-space: normal; border-radius: 0; border-bottom: 3px solid transparent; box-shadow: none; background: transparent; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
 .acquisition-page .acquisition-methods button[data-state="active"] { color: hsl(var(--foreground)); border-bottom-color: hsl(var(--primary)); }
 .catalog-search { font-family: Inter, sans-serif; }
 .catalog-search label { display: block; margin-bottom: .6rem; font-size: .875rem; font-weight: 600; }

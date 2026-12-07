@@ -1,0 +1,939 @@
+{
+  "date": "2026-12-07",
+  "baseline": "192749ea42f0d1f8f31866345172e9c3061cd404",
+  "status": "implemented_browser_verified_delivery_authorized",
+  "scope": "F12b manual/review entry, reader-owned draft and guarded local create/readback",
+  "distinct_new_browser_cases": 75,
+  "existing_browser_regressions": 105,
+  "baseline_capture_cases": 2,
+  "unit_tests": 71,
+  "latest_new_cases": [
+    {
+      "run": "verified",
+      "title": "manual composition phone",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition tablet",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition desktop",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition compact200",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition landscape",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition dark",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition paper",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "strict raw validation focuses errors without creating or silently truncating",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "unknown counts and half-book series save locally with all review metadata",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "draft survives method changes width changes reload and leaving the route",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "account changes mask the old draft and restore only its returning reader",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "pending save blocks Back duplicate intent and leaves no page-covering loader",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "known failed save keeps the editable draft and retries its stable identity",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "uncertain local save restores its frozen details after reload and verifies one outbox row",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "old pending completion cannot close or save for the next reader",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "reviewing another edition needs an explicit replacement choice",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "quick-add cannot silently replace an existing manual draft",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "discard is explicit and canceled discard preserves storage and fields",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "draft storage denial is visible and does not prevent a deliberate local save",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "incoming scan ISBN keeps the previous draft until applied",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "keyboard submission retains the same field and caret through window changes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "unreadable saved draft is preserved until an explicit discard",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "uncertain quick-add hands off to a real retry form and survives reload without another outbox row",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual duplicate offers View book while retaining the unsaved draft",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "touch tablet native profile saves through its visible action",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition phone",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition tablet",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition desktop",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition compact200",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition landscape",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition dark",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition paper",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "strict raw validation focuses errors without creating or silently truncating",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "unknown counts and half-book series save locally with all review metadata",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "draft survives method changes width changes reload and leaving the route",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "account changes mask the old draft and restore only its returning reader",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "pending save blocks Back duplicate intent and leaves no page-covering loader",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "known failed save keeps the editable draft and retries its stable identity",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "uncertain local save restores its frozen details after reload and verifies one outbox row",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "old pending completion cannot close or save for the next reader",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "reviewing another edition needs an explicit replacement choice",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "quick-add cannot silently replace an existing manual draft",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "discard is explicit and canceled discard preserves storage and fields",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "draft storage denial is visible and does not prevent a deliberate local save",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "incoming scan ISBN keeps the previous draft until applied",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "keyboard submission retains the same field and caret through window changes",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "unreadable saved draft is preserved until an explicit discard",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "uncertain quick-add hands off to a real retry form and survives reload without another outbox row",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual duplicate offers View book while retaining the unsaved draft",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "touch tablet native profile saves through its visible action",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition phone",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition tablet",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition desktop",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition compact200",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition landscape",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition dark",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual composition paper",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "strict raw validation focuses errors without creating or silently truncating",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "unknown counts and half-book series save locally with all review metadata",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "draft survives method changes width changes reload and leaving the route",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "account changes mask the old draft and restore only its returning reader",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "pending save blocks Back duplicate intent and leaves no page-covering loader",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "known failed save keeps the editable draft and retries its stable identity",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "uncertain local save restores its frozen details after reload and verifies one outbox row",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "old pending completion cannot close or save for the next reader",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "reviewing another edition needs an explicit replacement choice",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "quick-add cannot silently replace an existing manual draft",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "discard is explicit and canceled discard preserves storage and fields",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "draft storage denial is visible and does not prevent a deliberate local save",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "incoming scan ISBN keeps the previous draft until applied",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "keyboard submission retains the same field and caret through window changes",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "unreadable saved draft is preserved until an explicit discard",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "uncertain quick-add hands off to a real retry form and survives reload without another outbox row",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "manual duplicate offers View book while retaining the unsaved draft",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "run": "verified",
+      "title": "touch tablet native profile saves through its visible action",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "path": "test-results/f12b-baseline.json",
+      "stats": {
+        "startTime": "2026-12-07T07:07:37.785Z",
+        "duration": 11338.116,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12b-final.json",
+      "stats": {
+        "startTime": "2026-12-07T07:25:00.895Z",
+        "duration": 161994.908,
+        "expected": 60,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12b-followup.json",
+      "stats": {
+        "startTime": "2026-12-07T07:34:16.222Z",
+        "duration": 68415.104,
+        "expected": 15,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12b-verified.json",
+      "stats": {
+        "startTime": "2026-12-07T07:47:17.435Z",
+        "duration": 192658.894,
+        "expected": 75,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12a-f12b-regression.json",
+      "stats": {
+        "startTime": "2026-12-07T07:28:34.817Z",
+        "duration": 160539.737,
+        "expected": 52,
+        "skipped": 0,
+        "unexpected": 5,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12a-f12b-verified.json",
+      "stats": {
+        "startTime": "2026-12-07T07:41:12.260Z",
+        "duration": 133910.57100000003,
+        "expected": 57,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12b-feedback.json",
+      "stats": {
+        "startTime": "2026-12-07T07:44:12.893Z",
+        "duration": 61169.065,
+        "expected": 30,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12b-shell.json",
+      "stats": {
+        "startTime": "2026-12-07T07:45:17.446Z",
+        "duration": 94806.69399999999,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "apps/client/src/screens/AddBook.tsx",
+      "sha256": "08315db76e7e26b7efd58d0e5d0956456539fc9f2a19a127aef5b3b42cec0697"
+    },
+    {
+      "path": "apps/client/src/lib/bookAcquisition.ts",
+      "sha256": "9a09551273790dbf2a9d413fa9b264d37fce1bea53c64e288654d4cadc0f7bf5"
+    },
+    {
+      "path": "apps/client/src/utils/offlineOperation.ts",
+      "sha256": "6b0cbd78f7619352d65b073efd743ae5f334d4ca2216650d1a993c895a584bb4"
+    },
+    {
+      "path": "apps/client/src/components/acquisition/manual-entry.css",
+      "sha256": "0ea3572672be00a73ea8bee72f50da502d53786ee7dca6b324f2f24995cbc323"
+    },
+    {
+      "path": "apps/client/src/components/acquisition/catalog-search.css",
+      "sha256": "9ee40f294bc4321b0c00c6a894e51d3e46c64a558a586e23522298e8af60697a"
+    },
+    {
+      "path": "tests/e2e/acquisition-manual.spec.ts",
+      "sha256": "4fcb338ec9f30f536800cce57238147287718e9049bfcf89e8926d638b51e9ec"
+    }
+  ],
+  "captures": [
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-chromium-touch-tablet-native-profile-saves-through-its-visible-action-tablet-touch-action.png",
+      "sha256": "10d3e8d74d7a914a3d809524ca9f2420f7fd9872b34514dbcf22e64ced7b1f6a"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-firefox-touch-tablet-native-profile-saves-through-its-visible-action-tablet-touch-action.png",
+      "sha256": "ec2ccbd919b011540afc3ce0d2dd50495054b313792ca0cbb4c2587cabe3516f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-compact200-details-actions.png",
+      "sha256": "66dc5bff38dd78db48313cdda1a912f7f85f5b81dcdd8baf140b0b67e45ad4a4"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-compact200-essentials.png",
+      "sha256": "1600fcd0d84f3d6e9f2063568126b5ddb87aa5b58d469092baad83f8d64b6a13"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-dark-details-actions.png",
+      "sha256": "1427852a47212e7725ba8820ea412fa6ab3c07fabb8e1106918d7034cc8949a5"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-dark-essentials.png",
+      "sha256": "436aeec9c9defbf580e1a4154680fae47e356ea7a773967496607e6bd4cd7322"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-desktop-details-actions.png",
+      "sha256": "50bafb9a044cce2637860c81f883d5d87805547da9e22abc1739978ca87a6406"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-desktop-essentials.png",
+      "sha256": "03ac538689804d5f3874b38519eae98b80521b41f038ea780d589e58ccbedf9b"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-landscape-details-actions.png",
+      "sha256": "4f7bbee9a8a2144b3782f38dbd1fe595a230da218ccdc040cef5fd659c84ca2c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-landscape-essentials.png",
+      "sha256": "9d438d474cc98adff12e654ecb5c4f32a80581db0e840edd7c7bf3f8d03606f7"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-paper-details-actions.png",
+      "sha256": "e7e27326b566e042c710c963a05073f854517b1b29f09ad9b43a10450e494caa"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-paper-essentials.png",
+      "sha256": "b06164bca0e565f3ff59098c8d2b7278df52e09785de478b6a30d84855558571"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-phone-details-actions.png",
+      "sha256": "09b06a69967e4e854750b85c3e5b0d300a5be80d2ff20d27fe36a6e5cdc5773e"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-phone-essentials.png",
+      "sha256": "fd1ed02d36128253d30d20d66839300eb890d03517e30dc06e9fb24814484845"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-tablet-details-actions.png",
+      "sha256": "29c3b1eeac8b4ee22cf1f1dd786c040a27f920b6c231d39bc95e5c678f8435ba"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-manual-composition-tablet-essentials.png",
+      "sha256": "c1b3c4e4551d56ad47f33a6b401c58684c7add67e1d6e3ca9c410b9941adbba0"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/after-webkit-touch-tablet-native-profile-saves-through-its-visible-action-tablet-touch-action.png",
+      "sha256": "5d5ddf4032f343f070a52694c353ed266f5bd636036e29d32539af4aeaf94297"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/before-baseline-manual-390-baseline-manual.png",
+      "sha256": "d356fe490c3774c47e4e9c42e2ca857c6120ed64e5ae1bcd056cbb345de27549"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12b/before-baseline-manual-834-baseline-manual.png",
+      "sha256": "17af0aa249bdf40eb3a61fdfb81f09f11ae5f27b4087e5d2cbde00141a6fcf08"
+    }
+  ],
+  "checks": {
+    "client_types": "passed",
+    "acquisition_fixture_types": "passed",
+    "legacy_feedback_fixture_types": "passed",
+    "changed_source_fixture_lint": "zero errors/warnings",
+    "production_build": "passed; existing large-chunk warning retained",
+    "unit_log": "test-results/f12b-unit-complete.log",
+    "build_log": "test-results/f12b-build-final.log"
+  },
+  "graph": {
+    "nodes": 10905,
+    "edges": 23938,
+    "communities": 755,
+    "obsidian_notes": 11647,
+    "preserved_note_conflicts": 13,
+    "pruned_generated_notes": 70,
+    "existing_gradle_parser_warnings": 3,
+    "html_community_nodes": 755,
+    "html_cross_community_edges": 1522,
+    "readback": [
+      "bookAcquisition.ts.md",
+      "OwnedBookEntry().md",
+      "BarcodeScannerFlow.tsx.md"
+    ],
+    "logs": [
+      "test-results/f12b-graphify.log",
+      "test-results/f12b-cluster.log",
+      "test-results/f12b-obsidian.log",
+      "test-results/f12b-html.log"
+    ]
+  },
+  "source_census": {
+    "routes": 39,
+    "modules_styles": 536,
+    "presentation": 329,
+    "screens": 33,
+    "components": 292,
+    "presentation_without_source_path": 51
+  },
+  "limits": [
+    "Controlled API/auth/repository/native browser boundaries; BookDetail is a destination receipt",
+    "LocalStorage is reader-scoped frontend recovery, not encryption or authorization",
+    "Same-owner/ID serialization is process-local, not cross-window/process exactly-once",
+    "Already-issued old-reader IO may finish; later stale UI effects are suppressed",
+    "Existing verified-user authentication policy still bounds offline availability",
+    "No physical native camera/IME/safe-area/system gesture, actual AT, SQLite/outbox/sync, measured performance or legal-conformance acceptance",
+    "Existing global floating ScrollToTop geometry remains tracked"
+  ],
+  "next": "Continue F12c scanner/OCR, F12d import, then remaining main/corrective tickets; user authorized commits and removed routine review stops",
+  "delivery_commit": "the commit containing this manifest"
+}

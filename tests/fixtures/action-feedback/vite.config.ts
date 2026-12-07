@@ -10,7 +10,7 @@ export default defineConfig({
   root: __dirname, publicDir: path.join(client, 'public'), plugins: [react()],
   resolve: { alias: [
     { find: /^@\/services\/api$/, replacement: path.join(__dirname, 'adapters.ts') },
-    ...['@capacitor/core', '@capacitor/app', '@capacitor/haptics', '@capacitor/browser', '@capacitor/app-launcher', '@/utils/offlineOperation', '@/services/local', '@/hooks/useBooks', '@/hooks/useReadingProfile']
+    ...['@capacitor/core', '@capacitor/app', '@capacitor/haptics', '@capacitor/browser', '@capacitor/app-launcher', '@/utils/offlineOperation', '@/services/local', '@/hooks/useAuth', '@/hooks/useBooks', '@/hooks/useReadingProfile']
       .map((find) => ({ find, replacement: path.join(__dirname, 'adapters.ts') })),
     ...['components/MobileLayout', 'components/MobileHeader', 'components/BarcodeScannerFlow']
       .map((module) => ({ find: `@/${module}`, replacement: path.join(__dirname, 'surfaces.tsx') })),

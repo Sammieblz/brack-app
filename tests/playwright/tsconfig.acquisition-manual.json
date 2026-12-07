@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.catalog-search.json","include":["acquisition-manual.config.ts","../e2e/acquisition-manual.spec.ts","../fixtures/catalog-search/**/*.ts","../fixtures/catalog-search/**/*.tsx","../../apps/client/src/vite-env.d.ts"]}

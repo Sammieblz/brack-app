@@ -1,13 +1,13 @@
 {
-  "baseline": "117885abca9676027fe06082955c4afedccc46a1",
+  "baseline": "192749ea42f0d1f8f31866345172e9c3061cd404",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
-    "modules": 534,
-    "presentation": 328,
+    "modules": 536,
+    "presentation": 329,
     "screens": 33,
-    "components": 291,
-    "presentationWithoutSourcePath": 50
+    "components": 292,
+    "presentationWithoutSourcePath": 51
   },
   "commits": {
     "F01": "229dd67",
@@ -587,7 +587,23 @@
       "role": "component",
       "imports": [],
       "importedBy": [
-        "apps/client/src/components/BookSearch.tsx"
+        "apps/client/src/components/BookSearch.tsx",
+        "apps/client/src/screens/AddBook.tsx"
+      ],
+      "jsx": [],
+      "directTestImporters": [],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/add-book"
+      ]
+    },
+    {
+      "path": "apps/client/src/components/acquisition/manual-entry.css",
+      "role": "component",
+      "imports": [],
+      "importedBy": [
+        "apps/client/src/screens/AddBook.tsx"
       ],
       "jsx": [],
       "directTestImporters": [],
@@ -759,7 +775,6 @@
       "importedBy": [
         "apps/client/src/App.tsx",
         "apps/client/src/components/OnboardingEntryRedirect.tsx",
-        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/Auth.tsx",
         "apps/client/src/screens/AuthCallback.tsx",
         "apps/client/src/screens/Index.tsx",
@@ -776,7 +791,6 @@
       "sourceReachable": true,
       "routeImportReachability": [
         "/",
-        "/add-book",
         "/auth",
         "/auth/callback",
         "/auth/reset-password",
@@ -4810,9 +4824,7 @@
         "apps/client/src/components/ui/label.tsx",
         "apps/client/src/lib/utils.ts"
       ],
-      "importedBy": [
-        "apps/client/src/screens/AddBook.tsx"
-      ],
+      "importedBy": [],
       "jsx": [
         "Input",
         "Label",
@@ -4821,10 +4833,8 @@
       ],
       "directTestImporters": [],
       "changedIn": [],
-      "sourceReachable": true,
-      "routeImportReachability": [
-        "/add-book"
-      ]
+      "sourceReachable": false,
+      "routeImportReachability": []
     },
     {
       "path": "apps/client/src/components/mobile/MobileSelect.tsx",
@@ -9454,7 +9464,6 @@
         "apps/client/src/components/ui/sidebar.tsx",
         "apps/client/src/components/ui/time-picker.tsx",
         "apps/client/src/screens/Achievements.tsx",
-        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/Auth.tsx",
         "apps/client/src/screens/AuthCallback.tsx",
         "apps/client/src/screens/BookClubDetail.tsx",
@@ -10299,7 +10308,6 @@
         "apps/client/src/components/social/CreatePostDialog.tsx",
         "apps/client/src/components/social/ReviewForm.tsx",
         "apps/client/src/components/ui/sidebar.tsx",
-        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/Auth.tsx",
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/BookClubs.tsx",
@@ -10391,7 +10399,6 @@
         "apps/client/src/components/ui/date-picker.tsx",
         "apps/client/src/components/ui/form.tsx",
         "apps/client/src/components/ui/time-picker.tsx",
-        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/Auth.tsx",
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/Onboarding.tsx",
@@ -10408,7 +10415,6 @@
       "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [
-        "/add-book",
         "/auth",
         "/auth/reset-password",
         "/book-lists",
@@ -10879,7 +10885,6 @@
         "apps/client/src/components/settings/PrivacySettings.tsx",
         "apps/client/src/components/settings/SupportContact.tsx",
         "apps/client/src/components/social/CreatePostDialog.tsx",
-        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/MyBooks.tsx",
         "apps/client/src/screens/Onboarding.tsx"
@@ -10913,7 +10918,6 @@
       ],
       "sourceReachable": true,
       "routeImportReachability": [
-        "/add-book",
         "/book/:id",
         "/books",
         "/clubs/:clubId",
@@ -11878,7 +11882,6 @@
         "apps/client/src/components/social/PostCard.tsx",
         "apps/client/src/components/social/UserCard.tsx",
         "apps/client/src/config/navigation.ts",
-        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/Analytics.tsx",
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/BookClubs.tsx",
@@ -12031,7 +12034,9 @@
       "sourceReachable": true,
       "routeImportReachability": [
         "/add-book",
+        "/book/:id",
         "/books",
+        "/edit-book/:id",
         "/feed",
         "/my-books",
         "/onboarding",
@@ -12165,6 +12170,7 @@
         "apps/client/src/components/social/ReviewCard.tsx",
         "apps/client/src/contexts/TimerContext.tsx",
         "apps/client/src/hooks/useUnsavedAppBack.ts",
+        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/BookDetail.tsx",
         "apps/client/src/screens/Messages.tsx",
@@ -12542,7 +12548,6 @@
         "apps/client/src/components/messaging/MessageThread.tsx",
         "apps/client/src/components/ui/sidebar.tsx",
         "apps/client/src/screens/Achievements.tsx",
-        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/BookClubs.tsx",
         "apps/client/src/screens/BookDetail.tsx",
         "apps/client/src/screens/Dashboard.tsx",
@@ -12735,6 +12740,7 @@
         "apps/client/src/components/messaging/ConversationsList.tsx",
         "apps/client/src/contexts/SettingsTaskProvider.tsx",
         "apps/client/src/hooks/useUnsavedAppBack.ts",
+        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/BookListDetail.tsx",
         "apps/client/src/screens/Messages.tsx",
         "apps/client/src/screens/MyBooks.tsx"
@@ -12892,6 +12898,7 @@
         "apps/client/src/hooks/useUserProfile.ts",
         "apps/client/src/hooks/useUserSearch.ts",
         "apps/client/src/screens/Achievements.tsx",
+        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/Analytics.tsx",
         "apps/client/src/screens/Auth.tsx",
         "apps/client/src/screens/BookClubDetail.tsx",
@@ -14214,7 +14221,6 @@
         "apps/client/src/services/onboarding.ts"
       ],
       "importedBy": [
-        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/MyBooks.tsx",
         "apps/client/src/screens/Onboarding.tsx"
       ],
@@ -14223,7 +14229,6 @@
       "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [
-        "/add-book",
         "/books",
         "/my-books",
         "/onboarding"
@@ -14687,7 +14692,6 @@
         "apps/client/src/hooks/useAppBackGuard.ts"
       ],
       "importedBy": [
-        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/EditBook.tsx"
       ],
       "jsx": [],
@@ -14697,7 +14701,6 @@
       ],
       "sourceReachable": true,
       "routeImportReachability": [
-        "/add-book",
         "/edit-book/:id"
       ]
     },
@@ -15130,6 +15133,33 @@
       "routeImportReachability": [
         "/achievements",
         "/settings"
+      ]
+    },
+    {
+      "path": "apps/client/src/lib/bookAcquisition.ts",
+      "role": "support",
+      "imports": [
+        "apps/client/src/utils/genres.ts",
+        "apps/client/src/utils/isbn.ts"
+      ],
+      "importedBy": [
+        "apps/client/src/screens/AddBook.tsx",
+        "apps/client/src/utils/offlineOperation.ts"
+      ],
+      "jsx": [],
+      "directTestImporters": [
+        "apps/client/src/lib/bookAcquisition.test.ts",
+        "apps/client/src/utils/offlineOperation.create.test.ts",
+        "tests/fixtures/catalog-search/api.ts"
+      ],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/add-book",
+        "/book/:id",
+        "/books",
+        "/edit-book/:id",
+        "/my-books"
       ]
     },
     {
@@ -15888,7 +15918,6 @@
         "apps/client/src/components/ui/toggle-group.tsx",
         "apps/client/src/components/ui/toggle.tsx",
         "apps/client/src/components/ui/tooltip.tsx",
-        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/BookClubs.tsx",
         "apps/client/src/screens/BookDetail.tsx",
@@ -16039,62 +16068,58 @@
         "apps/client/src/components/BookSearch.tsx",
         "apps/client/src/components/MobileHeader.tsx",
         "apps/client/src/components/MobileLayout.tsx",
-        "apps/client/src/components/animations/BrandedLoadingScreen.tsx",
-        "apps/client/src/components/mobile/MobileInput.tsx",
-        "apps/client/src/components/ui/button.tsx",
-        "apps/client/src/components/ui/input.tsx",
-        "apps/client/src/components/ui/label.tsx",
-        "apps/client/src/components/ui/select.tsx",
+        "apps/client/src/components/acquisition/catalog-search.css",
+        "apps/client/src/components/acquisition/manual-entry.css",
         "apps/client/src/components/ui/tabs.tsx",
-        "apps/client/src/config/iconography.ts",
         "apps/client/src/constants/index.ts",
-        "apps/client/src/hooks/use-mobile.tsx",
+        "apps/client/src/contexts/ConfirmDialogContext.tsx",
+        "apps/client/src/hooks/useAppBackGuard.ts",
+        "apps/client/src/hooks/useAuth.ts",
         "apps/client/src/hooks/useBooks.ts",
-        "apps/client/src/hooks/useReadingProfile.ts",
         "apps/client/src/hooks/useUIEnvironment.ts",
-        "apps/client/src/hooks/useUnsavedAppBack.ts",
-        "apps/client/src/lib/utils.ts",
+        "apps/client/src/lib/bookAcquisition.ts",
         "apps/client/src/services/api/index.ts",
+        "apps/client/src/services/local/index.ts",
         "apps/client/src/utils/bookIdentity.ts",
-        "apps/client/src/utils/genres.ts",
-        "apps/client/src/utils/isbn.ts",
         "apps/client/src/utils/offlineOperation.ts"
       ],
       "importedBy": [
         "apps/client/src/App.tsx"
       ],
       "jsx": [
+        "AcquisitionFrame",
         "AppBackButton",
         "BarcodeScannerFlow",
         "BookSearch",
-        "BrandedLoadingScreen",
-        "Button",
         "Camera",
         "EditPencil",
-        "Input",
-        "Label",
+        "Link",
         "MobileHeader",
-        "MobileInput",
         "MobileLayout",
-        "Refresh",
+        "OwnedBookEntry",
         "Search",
-        "Select",
-        "SelectContent",
-        "SelectItem",
-        "SelectTrigger",
-        "SelectValue",
         "Tabs",
         "TabsContent",
         "TabsList",
         "TabsTrigger",
+        "button",
+        "details",
         "div",
         "fieldset",
         "form",
         "h2",
+        "h3",
         "header",
+        "img",
+        "input",
+        "label",
+        "option",
         "p",
         "section",
-        "span"
+        "select",
+        "span",
+        "summary",
+        "textarea"
       ],
       "directTestImporters": [
         "apps/client/src/screens/AddBook.feedback.test.tsx",
@@ -20629,6 +20654,7 @@
         "apps/client/src/hooks/useProgressLogs.ts",
         "apps/client/src/lib/progressCapture.ts",
         "apps/client/src/lib/sessionCapture.ts",
+        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/BookDetail.tsx",
         "apps/client/src/screens/EditBook.tsx",
         "apps/client/src/screens/ProgressTracking.tsx",
@@ -20801,7 +20827,6 @@
       "sourceReachable": true,
       "routeImportReachability": [
         "/",
-        "/add-book",
         "/auth",
         "/auth/callback",
         "/auth/reset-password",
@@ -21558,8 +21583,10 @@
         "apps/client/src/utils/bookIdentity.test.ts",
         "apps/client/src/utils/bookProgress.test.ts",
         "apps/client/src/utils/offlineOperation.book.test.ts",
+        "apps/client/src/utils/offlineOperation.create.test.ts",
         "tests/fixtures/action-feedback/state.ts",
         "tests/fixtures/book-detail/api.ts",
+        "tests/fixtures/catalog-search/api.ts",
         "tests/fixtures/library-interactions/main.tsx",
         "tests/fixtures/library-renewal/api.ts",
         "tests/fixtures/library-tasks/api.ts",
@@ -21830,7 +21857,7 @@
         "apps/client/src/constants/index.ts"
       ],
       "importedBy": [
-        "apps/client/src/screens/AddBook.tsx",
+        "apps/client/src/lib/bookAcquisition.ts",
         "apps/client/src/screens/MyBooks.tsx",
         "apps/client/src/services/dataPortability.ts",
         "apps/client/src/services/scannerBookFlow.ts"
@@ -21841,7 +21868,9 @@
       "sourceReachable": true,
       "routeImportReachability": [
         "/add-book",
+        "/book/:id",
         "/books",
+        "/edit-book/:id",
         "/my-books",
         "/scan",
         "/scan-barcode",
@@ -21918,7 +21947,7 @@
       "imports": [],
       "importedBy": [
         "apps/client/src/hooks/useBarcodeScanner.ts",
-        "apps/client/src/screens/AddBook.tsx",
+        "apps/client/src/lib/bookAcquisition.ts",
         "apps/client/src/services/api/books.ts",
         "apps/client/src/services/dataPortability.ts",
         "apps/client/src/services/scannerBookFlow.ts",
@@ -22050,6 +22079,7 @@
       "path": "apps/client/src/utils/offlineOperation.ts",
       "role": "support",
       "imports": [
+        "apps/client/src/lib/bookAcquisition.ts",
         "apps/client/src/lib/bookEditor.ts",
         "apps/client/src/services/api/index.ts",
         "apps/client/src/services/connectivity.ts",
@@ -22068,6 +22098,7 @@
       "jsx": [],
       "directTestImporters": [
         "apps/client/src/utils/offlineOperation.book.test.ts",
+        "apps/client/src/utils/offlineOperation.create.test.ts",
         "apps/client/src/utils/offlineOperation.journal.test.ts"
       ],
       "changedIn": [

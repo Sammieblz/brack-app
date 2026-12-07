@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-Current checkpoint: **[F12a catalog search](34-catalog-search.md), implemented and verified within scope; continued delivery authorized.** Baseline `117885a` preserves the committed F11 closeout. This batch reconstructs BookSearch, retains actual AddBook method/query context and corrects tab-panel touch focus in MobileLayout. Verification:57 new browser cases,21 existing regressions,22 units, types/lint/build,19 captures and local Graphify/Obsidian. F12b manual/review, F12c scanner/OCR and F12d import remain open, together with the earlier corrective/native/AT/performance gates. Next child: **F12b manual/review creation**.
+Current checkpoint: **[F12b manual/review entry](35-manual-book-entry.md), implemented and browser-verified within scope; delivery authorized.** F12a is committed as `192749e`. F12b verifies grouped entry, reader-scoped recovery and guarded create/readback:75 new browser cases,105 existing regressions,71 units,types/lint/build,19 captures and local Graphify/Obsidian/census. The user authorized continued work and commits without routine review stops. Continue F12c scanner/OCR, then F12d import and remaining main/corrective tickets. Preserve unrelated native wrapper edits and device/AT/performance gates.
 
 Current reading-family dispositions supplement the historical reconciliation below:
 
@@ -14,7 +14,7 @@ Current reading-family dispositions supplement the historical reconciliation bel
 
 Closeout visual observation (2026-12-06), owned by **CR10/F10 global shell acceptance**: the [320px/200% Library capture](evidence/f11c/after/library-compact200-shell.png) shows the existing fixed scroll-to-top control overlapping inline content when combined utilities/tabs consume most of the height. Horizontal wrapping was corrected and tested; unobscured global floating-control geometry remains open. This capture is not whole-screen visual acceptance.
 
-F12a adds actual AddBook/BookSearch continuity and a container-only MobileLayout reveal correction, with57 new/21 existing browser cases and22 units in checkpoint34. The read-only source census maps the remaining tab-panel screen families; this does not close their composition/AT acceptance. Manual/create ownership and durable drafts remain F12b; scanner/OCR F12c; import F12d.
+F12a adds actual AddBook/BookSearch continuity and a container-only MobileLayout reveal correction, with57 new/21 existing browser cases and22 units in checkpoint34. The read-only source census maps the remaining tab-panel screen families; this does not close their composition/AT acceptance. F12b now implements reader-owned manual drafts and guarded create/readback, with75 new/105 existing browser cases and71 units in checkpoint35. Scanner/OCR remains F12c; import F12d.
 
 These scoped changes do not close F13 Home/history, F14 Journey/social composition, F19 motion/performance or the remaining CR queues merely because their timer entry components were exercised.
 

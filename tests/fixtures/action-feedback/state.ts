@@ -10,7 +10,7 @@ export const candidate: GoogleBookResult = {
   genre: null, pages: 220, chapters: null, cover_url: null, description: 'Synthetic book metadata.',
   publisher: null, published_date: null, average_rating: null, ratings_count: null,
 };
-export const library = params.has('duplicate') ? [{ id: 'existing-book', title: 'Existing fixture book', isbn: candidate.isbn }] as Book[] : [];
+export const library = params.has('duplicate') ? [{ id: 'existing-book', user_id: 'fixture-reader', title: 'Existing fixture book', isbn: candidate.isbn }] as Book[] : [];
 const createCalls: Array<Record<string, unknown>> = [];
 const hapticCalls: Array<{ method: string; options?: unknown }> = [];
 const pending: Array<{ data: Record<string, unknown>; resolve: (book: { id: string; title: string }) => void; reject: (error: Error) => void }> = [];

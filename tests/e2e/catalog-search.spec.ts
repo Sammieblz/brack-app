@@ -29,7 +29,8 @@ for (const profile of [
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   for (const button of await first(page).getByRole('button').all()) {
     await button.scrollIntoViewIfNeeded(); const rect = (await button.boundingBox())!;
-    expect(rect.width).toBeGreaterThanOrEqual(44); expect(rect.height).toBeGreaterThanOrEqual(44);
+    // DOMRect coordinates can subtract to 43.99997 for a computed 44px target in Firefox.
+    expect(rect.width + .001).toBeGreaterThanOrEqual(44); expect(rect.height + .001).toBeGreaterThanOrEqual(44);
     expect(rect.x).toBeGreaterThanOrEqual(-1); expect(rect.x + rect.width).toBeLessThanOrEqual(profile.width + 1);
   }
   await first(page).locator('summary').click(); await expect(first(page).getByText('An edition to settle into.')).toBeVisible();

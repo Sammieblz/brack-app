@@ -1,5 +1,7 @@
 # Frontend implementation tracker
 
+Current authorization2026-12-07: the user explicitly requested uninterrupted continuation through the remaining plan and authorized commits. Historical review stops below no longer govern new batches. Run Playwright at every completed implementation, update the current checkpoint in [09](09-execution-plan.md)/[20](20-coverage-reconciliation.md), commit verified slices and continue. Physical native/AT/release gates remain separate evidence requirements.
+
 ## Historical checkpoint
 
 **Historical:** F01 is committed in `229dd677e33a8b7c6e81ac31d75b34aa94ea728d`. F01–F09 code is now committed through `db076cf`; [checkpoint20](20-coverage-reconciliation.md) owns current coverage corrections. The F01 details and original stop below preserve that batch's evidence, not the current next action. The user permits multiple tickets only when each is completed, tested and stopped for review.

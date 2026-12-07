@@ -1,568 +1,234 @@
-import { useState, useEffect, useRef } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Camera, Search, EditPencil } from "iconoir-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarcodeScannerFlow } from "@/components/BarcodeScannerFlow";
 import { BookSearch } from "@/components/BookSearch";
-import { getCurrentAuthUser, isBookAlreadyExistsError } from "@/services/api";
-import { Camera, Search, EditPencil, Refresh } from "iconoir-react";
 import { MobileLayout } from "@/components/MobileLayout";
 import { MobileHeader } from "@/components/MobileHeader";
 import { AppBackButton } from "@/components/AppBackButton";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { useUIEnvironmentValue } from "@/hooks/useUIEnvironment";
-import { MobileInput } from "@/components/mobile/MobileInput";
-import { cn } from "@/lib/utils";
-import { toast } from "sonner";
+import { useAuth } from "@/hooks/useAuth";
+import { useBooks } from "@/hooks/useBooks";
+import { useAppBackGuard } from "@/hooks/useAppBackGuard";
+import { useConfirmDialog } from "@/contexts/ConfirmDialogContext";
+import { isBookAlreadyExistsError } from "@/services/api";
 import { bookOperations } from "@/utils/offlineOperation";
+import { createLocalId } from "@/services/local";
+import { findExistingLibraryBook } from "@/utils/bookIdentity";
 import { GENRES } from "@/constants";
 import type { GoogleBookResult } from "@/types/googleBooks";
-import { BrandedLoadingScreen } from "@/components/animations/BrandedLoadingScreen";
-import { APP_ICONS } from "@/config/iconography";
-import { useReadingProfile } from "@/hooks/useReadingProfile";
-import { useBooks } from "@/hooks/useBooks";
-import { findExistingLibraryBook } from "@/utils/bookIdentity";
-import { normalizeGenre } from "@/utils/genres";
-import { canonicalizeIsbn } from "@/utils/isbn";
-import { useUnsavedAppBack } from "@/hooks/useUnsavedAppBack";
+import { toast } from "sonner";
+import { blankAcquisitionDraft, buildAcquisitionBook, draftFromCatalog, hasAcquisitionDraft,
+  readAcquisitionEnvelope, writeAcquisitionEnvelope, removeAcquisitionEnvelope,
+  type AcquisitionDraft, type AcquisitionEnvelope, type AcquisitionField, type AcquisitionMethod } from "@/lib/bookAcquisition";
+import "@/components/acquisition/catalog-search.css";
+import "@/components/acquisition/manual-entry.css";
 
-const AddBook = () => {
-  const [user, setUser] = useState<{ id: string } | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState("search");
-  const [searchParams] = useSearchParams();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const pendingCreate = useRef(false);
-  const mounted = useRef(false);
-  const { habits } = useReadingProfile(user?.id);
-  const { books } = useBooks(user?.id);
-  
-  // Get ISBN from URL params if present
-  const isbnFromUrl = searchParams.get('isbn') || '';
-  // Get search query from URL params (from cover scan)
-  const searchFromUrl = searchParams.get('search') || searchParams.get('query') || '';
-  
-  const [formData, setFormData] = useState({
-    title: "",
-    author: "",
-    isbn: isbnFromUrl,
-    genre: "",
-    pages: "",
-    chapters: "",
-    cover_url: "",
-    description: "",
-    source_provider: null as string | null,
-    source_id: null as string | null,
-    series_name: "",
-    series_position: "",
-    series_total: "",
+function AcquisitionFrame({ children }: { children: ReactNode }) {
+  const compact = useUIEnvironmentValue(environment => environment.windowClass !== "expanded");
+  return <MobileLayout>{compact && <MobileHeader title="Add Book" back={{ label: "Back", ariaLabel: "Go back", fallbackPath: "/my-books" }} />}
+    <div className="app-page-form">{!compact && <AppBackButton label="Back" ariaLabel="Go back" fallbackPath="/my-books" showLabel variant="outline" className="mb-4" />}
+      <section className="acquisition-page"><header className="acquisition-page__heading"><h2>Add a book</h2></header>{children}</section>
+    </div></MobileLayout>;
+}
+export default function AddBook() {
+  const { user, loading } = useAuth();
+  if (loading || !user) return <AcquisitionFrame><p role="status">{loading ? "Loading your book entry..." : "Sign in to add a book."}</p>{!loading && <Link to="/auth">Sign in</Link>}</AcquisitionFrame>;
+  return <OwnedBookEntry key={user.id} owner={user.id} />;
+}
+function OwnedBookEntry({ owner }: { owner: string }) {
+  const [initial] = useState(() => readAcquisitionEnvelope(owner));
+  const [params] = useSearchParams(); const location = useLocation(); const navigate = useNavigate(); const confirm = useConfirmDialog();
+  const { books } = useBooks(owner);
+  const ownedBooks = books.filter(book => book.user_id === owner && !book.deleted_at);
+  const isbnSource = params.get("isbn") || "";
+  const searchSource = params.get("search") || params.get("query") || "";
+  const scanned = (location.state as { scannedBook?: GoogleBookResult } | null)?.scannedBook;
+  const [envelope, setEnvelope] = useState<AcquisitionEnvelope>(() => {
+    const saved = initial.value;
+    if (saved) return { ...saved, method: saved.attempt ? "manual" : saved.method === "scan" ? "manual" : saved.method };
+    const draft = scanned ? draftFromCatalog(scanned) : { ...blankAcquisitionDraft(), isbn: isbnSource };
+    return { version: 1, owner, id: createLocalId(), draft, method: scanned || isbnSource ? "manual" : "search", attempt: null };
   });
-  const scannedBook = (
-    location.state as { scannedBook?: GoogleBookResult } | null
-  )?.scannedBook;
-  useUnsavedAppBack({
-    dirty: Object.values(formData).some((value) => typeof value === "string" && value.trim().length > 0),
-    pending: loading,
-  });
-
+  const [warning, setWarning] = useState(initial.warning);
+  const [errors, setErrors] = useState<Partial<Record<AcquisitionField, string>>>({});
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [duplicate, setDuplicate] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const [editionOpen, setEditionOpen] = useState(false);
+  const [coverOpen, setCoverOpen] = useState(false);
+  const [incoming, setIncoming] = useState(Boolean(initial.value && (scanned || (isbnSource && initial.value.draft.isbn !== isbnSource))));
+  const canPersist = useRef(!initial.warning); const completed = useRef(false); const epoch = useRef(0); const lock = useRef(false); const reviewLock = useRef(false);
+  const form = useRef<HTMLFormElement>(null); const current = useRef(envelope); current.current = envelope;
+  const route = useRef(location.key); route.current = location.key;
+  const lastSource = useRef(`${isbnSource}:${JSON.stringify(scanned)}`);
+  useLayoutEffect(() => { const generation = ++epoch.current; return () => { epoch.current = generation + 1; }; }, []);
+  const dirty = Boolean(hasAcquisitionDraft(envelope.draft) || envelope.attempt);
   useEffect(() => {
-    let active = true;
-    mounted.current = true;
-    const getUser = async () => {
-      const user = await getCurrentAuthUser();
-      if (!active) return;
-      if (!user) {
-        navigate("/auth");
-        return;
-      }
-      setUser(user);
-    };
-    
-    getUser();
-    return () => { active = false; mounted.current = false; };
-  }, [navigate]);
-
-  const finishCreate = (book: { id: string; title: string }) => {
-    if (!mounted.current) return;
-    toast.success(`${book.title} added to your library`, {
-      description: "Saved on this device. It will sync automatically.",
-    });
-    navigate("/my-books", { state: { highlightBookId: book.id } });
+    if (canPersist.current && !completed.current && (hasAcquisitionDraft(envelope.draft) || envelope.attempt)) setWarning(writeAcquisitionEnvelope(envelope));
+  }, [envelope]);
+  useEffect(() => {
+    const source = `${isbnSource}:${JSON.stringify(scanned)}`;
+    if (source !== lastSource.current && (isbnSource || scanned)) setIncoming(true);
+    lastSource.current = source;
+  }, [isbnSource, scanned]);
+  useAppBackGuard(dirty || pending, () => {
+    if (lock.current) return false;
+    return confirm({ title: "Leave book entry?", description: warning ? "This draft could not be kept on this device. Leaving may lose it." : "Your draft stays on this device so you can return to it.", confirmText: "Leave", cancelText: "Keep editing" });
+  });
+  const replace = (value: AcquisitionEnvelope) => { current.current = value; setEnvelope(value); };
+  const change = (field: AcquisitionField, value: string) => {
+    if (lock.current || current.current.attempt) return;
+    setEnvelope(previous => ({ ...previous, draft: { ...previous.draft, [field]: value } }));
+    setErrors(previous => ({ ...previous, [field]: undefined })); setSaveError(null); setDuplicate(null);
   };
-
-  // Update ISBN when URL param changes
-  useEffect(() => {
-    if (isbnFromUrl) {
-      setFormData(prev => ({ ...prev, isbn: isbnFromUrl }));
-      // Switch to manual entry tab if ISBN is provided
-      setActiveTab("manual");
-    }
-  }, [isbnFromUrl]);
-
-  // Switch to search tab if search query is provided (from cover scan)
-  useEffect(() => {
-    if (searchFromUrl) {
-      setActiveTab("search");
-    }
-  }, [searchFromUrl]);
-
-  useEffect(() => {
-    if (!scannedBook) return;
-    setFormData({
-      title: scannedBook.title,
-      author: scannedBook.author || "",
-      isbn: scannedBook.isbn || isbnFromUrl,
-      genre: scannedBook.genre || "",
-      pages: scannedBook.pages?.toString() || "",
-      chapters: scannedBook.chapters?.toString() || "",
-      cover_url: scannedBook.cover_url || "",
-      description: scannedBook.description || "",
-      source_provider: scannedBook.source_provider || "google_books",
-      source_id: scannedBook.source_id || scannedBook.googleBooksId,
-      series_name: scannedBook.series_name || "",
-      series_position: scannedBook.series_position?.toString() || "",
-      series_total: scannedBook.series_total?.toString() || "",
-    });
-    setActiveTab("manual");
-    toast.success("Book details loaded from the scan");
-  }, [isbnFromUrl, scannedBook]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!user || pendingCreate.current) return;
-    
-    pendingCreate.current = true;
-    setLoading(true);
+  const review = async (book: GoogleBookResult) => {
+    if (lock.current || reviewLock.current || current.current.attempt) return;
+    reviewLock.current = true;
+    const generation = epoch.current; const fromRoute = route.current; const draft = draftFromCatalog(book);
     try {
-      const isbn = formData.isbn.trim() ? canonicalizeIsbn(formData.isbn) : null;
-      if (formData.isbn.trim() && !isbn) {
-        toast.error("Enter a valid ISBN-10 or ISBN-13");
-        return;
+      if (hasAcquisitionDraft(current.current.draft) && JSON.stringify(current.current.draft) !== JSON.stringify(draft)) {
+        const accepted = await confirm({ title: "Replace these draft details?", description: "The selected edition will replace the details in this draft.", confirmText: "Use this edition", cancelText: "Keep my draft" });
+        if (!accepted || epoch.current !== generation || route.current !== fromRoute) return;
       }
-
-      const localDuplicate = findExistingLibraryBook(
-        {
-          title: formData.title,
-          author: formData.author || null,
-          isbn,
-        },
-        books
-      );
-
-      if (localDuplicate) {
-        toast.error("Book already exists in your library");
-        navigate(`/book/${localDuplicate.id}`);
-        return;
-      }
-
-      const bookData: Record<string, unknown> = {
-        user_id: user.id,
-        title: formData.title,
-        author: formData.author || null,
-        isbn,
-        genre: normalizeGenre(formData.genre),
-        pages: formData.pages ? parseInt(formData.pages) : null,
-        chapters: formData.chapters ? parseInt(formData.chapters) : null,
-        status: 'to_read',
-        cover_url: formData.cover_url || null,
-        description: formData.description || null,
-        tags: null,
-        metadata: null,
-        current_page: 0,
-        date_started: null,
-        date_finished: null,
-        rating: null,
-        notes: null,
-        source_provider: formData.source_provider,
-        source_id: formData.source_id,
-        series_name: formData.series_name || null,
-        series_position: formData.series_position ? Number(formData.series_position) : null,
-        series_total: formData.series_total ? parseInt(formData.series_total) : null,
-      };
-
-      const addedBook = await bookOperations.create(bookData);
-      // The local create is the completion boundary. Presentation must not
-      // add a second read, decorative timeout or delayed route change.
-      finishCreate(addedBook);
-    } catch (error: unknown) {
-      if (!mounted.current) return;
-      console.error('Error adding book:', error);
-      if (isBookAlreadyExistsError(error)) {
-        toast.error("Book already exists in your library");
-      } else {
-        toast.error(error instanceof Error ? error.message : "Failed to add book");
-      }
-    } finally {
-      pendingCreate.current = false;
-      if (mounted.current) setLoading(false);
-    }
+      replace({ ...current.current, id: createLocalId(), draft, method: "manual", attempt: null });
+      setErrors({}); setSaveError(null); setDuplicate(null); setIncoming(false);
+    } finally { reviewLock.current = false; }
   };
-
-  const handleSelectBook = (book: GoogleBookResult) => {
-    setFormData({
-      title: book.title,
-      author: book.author || "",
-      isbn: book.isbn || "",
-      genre: book.genre || "",
-      pages: book.pages?.toString() || "",
-      chapters: book.chapters?.toString() || "",
-      cover_url: book.cover_url || "",
-      description: book.description || "",
-      source_provider: book.source_provider || "google_books",
-      source_id: book.source_id || book.googleBooksId,
-      series_name: book.series_name || "",
-      series_position: book.series_position?.toString() || "",
-      series_total: book.series_total?.toString() || "",
-    });
-    setActiveTab("manual");
-    toast.success("Book details loaded! Review and save.");
+  const discard = async () => {
+    if (lock.current || reviewLock.current) return;
+    const generation = epoch.current; const fromRoute = route.current;
+    const accepted = await confirm({ title: envelope.attempt ? "Close this incomplete save?" : "Discard this book draft?", description: envelope.attempt ? "A book may already be saved. Closing the draft does not delete any saved book. Check your Library before adding it again." : "This removes the draft from this device. Saved books are unchanged.", confirmText: "Discard draft", cancelText: "Keep draft", variant: "destructive" });
+    if (!accepted || generation !== epoch.current || route.current !== fromRoute) return;
+    if (!removeAcquisitionEnvelope(owner)) { setWarning("This draft could not be removed from this device. Try again."); return; }
+    canPersist.current = true; setWarning(null); setErrors({}); setSaveError(null); setDuplicate(null); setIncoming(false);
+    replace({ version: 1, owner, id: createLocalId(), draft: blankAcquisitionDraft(), method: "manual", attempt: null });
   };
-
-  const handleQuickAdd = async (book: GoogleBookResult) => {
-    if (!user || pendingCreate.current) return;
-    
-    const existingBook = findExistingLibraryBook(book, books);
-    if (existingBook) {
-      toast.error("Book already exists in your library");
-      navigate(`/book/${existingBook.id}`);
+  const showErrors = (next: Partial<Record<AcquisitionField, string>>) => {
+    setErrors(next);
+    if (next.chapters || next.series_name || next.series_position || next.series_total || next.genre || next.description) setEditionOpen(true);
+    if (next.cover_url) setCoverOpen(true);
+    const generation = epoch.current;
+    requestAnimationFrame(() => { if (generation === epoch.current) form.current?.querySelector<HTMLElement>("[aria-invalid='true']")?.focus(); });
+  };
+  const save = async (draft: AcquisitionDraft, quick = false) => {
+    if (lock.current || reviewLock.current) return;
+    const previous = current.current;
+    const built = buildAcquisitionBook(draft, owner, previous.id);
+    if (Object.keys(built.errors).length) {
+      replace({ ...previous, draft, method: "manual" }); showErrors(built.errors);
+      if (quick) throw new Error("Review this edition's details before saving.");
       return;
     }
-
-    const bookData: Record<string, unknown> = {
-      user_id: user.id,
-      title: book.title,
-      author: book.author,
-      isbn: book.isbn,
-      genre: normalizeGenre(book.genre),
-      pages: book.pages,
-      chapters: book.chapters,
-      status: 'to_read',
-      cover_url: book.cover_url,
-      description: book.description,
-      tags: null,
-      metadata: null,
-      current_page: 0,
-      date_started: null,
-      date_finished: null,
-      rating: null,
-      notes: null,
-      source_provider: book.source_provider || "google_books",
-      source_id: book.source_id || book.googleBooksId,
-      series_name: book.series_name || null,
-      series_position: book.series_position || null,
-      series_total: book.series_total || null,
-    };
-
-    pendingCreate.current = true;
-    setLoading(true);
+    const known = findExistingLibraryBook({ title: String(built.data.title), author: built.data.author as string | null, isbn: built.data.isbn as string | null }, ownedBooks);
+    if (known && !previous.attempt) { setDuplicate(known.id); setSaveError(null); return; }
+    lock.current = true; setPending(true); setSaveError(null); setErrors({}); setDuplicate(null);
+    const generation = epoch.current; const active = () => generation === epoch.current;
+    const attempt = previous.attempt ?? built.data;
+    const savingEnvelope = { ...previous, draft, attempt };
+    replace(savingEnvelope);
+    if (canPersist.current) setWarning(writeAcquisitionEnvelope(savingEnvelope));
     try {
-      const addedBook = await bookOperations.create(bookData);
-
-      finishCreate(addedBook);
-    } catch (error) {
-      if (!mounted.current) return;
-      if (isBookAlreadyExistsError(error)) {
-        toast.error("Book already exists in your library");
+      const book = await bookOperations.create(attempt, { expectedUserId: owner, isCurrent: active, recovering: Boolean(previous.attempt) });
+      if (!active()) return;
+      completed.current = true;
+      const removed = removeAcquisitionEnvelope(owner);
+      toast.success(`${book.title} added to your library`, { description: removed ? "Saved on this device. It will sync automatically." : "Saved on this device. The old draft could not be cleared; check Library before adding again." });
+      navigate("/my-books", { state: { highlightBookId: book.id } });
+    } catch (reason) {
+      if (!active()) return;
+      const code = (reason as { code?: string } | null)?.code;
+      const uncertain = code === "book_create_uncertain" || (Boolean(previous.attempt) && code !== "book_not_saved" && code !== "book_unavailable" && !isBookAlreadyExistsError(reason));
+      if (!uncertain) replace({ ...savingEnvelope, attempt: null });
+      else replace({ ...savingEnvelope, method: "manual" });
+      if (isBookAlreadyExistsError(reason)) {
+        setDuplicate(reason.bookId || null); setSaveError(reason.bookId ? null : "This book is already in your Library. Check your saved books before adding it again.");
         return;
+      } else {
+        const message = reason instanceof Error ? reason.message : "This book could not be saved. Your draft is still here.";
+        if (!quick || uncertain) setSaveError(message);
       }
-      throw error;
-    } finally {
-      pendingCreate.current = false;
-      if (mounted.current) setLoading(false);
+      if (quick && !uncertain) throw reason;
+    } finally { if (active()) { lock.current = false; setPending(false); } }
+  };
+  const quickSave = async (book: GoogleBookResult) => {
+    if (lock.current || reviewLock.current || current.current.attempt) return;
+    const draft = draftFromCatalog(book);
+    if (hasAcquisitionDraft(current.current.draft) && JSON.stringify(current.current.draft) !== JSON.stringify(draft)) {
+      reviewLock.current = true;
+      const generation = epoch.current; const fromRoute = route.current;
+      let accepted = false;
+      try { accepted = await confirm({ title: "Replace this draft and add the edition?", description: "Your current draft details will be replaced by this edition before saving.", confirmText: "Use edition and add", cancelText: "Keep my draft" }); }
+      finally { reviewLock.current = false; }
+      if (!accepted || generation !== epoch.current || route.current !== fromRoute) return;
     }
+    await save(draft, true);
   };
-
-  const handleScanISBN = () => {
-    setActiveTab("scan");
-  };
-
-  const handleScannedManualEntry = (isbn?: string | null) => {
-    if (isbn) {
-      setFormData((prev) => ({ ...prev, isbn }));
-    }
-    setActiveTab("manual");
-  };
-
-  const handleScannedEditDetails = (book: GoogleBookResult) => {
-    setFormData({
-      title: book.title,
-      author: book.author || "",
-      isbn: book.isbn || "",
-      genre: book.genre || "",
-      pages: book.pages?.toString() || "",
-      chapters: book.chapters?.toString() || "",
-      cover_url: book.cover_url || "",
-      description: book.description || "",
-      source_provider: book.source_provider || "google_books",
-      source_id: book.source_id || book.googleBooksId,
-      series_name: book.series_name || "",
-      series_position: book.series_position?.toString() || "",
-      series_total: book.series_total?.toString() || "",
-    });
-    setActiveTab("manual");
-    toast.success("Book details loaded from scan. Review and save.");
-  };
-
-  const handleScanCover = () => {
-    navigate("/scan-cover");
-  };
-
-  const isMobile = useIsMobile();
-  const compactNavigation = useUIEnvironmentValue((environment) => environment.windowClass !== "expanded");
-  const suggestedGenres = [
-    ...(habits?.genres || []),
-    ...GENRES.filter((genre) => !(habits?.genres || []).includes(genre)),
-  ].slice(0, 8);
-
-  return (
-    <MobileLayout>
-      <BrandedLoadingScreen
-        active={loading}
-        message="Adding this book to your library..."
-      />
-      {compactNavigation && (
-        <MobileHeader
-          title="Add Book"
-          back={{ label: "Back", ariaLabel: "Go back", fallbackPath: "/my-books" }}
-        />
-      )}
-      <div className="app-page-form">
-        {!compactNavigation && (
-          <AppBackButton
-            label="Back"
-            ariaLabel="Go back"
-            fallbackPath="/my-books"
-            showLabel
-            variant="outline"
-            className="mb-4 border-border/70 bg-card/45 shadow-none hover:bg-accent"
-          />
-        )}
-
-        {/* Form Card */}
-        <section className="acquisition-page">
-          <header className="acquisition-page__heading">
-            <h2>
-              Add a New Book
-            </h2>
-          </header>
-          <div>
-            <fieldset disabled={loading} aria-busy={loading} className="min-w-0">
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="acquisition-methods w-full grid grid-cols-3 mb-6">
-                <TabsTrigger value="search" className="flex items-center gap-2">
-                  <Search className="h-4 w-4" />
-                  <span>Search</span>
-                </TabsTrigger>
-                <TabsTrigger value="manual" className="flex items-center gap-2">
-                  <EditPencil className="h-4 w-4" />
-                  <span>Manual</span>
-                </TabsTrigger>
-                <TabsTrigger value="scan" className="flex items-center gap-2">
-                  <Camera className="h-4 w-4" />
-                  <span>Scan</span>
-                </TabsTrigger>
-              </TabsList>
-
-              {/* Search Tab */}
-              <TabsContent value="search" forceMount hidden={activeTab !== "search"} className="space-y-4 mt-0">
-                <BookSearch 
-                  onSelectBook={handleSelectBook}
-                  onQuickAdd={handleQuickAdd}
-                  initialQuery={searchFromUrl}
-                  existingBooks={books}
-                  onViewExisting={(book) => navigate(`/book/${book.id}`)}
-                />
-              </TabsContent>
-
-              {/* Manual Entry Tab */}
-              <TabsContent value="manual" className="mt-0">
-                <form id="add-book-form" onSubmit={handleSubmit} className="space-y-5">
-                  <MobileInput
-                    id="title"
-                    label="Title"
-                    value={formData.title}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    placeholder="Enter book title"
-                    required
-                  />
-
-                  <MobileInput
-                    id="author"
-                    label="Author"
-                    value={formData.author}
-                    onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-                    placeholder="Enter author name"
-                  />
-
-                  <div className="space-y-2">
-                    <Label htmlFor="isbn" className="text-sm font-medium">ISBN</Label>
-                    <div className="flex space-x-2">
-                      <Input
-                        id="isbn"
-                        value={formData.isbn}
-                        onChange={(e) => setFormData({ ...formData, isbn: e.target.value })}
-                        placeholder="Enter ISBN"
-                        className="flex-1 min-h-[44px]"
-                      />
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={handleScanISBN}
-                        aria-label="Scan ISBN"
-                        title="Scan ISBN"
-                        className="border-border/50 hover:shadow-soft transition-all duration-300 px-3 min-h-[44px] min-w-[44px]"
-                      >
-                        <Camera className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="genre" className="text-sm font-medium">Genre</Label>
-                    <Select value={formData.genre} onValueChange={(value) => setFormData({ ...formData, genre: value })}>
-                      <SelectTrigger id="genre" className="min-h-[44px]">
-                        <SelectValue placeholder="Select a genre" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {GENRES.map((genre) => (
-                          <SelectItem key={genre} value={genre}>
-                            {genre}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    {/* Quick Genre Actions */}
-                    <div className="flex flex-wrap gap-2 mt-3">
-                      {suggestedGenres.map((genre) => (
-                        <Button
-                          key={genre}
-                          type="button"
-                          variant={formData.genre === genre ? "default" : "outline"}
-                          size="sm"
-                          onClick={() => setFormData({ ...formData, genre })}
-                          className={cn(
-                            "text-xs min-h-[36px] px-3",
-                            formData.genre === genre && "bg-primary text-primary-foreground"
-                          )}
-                        >
-                          {genre}
-                        </Button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <MobileInput
-                    id="pages"
-                    label="Page Count"
-                    type="number"
-                    inputMode="numeric"
-                    value={formData.pages}
-                    onChange={(e) => setFormData({ ...formData, pages: e.target.value })}
-                    placeholder="Enter page count"
-                    min="1"
-                  />
-
-                  <MobileInput
-                    id="chapters"
-                    label="Chapter Count"
-                    type="number"
-                    inputMode="numeric"
-                    value={formData.chapters}
-                    onChange={(e) => setFormData({ ...formData, chapters: e.target.value })}
-                    placeholder="Enter chapter count"
-                    min="1"
-                  />
-
-                  <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_8rem_8rem]">
-                    <MobileInput
-                      id="series_name"
-                      label="Series"
-                      value={formData.series_name}
-                      onChange={(e) => setFormData({ ...formData, series_name: e.target.value })}
-                      placeholder="Optional series name"
-                    />
-                    <MobileInput
-                      id="series_position"
-                      label="Book #"
-                      type="number"
-                      inputMode="decimal"
-                      value={formData.series_position}
-                      onChange={(e) => setFormData({ ...formData, series_position: e.target.value })}
-                      placeholder="1"
-                      min="0"
-                      step="0.5"
-                    />
-                    <MobileInput
-                      id="series_total"
-                      label="Series total"
-                      type="number"
-                      inputMode="numeric"
-                      value={formData.series_total}
-                      onChange={(e) => setFormData({ ...formData, series_total: e.target.value })}
-                      placeholder="3"
-                      min="1"
-                    />
-                  </div>
-
-                </form>
-
-                {/* Task action stays in the page's scroll flow, clear of shell chrome. */}
-                <div className={cn(
-                  "sticky bottom-0 z-40 bg-background/95 border-t border-border/50",
-                  isMobile 
-                    ? "px-0 py-3"
-                    : "relative bottom-0 px-0 py-4 border-t-0 bg-transparent"
-                )}>
-                  <Button
-                    type="submit"
-                    form="add-book-form"
-                    className="w-full min-h-[48px] bg-gradient-primary hover:shadow-glow transition-all duration-300 text-white font-semibold text-base rounded-xl"
-                    disabled={loading || !formData.title.trim()}
-                  >
-                    {loading ? (
-                      <span className="flex items-center gap-2">
-                        <Refresh className="h-4 w-4 animate-spin" />
-                        Adding Book...
-                      </span>
-                    ) : (
-                      "Save Book"
-                    )}
-                  </Button>
-                </div>
-              </TabsContent>
-
-              {/* Scan Tab */}
-              <TabsContent value="scan" className="mt-0">
-                <div className="space-y-4">
-                  <div className="rounded-lg border border-border/70 bg-muted/20 p-4">
-                    <h2 className="font-display text-lg font-semibold text-foreground">
-                      Scan ISBN barcode
-                    </h2>
-                    <p className="mt-1 font-sans text-sm text-muted-foreground">
-                      Point your camera at the book ISBN barcode. Brack will find the exact book,
-                      show a preview, then let you add it directly to your library.
-                    </p>
-                  </div>
-                  <BarcodeScannerFlow
-                    onManualEntry={handleScannedManualEntry}
-                    onEditDetails={(match) => handleScannedEditDetails(match.book)}
-                    onViewBook={(bookId) => navigate(`/book/${bookId}`)}
-                    onGoToLibrary={() => navigate("/my-books")}
-                  />
-                </div>
-              </TabsContent>
-            </Tabs>
-            </fieldset>
-          </div>
-        </section>
-      </div>
-    </MobileLayout>
-  );
-};
-
-export default AddBook;
+  const submit = (event: FormEvent) => { event.preventDefault(); void save(current.current.draft); };
+  const draft = envelope.draft; const frozen = Boolean(envelope.attempt);
+  const field = (name: AcquisitionField, label: string, options: { numeric?: boolean; half?: boolean; required?: boolean } = {}) => <div className="acquisition-field">
+    <label htmlFor={`acquisition-${name}`}>{label}</label>
+    <input id={`acquisition-${name}`} value={draft[name]} required={options.required} aria-required={options.required || undefined}
+      inputMode={options.numeric ? options.half ? "decimal" : "numeric" : undefined} aria-invalid={Boolean(errors[name])}
+      aria-describedby={errors[name] ? `acquisition-${name}-error` : undefined} onChange={event => change(name, event.target.value)} />
+    {errors[name] && <p id={`acquisition-${name}-error`} className="acquisition-error">{errors[name]}</p>}
+  </div>;
+  return <AcquisitionFrame>
+    {warning && <p role="status" className="acquisition-error">{warning}</p>}
+    {!warning && dirty && <p className="catalog-search__note">Draft kept on this device for your account.</p>}
+    {incoming && !frozen && <div className="acquisition-notice"><p>New book details are available. Your current draft is kept until you choose to use them.</p>
+      <button type="button" className="catalog-button" disabled={pending} onClick={() => {
+        if (scanned) void review(scanned);
+        else { change("isbn", isbnSource); setEnvelope(previous => ({ ...previous, method: "manual" })); setIncoming(false); }
+      }}>Use incoming details</button><button type="button" className="catalog-button" onClick={() => setIncoming(false)}>Keep my draft</button></div>}
+    {saveError && <p role="alert" className="acquisition-error" id="acquisition-save-error">{saveError}</p>}
+    {duplicate && <div className="acquisition-notice"><p>Already in your Library.</p><button type="button" className="catalog-button" disabled={pending} onClick={() => navigate(`/book/${duplicate}`)}>View book</button></div>}
+    {frozen && !pending && <p role="status" className="acquisition-notice">An earlier save needs checking. Retry the original details to verify the saved book before editing further.</p>}
+    <fieldset disabled={pending || frozen} className="acquisition-fields">
+      <Tabs value={envelope.method} onValueChange={method => { if (!lock.current && !current.current.attempt) setEnvelope(previous => ({ ...previous, method: method as AcquisitionMethod })); }}>
+        <TabsList className="acquisition-methods w-full grid grid-cols-3 mb-6">
+          <TabsTrigger value="search"><Search aria-hidden="true" className="size-4" />Search</TabsTrigger>
+          <TabsTrigger value="manual"><EditPencil aria-hidden="true" className="size-4" />Manual</TabsTrigger>
+          <TabsTrigger value="scan"><Camera aria-hidden="true" className="size-4" />Scan</TabsTrigger>
+        </TabsList>
+        <TabsContent value="search" forceMount hidden={envelope.method !== "search"}>
+          <BookSearch onSelectBook={book => void review(book)} onQuickAdd={quickSave} initialQuery={searchSource}
+            existingBooks={ownedBooks} onViewExisting={book => navigate(`/book/${book.id}`)} />
+        </TabsContent>
+        <TabsContent value="manual">
+          <form id="add-book-form" ref={form} noValidate onSubmit={submit} aria-label="New book details" className="acquisition-form">
+            <section className="acquisition-group"><h3>Book essentials</h3><p className="catalog-search__note">Only the title is required. Leave unknown details blank.</p>
+              {field("title", "Title", { required: true })}{field("author", "Author")}
+              <div className="acquisition-field"><label htmlFor="acquisition-isbn">ISBN</label><div className="acquisition-isbn">
+                <input id="acquisition-isbn" value={draft.isbn} aria-invalid={Boolean(errors.isbn)} aria-describedby={errors.isbn ? "acquisition-isbn-error" : undefined} onChange={event => change("isbn", event.target.value)} />
+                <button type="button" className="catalog-button" aria-label="Scan ISBN" onClick={() => setEnvelope(previous => ({ ...previous, method: "scan" }))}><Camera aria-hidden="true" /></button></div>
+                {errors.isbn && <p id="acquisition-isbn-error" className="acquisition-error">{errors.isbn}</p>}</div>
+              {field("pages", "Page Count", { numeric: true })}
+            </section>
+            <details className="acquisition-details" open={editionOpen} onToggle={event => setEditionOpen(event.currentTarget.open)}><summary>Edition and series <span>Optional</span></summary><div className="acquisition-group">
+              <div className="acquisition-field"><label htmlFor="acquisition-genre">Genre</label><select id="acquisition-genre" value={draft.genre} onChange={event => change("genre", event.target.value)}><option value="">No genre</option>{draft.genre && !(GENRES as readonly string[]).includes(draft.genre) && <option>{draft.genre}</option>}{GENRES.map(genre => <option key={genre}>{genre}</option>)}</select></div>
+              {field("chapters", "Chapter Count", { numeric: true })}{field("series_name", "Series")}
+              <div className="acquisition-row">{field("series_position", "Book #", { numeric: true, half: true })}{field("series_total", "Series Total", { numeric: true })}</div>
+              <div className="acquisition-field"><label htmlFor="acquisition-description">Description</label><textarea id="acquisition-description" value={draft.description} onChange={event => change("description", event.target.value)} rows={5} /></div>
+            </div></details>
+            <details className="acquisition-details" open={coverOpen} onToggle={event => setCoverOpen(event.currentTarget.open)}><summary>Cover image <span>Optional</span></summary><div className="acquisition-group">
+              {draft.cover_url && <img src={draft.cover_url} alt="Selected cover preview" className="acquisition-cover" />}{field("cover_url", "Cover image URL")}
+              {draft.cover_url && <button type="button" className="catalog-button" onClick={() => change("cover_url", "")}>Remove cover</button>}
+            </div></details>
+          </form>
+        </TabsContent>
+        <TabsContent value="scan"><h3 className="font-display text-xl">Scan ISBN barcode</h3><p className="catalog-search__note">Find the exact edition, review it, then choose whether to add it.</p>
+          <BarcodeScannerFlow onManualEntry={isbn => { if (isbn) change("isbn", isbn); setEnvelope(previous => ({ ...previous, method: "manual" })); }}
+            onEditDetails={match => void review(match.book)} onViewBook={id => navigate(`/book/${id}`)} onGoToLibrary={() => navigate("/my-books")} />
+        </TabsContent>
+      </Tabs>
+    </fieldset>
+    {(envelope.method === "manual" || frozen) && <div className="acquisition-actions">
+      <button type="submit" form="add-book-form" className="catalog-button catalog-button--primary" disabled={pending} aria-describedby={saveError ? "acquisition-save-error" : undefined}>{pending ? "Saving book..." : frozen ? "Retry save" : "Save Book"}</button>
+      <button type="button" className="catalog-button" disabled={pending} onClick={() => void discard()}>Discard draft</button>
+      <p role="status" className="catalog-search__note">{pending ? "Saving this book on your device..." : "Books save on this device first. Reading progress starts at page zero."}</p>
+    </div>}
+    {envelope.method !== "manual" && !frozen && (dirty || warning) && <button type="button" className="catalog-button" disabled={pending} onClick={() => void discard()}>Discard draft</button>}
+  </AcquisitionFrame>;
+}

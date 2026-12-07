@@ -1,0 +1,27 @@
+.acquisition-fields { min-width: 0; border: 0; padding: 0; }
+.acquisition-form { min-width: 0; }
+.acquisition-group { display: grid; gap: 1.15rem; padding-block: 1.25rem; }
+.acquisition-group h3 { font-family: "Playfair Display", serif; font-size: 1.4rem; line-height: 1.4; }
+.acquisition-group > .catalog-search__note { margin: 0; }
+.acquisition-field { display: grid; gap: .5rem; min-width: 0; }
+.acquisition-field label { font-family: Inter, sans-serif; font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
+.acquisition-field input, .acquisition-field select, .acquisition-field textarea { width: 100%; min-width: 0; min-height: 48px; padding: .7rem .8rem; border: 1px solid hsl(var(--border)); border-radius: .6rem; background: hsl(var(--background)); color: hsl(var(--foreground)); font-family: Inter, sans-serif; font-size: 1rem; }
+.acquisition-field textarea { font-family: Merriweather, serif; line-height: 1.8; resize: vertical; }
+.acquisition-field :is(input,select,textarea):focus-visible, .acquisition-details summary:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+.acquisition-field [aria-invalid="true"] { border-color: hsl(var(--destructive)); }
+.acquisition-isbn { display: flex; gap: .5rem; }
+.acquisition-isbn input { flex: 1; min-width: 0; }
+.acquisition-isbn svg { width: 1.25rem; height: 1.25rem; }
+.acquisition-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: 1rem; }
+.acquisition-details { border-top: 1px solid hsl(var(--border)); }
+.acquisition-details summary { cursor: pointer; min-height: 48px; padding-block: 1rem; font-family: Inter, sans-serif; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
+.acquisition-details summary span { color: hsl(var(--muted-foreground)); font-size: .8rem; font-weight: 400; margin-left: .5rem; }
+.acquisition-error { border-inline-start: 2px solid hsl(var(--destructive)); padding-inline-start: .75rem; font-family: Inter, sans-serif; font-size: .875rem; line-height: 1.7; overflow-wrap: anywhere; }
+.acquisition-notice { font-family: Inter, sans-serif; font-size: .875rem; line-height: 1.7; padding-block: 1rem; overflow-wrap: anywhere; }
+.acquisition-notice button { margin: .5rem .5rem 0 0; }
+.acquisition-actions { display: flex; flex-wrap: wrap; gap: .75rem; padding-top: 1.25rem; border-top: 1px solid hsl(var(--border)); }
+.acquisition-actions > button { flex: 1 1 10rem; }
+.acquisition-actions > p { flex-basis: 100%; }
+.acquisition-cover { width: 6rem; max-height: 9rem; object-fit: contain; }
+.acquisition-fields:disabled :is(input,select,textarea,button) { opacity: .65; }
+@media(forced-colors:active) { .acquisition-field :is(input,select,textarea), .acquisition-details, .acquisition-actions { border-color: CanvasText; } }

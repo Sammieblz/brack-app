@@ -1,4 +1,6 @@
 import { candidate, create, library, pluginAvailable, recordHaptic, runtime } from './state';
+export const useAuth = () => ({ user: { id: 'fixture-reader' }, loading: false });
+export const createLocalId = () => crypto.randomUUID();
 export const getCurrentAuthUser = async () => ({ id: 'fixture-reader' });
 export const isBookAlreadyExistsError = (error: { code?: string }) => error.code === 'book_exists';
 export const searchBooks = async () => ({ books: [candidate] });
