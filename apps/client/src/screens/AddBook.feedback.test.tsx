@@ -56,6 +56,12 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("AddBook confirmed feedback", () => {
+  it("opens manual entry for an explicit camera fallback without inventing an ISBN", async () => {
+    await setup("/add-book?method=manual");
+    expect(screen.getByRole("textbox", { name: "Title" })).toHaveValue("");
+    expect(screen.getByRole("textbox", { name: "ISBN" })).toHaveValue("");
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
   it("navigates at local create completion without a second read or decoration delay", async () => {
     const pending = deferred<{ id: string; title: string }>(); mocks.create.mockReturnValue(pending.promise);
     await setup(); submit();

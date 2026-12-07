@@ -1,11 +1,10 @@
-import { useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Camera, CheckCircle, Xmark } from "iconoir-react";
-import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Camera, Book as BookIcon } from "iconoir-react";
 import { useBarcodeScanner } from "@/hooks/useBarcodeScanner";
 import { useHapticFeedback } from "@/hooks/useHapticFeedback";
-import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/useAuth";
+import { useAppBackGuard } from "@/hooks/useAppBackGuard";
 import {
   addScannedBookToLibrary,
   resolveScannedBook,
@@ -15,15 +14,9 @@ import {
   type ScannedBookAddResult,
   type ScannedBookMatch,
 } from "@/services/scannerBookFlow";
-
-const formatProvider = (provider?: string | null) => {
-  if (!provider) return "Book provider";
-  return provider
-    .split(/[_\s-]+/)
-    .filter(Boolean)
-    .map((part) => `${part.charAt(0).toUpperCase()}${part.slice(1)}`)
-    .join(" ");
-};
+import "@/components/acquisition/catalog-search.css";
+import "@/components/acquisition/manual-entry.css";
+import "@/components/acquisition/scanner.css";
 
 interface BarcodeScannerFlowProps {
   className?: string;
@@ -32,448 +25,459 @@ interface BarcodeScannerFlowProps {
   onViewBook?: (bookId: string) => void;
   onGoToLibrary?: () => void;
 }
-
-export const BarcodeScannerFlow = ({
+export function BarcodeScannerFlow(props: BarcodeScannerFlowProps) {
+  const { user, loading } = useAuth();
+  if (loading || !user)
+    return (
+      <div role="status">
+        {loading ? (
+          "Loading your scanner..."
+        ) : (
+          <>
+            Sign in to add a scanned book. <Link to="/auth">Sign in</Link>
+          </>
+        )}
+      </div>
+    );
+  return <OwnedBarcodeFlow key={user.id} {...props} owner={user.id} />;
+}
+function OwnedBarcodeFlow({
   className,
   onManualEntry,
   onEditDetails,
   onViewBook,
   onGoToLibrary,
-}: BarcodeScannerFlowProps) => {
+  owner,
+}: BarcodeScannerFlowProps & { owner: string }) {
   const navigate = useNavigate();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const scanCancelledRef = useRef(false);
-  const { isScanning, scannedCode, error, startScan, stopScan, resetScan } = useBarcodeScanner({
-    videoRef,
-  });
+  const startRef = useRef<HTMLButtonElement>(null);
+  const { isScanning, error, nativeScanner, startScan, stopScan, resetScan } =
+    useBarcodeScanner({ videoRef });
   const { triggerHaptic } = useHapticFeedback();
-  const [flowState, setFlowState] = useState<BarcodeAddState>("idle");
-  const [scannedIsbn, setScannedIsbn] = useState<string | null>(null);
+  const [stage, setStage] = useState<BarcodeAddState>("idle");
+  const [isbn, setIsbn] = useState("");
   const [match, setMatch] = useState<ScannedBookMatch | null>(null);
-  const [addResult, setAddResult] = useState<ScannedBookAddResult | null>(null);
-  const [flowError, setFlowError] = useState<string | null>(null);
-
-  const resetFlow = () => {
-    setFlowState("idle");
-    setScannedIsbn(null);
+  const [result, setResult] = useState<ScannedBookAddResult | null>(null);
+  const [failure, setFailure] = useState<string | null>(null);
+  const [manualOpen, setManualOpen] = useState(false);
+  const epoch = useRef(0);
+  const lock = useRef(false);
+  const previousStage = useRef(stage);
+  useLayoutEffect(() => {
+    const generation = ++epoch.current;
+    return () => {
+      epoch.current = generation + 1;
+    };
+  }, []);
+  const adding = stage === "adding";
+  const finding = stage === "finding";
+  const scanning = stage === "scanning" || isScanning;
+  useAppBackGuard(adding || (scanning && nativeScanner), () => false);
+  useEffect(() => {
+    if (
+      previousStage.current !== "idle" &&
+      stage === "idle" &&
+      document.activeElement === document.body
+    )
+      startRef.current?.focus();
+    previousStage.current = stage;
+  }, [stage]);
+  const lookup = async (value: string, generation: number) => {
+    setIsbn(value);
+    setFailure(null);
     setMatch(null);
-    setAddResult(null);
-    setFlowError(null);
-    resetScan();
-  };
-
-  const resolveIsbn = async (isbn: string) => {
-    setScannedIsbn(isbn);
-    setFlowError(null);
-    setAddResult(null);
-    setFlowState("finding");
-
+    setResult(null);
+    setStage("finding");
     try {
-      const resolved = await resolveScannedBook(isbn);
-      setMatch(resolved);
-      setFlowState("preview");
-      toast.success(resolved.cached ? "Book found from cache" : "Book found");
-      triggerHaptic("success");
-    } catch (lookupError) {
-      if (lookupError instanceof ScannerConnectivityError) {
-        setFlowState("offline");
-        setFlowError(lookupError.message);
-        toast.error("Connect to the internet to look up this ISBN");
-      } else if (lookupError instanceof ScannedBookNoMatchError) {
-        setFlowState("no_match");
-        setFlowError(lookupError.message);
-        toast.info("No exact book match found");
-      } else {
-        const message =
-          lookupError instanceof Error ? lookupError.message : "Failed to look up this ISBN";
-        setFlowState("error");
-        setFlowError(message);
-        toast.error(message);
-      }
-      triggerHaptic("error");
+      const found = await resolveScannedBook(value);
+      if (epoch.current !== generation) return;
+      setMatch(found);
+      setIsbn(found.isbn);
+      setStage("preview");
+    } catch (reason) {
+      if (epoch.current !== generation) return;
+      setStage(
+        reason instanceof ScannerConnectivityError
+          ? "offline"
+          : reason instanceof ScannedBookNoMatchError
+          ? "no_match"
+          : "error"
+      );
+      setFailure(
+        reason instanceof Error
+          ? reason.message
+          : "This edition could not be found. Try again or enter its details manually."
+      );
     } finally {
-      resetScan();
+      if (epoch.current === generation) lock.current = false;
     }
   };
-
-  const handleStartScan = async () => {
-    triggerHaptic("light");
-    scanCancelledRef.current = false;
-    setFlowState("scanning");
-    setFlowError(null);
+  const scan = async () => {
+    if (lock.current) return;
+    lock.current = true;
+    const generation = ++epoch.current;
+    setFailure(null);
     setMatch(null);
-    setAddResult(null);
-
-    const code = await startScan();
-    if (code) {
-      await resolveIsbn(code);
-      return;
+    setResult(null);
+    setStage("scanning");
+    const value = await startScan();
+    if (epoch.current !== generation) return;
+    if (value) await lookup(value, generation);
+    else {
+      lock.current = false;
+      setStage("idle");
     }
-
-    setFlowState(scanCancelledRef.current ? "idle" : "error");
   };
-
-  const handleCancelScan = () => {
-    scanCancelledRef.current = true;
+  const cancelLookup = () => {
+    ++epoch.current;
+    lock.current = false;
+    setStage("idle");
+    setFailure(null);
+  };
+  const reset = () => {
+    if (adding) return;
+    ++epoch.current;
+    lock.current = false;
+    resetScan();
+    setStage("idle");
+    setMatch(null);
+    setResult(null);
+    setFailure(null);
+  };
+  const manual = () => {
+    if (adding || (scanning && nativeScanner)) return;
+    ++epoch.current;
+    lock.current = false;
     stopScan();
-    setFlowState("idle");
-    triggerHaptic("light");
+    if (onManualEntry) onManualEntry(isbn);
+    else
+      navigate(
+        `/add-book?method=manual${
+          isbn ? `&isbn=${encodeURIComponent(isbn)}` : ""
+        }`
+      );
   };
-
-  const handleManualEntry = () => {
-    if (onManualEntry) {
-      onManualEntry(scannedIsbn);
-    } else {
-      const query = scannedIsbn ? `?isbn=${encodeURIComponent(scannedIsbn)}` : "";
-      navigate(`/add-book${query}`);
-    }
-    triggerHaptic("light");
-  };
-
-  const handleEditDetails = () => {
-    if (!match) {
-      handleManualEntry();
-      return;
-    }
-
-    if (onEditDetails) {
-      onEditDetails(match);
-    } else {
-      navigate("/add-book", {
-        state: {
-          scannedBook: match.book,
-          scanSource: "barcode",
-          cached: Boolean(match.cached),
-        },
-      });
-    }
-    triggerHaptic("light");
-  };
-
-  const handleAddToLibrary = async () => {
-    if (!match) return;
-
-    setFlowState("adding");
-    setFlowError(null);
-
+  const add = async () => {
+    if (lock.current || !match) return;
+    lock.current = true;
+    const generation = ++epoch.current;
+    const active = () => epoch.current === generation;
+    setStage("adding");
+    setFailure(null);
     try {
-      const result = await addScannedBookToLibrary(match);
-      setAddResult(result);
-
-      if (result.status === "duplicate") {
-        setFlowState("duplicate");
-        toast.info("Already in your library");
-      } else {
-        setFlowState("success");
-        toast.success(result.status === "restored" ? "Book restored" : "Book added to library");
-      }
-
-      triggerHaptic("success");
-    } catch (addError) {
-      if (addError instanceof ScannerConnectivityError) {
-        setFlowState("offline");
-        setFlowError(addError.message);
-        toast.error("Reconnect before adding this book");
-      } else {
-        const message = addError instanceof Error ? addError.message : "Failed to add this book";
-        setFlowState("error");
-        setFlowError(message);
-        toast.error(message);
-      }
-      triggerHaptic("error");
+      const saved = await addScannedBookToLibrary(match, {
+        expectedUserId: owner,
+        isCurrent: active,
+      });
+      if (!active()) return;
+      setResult(saved);
+      setStage(saved.status === "duplicate" ? "duplicate" : "success");
+      if (saved.status !== "duplicate") void triggerHaptic("success");
+    } catch (reason) {
+      if (!active()) return;
+      setStage(
+        reason instanceof ScannerConnectivityError ? "offline" : "error"
+      );
+      setFailure(
+        reason instanceof Error
+          ? reason.message
+          : "This book could not be added. Try again."
+      );
+    } finally {
+      if (active()) lock.current = false;
     }
   };
-
-  const handleRetryLookup = () => {
-    if (scannedIsbn) {
-      void resolveIsbn(scannedIsbn);
-      return;
-    }
-    void handleStartScan();
-  };
-
-  const resultBookId = addResult?.book?.id ?? addResult?.bookId;
-  const resultTitle = addResult?.book?.title ?? match?.book.title ?? "this book";
-  const busy = isScanning || flowState === "finding" || flowState === "adding";
-
-  const renderBookPreview = () => {
-    if (!match) return null;
-    const book = match.book;
-
-    return (
-      <div className="rounded-lg border border-border/70 bg-card/70 p-4">
-        <div className="flex gap-4">
-          <div className="h-36 w-24 shrink-0 overflow-hidden rounded-md border border-border/60 bg-muted">
-            {book.cover_url ? (
-              <img
-                src={book.cover_url}
-                alt={`Cover of ${book.title}`}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center p-3 text-center text-xs text-muted-foreground">
-                No cover
-              </div>
-            )}
-          </div>
-          <div className="min-w-0 flex-1 space-y-2">
-            <p className="text-xs font-medium uppercase tracking-wide text-primary">
-              Exact ISBN match
-            </p>
-            <div>
-              <h2 className="font-display text-xl font-bold leading-tight text-foreground">
-                {book.title}
-              </h2>
-              <p className="font-serif text-muted-foreground">by {book.author || "Unknown author"}</p>
-            </div>
-            <div className="grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
-              <span>ISBN {match.isbn}</span>
-              <span>{book.pages ? `${book.pages} pages` : "Pages unknown"}</span>
-              <span>{book.genre || "Genre unknown"}</span>
-              <span>{formatProvider(match.provider ?? book.source_provider)}</span>
-            </div>
-            {book.description && (
-              <p className="line-clamp-3 font-serif text-sm text-muted-foreground">
-                {book.description}
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  };
-
-  const renderStatusPanel = () => {
-    if (flowState === "finding" || flowState === "adding") {
-      return (
-        <div className="flex aspect-square flex-col items-center justify-center rounded-lg border border-dashed border-primary/40 bg-primary/5 p-6 text-center">
-          <div className="mb-4 h-12 w-12 animate-spin rounded-full border-2 border-primary/20 border-t-primary" />
-          <p className="font-sans font-medium text-foreground">
-            {flowState === "finding" ? "Finding book..." : "Adding to library..."}
-          </p>
-          <p className="mt-2 font-sans text-xs text-muted-foreground">
-            {flowState === "finding"
-              ? "Checking book providers for an exact ISBN match."
-              : "Saving this book as To Read."}
-          </p>
-        </div>
-      );
-    }
-
-    if (flowState === "preview") {
-      return renderBookPreview();
-    }
-
-    if (flowState === "success") {
-      return (
-        <div className="rounded-lg border border-primary/30 bg-primary/5 p-6 text-center">
-          <CheckCircle className="mx-auto mb-4 h-14 w-14 text-primary" />
-          <h2 className="font-display text-2xl font-bold text-foreground">Added to Library</h2>
-          <p className="mt-2 font-sans text-muted-foreground">
-            {resultTitle} is ready in your To Read shelf.
-          </p>
-        </div>
-      );
-    }
-
-    if (flowState === "duplicate") {
-      return (
-        <div className="rounded-lg border border-border/70 bg-card p-6 text-center">
-          <CheckCircle className="mx-auto mb-4 h-14 w-14 text-primary" />
-          <h2 className="font-display text-2xl font-bold text-foreground">
-            Already in your library
-          </h2>
-          <p className="mt-2 font-sans text-muted-foreground">
-            {resultTitle} was not added again.
-          </p>
-        </div>
-      );
-    }
-
-    if (flowState === "no_match" || flowState === "offline" || flowState === "error") {
-      const title =
-        flowState === "offline"
-          ? "Reconnect to find this book"
-          : flowState === "no_match"
-            ? "No exact book match"
-            : "Scan lookup failed";
-
-      return (
-        <div className="rounded-lg border border-border/70 bg-card p-6 text-center">
-          <Camera className="mx-auto mb-4 h-14 w-14 text-muted-foreground" />
-          <h2 className="font-display text-2xl font-bold text-foreground">{title}</h2>
-          <p className="mt-2 font-sans text-sm text-muted-foreground">
-            {flowError ||
-              "Try again, scan another barcode, or enter the book details manually."}
-          </p>
-          {scannedIsbn && (
-            <p className="mt-3 rounded-md bg-muted px-3 py-2 font-mono text-xs text-muted-foreground">
-              {scannedIsbn}
-            </p>
-          )}
-        </div>
-      );
-    }
-
-    return (
-      <div className="relative">
-        <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-border/70 bg-muted/50">
-          <video
-            ref={videoRef}
-            className={cn(
-              "absolute inset-0 h-full w-full object-cover transition-opacity duration-300",
-              isScanning ? "opacity-100" : "opacity-0"
-            )}
-            muted
-            playsInline
-            autoPlay
-            aria-label="Live camera barcode scanner preview"
-          />
-          {isScanning ? (
-            <div className="absolute inset-0">
-              <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/35" />
-              <div className="absolute left-1/2 top-1/2 h-[42%] w-[76%] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-white/80 shadow-[0_0_0_999px_rgba(0,0,0,0.16)]">
-                <div className="absolute -left-1 -top-1 h-9 w-9 rounded-tl-xl border-l-4 border-t-4 border-primary" />
-                <div className="absolute -right-1 -top-1 h-9 w-9 rounded-tr-xl border-r-4 border-t-4 border-primary" />
-                <div className="absolute -bottom-1 -left-1 h-9 w-9 rounded-bl-xl border-b-4 border-l-4 border-primary" />
-                <div className="absolute -bottom-1 -right-1 h-9 w-9 rounded-br-xl border-b-4 border-r-4 border-primary" />
-                <div className="absolute left-4 right-4 top-1/2 h-px -translate-y-1/2 animate-pulse bg-primary shadow-[0_0_16px_hsl(var(--primary))]" />
-              </div>
-              <div className="absolute inset-x-4 bottom-4 rounded-full border border-white/20 bg-black/55 px-4 py-2 text-center text-white backdrop-blur-sm">
-                <p className="text-sm font-medium">Scanning barcode...</p>
-                <p className="text-xs text-white/75">Center the ISBN barcode inside the frame</p>
-              </div>
-            </div>
-          ) : error ? (
-            <div className="relative z-10 p-4 text-center">
-              <Camera className="mx-auto mb-4 h-16 w-16 text-destructive/50" />
-              <p className="font-sans text-sm font-medium text-destructive">Scan failed</p>
-              <p className="mt-2 font-sans text-xs text-muted-foreground">{error}</p>
-            </div>
-          ) : (
-            <div className="relative z-10 text-center">
-              <Camera className="mx-auto mb-4 h-16 w-16 text-muted-foreground/50" />
-              <p className="font-sans text-muted-foreground">Ready to scan</p>
-              <p className="mt-2 font-sans text-xs text-muted-foreground">
-                Scan an ISBN and Brack will find the book for you
-              </p>
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  };
-
-  const renderActions = () => {
-    if (flowState === "preview") {
-      return (
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Button onClick={handleAddToLibrary} className="h-12 sm:col-span-2" disabled={busy}>
-            Add to Library
-          </Button>
-          <Button onClick={handleEditDetails} variant="outline" className="h-12">
-            Edit details
-          </Button>
-          <Button onClick={resetFlow} variant="outline" className="h-12">
-            Scan another
-          </Button>
-        </div>
-      );
-    }
-
-    if (flowState === "success" || flowState === "duplicate") {
-      return (
-        <div className="grid gap-3 sm:grid-cols-3">
-          <Button
-            onClick={() => {
-              if (!resultBookId) return;
-              if (onViewBook) onViewBook(resultBookId);
-              else navigate(`/book/${resultBookId}`);
-            }}
-            className="h-12"
-            disabled={!resultBookId}
-          >
-            View Book
-          </Button>
-          <Button
-            onClick={() => {
-              if (onGoToLibrary) onGoToLibrary();
-              else navigate("/my-books");
-            }}
-            variant="outline"
-            className="h-12"
-          >
-            Go to Library
-          </Button>
-          <Button onClick={resetFlow} variant="outline" className="h-12">
-            Scan Another
-          </Button>
-        </div>
-      );
-    }
-
-    if (flowState === "no_match" || flowState === "offline" || flowState === "error") {
-      return (
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Button onClick={handleRetryLookup} className="h-12" disabled={busy}>
-            {flowState === "offline" ? "Retry when online" : "Retry lookup"}
-          </Button>
-          <Button onClick={handleManualEntry} variant="outline" className="h-12">
-            Enter details
-          </Button>
-          <Button onClick={resetFlow} variant="outline" className="h-12 sm:col-span-2">
-            Scan another
-          </Button>
-        </div>
-      );
-    }
-
-    return (
-      <div className="space-y-3">
-        {!isScanning ? (
-          <Button onClick={handleStartScan} className="h-12 w-full" disabled={busy}>
-            <Camera className="mr-2 h-5 w-5" />
-            Start Scanning
-          </Button>
-        ) : (
-          <Button
-            onClick={handleCancelScan}
-            variant="outline"
-            className="h-12 w-full border-destructive/50 text-destructive hover:bg-destructive/10"
-          >
-            <Xmark className="mr-2 h-5 w-5" />
-            Cancel Scanning
-          </Button>
-        )}
-
-        <Button onClick={handleManualEntry} variant="outline" className="h-12 w-full">
-          Enter ISBN Manually
-        </Button>
-      </div>
-    );
-  };
-
-  return (
-    <div className={cn("space-y-6", className)}>
-      {renderStatusPanel()}
-      {renderActions()}
-
-      <div className="rounded-lg bg-muted/20 p-4 font-sans text-sm text-muted-foreground">
-        <div className="mx-auto max-w-2xl space-y-2 text-left sm:text-center">
-          <p className="font-medium text-foreground">How scanning works</p>
-          <p className="leading-relaxed">
-            Brack reads the ISBN, finds an exact book match, then asks you to confirm.
-          </p>
-        </div>
-        <p className="mx-auto mt-3 max-w-2xl border-t border-border/20 pt-3 text-left text-xs leading-relaxed sm:text-center">
-          Internet is required for lookup and adding. Use manual entry if metadata is missing.
-        </p>
-        {scannedCode && (
-          <p className="mx-auto max-w-2xl pt-2 text-left font-mono text-xs text-muted-foreground sm:text-center">
-            {scannedCode}
-          </p>
-        )}
-      </div>
-    </div>
+  const viewId = result?.book?.id ?? result?.bookId;
+  const complete = stage === "success" || stage === "duplicate";
+  const primary = (label: string, onClick: () => void, disabled = false) => (
+    <button
+      type="button"
+      className="catalog-button catalog-button--primary"
+      onClick={onClick}
+      disabled={disabled}
+    >
+      {label}
+    </button>
   );
-};
+  return (
+    <section
+      className={`barcode-task ${className ?? ""}`}
+      aria-label="ISBN scanner"
+    >
+      <div className="barcode-camera" hidden={!scanning || nativeScanner}>
+        <video
+          ref={videoRef}
+          muted
+          playsInline
+          autoPlay
+          aria-label="Live camera barcode scanner preview"
+        />
+        {scanning && !nativeScanner && (
+          <div className="barcode-camera__frame" aria-hidden="true" />
+        )}
+      </div>
+      <div className="barcode-status" role="status" aria-live="polite">
+        {scanning ? (
+          <>
+            <h3>
+              {nativeScanner
+                ? "Camera open on your device"
+                : "Align the ISBN barcode"}
+            </h3>
+            <p>
+              {nativeScanner
+                ? "Use the camera window’s close or Back control to leave scanning."
+                : "Hold the barcode inside the frame. You can stop and enter the ISBN instead."}
+            </p>
+          </>
+        ) : finding ? (
+          <>
+            <h3>Finding this edition...</h3>
+            <p>
+              Checking for an exact ISBN match. You can stop waiting and enter
+              the book manually.
+            </p>
+          </>
+        ) : adding ? (
+          <>
+            <h3>Adding this edition...</h3>
+            <p>
+              Waiting for the book service. Keep this page open until the result
+              is confirmed.
+            </p>
+          </>
+        ) : complete ? (
+          <>
+            <h3>
+              {stage === "duplicate"
+                ? "Already in your Library"
+                : result?.status === "restored"
+                ? "Book restored"
+                : "Added to Library"}
+            </h3>
+            <p>
+              {stage === "duplicate"
+                ? "The existing book is ready to view. It was not added again."
+                : "This edition is ready in your To Read shelf."}
+            </p>
+          </>
+        ) : match && stage === "preview" ? (
+          <>
+            <h3>Review the exact edition</h3>
+            <p>
+              {match.stale
+                ? "Saved metadata may be out of date. Review it before adding."
+                : match.cached
+                ? "Found in saved metadata. Review it before adding."
+                : "Check these details before adding this book."}
+            </p>
+          </>
+        ) : (
+          <>
+            <Camera aria-hidden="true" />
+            <h3>
+              {failure || error
+                ? "Try another way to find it"
+                : "Find the edition in your hands"}
+            </h3>
+            <p>
+              Scan its ISBN barcode, or type the ISBN below. Camera access
+              starts only when you choose Scan barcode.
+            </p>
+          </>
+        )}
+      </div>
+      {(failure || error) && !scanning && (
+        <p role="alert" className="acquisition-error">
+          {failure || error}
+        </p>
+      )}
+      {isbn && !scanning && <p className="barcode-isbn">ISBN {isbn}</p>}
+      {match && !finding && !complete && (
+        <article className="barcode-edition" aria-label={match.book.title}>
+          <div className="barcode-edition__identity">
+            {match.book.cover_url ? (
+              <img src={match.book.cover_url} alt="" />
+            ) : (
+              <BookIcon aria-hidden="true" />
+            )}
+            <div>
+              <h4>{match.book.title}</h4>
+              <p>{match.book.author || "Unknown author"}</p>
+              <p>
+                {match.book.pages
+                  ? `${match.book.pages} pages`
+                  : "Page count unknown"}
+              </p>
+            </div>
+          </div>
+          <details>
+            <summary>About this edition</summary>
+            <p>
+              {(
+                match.provider ||
+                match.book.source_provider ||
+                "Book provider"
+              ).replace(/_/g, " ")}
+            </p>
+            <p>{match.book.genre || "Genre unknown"}</p>
+            {match.book.description && <p>{match.book.description}</p>}
+          </details>
+        </article>
+      )}
+      <div className="barcode-actions">
+        {scanning ? (
+          !nativeScanner && (
+            <button
+              type="button"
+              className="catalog-button"
+              onClick={() => {
+                ++epoch.current;
+                lock.current = false;
+                stopScan();
+                setStage("idle");
+              }}
+            >
+              Stop camera
+            </button>
+          )
+        ) : finding ? (
+          <button
+            type="button"
+            className="catalog-button"
+            onClick={cancelLookup}
+          >
+            Cancel lookup
+          </button>
+        ) : adding ? (
+          <button type="button" className="catalog-button" disabled>
+            Adding to Library...
+          </button>
+        ) : complete ? (
+          <>
+            {primary(
+              "View book",
+              () => {
+                if (viewId) {
+                  if (onViewBook) onViewBook(viewId);
+                  else navigate(`/book/${viewId}`);
+                }
+              },
+              !viewId
+            )}
+            <button
+              type="button"
+              className="catalog-button"
+              onClick={() =>
+                onGoToLibrary ? onGoToLibrary() : navigate("/my-books")
+              }
+            >
+              Go to Library
+            </button>
+            <button type="button" className="catalog-button" onClick={reset}>
+              Scan another
+            </button>
+          </>
+        ) : match ? (
+          <>
+            {primary("Add to Library", () => void add())}
+            <button
+              type="button"
+              className="catalog-button"
+              onClick={() => {
+                if (onEditDetails) onEditDetails(match);
+                else
+                  navigate("/add-book", {
+                    state: { scannedBook: match.book, scanSource: "barcode" },
+                  });
+              }}
+            >
+              Review details
+            </button>
+            <button type="button" className="catalog-button" onClick={reset}>
+              Scan another
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              ref={startRef}
+              className="catalog-button catalog-button--primary"
+              onClick={() => void scan()}
+            >
+              Scan barcode
+            </button>
+            {failure && isbn && (
+              <button
+                type="button"
+                className="catalog-button"
+                onClick={() => {
+                  if (lock.current) return;
+                  lock.current = true;
+                  void lookup(isbn, ++epoch.current);
+                }}
+              >
+                Retry lookup
+              </button>
+            )}
+          </>
+        )}
+        {!adding && !(scanning && nativeScanner) && (
+          <button type="button" className="catalog-button" onClick={manual}>
+            Enter book manually
+          </button>
+        )}
+      </div>
+      {!scanning && !finding && !adding && !complete && !match && (
+        <details
+          className="acquisition-details"
+          open={manualOpen}
+          onToggle={(event) => setManualOpen(event.currentTarget.open)}
+        >
+          <summary>Enter ISBN instead</summary>
+          <form
+            className="acquisition-group"
+            aria-label="Find an edition by ISBN"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!isbn.trim() || lock.current) return;
+              resetScan();
+              lock.current = true;
+              void lookup(isbn.trim(), ++epoch.current);
+            }}
+          >
+            <div className="acquisition-field">
+              <label htmlFor="scanner-isbn">ISBN-10 or ISBN-13</label>
+              <input
+                id="scanner-isbn"
+                value={isbn}
+                onChange={(event) => setIsbn(event.target.value)}
+                inputMode="text"
+                autoComplete="off"
+              />
+            </div>
+            <button
+              className="catalog-button"
+              type="submit"
+              disabled={!isbn.trim()}
+            >
+              Find edition
+            </button>
+          </form>
+        </details>
+      )}
+      <details className="barcode-help">
+        <summary>Scanning tips and privacy</summary>
+        <p>
+          Use good lighting and keep the full barcode in view. QR codes work
+          only when they contain a valid ISBN. Camera access ends when browser
+          scanning stops or you leave this task. In the native app, close the
+          device’s camera window. Exact ISBN lookup and adding require the
+          existing book service; use manual entry when offline.
+        </p>
+      </details>
+    </section>
+  );
+}

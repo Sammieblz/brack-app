@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.catalog-search.json",
+  "include": [
+    "acquisition-scanner.config.ts",
+    "../e2e/acquisition-scanner.spec.ts",
+    "../fixtures/acquisition-scanner/**/*.ts",
+    "../fixtures/acquisition-scanner/**/*.tsx",
+    "../fixtures/catalog-search/**/*.ts",
+    "../fixtures/catalog-search/**/*.tsx",
+    "../../apps/client/src/vite-env.d.ts"
+  ]
+}

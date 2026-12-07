@@ -101,6 +101,9 @@ export const toScannedLibraryBookPayload = (
   notes: null,
   source_provider: match.book.source_provider ?? match.provider ?? null,
   source_id: match.book.source_id ?? match.book.googleBooksId ?? null,
+  series_name: match.book.series_name ?? null,
+  series_position: match.book.series_position ?? null,
+  series_total: match.book.series_total ?? null,
 });
 
 const ensureLookupConnectivity = async () => {
@@ -156,13 +159,20 @@ export const resolveScannedBook = async (isbnValue: string): Promise<ScannedBook
 };
 
 export const addScannedBookToLibrary = async (
-  match: ScannedBookMatch
+  match: ScannedBookMatch,
+  options: { expectedUserId?: string; isCurrent?: () => boolean } = {}
 ): Promise<ScannedBookAddResult> => {
+  const assertCurrent = () => { if (options.isCurrent && !options.isCurrent()) throw new Error('This scanner is no longer active.'); };
+  assertCurrent();
   await ensureLookupConnectivity();
+  assertCurrent();
 
   try {
     const user = await getCurrentAuthUser();
+    assertCurrent();
+    if (!user || (options.expectedUserId && user.id !== options.expectedUserId)) throw new Error('Sign in as the reader who opened this scanner before adding.');
     const localBooks = await booksRepo.list(user.id);
+    assertCurrent();
     const existingBook = findExistingLibraryBook(
       { title: match.book.title, author: match.book.author, isbn: match.isbn },
       localBooks
@@ -173,7 +183,11 @@ export const addScannedBookToLibrary = async (
       return { status: "duplicate", book: existingBook, bookId: existingBook.id };
     }
 
+    const currentUser = await getCurrentAuthUser();
+    assertCurrent();
+    if (!currentUser || currentUser.id !== user.id) throw new Error('The active reader changed. Open the scanner again.');
     const response = await addBookToLibrary(toScannedLibraryBookPayload(match));
+    assertCurrent();
     if (!response.book && response.code === "book_exists") {
       return { status: "duplicate", bookId: response.book_id };
     }
@@ -181,6 +195,7 @@ export const addScannedBookToLibrary = async (
     if (!response.book) {
       throw new Error(response.message || "Failed to add scanned book");
     }
+    if (response.book.user_id !== user.id) throw new Error('The returned book belongs to another reader. Check your Library before trying again.');
 
     return {
       status: response.action === "restored" ? "restored" : "created",
@@ -188,6 +203,7 @@ export const addScannedBookToLibrary = async (
       bookId: response.book.id,
     };
   } catch (error) {
+    assertCurrent();
     if (error instanceof BookAlreadyExistsError) {
       trackCoreEvent("duplicate_prevented", { source: "barcode_add_endpoint" });
       return { status: "duplicate", book: error.book, bookId: error.book?.id ?? error.bookId };

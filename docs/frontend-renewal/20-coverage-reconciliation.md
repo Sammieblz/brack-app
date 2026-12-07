@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-Current checkpoint: **[F12b manual/review entry](35-manual-book-entry.md), implemented and browser-verified within scope; delivery authorized.** F12a is committed as `192749e`. F12b verifies grouped entry, reader-scoped recovery and guarded create/readback:75 new browser cases,105 existing regressions,71 units,types/lint/build,19 captures and local Graphify/Obsidian/census. The user authorized continued work and commits without routine review stops. Continue F12c scanner/OCR, then F12d import and remaining main/corrective tickets. Preserve unrelated native wrapper edits and device/AT/performance gates.
+Current checkpoint: **[F12c1 barcode acquisition](36-barcode-acquisition.md), implemented/browser-verified within scope; delivery authorized.** F12b is committed as `d69e749`. Barcode verification:84 new browser cases,36 existing regressions,54 units,types/lint/build,17 captures and local graph/Obsidian/census. Next: fix the observed floating ScrollToTop overlap as CR10a, then F12c2 cover OCR/F12d import and remaining main/corrective tickets. The user authorized continued work/commits without routine review stops; preserve unrelated native wrapper edits and device/AT/performance gates.
 
 Current reading-family dispositions supplement the historical reconciliation below:
 

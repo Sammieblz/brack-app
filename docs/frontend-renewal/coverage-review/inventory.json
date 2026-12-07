@@ -1,12 +1,12 @@
 {
-  "baseline": "192749ea42f0d1f8f31866345172e9c3061cd404",
+  "baseline": "d69e74955dbed4b857dfdafefee4ef201d64cfe3",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
-    "modules": 536,
-    "presentation": 329,
+    "modules": 537,
+    "presentation": 330,
     "screens": 33,
-    "components": 292,
+    "components": 293,
     "presentationWithoutSourcePath": 51
   },
   "commits": {
@@ -587,6 +587,7 @@
       "role": "component",
       "imports": [],
       "importedBy": [
+        "apps/client/src/components/BarcodeScannerFlow.tsx",
         "apps/client/src/components/BookSearch.tsx",
         "apps/client/src/screens/AddBook.tsx"
       ],
@@ -595,7 +596,9 @@
       "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [
-        "/add-book"
+        "/add-book",
+        "/scan",
+        "/scan-barcode"
       ]
     },
     {
@@ -603,6 +606,7 @@
       "role": "component",
       "imports": [],
       "importedBy": [
+        "apps/client/src/components/BarcodeScannerFlow.tsx",
         "apps/client/src/screens/AddBook.tsx"
       ],
       "jsx": [],
@@ -610,7 +614,26 @@
       "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [
-        "/add-book"
+        "/add-book",
+        "/scan",
+        "/scan-barcode"
+      ]
+    },
+    {
+      "path": "apps/client/src/components/acquisition/scanner.css",
+      "role": "component",
+      "imports": [],
+      "importedBy": [
+        "apps/client/src/components/BarcodeScannerFlow.tsx"
+      ],
+      "jsx": [],
+      "directTestImporters": [],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/add-book",
+        "/scan",
+        "/scan-barcode"
       ]
     },
     {
@@ -1341,10 +1364,13 @@
       "path": "apps/client/src/components/BarcodeScannerFlow.tsx",
       "role": "component",
       "imports": [
-        "apps/client/src/components/ui/button.tsx",
+        "apps/client/src/components/acquisition/catalog-search.css",
+        "apps/client/src/components/acquisition/manual-entry.css",
+        "apps/client/src/components/acquisition/scanner.css",
+        "apps/client/src/hooks/useAppBackGuard.ts",
+        "apps/client/src/hooks/useAuth.ts",
         "apps/client/src/hooks/useBarcodeScanner.ts",
         "apps/client/src/hooks/useHapticFeedback.ts",
-        "apps/client/src/lib/utils.ts",
         "apps/client/src/services/scannerBookFlow.ts"
       ],
       "importedBy": [
@@ -1352,15 +1378,23 @@
         "apps/client/src/screens/ScanBarcode.tsx"
       ],
       "jsx": [
-        "Button",
+        "BookIcon",
         "Camera",
-        "CheckCircle",
-        "Xmark",
+        "Link",
+        "OwnedBarcodeFlow",
+        "article",
+        "button",
+        "details",
         "div",
-        "h2",
+        "form",
+        "h3",
+        "h4",
         "img",
+        "input",
+        "label",
         "p",
-        "span",
+        "section",
+        "summary",
         "video"
       ],
       "directTestImporters": [],
@@ -7174,6 +7208,7 @@
       ],
       "directTestImporters": [
         "apps/client/src/components/ShellUtilities.test.tsx",
+        "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
@@ -9388,7 +9423,6 @@
         "apps/client/src/components/AppBackButton.tsx",
         "apps/client/src/components/BadgeCelebrationOverlay.tsx",
         "apps/client/src/components/BadgeDisplay.tsx",
-        "apps/client/src/components/BarcodeScannerFlow.tsx",
         "apps/client/src/components/BookCard.tsx",
         "apps/client/src/components/BookListManager.tsx",
         "apps/client/src/components/DailyFocusCard.tsx",
@@ -9628,7 +9662,6 @@
         "apps/client/src/screens/ResetPassword.tsx",
         "apps/client/src/screens/ReviewDetail.tsx",
         "apps/client/src/screens/Reviews.tsx",
-        "apps/client/src/screens/ScanBarcode.tsx",
         "apps/client/src/screens/ScanCover.tsx",
         "apps/client/src/screens/Settings.tsx",
         "apps/client/src/screens/UserProfile.tsx"
@@ -9665,8 +9698,6 @@
         "/readers",
         "/reviews",
         "/reviews/:reviewId",
-        "/scan",
-        "/scan-barcode",
         "/scan-cover",
         "/settings",
         "/support",
@@ -11279,6 +11310,7 @@
         "Sonner"
       ],
       "directTestImporters": [
+        "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
@@ -11579,6 +11611,7 @@
         "apps/client/src/components/library/LibraryBookPrimaryAction.test.tsx",
         "apps/client/src/components/rich-text/RichTextEditor.test.tsx",
         "apps/client/src/screens/BookListDetail.tasks.test.tsx",
+        "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/action-feedback/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
@@ -12117,6 +12150,7 @@
         "apps/client/src/contexts/AppNavigationProvider.test.tsx",
         "apps/client/src/screens/EditBook.back.test.tsx",
         "apps/client/src/screens/navigation-recovery.test.tsx",
+        "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/action-feedback/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/back-ownership/main.tsx",
@@ -12185,6 +12219,7 @@
         "apps/client/src/components/dateFieldContexts.test.tsx",
         "apps/client/src/screens/AddBook.feedback.test.tsx",
         "apps/client/src/screens/EditBook.back.test.tsx",
+        "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/action-feedback/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/book-detail/timer.ts",
@@ -12736,6 +12771,7 @@
         "apps/client/src/contexts/appNavigation.ts"
       ],
       "importedBy": [
+        "apps/client/src/components/BarcodeScannerFlow.tsx",
         "apps/client/src/components/BookListManager.tsx",
         "apps/client/src/components/messaging/ConversationsList.tsx",
         "apps/client/src/contexts/SettingsTaskProvider.tsx",
@@ -12762,6 +12798,8 @@
         "/lists/:listId",
         "/messages",
         "/my-books",
+        "/scan",
+        "/scan-barcode",
         "/settings"
       ]
     },
@@ -12823,6 +12861,7 @@
       "directTestImporters": [
         "apps/client/src/hooks/useOverlayViewport.test.tsx",
         "apps/client/src/hooks/useUIEnvironment.test.tsx",
+        "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/adaptive-overlays/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
@@ -12856,6 +12895,7 @@
         "apps/client/src/components/AddBooksToListDialog.tsx",
         "apps/client/src/components/AddToListDialog.tsx",
         "apps/client/src/components/AppSidebar.tsx",
+        "apps/client/src/components/BarcodeScannerFlow.tsx",
         "apps/client/src/components/FloatingQuickStatsWidget.tsx",
         "apps/client/src/components/GoalsSheet.tsx",
         "apps/client/src/components/JournalEntriesList.tsx",
@@ -13094,6 +13134,7 @@
       ],
       "jsx": [],
       "directTestImporters": [
+        "apps/client/src/hooks/useBarcodeScanner.lifecycle.test.tsx",
         "apps/client/src/hooks/useBarcodeScanner.test.ts"
       ],
       "changedIn": [],
@@ -14816,6 +14857,7 @@
       ],
       "jsx": [],
       "directTestImporters": [
+        "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/action-feedback/main.tsx",
         "tests/fixtures/adaptive-overlays/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
@@ -15791,7 +15833,6 @@
         "apps/client/src/components/AppBackButton.tsx",
         "apps/client/src/components/BadgeDisplay.tsx",
         "apps/client/src/components/BadgeEmblem.tsx",
-        "apps/client/src/components/BarcodeScannerFlow.tsx",
         "apps/client/src/components/BookCard.tsx",
         "apps/client/src/components/CurrencyIcon.tsx",
         "apps/client/src/components/DailyFocusCard.tsx",
@@ -16123,6 +16164,7 @@
       ],
       "directTestImporters": [
         "apps/client/src/screens/AddBook.feedback.test.tsx",
+        "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/action-feedback/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx"
@@ -17222,6 +17264,7 @@
         "span"
       ],
       "directTestImporters": [
+        "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
@@ -17977,7 +18020,6 @@
         "apps/client/src/components/BarcodeScannerFlow.tsx",
         "apps/client/src/components/MobileHeader.tsx",
         "apps/client/src/components/MobileLayout.tsx",
-        "apps/client/src/components/ui/card.tsx",
         "apps/client/src/hooks/useUIEnvironment.ts"
       ],
       "importedBy": [
@@ -17986,16 +18028,16 @@
       "jsx": [
         "AppBackButton",
         "BarcodeScannerFlow",
-        "Card",
-        "CardContent",
-        "CardHeader",
-        "CardTitle",
         "MobileHeader",
         "MobileLayout",
         "div",
-        "p"
+        "h2",
+        "header",
+        "section"
       ],
-      "directTestImporters": [],
+      "directTestImporters": [
+        "tests/fixtures/acquisition-scanner/main.tsx"
+      ],
       "changedIn": [
         "F09"
       ],
@@ -21044,7 +21086,9 @@
       ],
       "jsx": [],
       "directTestImporters": [
-        "apps/client/src/services/scannerBookFlow.test.ts"
+        "apps/client/src/services/scannerBookFlow.ownership.test.ts",
+        "apps/client/src/services/scannerBookFlow.test.ts",
+        "tests/fixtures/acquisition-scanner/scanner.ts"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -21584,6 +21628,7 @@
         "apps/client/src/utils/bookProgress.test.ts",
         "apps/client/src/utils/offlineOperation.book.test.ts",
         "apps/client/src/utils/offlineOperation.create.test.ts",
+        "tests/fixtures/acquisition-scanner/scanner.ts",
         "tests/fixtures/action-feedback/state.ts",
         "tests/fixtures/book-detail/api.ts",
         "tests/fixtures/catalog-search/api.ts",

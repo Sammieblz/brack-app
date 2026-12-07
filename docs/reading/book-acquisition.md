@@ -76,6 +76,8 @@ Behavior:
 
 Native camera permissions must be validated on physical Android and iOS devices before release.
 
+F12c1 reconstructs both live barcode owners; see [checkpoint36](../frontend-renewal/36-barcode-acquisition.md). Installed barcode-scanner2.2.6 exposes only scanBarcode, so the app describes the native camera window's own close/Back control and does not present a fake native Cancel. A process-local outstanding-call gate prevents reopening another native overlay before that call settles, including after an account remount. Unmount invalidates the old UI result; it cannot close the native overlay programmatically. Scan feedback belongs to the hook once, while confirmed remote create/restore feedback belongs to the flow; duplicate results do not celebrate a second add.
+
 ### Web and Desktop
 
 Web and desktop builds use `navigator.mediaDevices.getUserMedia` plus `@zxing/library`.
@@ -85,12 +87,18 @@ Behavior:
 - requires a secure context, meaning HTTPS or `localhost`;
 - enumerates video inputs and prefers rear/environment/world cameras by label when available;
 - renders the live stream into the visible `videoRef` passed by `BarcodeScannerFlow`;
-- scans the same visible video stream with `BrowserMultiFormatReader.decodeFromVideoDevice`;
+- explicitly obtains the selected/environment stream, then passes that same stream and visible video element to `BrowserMultiFormatReader.decodeFromStream`;
 - times out after 45 seconds;
 - ignores transient ZXing `NotFoundException` frames while continuing to scan;
 - stops media tracks and resets the video element on cleanup.
 
 The user should always see the camera preview and viewfinder while scanning. A placeholder-only scanner means the video element is not receiving a stream and should be treated as a release blocker.
+
+Browser Stop camera resolves the active UI scan and releases its decoder/tracks. A pending browser permission prompt cannot be aborted; a late grant releases its own tracks without attaching a preview or displacing a newer scan. Generation checks also cover dynamic decoder import, device discovery, timeout and decode callbacks. Permission/unsupported/invalid-code errors are inline with typed-ISBN and manual-book alternatives, without duplicate hook/flow toasts. Native scanning shows native-close instructions rather than a blank browser preview.
+
+The custom barcode task has a compact idle state, optional typed ISBN, localized lookup/add status, exact-edition preview, freshness disclosure and explicit Add/Review/View/Library/Scan another actions. Cancel lookup invalidates presentation; the provider transport still runs. Pending remote add blocks repeated intent and app Back. Both actual scanner parents observe reader ownership and suppress stale lookup/add effects after loading, sign-out, account switch or unmount. The service rechecks authenticated ownership before the protected add call and validates the returned owner. Already-issued remote work may still finish; this is not transaction cancellation. Remote duplicate/restore identity rules remain unchanged, and scanner series/provider fields are retained.
+
+Manual fallback uses `/add-book?method=manual` and optional ISBN, so a denied camera without a recognized ISBN still opens the actual manual form. Existing reader-scoped drafts remain intact until explicit replacement/save/discard. Cover OCR remains a separate F12c2 child; barcode verification does not certify its cancellation/worker lifecycle.
 
 ## ISBN Rules
 

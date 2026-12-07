@@ -44,12 +44,13 @@ function OwnedBookEntry({ owner }: { owner: string }) {
   const ownedBooks = books.filter(book => book.user_id === owner && !book.deleted_at);
   const isbnSource = params.get("isbn") || "";
   const searchSource = params.get("search") || params.get("query") || "";
+  const manualSource = params.get("method") === "manual";
   const scanned = (location.state as { scannedBook?: GoogleBookResult } | null)?.scannedBook;
   const [envelope, setEnvelope] = useState<AcquisitionEnvelope>(() => {
     const saved = initial.value;
-    if (saved) return { ...saved, method: saved.attempt ? "manual" : saved.method === "scan" ? "manual" : saved.method };
+    if (saved) return { ...saved, method: saved.attempt || manualSource ? "manual" : saved.method === "scan" ? "manual" : saved.method };
     const draft = scanned ? draftFromCatalog(scanned) : { ...blankAcquisitionDraft(), isbn: isbnSource };
-    return { version: 1, owner, id: createLocalId(), draft, method: scanned || isbnSource ? "manual" : "search", attempt: null };
+    return { version: 1, owner, id: createLocalId(), draft, method: scanned || isbnSource || manualSource ? "manual" : "search", attempt: null };
   });
   const [warning, setWarning] = useState(initial.warning);
   const [errors, setErrors] = useState<Partial<Record<AcquisitionField, string>>>({});

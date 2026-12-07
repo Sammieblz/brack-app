@@ -1,0 +1,912 @@
+{
+  "date": "2026-12-07",
+  "baseline": "d69e749",
+  "status": "implemented_browser_verified_delivery_authorized",
+  "scope": "F12c1 barcode acquisition in both live parents, actual scanner hook lifecycle, authenticated remote-add ownership and manual fallback intent",
+  "distinct_new_browser_cases": 84,
+  "existing_browser_regressions": 36,
+  "baseline_capture_cases": 2,
+  "unit_tests": 54,
+  "latest_new_cases": [
+    {
+      "title": "web timeout stops its stream and leaves a manual path",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "a returning scanner cannot open a second native overlay before the old one closes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "touch tablet can scan, confirm and view through actual controls",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition phone",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition tablet",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition desktop",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition compact200",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition dark",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition paper",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "native camera starts only on intent and uses the native close control",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "permission denial is inline and retains manual fallback",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "exact native result supports review in the actual AddBook form",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cancelled lookup ignores its late response and retains the ISBN",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "offline lookup keeps a retry and ISBN manual entry",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "no_match lookup keeps a retry and ISBN manual entry",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "error lookup keeps a retry and ISBN manual entry",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cached metadata discloses freshness",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "stale metadata discloses freshness",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "remote add failure retains its edition and retries explicitly",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "pending add blocks duplicate intent and app Back until a confirmed result",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "duplicate add result is truthful and offers the saved book",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "restored add result is truthful and offers the saved book",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "reader switch invalidates pending lookup and masks the previous result",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "late old-reader add cannot show success in the next reader scanner",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "AddBook scanner manual fallback retains an existing draft and restores it after reload",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "web camera preview stops and late permission grant cannot attach over a new scan",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "web denied camera and invalid code have visible non-camera alternatives",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "typed ISBN and task node survive tablet/sidebar reflow and Enter starts lookup",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "web timeout stops its stream and leaves a manual path",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "a returning scanner cannot open a second native overlay before the old one closes",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "touch tablet can scan, confirm and view through actual controls",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition phone",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition tablet",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition desktop",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition compact200",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition dark",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition paper",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "native camera starts only on intent and uses the native close control",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "permission denial is inline and retains manual fallback",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "exact native result supports review in the actual AddBook form",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cancelled lookup ignores its late response and retains the ISBN",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "offline lookup keeps a retry and ISBN manual entry",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "no_match lookup keeps a retry and ISBN manual entry",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "error lookup keeps a retry and ISBN manual entry",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cached metadata discloses freshness",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "stale metadata discloses freshness",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "remote add failure retains its edition and retries explicitly",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "pending add blocks duplicate intent and app Back until a confirmed result",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "duplicate add result is truthful and offers the saved book",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "restored add result is truthful and offers the saved book",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "reader switch invalidates pending lookup and masks the previous result",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "late old-reader add cannot show success in the next reader scanner",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "AddBook scanner manual fallback retains an existing draft and restores it after reload",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "web camera preview stops and late permission grant cannot attach over a new scan",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "web denied camera and invalid code have visible non-camera alternatives",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "typed ISBN and task node survive tablet/sidebar reflow and Enter starts lookup",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "web timeout stops its stream and leaves a manual path",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "a returning scanner cannot open a second native overlay before the old one closes",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "touch tablet can scan, confirm and view through actual controls",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition phone",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition tablet",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition desktop",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition compact200",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition dark",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "barcode composition paper",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "native camera starts only on intent and uses the native close control",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "permission denial is inline and retains manual fallback",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "exact native result supports review in the actual AddBook form",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cancelled lookup ignores its late response and retains the ISBN",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "offline lookup keeps a retry and ISBN manual entry",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "no_match lookup keeps a retry and ISBN manual entry",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "error lookup keeps a retry and ISBN manual entry",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cached metadata discloses freshness",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "stale metadata discloses freshness",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "remote add failure retains its edition and retries explicitly",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "pending add blocks duplicate intent and app Back until a confirmed result",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "duplicate add result is truthful and offers the saved book",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "restored add result is truthful and offers the saved book",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "reader switch invalidates pending lookup and masks the previous result",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "late old-reader add cannot show success in the next reader scanner",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "AddBook scanner manual fallback retains an existing draft and restores it after reload",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "web camera preview stops and late permission grant cannot attach over a new scan",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "web denied camera and invalid code have visible non-camera alternatives",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "typed ISBN and task node survive tablet/sidebar reflow and Enter starts lookup",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "path": "test-results/f12c1-baseline.json",
+      "stats": {
+        "startTime": "2026-12-07T07:53:34.137Z",
+        "duration": 14412.363,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12c1-pilot-ready.json",
+      "stats": {
+        "startTime": "2026-12-07T08:02:19.236Z",
+        "duration": 41568.041,
+        "expected": 24,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12c1-final.json",
+      "stats": {
+        "startTime": "2026-12-07T08:04:41.629Z",
+        "duration": 151464.76299999998,
+        "expected": 73,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12c1-input.json",
+      "stats": {
+        "startTime": "2026-12-07T08:07:45.046Z",
+        "duration": 37093.043,
+        "expected": 8,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12c1-verified.json",
+      "stats": {
+        "startTime": "2026-12-07T08:08:50.349Z",
+        "duration": 169396.78100000002,
+        "expected": 84,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12b-f12c1-regression.json",
+      "stats": {
+        "startTime": "2026-12-07T08:12:19.213Z",
+        "duration": 82942.79800000001,
+        "expected": 24,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12a-f12c1-regression.json",
+      "stats": {
+        "startTime": "2026-12-07T08:13:44.912Z",
+        "duration": 39700.914,
+        "expected": 12,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "apps/client/src/components/BarcodeScannerFlow.tsx",
+      "sha256": "2540bcdcc80e2492a85e1aef12e3757e357437a4cffaffa770fc58f5f05cb724"
+    },
+    {
+      "path": "apps/client/src/hooks/useBarcodeScanner.ts",
+      "sha256": "a85139d0b01c7d275a385eb5f93dccca3e20e42d52b11d01e07247949a658386"
+    },
+    {
+      "path": "apps/client/src/screens/ScanBarcode.tsx",
+      "sha256": "43f2577b5af72537a226126c13a1ef37ffb0c8b1d03084295831f658324cf3af"
+    },
+    {
+      "path": "apps/client/src/screens/AddBook.tsx",
+      "sha256": "bf896078ac747a97f29f4f1f9ab7ddd33dc95172ea16bc61e1ba99d68766c40f"
+    },
+    {
+      "path": "apps/client/src/services/scannerBookFlow.ts",
+      "sha256": "56a13a30eb022d8c63167cd2042cb7f61a60ede86fa928a0182b5ab40f9b2ed4"
+    },
+    {
+      "path": "apps/client/src/components/acquisition/scanner.css",
+      "sha256": "97f5cb0867da62c916b64f0ae48c503c945d37eebb7fd38b6f92eb109f8b750b"
+    },
+    {
+      "path": "tests/e2e/acquisition-scanner.spec.ts",
+      "sha256": "33cde667ea23117b7637d16ad7d60343d57ebc2c78b664820c8fe1e5569005c8"
+    }
+  ],
+  "captures": [
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-compact200-idle.png",
+      "sha256": "dc1ad9b9786381eabb938cd30ca235fbde335dc0b606f4a7d1cbe12876d7169c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-compact200-preview-actions.png",
+      "sha256": "cc85ab9959cd8b2818bc1246817a7d9b87619bc42385ebb881133a5c2a26a007"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-dark-idle.png",
+      "sha256": "a8ea10775850c4f645fa19b36b5fcd27edf1a1059ad84af3564935f420bbc8e3"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-dark-preview-actions.png",
+      "sha256": "0c1e0e1da86522c408cb06716f81455f855635dea2d3b30acff0485aec57fd7c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-desktop-idle.png",
+      "sha256": "87c7b2027d9800fadbbff9449eb19317c1b46faec8006f2a39ba86f1088c4ff3"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-desktop-preview-actions.png",
+      "sha256": "53f0b4cbe024cb2aa94991093233556fabad9fdfc59e477823b34a02c7b02970"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-paper-idle.png",
+      "sha256": "05ab0e3c9f5e430e495d7826d7ed651878e18c04bd74b054957d6276e92017b0"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-paper-preview-actions.png",
+      "sha256": "e64bf7b072840757018fc4ca90f244b0a37d98a83b51ce60eaa09a62e2611e56"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-phone-idle.png",
+      "sha256": "96a6320748823cf64ad1bd8a489d35d9740939fb08584d9edbbf95c2bbaeaacc"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-phone-preview-actions.png",
+      "sha256": "92daf667ac68ae8d443169df0fdae4d5b2bd323bcd657bcf4db7c52f91dba4d6"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-tablet-idle.png",
+      "sha256": "9c44a9160ad3b36e61a8c49b6e49a530c9b1876a1072b53d1734b9aa7b0123e8"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-tablet-preview-actions.png",
+      "sha256": "d32e7230a70efba09d0ac7211a88e546d6b03fc960a9be50893e156dce9f769a"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-chromium-touch-tablet-can-scan-confirm-and-view-through-actual-controls-touch-preview.png",
+      "sha256": "661dcd4ae38580cacb480dfe8255749f380d8713a1e3459e56ebe90b3cba784f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-firefox-touch-tablet-can-scan-confirm-and-view-through-actual-controls-touch-preview.png",
+      "sha256": "cd2615308aefc160ea498979873a126be1ff07fcc9ddb2699e6ddbb7d626dded"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/after-webkit-touch-tablet-can-scan-confirm-and-view-through-actual-controls-touch-preview.png",
+      "sha256": "d49dd2b3a9e89bedb166da0a1551ae4d4870d9e278dd3cd80be0eb84cc5a9113"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/before-baseline-barcode-390-baseline-barcode.png",
+      "sha256": "cfc70eafef7b783e5446632c24fcc078480b5b3898bb0a825e5f9930f3e97791"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c1/before-baseline-barcode-834-baseline-barcode.png",
+      "sha256": "a044932e6913cfc64dcfffc07230027c3af566daa5df3da337d0385143f81496"
+    }
+  ],
+  "checks": {
+    "client_types": "passed",
+    "fixture_types": "passed",
+    "changed_source_fixture_lint": "zero errors/warnings",
+    "production_build": "passed;28.27s;125 precache entries;3998.47KiB;existing large-chunk warning",
+    "unit_log": "test-results/f12c1-unit-verified.log"
+  },
+  "graph": {
+    "nodes": 10961,
+    "edges": 24038,
+    "communities": 746,
+    "obsidian_notes": 11699,
+    "preserved_note_conflicts": 8,
+    "pruned_generated_notes": 94,
+    "existing_gradle_parser_warnings": 3,
+    "html_community_nodes": 746,
+    "html_cross_community_edges": 1618,
+    "logs": [
+      "test-results/f12c1-graphify.log",
+      "test-results/f12c1-cluster.log",
+      "test-results/f12c1-obsidian.log",
+      "test-results/f12c1-html.log"
+    ]
+  },
+  "source_census": {
+    "routes": 39,
+    "modules_styles": 537,
+    "presentation": 330,
+    "screens": 33,
+    "components": 293,
+    "presentation_without_source_path": 51
+  },
+  "limits": [
+    "Native plugin/media decoder/provider/remote add boundaries are controlled; no physical playback or camera permission/overlay proof",
+    "Old issued native/remote operations cannot be revoked; only their UI effects are invalidated",
+    "Local outstanding-native exclusion is process-local",
+    "No native hardware/IME/system gesture/AT/SQLite/live sync/performance/legal acceptance",
+    "Global floating ScrollToTop overlaps secondary action at200% and is next CR10a; whole-shell unobscured composition not accepted",
+    "Cover OCR remains F12c2 and Settings import F12d"
+  ],
+  "next": "Commit barcode then immediately fix the observed floating-control overlap as CR10a; resume F12c2/F12d and remaining plan",
+  "delivery_commit": "the commit containing this manifest"
+}

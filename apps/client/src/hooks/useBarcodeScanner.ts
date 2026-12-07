@@ -1,268 +1,262 @@
-import { useState, useCallback, useEffect, useRef, type RefObject } from 'react';
-import { Capacitor } from '@capacitor/core';
-import { useHapticFeedback } from './useHapticFeedback';
-import { toast } from 'sonner';
-import { extractIsbnFromScan } from '@/utils/isbn';
-import { trackCoreEvent } from '@/services/telemetry';
-
-interface UseBarcodeScannerOptions {
-  videoRef?: RefObject<HTMLVideoElement>;
-}
-
-interface UseBarcodeScannerReturn {
-  isScanning: boolean;
-  scannedCode: string | null;
-  error: string | null;
-  startScan: () => Promise<string | null>;
-  stopScan: () => void;
-  resetScan: () => void;
-}
+import {
+  useState,
+  useCallback,
+  useEffect,
+  useRef,
+  type RefObject,
+} from "react";
+import { Capacitor } from "@capacitor/core";
+import { useHapticFeedback } from "./useHapticFeedback";
+import { extractIsbnFromScan } from "@/utils/isbn";
+import { trackCoreEvent } from "@/services/telemetry";
 
 type VideoInputDevice = { deviceId: string; label?: string };
-
 type WebCodeReader = {
   reset: () => void;
   listVideoInputDevices: () => Promise<VideoInputDevice[]>;
-  decodeFromVideoDevice: (
-    deviceId: string | null | undefined,
-    videoElement: HTMLVideoElement,
-    callback: (result: { getText: () => string } | undefined, error: unknown) => void
-  ) => Promise<void>;
-  decodeFromConstraints: (
-    constraints: MediaStreamConstraints,
-    videoElement: HTMLVideoElement,
-    callback: (result: { getText: () => string } | undefined, error: unknown) => void
+  decodeFromStream: (
+    stream: MediaStream,
+    video: HTMLVideoElement,
+    callback: (
+      result: { getText: () => string } | undefined,
+      error: unknown
+    ) => void
   ) => Promise<void>;
 };
-
-export const getPreferredDeviceId = (devices: VideoInputDevice[]) => {
-  const rearCamera = devices.find((device) =>
+type ScanRun = {
+  closed: boolean;
+  native: boolean;
+  reader?: WebCodeReader;
+  stream?: MediaStream;
+  timeout?: number;
+  resolve: (isbn: string | null) => void;
+};
+// The installed plugin has no programmatic close API. Never open another native overlay while one is outstanding.
+let nativeScanPending = false;
+export const getPreferredDeviceId = (devices: VideoInputDevice[]) =>
+  devices.find((device) =>
     /back|rear|environment|world/i.test(device.label ?? "")
+  )?.deviceId ?? null;
+export const isScannerCancellation = (reason: unknown) =>
+  /cancel(?:led|ed)?|user.*clos|scan.*dismiss/i.test(
+    reason instanceof Error ? reason.message : String(reason)
   );
-  return rearCamera?.deviceId ?? null;
-};
-
-const preparePreviewVideo = (videoElement: HTMLVideoElement) => {
-  videoElement.muted = true;
-  videoElement.autoplay = true;
-  videoElement.playsInline = true;
-  videoElement.setAttribute("muted", "true");
-  videoElement.setAttribute("autoplay", "true");
-  videoElement.setAttribute("playsinline", "true");
-};
 
 export const useBarcodeScanner = (
-  options: UseBarcodeScannerOptions = {}
-): UseBarcodeScannerReturn => {
+  options: { videoRef?: RefObject<HTMLVideoElement> } = {}
+) => {
   const [isScanning, setIsScanning] = useState(false);
   const [scannedCode, setScannedCode] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const runRef = useRef<ScanRun | null>(null);
+  const mounted = useRef(true);
   const { triggerHaptic } = useHapticFeedback();
-  const codeReaderRef = useRef<WebCodeReader | null>(null);
-  const timeoutRef = useRef<number | null>(null);
-  const resolveRef = useRef<((value: string | null) => void) | null>(null);
-
-  const cleanupWebScanner = useCallback(() => {
-    if (timeoutRef.current) {
-      window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-
-    codeReaderRef.current?.reset();
-    codeReaderRef.current = null;
-
-    const videoElement = options.videoRef?.current;
-    if (videoElement) {
-      const stream = videoElement.srcObject;
-      if (stream instanceof MediaStream) {
-        stream.getTracks().forEach((track) => track.stop());
+  const nativeScanner = Capacitor.isNativePlatform();
+  const finish = useCallback(
+    (run: ScanRun, isbn: string | null, message?: string) => {
+      if (run.closed) return;
+      run.closed = true;
+      if (run.timeout !== undefined) window.clearTimeout(run.timeout);
+      try {
+        run.reader?.reset();
+      } catch (reason) {
+        console.error("Scanner cleanup failed", reason);
       }
-      videoElement.pause();
-      videoElement.srcObject = null;
-      videoElement.removeAttribute("src");
-      videoElement.load();
-    }
-  }, [options.videoRef]);
-
-  const finishWebScan = useCallback(
-    (value: string | null) => {
-      const resolve = resolveRef.current;
-      resolveRef.current = null;
-      cleanupWebScanner();
-      setIsScanning(false);
-      resolve?.(value);
+      run.stream?.getTracks().forEach((track) => track.stop());
+      run.resolve(isbn);
+      if (runRef.current === run) {
+        runRef.current = null;
+        if (mounted.current) {
+          setIsScanning(false);
+          setScannedCode(isbn);
+          setError(message ?? null);
+          try {
+            if (isbn) {
+              void triggerHaptic("success");
+              trackCoreEvent("barcode_scan_succeeded", {
+                scanner: run.native ? "native" : "web",
+              });
+            } else if (message) {
+              void triggerHaptic("error");
+              trackCoreEvent("barcode_scan_failed", {
+                scanner: run.native ? "native" : "web",
+                reason: message.slice(0, 120),
+              });
+            }
+          } catch (reason) {
+            console.error("Scanner feedback failed", reason);
+          }
+        }
+      }
     },
-    [cleanupWebScanner]
+    [triggerHaptic]
   );
+  const stopScan = useCallback(() => {
+    const run = runRef.current;
+    if (run) finish(run, null);
+  }, [finish]);
+  const resetScan = useCallback(() => {
+    stopScan();
+    if (mounted.current) {
+      setError(null);
+      setScannedCode(null);
+    }
+  }, [stopScan]);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      stopScan();
+    };
+  }, [stopScan]);
 
-  const startScan = useCallback(async (): Promise<string | null> => {
-    cleanupWebScanner();
+  const startScan = useCallback((): Promise<string | null> => {
+    if (runRef.current || !mounted.current) return Promise.resolve(null);
+    if (nativeScanner && nativeScanPending) {
+      setError(
+        "Close the existing camera window before starting another scan."
+      );
+      return Promise.resolve(null);
+    }
     setIsScanning(true);
     setError(null);
     setScannedCode(null);
-
-    try {
-      // Check if we're on a native platform
-      if (Capacitor.isNativePlatform()) {
-        const {
-          CapacitorBarcodeScanner,
-          CapacitorBarcodeScannerAndroidScanningLibrary,
-          CapacitorBarcodeScannerCameraDirection,
-          CapacitorBarcodeScannerScanOrientation,
-          CapacitorBarcodeScannerTypeHint,
-        } = await import("@capacitor/barcode-scanner");
-        const result = await CapacitorBarcodeScanner.scanBarcode({
-          hint: CapacitorBarcodeScannerTypeHint.ALL,
-          scanInstructions: "Align the ISBN barcode or book QR code inside the frame",
-          scanButton: false,
-          cameraDirection: CapacitorBarcodeScannerCameraDirection.BACK,
-          scanOrientation: CapacitorBarcodeScannerScanOrientation.ADAPTIVE,
-          android: {
-            scanningLibrary: CapacitorBarcodeScannerAndroidScanningLibrary.MLKIT,
-          },
-          web: {
-            showCameraSelection: false,
-            scannerFPS: 15,
-          },
-        });
-
-        const isbn = extractIsbnFromScan(result.ScanResult);
-        if (!isbn) throw new Error('Scanned code does not contain a valid ISBN');
-        setScannedCode(isbn);
-        trackCoreEvent("barcode_scan_succeeded", { scanner: "native" });
-        triggerHaptic('success');
-        setIsScanning(false);
-        return isbn;
-      }
-
-      if (!navigator.mediaDevices?.getUserMedia) {
-        throw new Error("Camera access is not available in this browser");
-      }
-
-      if (!window.isSecureContext && window.location.hostname !== "localhost") {
-        throw new Error("Camera scanning requires HTTPS or localhost");
-      }
-
-      const videoElement = options.videoRef?.current ?? document.createElement("video");
-      preparePreviewVideo(videoElement);
-
-      return await new Promise<string | null>((resolve, reject) => {
-        resolveRef.current = resolve;
-
-        void (async () => {
-          try {
-            const { BrowserMultiFormatReader, NotFoundException } = await import("@zxing/library");
-            const codeReader = new BrowserMultiFormatReader() as WebCodeReader;
-            codeReaderRef.current = codeReader;
-            const devices = await codeReader.listVideoInputDevices().catch(() => []);
-            const preferredDeviceId = getPreferredDeviceId(devices);
-
-            timeoutRef.current = window.setTimeout(() => {
-              setError("Scan timeout. Please try again with the barcode centered in the frame.");
-              finishWebScan(null);
-            }, 45_000);
-
-            const handleDecode = (
-              result: { getText: () => string } | undefined,
-              scanError: unknown,
-            ) => {
-              if (result) {
-                const isbn = extractIsbnFromScan(result.getText());
-                if (isbn) {
-                  setScannedCode(isbn);
-                  trackCoreEvent("barcode_scan_succeeded", {
-                    scanner: "web",
-                    device: preferredDeviceId ? "selected" : "environment",
-                  });
-                  triggerHaptic('success');
-                  finishWebScan(isbn);
-                  return;
-                }
-
-                setError("Scanned code does not contain a valid ISBN");
-                triggerHaptic("error");
-                trackCoreEvent("barcode_scan_failed", {
-                  scanner: "web",
-                  reason: "invalid_isbn_payload",
-                });
-                finishWebScan(null);
-              }
-
-              if (scanError && !(scanError instanceof NotFoundException)) {
-                const scanMessage =
-                  scanError instanceof Error ? scanError.message : "Camera scan failed";
-                console.error("Scan error:", scanError);
-                setError(scanMessage);
-                finishWebScan(null);
-              }
-            };
-
-            if (preferredDeviceId) {
-              await codeReader.decodeFromVideoDevice(
-                preferredDeviceId,
-                videoElement,
-                handleDecode,
-              );
-            } else {
-              await codeReader.decodeFromConstraints(
-                {
-                  audio: false,
-                  video: { facingMode: { ideal: "environment" } },
+    return new Promise((resolve) => {
+      const run: ScanRun = { native: nativeScanner, closed: false, resolve };
+      runRef.current = run;
+      const active = () =>
+        !run.closed && mounted.current && runRef.current === run;
+      void (async () => {
+        try {
+          if (nativeScanner) {
+            nativeScanPending = true;
+            try {
+              const plugin = await import("@capacitor/barcode-scanner");
+              if (!active()) return;
+              const result = await plugin.CapacitorBarcodeScanner.scanBarcode({
+                hint: plugin.CapacitorBarcodeScannerTypeHint.ALL,
+                scanInstructions:
+                  "Align the ISBN barcode or book QR code inside the frame",
+                scanButton: false,
+                cameraDirection:
+                  plugin.CapacitorBarcodeScannerCameraDirection.BACK,
+                scanOrientation:
+                  plugin.CapacitorBarcodeScannerScanOrientation.ADAPTIVE,
+                android: {
+                  scanningLibrary:
+                    plugin.CapacitorBarcodeScannerAndroidScanningLibrary.MLKIT,
                 },
-                videoElement,
-                handleDecode,
+              });
+              if (!active()) return;
+              if (!result.ScanResult) {
+                finish(run, null);
+                return;
+              }
+              const isbn = extractIsbnFromScan(result.ScanResult);
+              finish(
+                run,
+                isbn,
+                isbn
+                  ? undefined
+                  : "This code does not contain a valid ISBN. Try the book barcode or enter it manually."
               );
+            } finally {
+              nativeScanPending = false;
             }
-          } catch (err) {
-            resolveRef.current = null;
-            cleanupWebScanner();
-            reject(err);
+            return;
           }
-        })();
-      });
-    } catch (err: unknown) {
-      const error = err instanceof Error ? err : new Error('Failed to scan barcode');
-      console.error('Barcode scan error:', err);
-      cleanupWebScanner();
-      setError(error.message);
-      setIsScanning(false);
-      triggerHaptic('error');
-      trackCoreEvent("barcode_scan_failed", {
-        scanner: Capacitor.isNativePlatform() ? "native" : "web",
-        reason: error.message.slice(0, 120),
-      });
-      
-      // Provide user-friendly error messages
-      if (error.message.toLowerCase().includes('permission')) {
-        toast.error('Camera permission denied. Please enable camera access in settings.');
-      } else if (error.message.includes('No barcode found')) {
-        toast.error('No barcode detected. Please try again with better lighting.');
-      } else {
-        toast.error('Failed to scan barcode. Please try again or enter manually.');
-      }
-      
-      return null;
-    }
-  }, [cleanupWebScanner, finishWebScan, options.videoRef, triggerHaptic]);
-
-  const stopScan = useCallback(() => {
-    finishWebScan(null);
-    setError(null);
-  }, [finishWebScan]);
-
-  const resetScan = useCallback(() => {
-    cleanupWebScanner();
-    setIsScanning(false);
-    setScannedCode(null);
-    setError(null);
-  }, [cleanupWebScanner]);
-
-  useEffect(() => cleanupWebScanner, [cleanupWebScanner]);
-
+          if (!navigator.mediaDevices?.getUserMedia)
+            throw new Error(
+              "Camera access is not available in this browser. Enter the ISBN manually."
+            );
+          if (
+            !window.isSecureContext &&
+            window.location.hostname !== "localhost"
+          )
+            throw new Error(
+              "Camera scanning requires HTTPS or localhost. Enter the ISBN manually."
+            );
+          const video = options.videoRef?.current;
+          if (!video)
+            throw new Error(
+              "The camera preview is unavailable. Try again or enter the ISBN manually."
+            );
+          const { BrowserMultiFormatReader, NotFoundException } = await import(
+            "@zxing/library"
+          );
+          if (!active()) return;
+          const reader = new BrowserMultiFormatReader() as WebCodeReader;
+          run.reader = reader;
+          const devices = await reader.listVideoInputDevices().catch(() => []);
+          if (!active()) return;
+          const deviceId = getPreferredDeviceId(devices);
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: deviceId
+              ? { deviceId: { exact: deviceId } }
+              : { facingMode: { ideal: "environment" } },
+          });
+          // Permission prompts cannot be aborted. Release a late grant without attaching it to a preview.
+          if (!active()) {
+            stream.getTracks().forEach((track) => track.stop());
+            return;
+          }
+          run.stream = stream;
+          video.muted = true;
+          video.autoplay = true;
+          video.playsInline = true;
+          run.timeout = window.setTimeout(
+            () =>
+              finish(
+                run,
+                null,
+                "No ISBN was found within 45 seconds. Try better lighting or enter it manually."
+              ),
+            45_000
+          );
+          await reader.decodeFromStream(stream, video, (result, failure) => {
+            if (!active()) return;
+            if (result) {
+              const isbn = extractIsbnFromScan(result.getText());
+              finish(
+                run,
+                isbn,
+                isbn
+                  ? undefined
+                  : "This code does not contain a valid ISBN. Try the book barcode or enter it manually."
+              );
+            } else if (failure && !(failure instanceof NotFoundException))
+              finish(
+                run,
+                null,
+                failure instanceof Error
+                  ? failure.message
+                  : "Camera scanning failed. Try again or enter the ISBN manually."
+              );
+          });
+        } catch (reason) {
+          if (!active()) return;
+          const message = isScannerCancellation(reason)
+            ? undefined
+            : /permission|notallowed|denied/i.test(
+                reason instanceof Error
+                  ? `${reason.name} ${reason.message}`
+                  : String(reason)
+              )
+            ? "Camera access was denied. Allow it in device or browser settings, try again, or enter the ISBN manually."
+            : reason instanceof Error
+            ? reason.message
+            : "Camera scanning failed. Try again or enter the ISBN manually.";
+          finish(run, null, message);
+        }
+      })();
+    });
+  }, [finish, nativeScanner, options.videoRef]);
   return {
     isScanning,
     scannedCode,
     error,
+    nativeScanner,
     startScan,
     stopScan,
     resetScan,
