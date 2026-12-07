@@ -39,7 +39,7 @@ function deferred<T>() {
   const promise = new Promise<T>((yes, no) => { resolve = yes; reject = no; });
   return { promise, resolve, reject };
 }
-async function setup(path = "/add-book?isbn=9780140328721") {
+async function setup(path: string | { pathname: string; search?: string; state?: unknown } = "/add-book?isbn=9780140328721") {
   await act(async () => { render(<ConfirmDialogProvider><MemoryRouter initialEntries={[path]}><Link to="/elsewhere">Leave form</Link><Routes>
     <Route path="/add-book" element={<AddBook />} /><Route path="*" element={<Destination />} />
   </Routes></MemoryRouter></ConfirmDialogProvider>); });
@@ -56,6 +56,23 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("AddBook confirmed feedback", () => {
+  it("persists an intentionally cleared final field instead of restoring an older title", async () => {
+    await setup('/add-book?method=manual');
+    await act(async () => fireEvent.change(screen.getByRole('textbox', { name: 'Title' }), { target: { value: 'Old draft' } }));
+    await act(async () => fireEvent.change(screen.getByRole('textbox', { name: 'Title' }), { target: { value: '' } }));
+    cleanup(); await setup('/add-book?method=manual'); expect(screen.getByRole('textbox', { name: 'Title' })).toHaveValue('');
+    expect(JSON.parse(localStorage.getItem('brack:book-acquisition:v1:fixture-reader')!).draft.title).toBe('');
+  });
+  it.each(['fixture-reader', 'other-reader'])('only accepts cover text for its expected reader: %s', async owner => {
+    await setup({ pathname: '/add-book', search: '?method=manual', state: { recognizedBook: { owner, title: 'An uncertain cover title', author: 'A. Reader' } } });
+    expect(screen.getByRole('textbox', { name: 'Title' })).toHaveValue(owner === 'fixture-reader' ? 'An uncertain cover title' : '');
+    expect(mocks.create).not.toHaveBeenCalled();
+    if (owner === 'fixture-reader') {
+      mocks.create.mockResolvedValue({ id: 'saved', title: 'An uncertain cover title' });
+      await act(async () => fireEvent.submit(document.getElementById('add-book-form')!));
+      expect(mocks.create.mock.calls[0][0]).toMatchObject({ source_provider: null, source_id: null, user_id: 'fixture-reader' });
+    }
+  });
   it("opens manual entry for an explicit camera fallback without inventing an ISBN", async () => {
     await setup("/add-book?method=manual");
     expect(screen.getByRole("textbox", { name: "Title" })).toHaveValue("");

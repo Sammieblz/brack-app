@@ -11,11 +11,13 @@ import { Toaster } from "@/components/ui/sonner";
 import AddBook from "@/screens/AddBook";
 import MyBooks from "@/screens/MyBooks";
 import ScanBarcode from "@/screens/ScanBarcode";
+import ScanCover from "@/screens/ScanCover";
 import { useAppViewportHeight } from "@/hooks/useAppViewportHeight";
 import { applyFixtureTheme } from "../adaptive-shell/data";
 import { catalog, useAuth } from "../catalog-search/api";
 import { scanner } from "./scanner";
 import { installMedia } from "./web-driver";
+import { cover } from "./cover-plugin";
 import "@/index.css";
 applyFixtureTheme();
 installMedia();
@@ -27,11 +29,13 @@ function Fixture() {
   useLayoutEffect(() => {
     window.catalog = catalog;
     window.scanner = scanner;
+    window.cover = cover;
     document.documentElement.dataset.fixtureReady = "true";
   }, []);
   return (
     <>
       <Routes>
+        <Route path="/scan-cover" element={<ScanCover />} />
         <Route path="/scan" element={<ScanBarcode />} />
         <Route path="/scan-barcode" element={<ScanBarcode />} />
         <Route path="/add-book" element={<AddBook />} />
@@ -67,6 +71,7 @@ function AccountBoundary() {
 declare global {
   interface Window {
     scanner: typeof scanner;
+    cover: typeof cover;
   }
 }
 createRoot(document.getElementById("root")!).render(

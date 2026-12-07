@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-Current checkpoint: **[CR10a unobscured scroll return](37-scroll-return.md), implemented/browser-verified within scope; delivery authorized.** F12c1 is committed as `0eea988`. CR10a verifies21 new browser cases,87 existing regressions,4 units,types/lint/build and22 captures; the known floating return-control overlap is corrected by normal-flow ownership. Continue [F12c2 cover recognition](38-cover-recognition.md), F12d import and remaining main/corrective tickets. The user permits continuous work/commits; preserve unrelated native wrapper edits and device/AT/performance gates.
+Current checkpoint: **[F12c2 cover recognition](38-cover-recognition.md), implemented/browser-verified within scope; delivery authorized.** Barcode `0eea988` and scroll return `2fff650` are committed. Cover verification:90 new browser cases,141 existing regressions,64 units,types/lint/build,19 captures and local Graphify/Obsidian/census. Continue [F12d import/backup](39-import-and-backup.md), then F13 and remaining main/corrective tickets. The user permits continuous work/commits; preserve unrelated native wrapper edits and device/AT/performance gates.
 
 Current reading-family dispositions supplement the historical reconciliation below:
 
@@ -17,6 +17,8 @@ Closeout visual observation (2026-12-06), owned by **CR10/F10 global shell accep
 CR10a/checkpoint37 subsequently corrects the floating ScrollToTop overlap within its browser scope by moving the return action to normal flow and preserving heading focus. The original occluded captures remain historical evidence; native navigation density, individual family composition and physical native/AT acceptance remain open.
 
 F12a adds actual AddBook/BookSearch continuity and a container-only MobileLayout reveal correction, with57 new/21 existing browser cases and22 units in checkpoint34. The read-only source census maps the remaining tab-panel screen families; this does not close their composition/AT acceptance. F12b now implements reader-owned manual drafts and guarded create/readback, with75 new/105 existing browser cases and71 units in checkpoint35. Scanner/OCR remains F12c; import F12d.
+
+F12c2/checkpoint38 now reconstructs the actual cover-review screen and worker lifetime, with90 new/141 existing browser cases and64 units. It also fixes owner-scoped unverified manual transfer, search intent with a retained manual draft, intentional empty manual persistence and Unicode query preservation. Import remains F12d; native photo restoration, actual OCR/AT and other device gates remain open.
 
 These scoped changes do not close F13 Home/history, F14 Journey/social composition, F19 motion/performance or the remaining CR queues merely because their timer entry components were exercised.
 

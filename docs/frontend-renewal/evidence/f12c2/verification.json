@@ -1,0 +1,1096 @@
+{
+  "date": "2026-12-07",
+  "baseline": "2fff650",
+  "status": "implemented_browser_verified_delivery_authorized",
+  "scope": "F12c2 actual cover photo/recognition/review, owned worker/device lifetime, durable text and truthful actual acquisition handoffs",
+  "distinct_new_browser_cases": 90,
+  "existing_browser_regressions": 141,
+  "baseline_capture_cases": 2,
+  "unit_tests": 64,
+  "latest_new_cases": [
+    {
+      "title": "a chosen cover is processed and its uncertain text is editable before actual catalog search",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition phone",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition tablet",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition desktop",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition compact200",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition landscape",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition dark",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition paper",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "browser source chooses a photo and does not ask for a live camera",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "photo window closure is device-owned and app Back cannot abandon the outstanding request",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "replacement cancellation preserves edited text and does not open another photo window",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "permission denial stays local and keeps manual recovery",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "missing photo stays local and keeps manual recovery",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "reader setup error stays local and keeps manual recovery",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "recognition error stays local and keeps manual recovery",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "no usable text stays local and keeps manual recovery",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "stopping reader setup disposes a late worker without showing recognized text",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "stopping active recognition ends progress and ignores its late result",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "edited review survives caret reflow reload and leaving the route without reopening a photo window",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "loading and account changes mask cover edits and restore only their returning reader",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "old reader recognition cannot populate the next reader and its worker is terminated",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "clear is explicit and canceled clear keeps saved review text",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "denied storage is visible while recognized edits remain usable",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "unreadable saved cover text remains intact until deliberate clear",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "a missing title has a named focused error and never opens an empty search",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "manual handoff is unverified owner-scoped text and requires a choice before replacing an existing draft",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover search opens Search and retains a pre-existing manual draft",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "clearing the final manual field persists empty after reload instead of restoring old content",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "keyboard search preserves corrected Unicode title and author",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "touch tablet can read a cover and search through actual controls",
+      "project": "chromium",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "a chosen cover is processed and its uncertain text is editable before actual catalog search",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition phone",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition tablet",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition desktop",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition compact200",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition landscape",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition dark",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition paper",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "browser source chooses a photo and does not ask for a live camera",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "photo window closure is device-owned and app Back cannot abandon the outstanding request",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "replacement cancellation preserves edited text and does not open another photo window",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "permission denial stays local and keeps manual recovery",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "missing photo stays local and keeps manual recovery",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "reader setup error stays local and keeps manual recovery",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "recognition error stays local and keeps manual recovery",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "no usable text stays local and keeps manual recovery",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "stopping reader setup disposes a late worker without showing recognized text",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "stopping active recognition ends progress and ignores its late result",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "edited review survives caret reflow reload and leaving the route without reopening a photo window",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "loading and account changes mask cover edits and restore only their returning reader",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "old reader recognition cannot populate the next reader and its worker is terminated",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "clear is explicit and canceled clear keeps saved review text",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "denied storage is visible while recognized edits remain usable",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "unreadable saved cover text remains intact until deliberate clear",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "a missing title has a named focused error and never opens an empty search",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "manual handoff is unverified owner-scoped text and requires a choice before replacing an existing draft",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover search opens Search and retains a pre-existing manual draft",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "clearing the final manual field persists empty after reload instead of restoring old content",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "keyboard search preserves corrected Unicode title and author",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "touch tablet can read a cover and search through actual controls",
+      "project": "webkit",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "a chosen cover is processed and its uncertain text is editable before actual catalog search",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition phone",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition tablet",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition desktop",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition compact200",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition landscape",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition dark",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover composition paper",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "browser source chooses a photo and does not ask for a live camera",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "photo window closure is device-owned and app Back cannot abandon the outstanding request",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "replacement cancellation preserves edited text and does not open another photo window",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "permission denial stays local and keeps manual recovery",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "missing photo stays local and keeps manual recovery",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "reader setup error stays local and keeps manual recovery",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "recognition error stays local and keeps manual recovery",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "no usable text stays local and keeps manual recovery",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "stopping reader setup disposes a late worker without showing recognized text",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "stopping active recognition ends progress and ignores its late result",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "edited review survives caret reflow reload and leaving the route without reopening a photo window",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "loading and account changes mask cover edits and restore only their returning reader",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "old reader recognition cannot populate the next reader and its worker is terminated",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "clear is explicit and canceled clear keeps saved review text",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "denied storage is visible while recognized edits remain usable",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "unreadable saved cover text remains intact until deliberate clear",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "a missing title has a named focused error and never opens an empty search",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "manual handoff is unverified owner-scoped text and requires a choice before replacing an existing draft",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "cover search opens Search and retains a pre-existing manual draft",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "clearing the final manual field persists empty after reload instead of restoring old content",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "keyboard search preserves corrected Unicode title and author",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-final",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "touch tablet can read a cover and search through actual controls",
+      "project": "firefox",
+      "status": "expected",
+      "run": "f12c2-visual-verified",
+      "results": [
+        "passed"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "path": "test-results/f12c2-baseline.json",
+      "stats": {
+        "startTime": "2026-12-07T08:32:40.678Z",
+        "duration": 12381.767,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12c2-pilot.json",
+      "stats": {
+        "startTime": "2026-12-07T08:40:52.048Z",
+        "duration": 10044.721000000001,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12c2-matrix-pilot.json",
+      "stats": {
+        "startTime": "2026-12-07T08:47:56.910Z",
+        "duration": 43775.818,
+        "expected": 30,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12c2-final.json",
+      "stats": {
+        "startTime": "2026-12-07T08:50:22.221Z",
+        "duration": 203465.767,
+        "expected": 90,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12b-f12c2-regression.json",
+      "stats": {
+        "startTime": "2026-12-07T08:55:28.663Z",
+        "duration": 205480.908,
+        "expected": 75,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12a-f12c2-regression.json",
+      "stats": {
+        "startTime": "2026-12-07T08:58:57.319Z",
+        "duration": 134055.973,
+        "expected": 57,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12c1-f12c2-regression.json",
+      "stats": {
+        "startTime": "2026-12-07T09:01:14.509Z",
+        "duration": 83799.071,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 9,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12c1-f12c2-verified.json",
+      "stats": {
+        "startTime": "2026-12-07T09:03:28.837Z",
+        "duration": 40098.385,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12c2-visual-verified.json",
+      "stats": {
+        "startTime": "2026-12-07T09:04:12.053Z",
+        "duration": 64177.11,
+        "expected": 24,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    }
+  ],
+  "interrupted_visual_run": {
+    "log": "test-results/f12c2-visual.log",
+    "reason": "Early capture run briefly overlapped the tail of the failing barcode readiness run; interrupted and rerun sequentially; excluded from acceptance"
+  },
+  "source_hashes": [
+    {
+      "path": "apps/client/src/screens/ScanCover.tsx",
+      "sha256": "d83087dd7acff08815e02778b05e73a6d937b026d2c23e265da7559b76e9c335"
+    },
+    {
+      "path": "apps/client/src/hooks/useCoverScanner.ts",
+      "sha256": "95d7fec0bfa7f806dc8918b7d8edd30c2a1796509c29dc7887fff717f40c8f4b"
+    },
+    {
+      "path": "apps/client/src/lib/coverReview.ts",
+      "sha256": "ff7d80852ae96b6d926484ca99bc16e0080226142f3e178fde99531300488e11"
+    },
+    {
+      "path": "apps/client/src/screens/AddBook.tsx",
+      "sha256": "2292007c87aa5376129a2d4a656aa8090307d6504fbb095867f46d1376b6aaa9"
+    },
+    {
+      "path": "apps/client/src/utils/ocrHelpers.ts",
+      "sha256": "c235c365495b0fea1d20dd7bdaea5a70d45d3cfb4d23ac171924349be0412c58"
+    },
+    {
+      "path": "apps/client/src/components/acquisition/scanner.css",
+      "sha256": "377ba8b0cecb35f5c6c9b4cd0562dedae7b3c5daddd27aaee33707e77630d772"
+    },
+    {
+      "path": "tests/e2e/acquisition-cover.spec.ts",
+      "sha256": "e5299ab99912af2e50fc074f87ac6329229ab457b1c843123f93f3b1266e982c"
+    },
+    {
+      "path": "tests/fixtures/acquisition-scanner/vite.config.ts",
+      "sha256": "47bf6fc31d6c5f658de6fd0cbbe67df420f9ef4d07717135615720ed2b2b00f1"
+    }
+  ],
+  "captures": [
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-chromium-touch-tablet-can-read-a-cover-and-search-through-actual-controls-touch-review.png",
+      "sha256": "da383f3baa654e08ba7c5b1937ebd6f5ef6b0f3a3e097f4642a8370e699ea247"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-compact200-idle.png",
+      "sha256": "1c4a0fe3c0db08c7e6053591f83989d3c6d983c57f65b54de8197b56b9a2db9c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-compact200-review-actions.png",
+      "sha256": "d659f994df63436cdbaefe490b3a0e3d990f160d97c70d8973efcd0ee4a7a8ff"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-dark-idle.png",
+      "sha256": "e3dac094eb8000257dc6f72c233ef604b0dd3d98ad49b872b79b609b16336c6e"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-dark-review-actions.png",
+      "sha256": "ee555387edbac95a5485fd22adf499bc644208d785c9bbdc371ed4dc52bdc666"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-desktop-idle.png",
+      "sha256": "27ab2ce8f6bef80abc80ecc28763fc1a267fd4c669b09ec78dd46b7f04bef70e"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-desktop-review-actions.png",
+      "sha256": "28a7d1a222a1d3507d958be0a821b484629c4d853ec8ac462381f59e9e3b98ba"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-landscape-idle.png",
+      "sha256": "2dbef343f36d9150dadcc5bfcb8265aaadd951d4106e5e053aec0a3e8b443fbf"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-landscape-review-actions.png",
+      "sha256": "fe14bb5f13b1c3e706e5b108abea0bc48369f44d2be898b26d75120fa09c06a5"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-paper-idle.png",
+      "sha256": "112f441d885d490dcb5ad1ba7f64507b09d490b907bc92982c3ca10d10c3372e"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-paper-review-actions.png",
+      "sha256": "73fb0b759017ea76f09c568119ea8a2683ae9ba55382c39c9085cd908b0180e4"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-phone-idle.png",
+      "sha256": "fb1c3097551328fb1e3b3601a5558e61d9a54ec156c92e736553c115f02cd29a"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-phone-review-actions.png",
+      "sha256": "288d4a25cbb87ec7322249232ac6450a93dd3d39759ddac4925b92f0cb78ca11"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-tablet-idle.png",
+      "sha256": "f828afc287d3bf84b46d55423037ef327822be71bb4907cd50bd8606806f9834"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-cover-composition-tablet-review-actions.png",
+      "sha256": "3c8ef86cc7e5d42d1831c160bf93755d0fc9e8e611dc0192d287a3450b4944bb"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-firefox-touch-tablet-can-read-a-cover-and-search-through-actual-controls-touch-review.png",
+      "sha256": "c06a8770887090ceac848ee2d1d359be3cd67347ae45652efb309095eb963966"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/after-webkit-touch-tablet-can-read-a-cover-and-search-through-actual-controls-touch-review.png",
+      "sha256": "9d67141c93ef82fb059190401fb6362836239a384d17a1052d9e3fc108295154"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/before-baseline-cover-390-baseline-cover.png",
+      "sha256": "aace829ccbde99a2d03cdbe13a304a4c744ceaffbf37de9e960e78f4ccb884be"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f12c2/before-baseline-cover-834-baseline-cover.png",
+      "sha256": "683413c6b1f38451c15bbbf0363d9330decd9c40b8ab418a1ad524c7a7973f74"
+    }
+  ],
+  "checks": {
+    "client_types": "passed",
+    "cover_fixture_types": "passed",
+    "changed_source_fixture_lint": "zero errors/warnings",
+    "production_build": "passed;34.12s;125 precache entries;3997.34KiB;existing large-chunk warning",
+    "unit_log": "test-results/f12c2-unit-complete.log",
+    "build_log": "test-results/f12c2-build-final.log"
+  },
+  "graph": {
+    "nodes": 11036,
+    "edges": 24147,
+    "communities": 754,
+    "obsidian_notes": 11785,
+    "preserved_note_conflicts": 5,
+    "pruned_generated_notes": 66,
+    "existing_gradle_parser_warnings": 3,
+    "html_community_nodes": 754,
+    "html_cross_community_edges": 1662,
+    "readback": [
+      "coverReview.ts.md",
+      "OwnedCoverReview().md",
+      "useCoverScanner().md"
+    ],
+    "logs": [
+      "test-results/f12c2-graphify-final.log",
+      "test-results/f12c2-cluster-final.log",
+      "test-results/f12c2-obsidian-final.log",
+      "test-results/f12c2-html-final.log"
+    ]
+  },
+  "source_census": {
+    "routes": 39,
+    "modules_styles": 538,
+    "presentation": 330,
+    "screens": 33,
+    "components": 293,
+    "presentation_without_source_path": 51
+  },
+  "limits": [
+    "Synthetic photo/Camera/Tesseract recognition and controlled auth/provider/repository/native boundaries; real preprocessing/parser/fields/storage/handoffs",
+    "No actual OCR accuracy, physical camera/photo/permissions/IME/system gesture/AT/native lifecycle acceptance",
+    "Worker setup may finish before a handle can be terminated; returned-worker cleanup is attempted, and cleanup failure is separate from recognized text",
+    "Native process-death/App-restored photo ownership remains an F20/CR10 integration gate",
+    "Review recovery does not persist photos; no encryption/authorization/cross-window/power-loss guarantee",
+    "No actual language download/offline availability, live persistence/sync, measured performance or legal acceptance"
+  ],
+  "next": "Commit/push then continue F12d import checkpoint39 and remaining main/corrective plan without routine approval stops",
+  "delivery_commit": "the commit containing this manifest"
+}

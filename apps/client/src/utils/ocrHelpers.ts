@@ -217,7 +217,7 @@ export function parseBookCoverText(text: string): ExtractedBookInfo {
  */
 export function cleanExtractedText(text: string): string {
   return text
-    .replace(/[^\w\s'-]/g, ' ') // Remove special characters except hyphens and apostrophes
+    .replace(/[^\p{L}\p{M}\p{N}\s'’\p{Pd}]/gu, ' ') // Preserve Unicode book/author names while removing OCR punctuation noise.
     .replace(/\s+/g, ' ') // Normalize whitespace
     .trim();
 }

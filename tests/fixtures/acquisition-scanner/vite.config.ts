@@ -12,6 +12,14 @@ export default {
   resolve: {
     alias: [
       {
+        find: "@capacitor/camera",
+        replacement: path.join(__dirname, "cover-plugin.ts"),
+      },
+      {
+        find: "tesseract.js",
+        replacement: path.join(__dirname, "cover-plugin.ts"),
+      },
+      {
         find: "@/hooks/useBarcodeScanner",
         replacement: path.resolve(
           __dirname,

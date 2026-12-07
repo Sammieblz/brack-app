@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.acquisition-scanner.json","include":["acquisition-cover.config.ts","../e2e/acquisition-cover.spec.ts","../fixtures/acquisition-scanner/**/*.ts","../fixtures/acquisition-scanner/**/*.tsx","../fixtures/catalog-search/**/*.ts","../fixtures/catalog-search/**/*.tsx","../../apps/client/src/vite-env.d.ts"]}

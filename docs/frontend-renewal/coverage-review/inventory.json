@@ -1,9 +1,9 @@
 {
-  "baseline": "0eea9881cb02bfb7824faab77d19ad30105f9c6c",
+  "baseline": "2fff650d2c443080dd230c0a919a22066f2ebeb0",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
-    "modules": 537,
+    "modules": 538,
     "presentation": 330,
     "screens": 33,
     "components": 293,
@@ -589,7 +589,8 @@
       "importedBy": [
         "apps/client/src/components/BarcodeScannerFlow.tsx",
         "apps/client/src/components/BookSearch.tsx",
-        "apps/client/src/screens/AddBook.tsx"
+        "apps/client/src/screens/AddBook.tsx",
+        "apps/client/src/screens/ScanCover.tsx"
       ],
       "jsx": [],
       "directTestImporters": [],
@@ -598,7 +599,8 @@
       "routeImportReachability": [
         "/add-book",
         "/scan",
-        "/scan-barcode"
+        "/scan-barcode",
+        "/scan-cover"
       ]
     },
     {
@@ -607,7 +609,8 @@
       "imports": [],
       "importedBy": [
         "apps/client/src/components/BarcodeScannerFlow.tsx",
-        "apps/client/src/screens/AddBook.tsx"
+        "apps/client/src/screens/AddBook.tsx",
+        "apps/client/src/screens/ScanCover.tsx"
       ],
       "jsx": [],
       "directTestImporters": [],
@@ -616,7 +619,8 @@
       "routeImportReachability": [
         "/add-book",
         "/scan",
-        "/scan-barcode"
+        "/scan-barcode",
+        "/scan-cover"
       ]
     },
     {
@@ -624,7 +628,8 @@
       "role": "component",
       "imports": [],
       "importedBy": [
-        "apps/client/src/components/BarcodeScannerFlow.tsx"
+        "apps/client/src/components/BarcodeScannerFlow.tsx",
+        "apps/client/src/screens/ScanCover.tsx"
       ],
       "jsx": [],
       "directTestImporters": [],
@@ -633,7 +638,8 @@
       "routeImportReachability": [
         "/add-book",
         "/scan",
-        "/scan-barcode"
+        "/scan-barcode",
+        "/scan-cover"
       ]
     },
     {
@@ -9521,7 +9527,6 @@
         "apps/client/src/screens/ResetPassword.tsx",
         "apps/client/src/screens/ReviewDetail.tsx",
         "apps/client/src/screens/Reviews.tsx",
-        "apps/client/src/screens/ScanCover.tsx",
         "apps/client/src/screens/Settings.tsx",
         "apps/client/src/screens/UserProfile.tsx"
       ],
@@ -9665,7 +9670,6 @@
         "apps/client/src/screens/ResetPassword.tsx",
         "apps/client/src/screens/ReviewDetail.tsx",
         "apps/client/src/screens/Reviews.tsx",
-        "apps/client/src/screens/ScanCover.tsx",
         "apps/client/src/screens/Settings.tsx",
         "apps/client/src/screens/UserProfile.tsx"
       ],
@@ -9701,7 +9705,6 @@
         "/readers",
         "/reviews",
         "/reviews/:reviewId",
-        "/scan-cover",
         "/settings",
         "/support",
         "/users/:userId"
@@ -10351,7 +10354,6 @@
         "apps/client/src/screens/ReadingHistory.tsx",
         "apps/client/src/screens/ResetPassword.tsx",
         "apps/client/src/screens/Reviews.tsx",
-        "apps/client/src/screens/ScanCover.tsx",
         "apps/client/src/screens/SupportCenter.tsx"
       ],
       "jsx": [
@@ -10437,8 +10439,7 @@
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/Onboarding.tsx",
         "apps/client/src/screens/Profile.tsx",
-        "apps/client/src/screens/ResetPassword.tsx",
-        "apps/client/src/screens/ScanCover.tsx"
+        "apps/client/src/screens/ResetPassword.tsx"
       ],
       "jsx": [
         "LabelPrimitive.Root"
@@ -10465,7 +10466,6 @@
         "/profile",
         "/readers",
         "/reviews",
-        "/scan-cover",
         "/settings",
         "/support",
         "/users/:userId"
@@ -10763,8 +10763,7 @@
         "/goals-management",
         "/lists/:listId",
         "/my-books",
-        "/onboarding",
-        "/scan-cover"
+        "/onboarding"
       ]
     },
     {
@@ -10791,8 +10790,7 @@
         "apps/client/src/components/library/LibraryCarouselView.tsx",
         "apps/client/src/components/onboarding/OnboardingReadingPractice.tsx",
         "apps/client/src/screens/BookListDetail.tsx",
-        "apps/client/src/screens/Dashboard.tsx",
-        "apps/client/src/screens/ScanCover.tsx"
+        "apps/client/src/screens/Dashboard.tsx"
       ],
       "jsx": [
         "ProgressPrimitive.Indicator",
@@ -10812,8 +10810,7 @@
         "/goals-management",
         "/lists/:listId",
         "/my-books",
-        "/onboarding",
-        "/scan-cover"
+        "/onboarding"
       ]
     },
     {
@@ -12211,7 +12208,8 @@
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/BookDetail.tsx",
         "apps/client/src/screens/Messages.tsx",
-        "apps/client/src/screens/ReviewDetail.tsx"
+        "apps/client/src/screens/ReviewDetail.tsx",
+        "apps/client/src/screens/ScanCover.tsx"
       ],
       "jsx": [
         "ConfirmDialogContext.Provider",
@@ -12782,7 +12780,8 @@
         "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/BookListDetail.tsx",
         "apps/client/src/screens/Messages.tsx",
-        "apps/client/src/screens/MyBooks.tsx"
+        "apps/client/src/screens/MyBooks.tsx",
+        "apps/client/src/screens/ScanCover.tsx"
       ],
       "jsx": [],
       "directTestImporters": [
@@ -12803,6 +12802,7 @@
         "/my-books",
         "/scan",
         "/scan-barcode",
+        "/scan-cover",
         "/settings"
       ]
     },
@@ -12961,6 +12961,7 @@
         "apps/client/src/screens/ReadingHistory.tsx",
         "apps/client/src/screens/ReviewDetail.tsx",
         "apps/client/src/screens/Reviews.tsx",
+        "apps/client/src/screens/ScanCover.tsx",
         "apps/client/src/screens/Settings.tsx",
         "apps/client/src/screens/SupportCenter.tsx",
         "apps/client/src/screens/UserProfile.tsx"
@@ -13463,7 +13464,9 @@
         "apps/client/src/screens/ScanCover.tsx"
       ],
       "jsx": [],
-      "directTestImporters": [],
+      "directTestImporters": [
+        "apps/client/src/hooks/useCoverScanner.test.tsx"
+      ],
       "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [
@@ -13745,7 +13748,6 @@
         "apps/client/src/hooks/useLongPress.ts",
         "apps/client/src/hooks/useTapFeedback.ts",
         "apps/client/src/screens/Readers.tsx",
-        "apps/client/src/screens/ScanCover.tsx",
         "apps/client/src/screens/Settings.tsx",
         "apps/client/src/screens/UserProfile.tsx"
       ],
@@ -15232,6 +15234,23 @@
         "/books",
         "/edit-book/:id",
         "/my-books"
+      ]
+    },
+    {
+      "path": "apps/client/src/lib/coverReview.ts",
+      "role": "support",
+      "imports": [],
+      "importedBy": [
+        "apps/client/src/screens/ScanCover.tsx"
+      ],
+      "jsx": [],
+      "directTestImporters": [
+        "apps/client/src/lib/coverReview.test.ts"
+      ],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/scan-cover"
       ]
     },
     {
@@ -18057,14 +18076,15 @@
         "apps/client/src/components/AppBackButton.tsx",
         "apps/client/src/components/MobileHeader.tsx",
         "apps/client/src/components/MobileLayout.tsx",
-        "apps/client/src/components/ui/button.tsx",
-        "apps/client/src/components/ui/card.tsx",
-        "apps/client/src/components/ui/input.tsx",
-        "apps/client/src/components/ui/label.tsx",
-        "apps/client/src/components/ui/progress.tsx",
+        "apps/client/src/components/acquisition/catalog-search.css",
+        "apps/client/src/components/acquisition/manual-entry.css",
+        "apps/client/src/components/acquisition/scanner.css",
+        "apps/client/src/contexts/ConfirmDialogContext.tsx",
+        "apps/client/src/hooks/useAppBackGuard.ts",
+        "apps/client/src/hooks/useAuth.ts",
         "apps/client/src/hooks/useCoverScanner.ts",
-        "apps/client/src/hooks/useHapticFeedback.ts",
         "apps/client/src/hooks/useUIEnvironment.ts",
+        "apps/client/src/lib/coverReview.ts",
         "apps/client/src/utils/ocrHelpers.ts"
       ],
       "importedBy": [
@@ -18072,25 +18092,33 @@
       ],
       "jsx": [
         "AppBackButton",
-        "Button",
         "Camera",
-        "Card",
-        "CardContent",
-        "CardHeader",
-        "CardTitle",
-        "CheckCircle",
-        "EditPencil",
-        "Input",
-        "Label",
+        "CoverFrame",
+        "Link",
         "MobileHeader",
         "MobileLayout",
-        "Progress",
-        "Sparks",
-        "Xmark",
+        "OwnedCoverReview",
+        "button",
+        "details",
         "div",
-        "p"
+        "fieldset",
+        "form",
+        "h2",
+        "h3",
+        "header",
+        "img",
+        "input",
+        "label",
+        "p",
+        "progress",
+        "section",
+        "span",
+        "summary",
+        "textarea"
       ],
-      "directTestImporters": [],
+      "directTestImporters": [
+        "tests/fixtures/acquisition-scanner/main.tsx"
+      ],
       "changedIn": [
         "F09"
       ],
@@ -22116,7 +22144,9 @@
         "apps/client/src/screens/ScanCover.tsx"
       ],
       "jsx": [],
-      "directTestImporters": [],
+      "directTestImporters": [
+        "apps/client/src/utils/ocrHelpers.query.test.ts"
+      ],
       "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [

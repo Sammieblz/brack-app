@@ -1,133 +1,195 @@
-import { useState, useCallback } from 'react';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
-import { Capacitor } from '@capacitor/core';
-import { useHapticFeedback } from './useHapticFeedback';
-import { toast } from 'sonner';
-import { preprocessImageForOCR, parseBookCoverText, type ExtractedBookInfo } from '@/utils/ocrHelpers';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Camera, CameraResultType, CameraSource } from "@capacitor/camera";
+import { Capacitor } from "@capacitor/core";
+import type { Worker } from "tesseract.js";
+import { useHapticFeedback } from "./useHapticFeedback";
+import {
+  preprocessImageForOCR,
+  parseBookCoverText,
+  type ExtractedBookInfo,
+} from "@/utils/ocrHelpers";
 
-interface UseCoverScannerReturn {
-  isScanning: boolean;
-  scannedInfo: ExtractedBookInfo | null;
-  error: string | null;
-  progress: number;
-  startScan: () => Promise<ExtractedBookInfo | null>;
-  stopScan: () => void;
-  resetScan: () => void;
-}
-
-export const useCoverScanner = (): UseCoverScannerReturn => {
-  const [isScanning, setIsScanning] = useState(false);
-  const [scannedInfo, setScannedInfo] = useState<ExtractedBookInfo | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [progress, setProgress] = useState(0);
-  const { triggerHaptic } = useHapticFeedback();
-
-  const startScan = useCallback(async (): Promise<ExtractedBookInfo | null> => {
-    setIsScanning(true);
-    setError(null);
-    setScannedInfo(null);
-    setProgress(0);
-
+export type CoverScanPhase =
+  | "idle"
+  | "choosing"
+  | "preparing"
+  | "starting"
+  | "recognizing";
+type CoverJob = {
+  closed: boolean;
+  worker?: Worker;
+  resolve: (info: ExtractedBookInfo | null) => void;
+};
+let photoRequestPending = false;
+async function releaseWorker(job: CoverJob) {
+  const worker = job.worker;
+  job.worker = undefined;
+  if (worker) {
     try {
-      // Step 1: Capture photo (10%)
-      setProgress(10);
-      
-      const image = await Camera.getPhoto({
-        quality: 90,
-        allowEditing: false,
-        resultType: CameraResultType.DataUrl,
-        source: Capacitor.isNativePlatform() ? CameraSource.Camera : CameraSource.Photos,
-      });
-
-      if (!image.dataUrl) {
-        throw new Error('No image data received');
-      }
-
-      // Step 2: Preprocess image (30%)
-      setProgress(30);
-      const preprocessedImage = await preprocessImageForOCR(image.dataUrl);
-
-      // Step 3: Initialize Tesseract worker (40%)
-      setProgress(40);
-      const { createWorker } = await import("tesseract.js");
-      const worker = await createWorker('eng', 1, {
-        logger: (m) => {
-          // Track OCR progress
-          if (m.status === 'recognizing text') {
-            const ocrProgress = 40 + (m.progress * 50); // 40-90%
-            setProgress(Math.round(ocrProgress));
-          }
-        },
-      });
-
-      // Step 4: Perform OCR
-      const { data } = await worker.recognize(preprocessedImage);
-      
-      // Step 5: Parse extracted text (95%)
-      setProgress(95);
-      const extractedText = data.text;
-      const bookInfo = parseBookCoverText(extractedText);
-
-      // Cleanup worker
       await worker.terminate();
-
-      // Step 6: Complete (100%)
-      setProgress(100);
-
-      if (!bookInfo.title) {
-        throw new Error('Could not extract book information from cover');
-      }
-
-      // Show warning if confidence is low
-      if (bookInfo.confidence < 50) {
-        toast.warning(`Low confidence (${bookInfo.confidence}%). Please verify the extracted information.`);
-      }
-
-      setScannedInfo(bookInfo);
-      triggerHaptic('success');
-      setIsScanning(false);
-      
-      return bookInfo;
-    } catch (err: unknown) {
-      console.error('Cover scan error:', err);
-      setError(err instanceof Error ? err.message : 'Failed to scan book cover');
-      setIsScanning(false);
-      setProgress(0);
-      triggerHaptic('error');
-      
-      // Provide user-friendly error messages
-      if (err instanceof Error && err.message?.includes('permission')) {
-        toast.error('Camera permission denied. Please enable camera access in settings.');
-      } else if (err instanceof Error && err.message?.includes('extract book information')) {
-        toast.error('Could not read text from cover. Try again with better lighting or enter manually.');
-      } else if (err instanceof Error && err.message?.includes('No image data')) {
-        toast.error('No image captured. Please try again.');
-      } else {
-        toast.error('Failed to scan cover. Please try again or enter manually.');
-      }
-      
-      return null;
+    } catch (reason) {
+      console.error("Cover reader cleanup failed", reason);
     }
-  }, [triggerHaptic]);
-
+  }
+}
+const messageOf = (reason: unknown) =>
+  reason instanceof Error
+    ? reason.message
+    : reason && typeof reason === "object" && "message" in reason
+    ? String(reason.message)
+    : String(reason);
+export const useCoverScanner = () => {
+  const [phase, setPhase] = useState<CoverScanPhase>("idle");
+  const [scannedInfo, setScannedInfo] = useState<ExtractedBookInfo | null>(
+    null
+  );
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<number | null>(null);
+  const mounted = useRef(true);
+  const jobRef = useRef<CoverJob | null>(null);
+  const { triggerHaptic } = useHapticFeedback();
+  const nativeCamera = Capacitor.isNativePlatform();
+  const finish = useCallback(
+    (
+      job: CoverJob,
+      info: ExtractedBookInfo | null,
+      image?: string,
+      failure?: string
+    ) => {
+      if (job.closed) return;
+      job.closed = true;
+      void releaseWorker(job);
+      job.resolve(info);
+      if (jobRef.current === job) {
+        jobRef.current = null;
+        if (mounted.current) {
+          setPhase("idle");
+          setProgress(null);
+          setError(failure ?? null);
+          if (info) {
+            setScannedInfo(info);
+            setPhotoUrl(image ?? null);
+            void triggerHaptic("success");
+          }
+        }
+      }
+    },
+    [triggerHaptic]
+  );
   const stopScan = useCallback(() => {
-    setIsScanning(false);
-    setError(null);
-    setProgress(0);
-  }, []);
-
+    const job = jobRef.current;
+    if (job) finish(job, null);
+  }, [finish]);
   const resetScan = useCallback(() => {
-    setIsScanning(false);
-    setScannedInfo(null);
+    stopScan();
+    if (mounted.current) {
+      setScannedInfo(null);
+      setPhotoUrl(null);
+      setError(null);
+      setProgress(null);
+    }
+  }, [stopScan]);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      stopScan();
+    };
+  }, [stopScan]);
+  const startScan = useCallback((): Promise<ExtractedBookInfo | null> => {
+    if (jobRef.current || !mounted.current) return Promise.resolve(null);
+    if (photoRequestPending) {
+      setError(
+        "Close the existing photo window before choosing another cover."
+      );
+      return Promise.resolve(null);
+    }
+    setPhase("choosing");
     setError(null);
-    setProgress(0);
-  }, []);
-
+    setProgress(null);
+    return new Promise((resolve) => {
+      const job: CoverJob = { closed: false, resolve };
+      jobRef.current = job;
+      const active = () =>
+        !job.closed && mounted.current && jobRef.current === job;
+      void (async () => {
+        try {
+          photoRequestPending = true;
+          let image;
+          try {
+            image = await Camera.getPhoto({
+              quality: 90,
+              allowEditing: false,
+              resultType: CameraResultType.DataUrl,
+              source: nativeCamera ? CameraSource.Camera : CameraSource.Photos,
+            });
+          } finally {
+            photoRequestPending = false;
+          }
+          if (!active()) return;
+          if (!image.dataUrl)
+            throw new Error(
+              "No photo was returned. Choose another image or enter the book manually."
+            );
+          setPhase("preparing");
+          const prepared = await preprocessImageForOCR(image.dataUrl);
+          if (!active()) return;
+          setPhase("starting");
+          const { createWorker } = await import("tesseract.js");
+          if (!active()) return;
+          const worker = await createWorker("eng", 1, {
+            logger: (event) => {
+              if (active() && event.status === "recognizing text") {
+                setPhase("recognizing");
+                setProgress(
+                  Number.isFinite(event.progress)
+                    ? Math.round(Math.max(0, Math.min(1, event.progress)) * 100)
+                    : null
+                );
+              }
+            },
+          });
+          job.worker = worker;
+          if (!active()) {
+            await releaseWorker(job);
+            return;
+          }
+          setPhase("recognizing");
+          const { data } = await worker.recognize(prepared);
+          if (!active()) return;
+          const info = parseBookCoverText(data.text);
+          if (!info.title.trim())
+            throw new Error(
+              "No usable title was recognized. Try a clearer photo or enter the book manually."
+            );
+          finish(job, info, image.dataUrl);
+        } catch (reason) {
+          if (!active()) return;
+          const message = messageOf(reason);
+          finish(
+            job,
+            null,
+            undefined,
+            /cancel(?:led|ed)?|no image picked/i.test(message)
+              ? undefined
+              : /permission|denied|notallowed/i.test(message)
+              ? "Photo access was denied. Check device or browser permissions, choose again, or enter the book manually."
+              : message ||
+                "This cover could not be read. Choose another photo or enter the book manually."
+          );
+        }
+      })();
+    });
+  }, [finish, nativeCamera]);
   return {
-    isScanning,
+    isScanning: phase !== "idle",
+    phase,
     scannedInfo,
+    photoUrl,
     error,
     progress,
+    nativeCamera,
     startScan,
     stopScan,
     resetScan,

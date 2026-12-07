@@ -46,11 +46,16 @@ function OwnedBookEntry({ owner }: { owner: string }) {
   const searchSource = params.get("search") || params.get("query") || "";
   const manualSource = params.get("method") === "manual";
   const scanned = (location.state as { scannedBook?: GoogleBookResult } | null)?.scannedBook;
+  const textSource = (location.state as { recognizedBook?: { owner?: unknown; title?: unknown; author?: unknown } } | null)?.recognizedBook;
+  const recognized = textSource?.owner === owner && typeof textSource.title === "string" && typeof textSource.author === "string"
+    ? { ...blankAcquisitionDraft(), title: textSource.title, author: textSource.author } : null;
+  const sourceKey = `${isbnSource}:${JSON.stringify(scanned)}:${JSON.stringify(recognized)}`;
+  const hasSource = Boolean(isbnSource || scanned || recognized);
   const [envelope, setEnvelope] = useState<AcquisitionEnvelope>(() => {
     const saved = initial.value;
-    if (saved) return { ...saved, method: saved.attempt || manualSource ? "manual" : saved.method === "scan" ? "manual" : saved.method };
-    const draft = scanned ? draftFromCatalog(scanned) : { ...blankAcquisitionDraft(), isbn: isbnSource };
-    return { version: 1, owner, id: createLocalId(), draft, method: scanned || isbnSource || manualSource ? "manual" : "search", attempt: null };
+    if (saved) return { ...saved, method: saved.attempt || manualSource ? "manual" : searchSource || params.get("method") === "search" ? "search" : saved.method === "scan" ? "manual" : saved.method };
+    const draft = scanned ? draftFromCatalog(scanned) : recognized ?? { ...blankAcquisitionDraft(), isbn: isbnSource };
+    return { version: 1, owner, id: createLocalId(), draft, method: scanned || recognized || isbnSource || manualSource ? "manual" : "search", attempt: null };
   });
   const [warning, setWarning] = useState(initial.warning);
   const [errors, setErrors] = useState<Partial<Record<AcquisitionField, string>>>({});
@@ -59,21 +64,21 @@ function OwnedBookEntry({ owner }: { owner: string }) {
   const [pending, setPending] = useState(false);
   const [editionOpen, setEditionOpen] = useState(false);
   const [coverOpen, setCoverOpen] = useState(false);
-  const [incoming, setIncoming] = useState(Boolean(initial.value && (scanned || (isbnSource && initial.value.draft.isbn !== isbnSource))));
+  const [incoming, setIncoming] = useState(Boolean(initial.value && (scanned || recognized || (isbnSource && initial.value.draft.isbn !== isbnSource))));
+  const touched = useRef(Boolean(initial.value));
   const canPersist = useRef(!initial.warning); const completed = useRef(false); const epoch = useRef(0); const lock = useRef(false); const reviewLock = useRef(false);
   const form = useRef<HTMLFormElement>(null); const current = useRef(envelope); current.current = envelope;
   const route = useRef(location.key); route.current = location.key;
-  const lastSource = useRef(`${isbnSource}:${JSON.stringify(scanned)}`);
+  const lastSource = useRef(sourceKey);
   useLayoutEffect(() => { const generation = ++epoch.current; return () => { epoch.current = generation + 1; }; }, []);
   const dirty = Boolean(hasAcquisitionDraft(envelope.draft) || envelope.attempt);
   useEffect(() => {
-    if (canPersist.current && !completed.current && (hasAcquisitionDraft(envelope.draft) || envelope.attempt)) setWarning(writeAcquisitionEnvelope(envelope));
+    if (canPersist.current && !completed.current && (touched.current || hasAcquisitionDraft(envelope.draft) || envelope.attempt)) setWarning(writeAcquisitionEnvelope(envelope));
   }, [envelope]);
   useEffect(() => {
-    const source = `${isbnSource}:${JSON.stringify(scanned)}`;
-    if (source !== lastSource.current && (isbnSource || scanned)) setIncoming(true);
-    lastSource.current = source;
-  }, [isbnSource, scanned]);
+    if (sourceKey !== lastSource.current && hasSource) setIncoming(true);
+    lastSource.current = sourceKey;
+  }, [sourceKey, hasSource]);
   useAppBackGuard(dirty || pending, () => {
     if (lock.current) return false;
     return confirm({ title: "Leave book entry?", description: warning ? "This draft could not be kept on this device. Leaving may lose it." : "Your draft stays on this device so you can return to it.", confirmText: "Leave", cancelText: "Keep editing" });
@@ -81,29 +86,31 @@ function OwnedBookEntry({ owner }: { owner: string }) {
   const replace = (value: AcquisitionEnvelope) => { current.current = value; setEnvelope(value); };
   const change = (field: AcquisitionField, value: string) => {
     if (lock.current || current.current.attempt) return;
+    touched.current = true;
     setEnvelope(previous => ({ ...previous, draft: { ...previous.draft, [field]: value } }));
     setErrors(previous => ({ ...previous, [field]: undefined })); setSaveError(null); setDuplicate(null);
   };
-  const review = async (book: GoogleBookResult) => {
+  const reviewDraft = async (draft: AcquisitionDraft, source: 'edition' | 'cover' = 'edition') => {
     if (lock.current || reviewLock.current || current.current.attempt) return;
     reviewLock.current = true;
-    const generation = epoch.current; const fromRoute = route.current; const draft = draftFromCatalog(book);
+    const generation = epoch.current; const fromRoute = route.current;
     try {
       if (hasAcquisitionDraft(current.current.draft) && JSON.stringify(current.current.draft) !== JSON.stringify(draft)) {
-        const accepted = await confirm({ title: "Replace these draft details?", description: "The selected edition will replace the details in this draft.", confirmText: "Use this edition", cancelText: "Keep my draft" });
+        const accepted = await confirm({ title: source === 'cover' ? 'Use this cover text?' : "Replace these draft details?", description: source === 'cover' ? 'These unverified title and author details will replace the current draft.' : "The selected edition will replace the details in this draft.", confirmText: source === 'cover' ? 'Use cover text' : "Use this edition", cancelText: "Keep my draft" });
         if (!accepted || epoch.current !== generation || route.current !== fromRoute) return;
       }
       replace({ ...current.current, id: createLocalId(), draft, method: "manual", attempt: null });
       setErrors({}); setSaveError(null); setDuplicate(null); setIncoming(false);
     } finally { reviewLock.current = false; }
   };
+  const review = (book: GoogleBookResult) => reviewDraft(draftFromCatalog(book));
   const discard = async () => {
     if (lock.current || reviewLock.current) return;
     const generation = epoch.current; const fromRoute = route.current;
     const accepted = await confirm({ title: envelope.attempt ? "Close this incomplete save?" : "Discard this book draft?", description: envelope.attempt ? "A book may already be saved. Closing the draft does not delete any saved book. Check your Library before adding it again." : "This removes the draft from this device. Saved books are unchanged.", confirmText: "Discard draft", cancelText: "Keep draft", variant: "destructive" });
     if (!accepted || generation !== epoch.current || route.current !== fromRoute) return;
     if (!removeAcquisitionEnvelope(owner)) { setWarning("This draft could not be removed from this device. Try again."); return; }
-    canPersist.current = true; setWarning(null); setErrors({}); setSaveError(null); setDuplicate(null); setIncoming(false);
+    canPersist.current = true; touched.current = false; setWarning(null); setErrors({}); setSaveError(null); setDuplicate(null); setIncoming(false);
     replace({ version: 1, owner, id: createLocalId(), draft: blankAcquisitionDraft(), method: "manual", attempt: null });
   };
   const showErrors = (next: Partial<Record<AcquisitionField, string>>) => {
@@ -181,6 +188,7 @@ function OwnedBookEntry({ owner }: { owner: string }) {
     {incoming && !frozen && <div className="acquisition-notice"><p>New book details are available. Your current draft is kept until you choose to use them.</p>
       <button type="button" className="catalog-button" disabled={pending} onClick={() => {
         if (scanned) void review(scanned);
+        else if (recognized) void reviewDraft(recognized, 'cover');
         else { change("isbn", isbnSource); setEnvelope(previous => ({ ...previous, method: "manual" })); setIncoming(false); }
       }}>Use incoming details</button><button type="button" className="catalog-button" onClick={() => setIncoming(false)}>Keep my draft</button></div>}
     {saveError && <p role="alert" className="acquisition-error" id="acquisition-save-error">{saveError}</p>}

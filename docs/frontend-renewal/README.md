@@ -2,7 +2,7 @@
 
 Date: 2026-09-27. Baseline commit: `8d3b35ecd778f30d52e40498509dc4beab056e42`.
 
-Current checkpoint: **[CR10a unobscured scroll return](37-scroll-return.md), implemented/browser-verified within scope; delivery authorized.** F12c1 is committed as `0eea988`. CR10a verifies21 new browser cases,87 existing regressions,4 units,types/lint/build and22 captures; the known floating return-control overlap is corrected by normal-flow ownership. Continue [F12c2 cover recognition](38-cover-recognition.md), F12d import and remaining main/corrective tickets. The user permits continuous work/commits; preserve unrelated native wrapper edits and device/AT/performance gates.
+Current checkpoint: **[F12c2 cover recognition](38-cover-recognition.md), implemented/browser-verified within scope; delivery authorized.** Barcode `0eea988` and scroll return `2fff650` are committed. Cover verification:90 new browser cases,141 existing regressions,64 units,types/lint/build,19 captures and local Graphify/Obsidian/census. Continue [F12d import/backup](39-import-and-backup.md), then F13 and remaining main/corrective tickets. The user permits continuous work/commits; preserve unrelated native wrapper edits and device/AT/performance gates.
 
 ## Outcome
 
@@ -61,7 +61,8 @@ The user's later instructions supersede this plan. The plan's proposed behavior 
 | [35 - F12b Manual/review entry](35-manual-book-entry.md) | Grouped form, owned draft, validated create/retry lifecycle and next acquisition work |
 | [36 - F12c1 Barcode acquisition](36-barcode-acquisition.md) | Both scanner parents, camera ownership, native-close/recovery and bounded verification |
 | [37 - CR10a Scroll return](37-scroll-return.md) | Normal-flow return action, heading focus and correction of the observed shared floating-control overlap |
-| [38 - F12c2 Cover recognition](38-cover-recognition.md) | Next child: verified source findings, native photo/worker boundaries, retained review and complete verification scope |
+| [38 - F12c2 Cover recognition](38-cover-recognition.md) | Implemented cover child: owned photo/worker lifetime, retained review, truthful handoffs and complete bounded evidence |
+| [39 - F12d Import and backup](39-import-and-backup.md) | Next child: actual Settings data task, safe fresh-preview recovery, visible partial outcomes and complete verification scope |
 | [Fixture evidence](evidence/README.md) | Limited current-state visual inspection with screenshots and explicit limitations |
 
 ## User requirement traceability
