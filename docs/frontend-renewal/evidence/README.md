@@ -36,4 +36,8 @@ The intended compact Library has a title/context action, a search field, one sta
 
 ## F11b reading capture (2026-10-01)
 
-[Reading capture evidence](f11b/README.md) contains46 before/after and responsive images with actual brand fonts, exact verification results and fixture/device limits. [Checkpoint32](../32-reading-capture.md) owns the current review stop and next step. The original Library baseline above retains its historical limitations.
+[Reading capture evidence](f11b/README.md) contains46 before/after and responsive images with actual brand fonts, exact verification results and fixture/device limits. [Checkpoint32](../32-reading-capture.md) preserves that historical delivery; its review stop has been superseded by authorized continuation. The original Library baseline above retains its historical limitations.
+
+## F13a Home (2026-12-07)
+
+[Checkpoint40](../40-home-goals-history.md) and its [verification manifest](f13a/verification.json) record122 distinct new browser cases,174 existing regressions,80 units and42 before/after captures. Captures use the actual Home, branded fonts/palette tokens and real timer/reward task owners with controlled data/service/device boundaries. [Palette math](f13a/contrast-review.json) records inherited token failures required for F20 repair; it is not a contrast, native, AT, performance or legal acceptance report. Full Goals/History/Writing remain separate F13 children.

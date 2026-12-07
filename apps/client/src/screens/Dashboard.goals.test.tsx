@@ -39,7 +39,7 @@ import Dashboard from "./Dashboard";
 
 afterEach(() => { cleanup(); layout.mobile = true; });
 
-it("keeps the actual Goals create draft outside Dashboard's replaced responsive header", async () => {
+it("keeps the actual Goals invoker and create draft through Dashboard header reflow", async () => {
   const { rerender } = render(<MemoryRouter><Dashboard /></MemoryRouter>);
   const firstTrigger = screen.getByRole("button", { name: "Goals" });
   fireEvent.click(firstTrigger);
@@ -50,7 +50,7 @@ it("keeps the actual Goals create draft outside Dashboard's replaced responsive 
   target.focus();
   layout.mobile = false;
   rerender(<MemoryRouter><Dashboard /></MemoryRouter>);
-  expect(firstTrigger.isConnected).toBe(false);
+  expect(firstTrigger.isConnected).toBe(true);
   expect(screen.getByTestId("wide-header")).toBeInTheDocument();
   expect(screen.getByRole("dialog", { name: "Create New Goal" })).toBe(dialog);
   expect(target).toHaveValue(52);

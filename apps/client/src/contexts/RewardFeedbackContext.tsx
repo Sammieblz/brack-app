@@ -49,7 +49,10 @@ interface RewardFeedbackContextValue {
   activeBatch: ConfirmedRewardFeedbackBatch | null;
   arrivals: ArrivalMap;
   publishConfirmedRewards: (batch: ConfirmedRewardFeedbackBatch) => void;
-  registerHudTarget: (currency: RewardFeedbackCurrency, target: HudTarget) => void;
+  registerHudTarget: (
+    currency: RewardFeedbackCurrency,
+    target: HudTarget
+  ) => void;
   getHudTarget: (currency: RewardFeedbackCurrency) => HudTarget;
 }
 
@@ -62,7 +65,8 @@ const NOOP_CONTEXT: RewardFeedbackContextValue = {
   getHudTarget: () => null,
 };
 
-const RewardFeedbackContext = createContext<RewardFeedbackContextValue>(NOOP_CONTEXT);
+const RewardFeedbackContext =
+  createContext<RewardFeedbackContextValue>(NOOP_CONTEXT);
 
 const REWARD_QUEUE_TTL_MS = 15_000;
 const MAX_REWARD_QUEUE_LENGTH = 2;
@@ -71,23 +75,31 @@ const rewardAnnouncement = (batch: ConfirmedRewardFeedbackBatch) => {
   const rewards = [
     batch.ink > 0 ? `+${batch.ink.toLocaleString()} Ink` : null,
     batch.goldLeaves > 0
-      ? `+${batch.goldLeaves.toLocaleString()} ${batch.goldLeaves === 1 ? "Gold Leaf" : "Gold Leaves"}`
+      ? `+${batch.goldLeaves.toLocaleString()} ${
+          batch.goldLeaves === 1 ? "Gold Leaf" : "Gold Leaves"
+        }`
       : null,
-  ].filter(Boolean).join(" and ");
-  return `${batch.rewardCount === 1 ? "Reward" : `${batch.rewardCount} rewards`} confirmed: ${rewards}.`;
+  ]
+    .filter(Boolean)
+    .join(" and ");
+  return `${
+    batch.rewardCount === 1 ? "Reward" : `${batch.rewardCount} rewards`
+  } confirmed: ${rewards}.`;
 };
 
-const isForegroundDocument = () => (
-  typeof document !== "undefined"
-  && document.visibilityState === "visible"
-  && document.hasFocus()
-);
+const isForegroundDocument = () =>
+  typeof document !== "undefined" &&
+  document.visibilityState === "visible" &&
+  document.hasFocus();
 
-const positiveAmount = (value: number) => (
-  Number.isFinite(value) ? Math.max(0, value) : 0
-);
+const positiveAmount = (value: number) =>
+  Number.isFinite(value) ? Math.max(0, value) : 0;
 
-export const RewardFeedbackProvider = ({ children }: { children: ReactNode }) => {
+export const RewardFeedbackProvider = ({
+  children,
+}: {
+  children: ReactNode;
+}) => {
   const { user, loading: authLoading } = useAuth();
   const reducedMotion = useReducedMotion();
   const { triggerHaptic } = useHapticFeedback();
@@ -100,6 +112,10 @@ export const RewardFeedbackProvider = ({ children }: { children: ReactNode }) =>
   const hapticBatchRef = useRef<string | null>(null);
   const arrivalTokenRef = useRef(0);
   const activeBatch = queue[0] ?? null;
+  const currentBatch = useRef(activeBatch);
+  currentBatch.current = activeBatch;
+  const currentScope = useRef({ userId: user?.id, loading: authLoading });
+  currentScope.current = { userId: user?.id, loading: authLoading };
 
   const clearFeedback = useCallback(() => {
     setQueue([]);
@@ -128,104 +144,138 @@ export const RewardFeedbackProvider = ({ children }: { children: ReactNode }) =>
   }, [cancelPresentations]);
 
   useEffect(() => {
-    if (authLoading) return;
+    if (authLoading) {
+      cancelPresentations();
+      setAnnouncement("");
+      return;
+    }
     const authenticatedUserId = user?.id ?? null;
     if (ownerRef.current !== authenticatedUserId) {
       clearFeedback();
       ownerRef.current = authenticatedUserId;
     }
-  }, [authLoading, clearFeedback, user?.id]);
+  }, [authLoading, cancelPresentations, clearFeedback, user?.id]);
 
-  const publishConfirmedRewards = useCallback((batch: ConfirmedRewardFeedbackBatch) => {
-    const ink = positiveAmount(batch.ink);
-    const goldLeaves = positiveAmount(batch.goldLeaves);
-    if (!batch.userId || (ink === 0 && goldLeaves === 0)) return;
-    if (!isForegroundDocument()) return;
-    if (!authLoading && user?.id !== batch.userId) return;
+  const publishConfirmedRewards = useCallback(
+    (batch: ConfirmedRewardFeedbackBatch) => {
+      const ink = positiveAmount(batch.ink);
+      const goldLeaves = positiveAmount(batch.goldLeaves);
+      if (!batch.userId || (ink === 0 && goldLeaves === 0)) return;
+      if (!isForegroundDocument()) return;
+      if (authLoading || user?.id !== batch.userId) return;
 
-    if (ownerRef.current && ownerRef.current !== batch.userId) {
-      clearFeedback();
-    }
-    ownerRef.current = batch.userId;
+      if (ownerRef.current && ownerRef.current !== batch.userId) {
+        clearFeedback();
+      }
+      ownerRef.current = batch.userId;
 
-    const dedupeKey = `${batch.userId}:${batch.id}`;
-    if (publishedRef.current.has(dedupeKey)) return;
-    publishedRef.current.add(dedupeKey);
-    if (publishedRef.current.size > 100) {
-      publishedRef.current = new Set([dedupeKey]);
-    }
+      const dedupeKey = `${batch.userId}:${batch.id}`;
+      if (publishedRef.current.has(dedupeKey)) return;
+      publishedRef.current.add(dedupeKey);
+      if (publishedRef.current.size > 100) {
+        publishedRef.current = new Set([dedupeKey]);
+      }
 
-    const next = { ...batch, ink, goldLeaves, queuedAt: Date.now() };
-    setAnnouncement(rewardAnnouncement(next));
-    setQueue((current) => {
-      const unexpired = current.filter(
-        (queued) => next.queuedAt - queued.queuedAt < REWARD_QUEUE_TTL_MS,
-      );
-      if (unexpired.length === 0) return [next];
+      const next = { ...batch, ink, goldLeaves, queuedAt: Date.now() };
+      setAnnouncement(rewardAnnouncement(next));
+      setQueue((current) => {
+        const unexpired = current.filter(
+          (queued) => next.queuedAt - queued.queuedAt < REWARD_QUEUE_TTL_MS
+        );
+        if (unexpired.length === 0) return [next];
 
-      // Preserve the in-flight batch and coalesce everything waiting behind it
-      // so rapid syncs can never create a long celebration parade.
-      const waiting = unexpired.slice(1);
-      const mergedWaiting = waiting.reduce<QueuedRewardFeedbackBatch>(
-        (merged, queued) => ({
-          ...next,
-          rewardCount: merged.rewardCount + queued.rewardCount,
-          ink: merged.ink + queued.ink,
-          goldLeaves: merged.goldLeaves + queued.goldLeaves,
-          queuedAt: next.queuedAt,
-        }),
-        next,
-      );
-      return [unexpired[0], mergedWaiting].slice(0, MAX_REWARD_QUEUE_LENGTH);
-    });
-  }, [authLoading, clearFeedback, user?.id]);
-
-  const registerHudTarget = useCallback((currency: RewardFeedbackCurrency, target: HudTarget) => {
-    if (target) targetsRef.current.set(currency, target);
-    else targetsRef.current.delete(currency);
-  }, []);
-
-  const getHudTarget = useCallback(
-    (currency: RewardFeedbackCurrency) => targetsRef.current.get(currency) ?? null,
-    [],
+        // Preserve the in-flight batch and coalesce everything waiting behind it
+        // so rapid syncs can never create a long celebration parade.
+        const waiting = unexpired.slice(1);
+        const mergedWaiting = waiting.reduce<QueuedRewardFeedbackBatch>(
+          (merged, queued) => ({
+            ...next,
+            rewardCount: merged.rewardCount + queued.rewardCount,
+            ink: merged.ink + queued.ink,
+            goldLeaves: merged.goldLeaves + queued.goldLeaves,
+            queuedAt: next.queuedAt,
+          }),
+          next
+        );
+        return [unexpired[0], mergedWaiting].slice(0, MAX_REWARD_QUEUE_LENGTH);
+      });
+    },
+    [authLoading, clearFeedback, user?.id]
   );
 
-  const announceArrival = useCallback((
-    batchId: string,
-    currency: RewardFeedbackCurrency,
-    amount: number,
-  ) => {
-    if (
-      hapticBatchRef.current !== batchId
-      && !reducedMotion
-      && isForegroundDocument()
-    ) {
-      hapticBatchRef.current = batchId;
-      void triggerHaptic("success");
-    }
-    arrivalTokenRef.current += 1;
-    setArrivals((current) => ({
-      ...current,
-      [currency]: { token: arrivalTokenRef.current, batchId, amount },
-    }));
-  }, [reducedMotion, triggerHaptic]);
+  const registerHudTarget = useCallback(
+    (currency: RewardFeedbackCurrency, target: HudTarget) => {
+      if ((targetsRef.current.get(currency) ?? null) === target) return;
+      if (target) targetsRef.current.set(currency, target);
+      else targetsRef.current.delete(currency);
+      if (typeof document !== "undefined")
+        document.dispatchEvent(new Event("brack:reward-targets-changed"));
+    },
+    []
+  );
+
+  const getHudTarget = useCallback(
+    (currency: RewardFeedbackCurrency) =>
+      targetsRef.current.get(currency) ?? null,
+    []
+  );
+
+  const announceArrival = useCallback(
+    (batchId: string, currency: RewardFeedbackCurrency, amount: number) => {
+      if (
+        currentScope.current.loading ||
+        currentBatch.current?.id !== batchId ||
+        currentBatch.current?.userId !== currentScope.current.userId
+      )
+        return;
+      if (
+        hapticBatchRef.current !== batchId &&
+        !reducedMotion &&
+        isForegroundDocument()
+      ) {
+        hapticBatchRef.current = batchId;
+        void triggerHaptic("success");
+      }
+      arrivalTokenRef.current += 1;
+      setArrivals((current) => ({
+        ...current,
+        [currency]: { token: arrivalTokenRef.current, batchId, amount },
+      }));
+    },
+    [reducedMotion, triggerHaptic]
+  );
 
   const completeBatch = useCallback((batchId: string) => {
-    setQueue((current) => current[0]?.id === batchId
-      ? current.slice(1).filter((queued) => Date.now() - queued.queuedAt < REWARD_QUEUE_TTL_MS)
-      : current);
+    setQueue((current) =>
+      current[0]?.id === batchId
+        ? current
+            .slice(1)
+            .filter(
+              (queued) => Date.now() - queued.queuedAt < REWARD_QUEUE_TTL_MS
+            )
+        : current
+    );
   }, []);
   const completeActiveBatch = useCallback(() => {
     if (activeBatch) completeBatch(activeBatch.id);
   }, [activeBatch, completeBatch]);
 
-  const value = useMemo<RewardFeedbackContextValue>(() => ({
-    activeBatch,
-    arrivals,
-    publishConfirmedRewards,
-    registerHudTarget,
-    getHudTarget,
-  }), [activeBatch, arrivals, getHudTarget, publishConfirmedRewards, registerHudTarget]);
+  const value = useMemo<RewardFeedbackContextValue>(
+    () => ({
+      activeBatch,
+      arrivals,
+      publishConfirmedRewards,
+      registerHudTarget,
+      getHudTarget,
+    }),
+    [
+      activeBatch,
+      arrivals,
+      getHudTarget,
+      publishConfirmedRewards,
+      registerHudTarget,
+    ]
+  );
 
   useEffect(() => {
     if (!activeBatch) return undefined;
@@ -234,17 +284,25 @@ export const RewardFeedbackProvider = ({ children }: { children: ReactNode }) =>
       completeBatch(activeBatch.id);
       return undefined;
     }
-    const expiry = window.setTimeout(() => completeBatch(activeBatch.id), remaining);
+    const expiry = window.setTimeout(
+      () => completeBatch(activeBatch.id),
+      remaining
+    );
     return () => window.clearTimeout(expiry);
   }, [activeBatch, completeBatch]);
 
   return (
     <RewardFeedbackContext.Provider value={value}>
       {children}
-      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-        {announcement}
+      <span
+        className="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {!authLoading && ownerRef.current === user?.id ? announcement : ""}
       </span>
-      {activeBatch && (
+      {activeBatch && !authLoading && activeBatch.userId === user?.id && (
         <RewardFlightSequence
           key={activeBatch.id}
           batch={activeBatch}
@@ -261,17 +319,16 @@ export const useRewardFeedback = () => useContext(RewardFeedbackContext);
 
 export const useRewardHudTarget = (
   currency: RewardFeedbackCurrency,
-  authoritativeValue: number | null | undefined,
+  authoritativeValue: number | null | undefined
 ) => {
-  const {
-    activeBatch,
-    arrivals,
-    registerHudTarget,
-  } = useRewardFeedback();
+  const { activeBatch, arrivals, registerHudTarget } = useRewardFeedback();
   const reducedMotion = useReducedMotion();
-  const hasAuthoritativeValue = typeof authoritativeValue === "number"
-    && Number.isFinite(authoritativeValue);
-  const currentValue = hasAuthoritativeValue ? (authoritativeValue as number) : 0;
+  const hasAuthoritativeValue =
+    typeof authoritativeValue === "number" &&
+    Number.isFinite(authoritativeValue);
+  const currentValue = hasAuthoritativeValue
+    ? (authoritativeValue as number)
+    : 0;
   const [displayValue, setDisplayValue] = useState(currentValue);
   const [isPulsing, setIsPulsing] = useState(false);
   const targetRef = useRef<HTMLElement | null>(null);
@@ -280,45 +337,64 @@ export const useRewardHudTarget = (
   const pulseTimerRef = useRef<number | null>(null);
   const departureIdRef = useRef<string | null>(null);
   const previousAuthoritativeRef = useRef<number | null>(
-    hasAuthoritativeValue ? currentValue : null,
+    hasAuthoritativeValue ? currentValue : null
   );
-  const pendingRangeRef = useRef<Omit<RenderedBalanceRange, "batchId"> | null>(null);
+  const pendingRangeRef = useRef<Omit<RenderedBalanceRange, "batchId"> | null>(
+    null
+  );
   const activeRangeRef = useRef<RenderedBalanceRange | null>(null);
   const arrivalTokenRef = useRef<number | null>(null);
   const arrival = arrivals[currency];
   const departingAmount = activeBatch ? Math.max(0, activeBatch[currency]) : 0;
 
-  if (hasAuthoritativeValue && previousAuthoritativeRef.current !== currentValue) {
+  if (
+    hasAuthoritativeValue &&
+    previousAuthoritativeRef.current !== currentValue
+  ) {
     const previous = previousAuthoritativeRef.current;
     previousAuthoritativeRef.current = currentValue;
-    pendingRangeRef.current = previous !== null && currentValue > previous
-      ? { from: previous, to: currentValue }
-      : null;
+    pendingRangeRef.current =
+      previous !== null && currentValue > previous
+        ? { from: previous, to: currentValue }
+        : null;
   }
 
-  const setTargetRef = useCallback((target: HTMLElement | null) => {
-    targetRef.current = target;
-    registerHudTarget(currency, target);
-  }, [currency, registerHudTarget]);
+  const setTargetRef = useCallback(
+    (target: HTMLElement | null) => {
+      targetRef.current = target;
+      registerHudTarget(currency, target);
+    },
+    [currency, registerHudTarget]
+  );
 
-  useEffect(() => () => {
-    registerHudTarget(currency, null);
-    countTweenRef.current?.kill();
-    pulseTweenRef.current?.kill();
-    if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current);
+  useEffect(() => {
+    // StrictMode and effect replay detach effects without replaying the DOM
+    // ref callback. Setup must restore the same target that cleanup removes.
+    registerHudTarget(currency, targetRef.current);
+    return () => {
+      registerHudTarget(currency, null);
+      countTweenRef.current?.kill();
+      pulseTweenRef.current?.kill();
+      if (pulseTimerRef.current !== null)
+        window.clearTimeout(pulseTimerRef.current);
+    };
   }, [currency, registerHudTarget]);
 
   useLayoutEffect(() => {
-    if (activeBatch && departingAmount > 0 && departureIdRef.current !== activeBatch.id) {
+    if (
+      activeBatch &&
+      departingAmount > 0 &&
+      departureIdRef.current !== activeBatch.id
+    ) {
       departureIdRef.current = activeBatch.id;
       countTweenRef.current?.kill();
       const pendingRange = pendingRangeRef.current;
       pendingRangeRef.current = null;
       if (
-        !reducedMotion
-        && pendingRange
-        && pendingRange.to === currentValue
-        && pendingRange.to > pendingRange.from
+        !reducedMotion &&
+        pendingRange &&
+        pendingRange.to === currentValue &&
+        pendingRange.to > pendingRange.from
       ) {
         activeRangeRef.current = { batchId: activeBatch.id, ...pendingRange };
         setDisplayValue(pendingRange.from);
@@ -329,7 +405,12 @@ export const useRewardHudTarget = (
       return;
     }
 
-    if (activeBatch || countTweenRef.current?.isActive() || activeRangeRef.current) return;
+    if (
+      activeBatch ||
+      countTweenRef.current?.isActive() ||
+      activeRangeRef.current
+    )
+      return;
     const timer = window.setTimeout(() => {
       if (pendingRangeRef.current?.to === currentValue) {
         pendingRangeRef.current = null;
@@ -344,12 +425,13 @@ export const useRewardHudTarget = (
     arrivalTokenRef.current = arrival.token;
     countTweenRef.current?.kill();
     pulseTweenRef.current?.kill();
-    if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current);
+    if (pulseTimerRef.current !== null)
+      window.clearTimeout(pulseTimerRef.current);
 
     setIsPulsing(true);
     pulseTimerRef.current = window.setTimeout(
       () => setIsPulsing(false),
-      reducedMotion ? 500 : 900,
+      reducedMotion ? 500 : 900
     );
 
     if (reducedMotion) {
@@ -358,7 +440,11 @@ export const useRewardHudTarget = (
     }
 
     const range = activeRangeRef.current;
-    if (!range || range.batchId !== arrival.batchId || range.to !== currentValue) {
+    if (
+      !range ||
+      range.batchId !== arrival.batchId ||
+      range.to !== currentValue
+    ) {
       setDisplayValue(currentValue);
       return;
     }
@@ -387,7 +473,7 @@ export const useRewardHudTarget = (
           yoyo: true,
           ease: "power1.inOut",
           clearProps: "transform",
-        },
+        }
       );
     }
   }, [arrival, currentValue, reducedMotion]);
@@ -401,7 +487,7 @@ interface RewardFlightSequenceProps {
   onArrival: (
     batchId: string,
     currency: RewardFeedbackCurrency,
-    amount: number,
+    amount: number
   ) => void;
   onComplete: () => void;
 }
@@ -412,12 +498,17 @@ const RewardFlightSequence = ({
   onArrival,
   onComplete,
 }: RewardFlightSequenceProps) => {
-  const flights = useMemo(() => ([
-    ...(batch.ink > 0 ? [{ currency: "ink" as const, amount: batch.ink }] : []),
-    ...(batch.goldLeaves > 0
-      ? [{ currency: "goldLeaves" as const, amount: batch.goldLeaves }]
-      : []),
-  ]), [batch.goldLeaves, batch.ink]);
+  const flights = useMemo(
+    () => [
+      ...(batch.ink > 0
+        ? [{ currency: "ink" as const, amount: batch.ink }]
+        : []),
+      ...(batch.goldLeaves > 0
+        ? [{ currency: "goldLeaves" as const, amount: batch.goldLeaves }]
+        : []),
+    ],
+    [batch.goldLeaves, batch.ink]
+  );
   const completedRef = useRef(0);
 
   const handleComplete = useCallback(() => {
@@ -446,7 +537,7 @@ const RewardFlightSequence = ({
         />
       ))}
     </div>,
-    document.body,
+    document.body
   );
 };
 
@@ -459,7 +550,7 @@ interface RewardFlightProps {
   onArrival: (
     batchId: string,
     currency: RewardFeedbackCurrency,
-    amount: number,
+    amount: number
   ) => void;
   onComplete: () => void;
 }
@@ -474,31 +565,118 @@ const RewardFlight = ({
   onComplete,
 }: RewardFlightProps) => {
   const elementRef = useRef<HTMLDivElement>(null);
+  const arrived = useRef(false);
+  const completed = useRef(false);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const element = elementRef.current;
     const target = getTarget(currency);
-    if (reducedMotion || !element || !target) {
+    const arrive = () => {
+      if (arrived.current) return;
+      arrived.current = true;
       onArrival(batchId, currency, amount);
+    };
+    const complete = () => {
+      if (completed.current) return;
+      completed.current = true;
       onComplete();
+    };
+    if (reducedMotion || !element) {
+      arrive();
+      complete();
       return;
     }
 
-    const targetRect = target.getBoundingClientRect();
+    let timeline: ReturnType<typeof gsap.timeline> | undefined = undefined;
+    let noticeTimer: number | undefined;
     const chipRect = element.getBoundingClientRect();
-    const startX = Math.max(16, Math.min(window.innerWidth - chipRect.width - 16, (window.innerWidth - chipRect.width) / 2));
+    const viewport = window.visualViewport;
+    const notice = () => {
+      if (completed.current || noticeTimer !== undefined) return;
+      timeline?.kill();
+      element.dataset.rewardPresentation = "notice";
+      // A target in scroll content may be hidden, covered or outside the visual
+      // viewport. Confirm the amount in place rather than flying to stale bounds.
+      const width = viewport?.width ?? window.innerWidth;
+      const height = viewport?.height ?? window.innerHeight;
+      gsap.set(element, {
+        x:
+          (viewport?.offsetLeft ?? 0) +
+          Math.max(12, (width - chipRect.width) / 2),
+        y:
+          (viewport?.offsetTop ?? 0) +
+          Math.max(12, Math.min(height * 0.32, height - chipRect.height - 12)),
+        opacity: 1,
+        scale: 1,
+      });
+      arrive();
+      noticeTimer = window.setTimeout(() => {
+        gsap.set(element, { opacity: 0 });
+        complete();
+      }, 1200);
+    };
+    const cleanup = () => {
+      timeline?.kill();
+      if (noticeTimer !== undefined) window.clearTimeout(noticeTimer);
+      document.removeEventListener("scroll", notice, true);
+      document.removeEventListener("toggle", notice, true);
+      document.removeEventListener("brack:reward-targets-changed", notice);
+      window.removeEventListener("resize", notice);
+      viewport?.removeEventListener("resize", notice);
+      viewport?.removeEventListener("scroll", notice);
+    };
+    const targetRect = target?.getBoundingClientRect();
+    const centerX = targetRect ? targetRect.left + targetRect.width / 2 : -1;
+    const centerY = targetRect ? targetRect.top + targetRect.height / 2 : -1;
+    const left = viewport?.offsetLeft ?? 0,
+      top = viewport?.offsetTop ?? 0;
+    const hit =
+      targetRect &&
+      centerX >= left &&
+      centerY >= top &&
+      centerX <= left + (viewport?.width ?? innerWidth) &&
+      centerY <= top + (viewport?.height ?? innerHeight)
+        ? document.elementFromPoint?.(centerX, centerY)
+        : null;
+    if (
+      !target?.isConnected ||
+      !targetRect?.width ||
+      !targetRect.height ||
+      !hit ||
+      !target.contains(hit)
+    ) {
+      notice();
+      return cleanup;
+    }
+    element.dataset.rewardPresentation = "flight";
+    const startX = Math.max(
+      16,
+      Math.min(
+        window.innerWidth - chipRect.width - 16,
+        (window.innerWidth - chipRect.width) / 2
+      )
+    );
     const startY = Math.max(
       targetRect.bottom + 96,
-      Math.min(window.innerHeight - chipRect.height - 96, window.innerHeight * 0.42),
+      Math.min(
+        window.innerHeight - chipRect.height - 96,
+        window.innerHeight * 0.42
+      )
     );
     const targetX = targetRect.left + (targetRect.width - chipRect.width) / 2;
     const targetY = targetRect.top + (targetRect.height - chipRect.height) / 2;
 
     gsap.set(element, { x: startX, y: startY, opacity: 0, scale: 0.92 });
-    const timeline = gsap.timeline({ delay });
+    timeline = gsap.timeline({ delay });
     timeline
-      .to(element, { opacity: 1, scale: 1, y: startY - 8, duration: 0.18, ease: "power2.out" })
+      .to(element, {
+        opacity: 1,
+        scale: 1,
+        y: startY - 8,
+        duration: 0.18,
+        ease: "power2.out",
+      })
       .to(element, {
         x: targetX,
         y: targetY,
@@ -506,28 +684,49 @@ const RewardFlight = ({
         opacity: 0.9,
         duration: 0.72,
         ease: "power3.in",
-        onComplete: () => onArrival(batchId, currency, amount),
+        onComplete: arrive,
       })
       .to(element, {
         opacity: 0,
         duration: 0.12,
         ease: "power1.out",
-        onComplete,
+        onComplete: complete,
       });
-    return () => {
-      timeline.kill();
-    };
-  }, [amount, batchId, currency, delay, getTarget, onArrival, onComplete, reducedMotion]);
+    // Scrolling or reflow invalidates a content target's sampled endpoint.
+    document.addEventListener("scroll", notice, {
+      capture: true,
+      passive: true,
+    });
+    document.addEventListener("toggle", notice, true);
+    document.addEventListener("brack:reward-targets-changed", notice);
+    window.addEventListener("resize", notice, { passive: true });
+    viewport?.addEventListener("resize", notice, { passive: true });
+    viewport?.addEventListener("scroll", notice, { passive: true });
+    return cleanup;
+  }, [
+    amount,
+    batchId,
+    currency,
+    delay,
+    getTarget,
+    onArrival,
+    onComplete,
+    reducedMotion,
+  ]);
 
   return (
     <div
       ref={elementRef}
-      className="fixed left-0 top-0 flex items-center gap-2 rounded-full border border-border/80 bg-card/95 px-3 py-2 font-sans text-sm font-bold text-foreground opacity-0 shadow-xl backdrop-blur-md will-change-transform"
+      className="fixed left-0 top-0 flex max-w-[calc(100vw-2rem)] flex-wrap items-center gap-2 rounded-full border border-border/80 bg-card/95 px-3 py-2 font-sans text-sm font-bold text-foreground opacity-0 shadow-xl backdrop-blur-md will-change-transform"
     >
       <CurrencyIcon currency={currency} size="md" />
-      <span>+{amount.toLocaleString()}</span>
+      <span className="min-w-0 break-all">+{amount.toLocaleString()}</span>
       <span className="text-xs font-semibold text-muted-foreground">
-        {currency === "ink" ? "Ink" : amount === 1 ? "Gold Leaf" : "Gold Leaves"}
+        {currency === "ink"
+          ? "Ink"
+          : amount === 1
+          ? "Gold Leaf"
+          : "Gold Leaves"}
       </span>
     </div>
   );

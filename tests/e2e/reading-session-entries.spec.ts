@@ -18,7 +18,9 @@ async function choose(page: Page, book: 'The Left Hand of Darkness' | 'A Psalm f
 
 test('Dashboard Daily Focus waits for timer permission and then starts the primary book', async ({ page }) => {
   await open(page, '/dashboard', 'runtime=android'); await page.evaluate(() => window.readingSession.device.configurePermission('defer'));
-  await expect(start(page)).toBeEnabled(); await start(page).click();
+  await page.getByText('Journey details', { exact: true }).click();
+  const questStart = page.getByRole('region', { name: 'Make time for a chapter' }).getByRole('button', { name: 'Start reading', exact: true });
+  await expect(questStart).toBeEnabled(); await questStart.click();
   await expect.poll(() => page.evaluate(() => window.readingSession.device.snapshot().pendingPermissions)).toBe(1);
   await expect(session(page)).toHaveCount(0); await expect(page.getByText('Reading timer started', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Timer started for "The Left Hand of Darkness"', { exact: true })).toHaveCount(0);
@@ -29,13 +31,16 @@ test('Dashboard Daily Focus waits for timer permission and then starts the prima
 
 test('Dashboard streak Read now starts reading even when notifications are denied', async ({ page }) => {
   await open(page, '/dashboard', 'streakEntry&runtime=ios', 834); await page.evaluate(() => window.readingSession.device.configurePermission('denied'));
+  await page.getByText('Journey details', { exact: true }).click();
   await expect(page.locator('[data-streak-state="at_risk"]')).toBeVisible(); await page.getByRole('button', { name: 'Read now', exact: true }).click();
   await expect(session(page)).toContainText('The Left Hand of Darkness'); expect(await state(page)).toMatchObject({ isRunning: true, bookId: 'book-1' });
   expect(await page.evaluate(() => window.readingSession.device.snapshot().requests)).toBe(1);
 });
 
 test('Dashboard Daily Focus resumes its paused book without replacing elapsed time', async ({ page }) => {
-  await open(page, '/dashboard', 'timer=paused'); const before = await state(page); await start(page).click();
+  await open(page, '/dashboard', 'timer=paused'); const before = await state(page);
+  await page.getByText('Journey details', { exact: true }).click();
+  await page.getByRole('region', { name: 'Make time for a chapter' }).getByRole('button', { name: 'Start reading', exact: true }).click();
   await expect.poll(async () => (await state(page)).isRunning).toBe(true);
   const after = await state(page); expect(after.clientSessionId).toBe(before.clientSessionId); expect(after.time).toBeGreaterThanOrEqual(before.time);
   expect(await page.evaluate(() => window.readingSession.device.snapshot().requests)).toBe(0);

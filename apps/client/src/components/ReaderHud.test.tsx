@@ -103,7 +103,7 @@ describe("ReaderHud", () => {
     );
 
     const status = screen.getByRole("status");
-    expect(status).toHaveClass("col-span-3");
+    expect(status).toHaveClass("col-span-full");
     expect(status).toHaveTextContent(/synced/i);
   });
 
@@ -136,10 +136,10 @@ describe("ReaderHud", () => {
     expect(screen.getByRole("link", {
       name: /4 day reading streak.*1 streak freeze owned/i,
     })).toBeInTheDocument();
-    expect(screen.getByText("1 protected")).toBeVisible();
+    expect(screen.getByText("1 Freeze owned")).toBeVisible();
   });
 
-  it("keeps very large wallet balances truncatable at phone widths", () => {
+  it("keeps the full large wallet balance available while allowing wrapping", () => {
     const balance = 9_999_999_999;
     render(
       <MemoryRouter>
@@ -148,7 +148,7 @@ describe("ReaderHud", () => {
     );
 
     const visibleBalance = screen.getByText(balance.toLocaleString());
-    expect(visibleBalance).toHaveClass("truncate", "max-[359px]:text-xs");
+    expect(visibleBalance).not.toHaveClass("truncate");
     expect(visibleBalance).toHaveAttribute("title", balance.toLocaleString());
     expect(screen.getByRole("link", { name: /9,999,999,999 Gold Leaves/i }))
       .toBeInTheDocument();

@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-07",
+  "source": "apps/client/src/lib/themes.ts",
+  "source_sha256": "61dd533d24de3b6ab920c615bb9b0194f6071efcefd8ff98b99b9fb7168d1729",
+  "method": "Static opaque HSL sRGB relative-luminance contrast; not a browser/gradient/texture/opacity/AT/legal acceptance result. Ratios are unrounded.",
+  "status": "Inherited global token debt, must be resolved in F20/contrast acceptance before release; custom Home links use body foreground to avoid adding orange small-text links.",
+  "records": [
+    {
+      "theme": "default",
+      "mode": "light",
+      "body": 14.750093746669258,
+      "primary_label": 2.8404189620523397,
+      "primary_link_on_page": 2.7793945478306155,
+      "muted_on_page": 4.634176785108293,
+      "muted_on_card": 4.735924816503072,
+      "ring_on_page": 2.7793945478306155
+    },
+    {
+      "theme": "default",
+      "mode": "dark",
+      "body": 18.681688289121006,
+      "primary_label": 6.85983905398756,
+      "primary_link_on_page": 6.85983905398756,
+      "muted_on_page": 8.693079751589066,
+      "muted_on_card": 8.332522479576859,
+      "ring_on_page": 6.85983905398756
+    },
+    {
+      "theme": "purple-sage",
+      "mode": "light",
+      "body": 12.895200499698438,
+      "primary_label": 5.755044694630467,
+      "primary_link_on_page": 5.310499684277146,
+      "muted_on_page": 4.9451656793092456,
+      "muted_on_card": 5.359128368096534,
+      "ring_on_page": 5.310499684277146
+    },
+    {
+      "theme": "purple-sage",
+      "mode": "dark",
+      "body": 17.53106180227533,
+      "primary_label": 5.313184491697815,
+      "primary_link_on_page": 5.313184491697815,
+      "muted_on_page": 8.28094148513793,
+      "muted_on_card": 8.009492908770978,
+      "ring_on_page": 5.313184491697815
+    },
+    {
+      "theme": "nature-green",
+      "mode": "light",
+      "body": 9.775775239680904,
+      "primary_label": 2.5927028819705398,
+      "primary_link_on_page": 2.397101804131983,
+      "muted_on_page": 3.6665953569414262,
+      "muted_on_card": 3.965785822102039,
+      "ring_on_page": 2.397101804131983
+    },
+    {
+      "theme": "nature-green",
+      "mode": "dark",
+      "body": 16.247786061280394,
+      "primary_label": 8.564638595481826,
+      "primary_link_on_page": 8.564638595481826,
+      "muted_on_page": 7.866510396474639,
+      "muted_on_card": 7.350762628928441,
+      "ring_on_page": 8.564638595481826
+    },
+    {
+      "theme": "earth-brown",
+      "mode": "light",
+      "body": 13.900351002162298,
+      "primary_label": 11.769823388970211,
+      "primary_link_on_page": 10.797279076270698,
+      "muted_on_page": 4.4423274876050876,
+      "muted_on_card": 4.842461660548153,
+      "ring_on_page": 10.797279076270698
+    },
+    {
+      "theme": "earth-brown",
+      "mode": "dark",
+      "body": 16.888930544912775,
+      "primary_label": 3.781937736376019,
+      "primary_link_on_page": 4.867919575812042,
+      "muted_on_page": 7.659747714966002,
+      "muted_on_card": 7.305651630836704,
+      "ring_on_page": 4.867919575812042
+    },
+    {
+      "theme": "ocean-blue",
+      "mode": "light",
+      "body": 11.344700789363026,
+      "primary_label": 2.984968085109614,
+      "primary_link_on_page": 2.7750835497700304,
+      "muted_on_page": 4.283997668368301,
+      "muted_on_card": 4.608004078948571,
+      "ring_on_page": 2.7750835497700304
+    },
+    {
+      "theme": "ocean-blue",
+      "mode": "dark",
+      "body": 16.937619282302855,
+      "primary_label": 8.00781286766941,
+      "primary_link_on_page": 8.00781286766941,
+      "muted_on_page": 8.185612524423144,
+      "muted_on_card": 7.771174830633533,
+      "ring_on_page": 8.00781286766941
+    },
+    {
+      "theme": "coral-pink",
+      "mode": "light",
+      "body": 12.608822343321693,
+      "primary_label": 3.030399365178153,
+      "primary_link_on_page": 2.7324717905043396,
+      "muted_on_page": 5.55374383423971,
+      "muted_on_card": 6.159281075884678,
+      "ring_on_page": 2.7324717905043396
+    },
+    {
+      "theme": "coral-pink",
+      "mode": "dark",
+      "body": 16.382118205320914,
+      "primary_label": 6.580242059979407,
+      "primary_link_on_page": 6.580242059979407,
+      "muted_on_page": 6.064780578997301,
+      "muted_on_card": 5.838679768983811,
+      "ring_on_page": 6.580242059979407
+    },
+    {
+      "theme": "paper-library",
+      "mode": "light",
+      "body": 13.917577861161615,
+      "primary_label": 4.824464737951942,
+      "primary_link_on_page": 4.6750645648756155,
+      "muted_on_page": 5.396462910348544,
+      "muted_on_card": 5.566351266496482,
+      "ring_on_page": 4.6750645648756155
+    },
+    {
+      "theme": "paper-library",
+      "mode": "dark",
+      "body": 16.1683747219693,
+      "primary_label": 9.117496408013357,
+      "primary_link_on_page": 9.117496408013357,
+      "muted_on_page": 9.497863509431612,
+      "muted_on_card": 8.754636551557908,
+      "ring_on_page": 9.117496408013357
+    },
+    {
+      "theme": "glass-shelf",
+      "mode": "light",
+      "body": 14.703316992370652,
+      "primary_label": 2.8502089076618806,
+      "primary_link_on_page": 2.651180199224229,
+      "muted_on_page": 5.012379505202894,
+      "muted_on_card": 5.261478407430705,
+      "ring_on_page": 2.651180199224229
+    },
+    {
+      "theme": "glass-shelf",
+      "mode": "dark",
+      "body": 17.477794142293646,
+      "primary_label": 9.585969733018572,
+      "primary_link_on_page": 9.585969733018572,
+      "muted_on_page": 8.683588927494721,
+      "muted_on_card": 8.061128703602089,
+      "ring_on_page": 9.585969733018572
+    },
+    {
+      "theme": "comic-panel",
+      "mode": "light",
+      "body": 17.171621267608923,
+      "primary_label": 5.195932870733307,
+      "primary_link_on_page": 5.053246654152347,
+      "muted_on_page": 5.729700887959248,
+      "muted_on_card": 5.8914878336195535,
+      "ring_on_page": 5.053246654152347
+    },
+    {
+      "theme": "comic-panel",
+      "mode": "dark",
+      "body": 18.510269722998892,
+      "primary_label": 13.247184596707479,
+      "primary_link_on_page": 13.247184596707479,
+      "muted_on_page": 10.552814845803484,
+      "muted_on_card": 9.790572877561807,
+      "ring_on_page": 13.247184596707479
+    },
+    {
+      "theme": "coloring-book",
+      "mode": "light",
+      "body": 16.02625088863981,
+      "primary_label": 3.8398650251025686,
+      "primary_link_on_page": 3.8082217000845815,
+      "muted_on_page": 5.4532673387536,
+      "muted_on_card": 5.498579698274665,
+      "ring_on_page": 3.8082217000845815
+    },
+    {
+      "theme": "coloring-book",
+      "mode": "dark",
+      "body": 18.313922894516192,
+      "primary_label": 6.3539319615298515,
+      "primary_link_on_page": 6.3539319615298515,
+      "muted_on_page": 11.30416461229967,
+      "muted_on_card": 10.444507845087129,
+      "ring_on_page": 6.3539319615298515
+    },
+    {
+      "theme": "amoled-black",
+      "mode": "light",
+      "body": 20.068047337278106,
+      "primary_label": 2.8404189620523397,
+      "primary_link_on_page": 2.8404189620523397,
+      "muted_on_page": 4.758776792764207,
+      "muted_on_card": 4.758776792764207,
+      "ring_on_page": 2.8404189620523397
+    },
+    {
+      "theme": "amoled-black",
+      "mode": "dark",
+      "body": 20.102091984675575,
+      "primary_label": 7.545445692685166,
+      "primary_link_on_page": 7.545445692685166,
+      "muted_on_page": 8.601126728995983,
+      "muted_on_card": 8.219419921496161,
+      "ring_on_page": 7.545445692685166
+    },
+    {
+      "theme": "high-contrast",
+      "mode": "light",
+      "body": 21,
+      "primary_label": 3.814267358024813,
+      "primary_link_on_page": 3.814267358024813,
+      "muted_on_page": 12.63465434445799,
+      "muted_on_card": 12.63465434445799,
+      "ring_on_page": 3.814267358024813
+    },
+    {
+      "theme": "high-contrast",
+      "mode": "dark",
+      "body": 21,
+      "primary_label": 7.141254581760716,
+      "primary_link_on_page": 7.141254581760716,
+      "muted_on_page": 13.076546777106755,
+      "muted_on_card": 12.122294426812942,
+      "ring_on_page": 7.141254581760716
+    }
+  ]
+}

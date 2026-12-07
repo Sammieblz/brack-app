@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-Current checkpoint: **[F12d import and backup](39-import-and-backup.md), implemented and browser-verified within scope; delivery authorized.** This pass has59 distinct new browser cases,87 existing Settings regressions,28 units, types/lint/build and42 captures. Partial/uncertain imports consume their previews and require a fresh library review. Physical file/share/AT, large-file performance and CR10 navigation density remain open. Commit/push, then continue [F13/checkpoint40](40-home-goals-history.md) and remaining main/corrective tickets without routine approval stops. Preserve the three unrelated native wrapper edits.
+Current checkpoint: **[F13b Goals](41-goals.md), source analysis complete; next implementation.** F13a Home is implemented/browser-verified in the commit containing [checkpoint40](40-home-goals-history.md):122 distinct new browser cases,174 existing regressions,80 units,42 captures,types/lint/build. F13c History/F13d Writing, F14-F21 and remaining corrective queues follow. Continue without routine approval stops; preserve unrelated native wrapper edits and native/AT/performance/contrast release gates.
 
 Current reading-family dispositions supplement the historical reconciliation below:
 

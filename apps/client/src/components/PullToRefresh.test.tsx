@@ -28,6 +28,15 @@ function renderRefresh(disabled = false) {
 
 describe('Pull-to-refresh contact ownership', () => {
   beforeEach(() => { vi.clearAllMocks(); mocks.mobile = true; });
+  it('does not announce success when its owner returns an unconfirmed result', async () => {
+    const {surface,refresh}=renderRefresh();refresh.mockResolvedValueOnce(false);
+    touch(surface,'touchStart',150,50);touch(surface,'touchMove',150,250);touch(surface,'touchEnd',150,250);
+    await vi.waitFor(()=>expect(screen.queryByText('Refreshing')).not.toBeInTheDocument());
+    expect(refresh).toHaveBeenCalledOnce();expect(mocks.haptic).not.toHaveBeenCalledWith('success');
+    touch(surface,'touchStart',150,50);touch(surface,'touchMove',150,250);touch(surface,'touchEnd',150,250);
+    await vi.waitFor(()=>expect(mocks.haptic).toHaveBeenCalledWith('success'));
+    expect(refresh).toHaveBeenCalledTimes(2);
+  });
 
   it('retains the exact input, draft, focus and caret across capability changes', () => {
     const refresh = vi.fn().mockResolvedValue(undefined);

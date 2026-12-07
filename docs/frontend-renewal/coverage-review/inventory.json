@@ -1,12 +1,12 @@
 {
-  "baseline": "be578a10edd14753bf605a4b69bb7e15c4e10e60",
+  "baseline": "3e6ee0d9b11707dc5aead19a8ed4eb2818a62da2",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
-    "modules": 538,
-    "presentation": 330,
+    "modules": 539,
+    "presentation": 331,
     "screens": 33,
-    "components": 293,
+    "components": 294,
     "presentationWithoutSourcePath": 51
   },
   "commits": {
@@ -2448,6 +2448,53 @@
       ]
     },
     {
+      "path": "apps/client/src/components/dashboard/ContinueReading.tsx",
+      "role": "component",
+      "imports": [
+        "apps/client/src/components/empty/PremiumEmptyState.tsx",
+        "apps/client/src/components/loading/LoadingRegion.tsx",
+        "apps/client/src/components/skeletons/DashboardCardSkeleton.tsx",
+        "apps/client/src/components/ui/button.tsx",
+        "apps/client/src/components/ui/progress.tsx",
+        "apps/client/src/config/iconography.ts"
+      ],
+      "importedBy": [
+        "apps/client/src/screens/Dashboard.tsx"
+      ],
+      "jsx": [
+        "APP_ICONS.dashboard.coverFallback",
+        "Button",
+        "Cover",
+        "DashboardCardSkeleton",
+        "Link",
+        "LoadingError",
+        "LoadingRegion",
+        "Place",
+        "PremiumEmptyState",
+        "Progress",
+        "article",
+        "aside",
+        "details",
+        "div",
+        "h2",
+        "h3",
+        "img",
+        "li",
+        "p",
+        "section",
+        "span",
+        "strong",
+        "summary",
+        "ul"
+      ],
+      "directTestImporters": [],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/dashboard"
+      ]
+    },
+    {
       "path": "apps/client/src/components/dashboard/DashboardStreakCard.tsx",
       "role": "component",
       "imports": [
@@ -2647,6 +2694,7 @@
         "apps/client/src/components/SyncReviewDialog.tsx",
         "apps/client/src/components/UserNotificationsPopover.tsx",
         "apps/client/src/components/clubs/ClubChatThread.tsx",
+        "apps/client/src/components/dashboard/ContinueReading.tsx",
         "apps/client/src/components/empty/EmptyActivity.tsx",
         "apps/client/src/components/empty/EmptyBooks.tsx",
         "apps/client/src/components/empty/EmptyMessages.tsx",
@@ -3337,6 +3385,7 @@
       "directTestImporters": [
         "apps/client/src/components/JournalPromptHandler.test.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/reading-session/main.tsx"
       ],
       "changedIn": [
@@ -4289,6 +4338,7 @@
         "apps/client/src/components/UserNotificationsPopover.tsx",
         "apps/client/src/components/charts/ApexChartCard.tsx",
         "apps/client/src/components/clubs/ClubChatThread.tsx",
+        "apps/client/src/components/dashboard/ContinueReading.tsx",
         "apps/client/src/components/journey/JourneyBadges.tsx",
         "apps/client/src/components/journey/JourneyLeague.tsx",
         "apps/client/src/components/journey/JourneyShop.tsx",
@@ -7217,6 +7267,7 @@
         "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
@@ -7430,6 +7481,7 @@
         "apps/client/src/components/ui/skeleton.tsx"
       ],
       "importedBy": [
+        "apps/client/src/components/dashboard/ContinueReading.tsx",
         "apps/client/src/screens/Dashboard.tsx"
       ],
       "jsx": [
@@ -9326,7 +9378,6 @@
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/BookClubs.tsx",
         "apps/client/src/screens/BookDetail.tsx",
-        "apps/client/src/screens/Dashboard.tsx",
         "apps/client/src/screens/Feed.tsx",
         "apps/client/src/screens/Onboarding.tsx",
         "apps/client/src/screens/Readers.tsx",
@@ -9463,6 +9514,7 @@
         "apps/client/src/components/clubs/ClubChatThread.tsx",
         "apps/client/src/components/clubs/CreateClubDialog.tsx",
         "apps/client/src/components/clubs/DiscussionThread.tsx",
+        "apps/client/src/components/dashboard/ContinueReading.tsx",
         "apps/client/src/components/dashboard/DashboardStreakCard.tsx",
         "apps/client/src/components/empty/EmptyBooks.tsx",
         "apps/client/src/components/journal/JournalEditorFeedback.tsx",
@@ -10776,14 +10828,14 @@
         "apps/client/src/components/ReaderHud.tsx",
         "apps/client/src/components/ReadingStatsWidget.tsx",
         "apps/client/src/components/StreakDisplay.tsx",
+        "apps/client/src/components/dashboard/ContinueReading.tsx",
         "apps/client/src/components/dashboard/DashboardStreakCard.tsx",
         "apps/client/src/components/journey/JourneyOverview.tsx",
         "apps/client/src/components/journey/JourneyQuests.tsx",
         "apps/client/src/components/library/LibraryBookPreview.tsx",
         "apps/client/src/components/library/LibraryCarouselView.tsx",
         "apps/client/src/components/onboarding/OnboardingReadingPractice.tsx",
-        "apps/client/src/screens/BookListDetail.tsx",
-        "apps/client/src/screens/Dashboard.tsx"
+        "apps/client/src/screens/BookListDetail.tsx"
       ],
       "jsx": [
         "ProgressPrimitive.Indicator",
@@ -11305,6 +11357,7 @@
       "directTestImporters": [
         "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
@@ -11535,6 +11588,7 @@
       "directTestImporters": [
         "tests/fixtures/action-feedback/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/journal-save/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
@@ -11609,6 +11663,7 @@
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/journal-save/main.tsx",
         "tests/fixtures/library-interactions/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
@@ -11887,6 +11942,7 @@
         "apps/client/src/components/charts/ReadingProgressChart.tsx",
         "apps/client/src/components/charts/ReadingVelocityChart.tsx",
         "apps/client/src/components/clubs/BookClubCard.tsx",
+        "apps/client/src/components/dashboard/ContinueReading.tsx",
         "apps/client/src/components/dashboard/DashboardStreakCard.tsx",
         "apps/client/src/components/empty/EmptyBooks.tsx",
         "apps/client/src/components/empty/EmptyStateIllustration.tsx",
@@ -12149,6 +12205,7 @@
         "tests/fixtures/back-ownership/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
@@ -12218,6 +12275,7 @@
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/book-detail/timer.ts",
         "tests/fixtures/catalog-search/main.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/journal-save/main.tsx",
         "tests/fixtures/library-interactions/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
@@ -12341,7 +12399,8 @@
         "span"
       ],
       "directTestImporters": [
-        "apps/client/src/contexts/RewardFeedbackContext.test.tsx"
+        "apps/client/src/contexts/RewardFeedbackContext.test.tsx",
+        "tests/fixtures/home/main.tsx"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -12529,6 +12588,7 @@
       ],
       "directTestImporters": [
         "apps/client/src/contexts/TimerContext.test.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/reading-session/main.tsx"
       ],
       "changedIn": [
@@ -12860,6 +12920,7 @@
         "tests/fixtures/adaptive-overlays/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
@@ -14862,6 +14923,7 @@
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/date-picker/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/ionic-fit/baseline.tsx",
         "tests/fixtures/ionic-fit/main.tsx",
         "tests/fixtures/ionic-fit/navigation.tsx",
@@ -15279,11 +15341,13 @@
         "apps/client/src/hooks/useDashboardHomeData.ts",
         "apps/client/src/hooks/useGamification.ts",
         "apps/client/src/hooks/useGoals.ts",
-        "apps/client/src/screens/Achievements.tsx"
+        "apps/client/src/screens/Achievements.tsx",
+        "apps/client/src/screens/Dashboard.tsx"
       ],
       "jsx": [],
       "directTestImporters": [
-        "apps/client/src/lib/dashboardQueries.test.ts"
+        "apps/client/src/lib/dashboardQueries.test.ts",
+        "tests/fixtures/home/data.ts"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -15346,6 +15410,7 @@
         "apps/client/src/lib/progressCapture.ts",
         "apps/client/src/lib/sessionCapture.ts",
         "apps/client/src/screens/BookDetail.tsx",
+        "apps/client/src/screens/Dashboard.tsx",
         "apps/client/src/screens/EditBook.tsx",
         "apps/client/src/screens/ProgressTracking.tsx",
         "apps/client/src/services/api/books.ts",
@@ -16649,6 +16714,7 @@
         "span"
       ],
       "directTestImporters": [
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
@@ -16788,16 +16854,15 @@
         "apps/client/src/components/PullToRefresh.tsx",
         "apps/client/src/components/ReaderHud.tsx",
         "apps/client/src/components/StreakCelebrationOverlay.tsx",
+        "apps/client/src/components/dashboard/ContinueReading.tsx",
         "apps/client/src/components/dashboard/DashboardStreakCard.tsx",
         "apps/client/src/components/empty/PremiumEmptyState.tsx",
         "apps/client/src/components/loading/LoadingRegion.tsx",
         "apps/client/src/components/skeletons/ActivityItemSkeleton.tsx",
         "apps/client/src/components/skeletons/DashboardCardSkeleton.tsx",
         "apps/client/src/components/ui/app-icon.tsx",
-        "apps/client/src/components/ui/badge.tsx",
         "apps/client/src/components/ui/button.tsx",
         "apps/client/src/components/ui/card.tsx",
-        "apps/client/src/components/ui/progress.tsx",
         "apps/client/src/config/iconography.ts",
         "apps/client/src/contexts/ProfileContext.tsx",
         "apps/client/src/contexts/TimerContext.tsx",
@@ -16809,7 +16874,9 @@
         "apps/client/src/hooks/useOnboardingStatus.ts",
         "apps/client/src/hooks/useStreakCelebration.ts",
         "apps/client/src/lib/dashboardGamification.ts",
+        "apps/client/src/lib/dashboardQueries.ts",
         "apps/client/src/lib/dashboardStreak.ts",
+        "apps/client/src/lib/dateOnly.ts",
         "apps/client/src/services/api/index.ts",
         "apps/client/src/services/onboarding.ts",
         "apps/client/src/services/telemetry.ts"
@@ -16818,18 +16885,14 @@
         "apps/client/src/App.tsx"
       ],
       "jsx": [
-        "APP_ICONS.dashboard.coverFallback",
         "ActivityIcon",
         "ActivityItemSkeleton",
-        "AppIcon",
-        "Badge",
-        "BookCover",
         "Button",
         "Card",
         "CardContent",
         "CardHeader",
         "CardTitle",
-        "ContinueReadingSection",
+        "ContinueReading",
         "CurrencyIcon",
         "DailyFocusCard",
         "DailyFocusSkeleton",
@@ -16837,14 +16900,12 @@
         "DashboardStreakCard",
         "DashboardSummarySkeleton",
         "ExpiredJourneyCard",
-        "GoalAndInsightCard",
         "GoalsSheet",
         "GoalsSheetTrigger",
+        "HomeInsights",
         "Icon",
         "JourneyUnavailableCard",
         "Link",
-        "ListsShortcutCard",
-        "LoadingError",
         "LoadingRegion",
         "Medal1st",
         "Metric",
@@ -16854,29 +16915,27 @@
         "NativeScrollView",
         "NavArrowRight",
         "PremiumEmptyState",
-        "PrimaryContinueCard",
-        "Progress",
         "ProgressLogger",
         "PullToRefresh",
         "ReaderHud",
-        "RecentActivityCard",
-        "SecondaryContinueCard",
-        "SectionHeader",
+        "RecentActivitySummary",
         "SetupPromptCard",
         "StreakCelebrationOverlay",
+        "details",
         "div",
         "h2",
-        "h3",
-        "img",
         "li",
-        "main",
+        "nav",
         "ol",
         "p",
         "section",
-        "span"
+        "span",
+        "strong",
+        "summary"
       ],
       "directTestImporters": [
         "apps/client/src/screens/Dashboard.goals.test.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx"
       ],
@@ -17281,6 +17340,7 @@
         "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
+        "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
@@ -18890,6 +18950,7 @@
       "jsx": [],
       "directTestImporters": [
         "apps/client/src/services/api/dashboard.test.ts",
+        "tests/fixtures/home/data.ts",
         "tests/fixtures/reading-progress/dashboard.ts",
         "tests/fixtures/reading-session/journey.ts"
       ],
@@ -21655,6 +21716,7 @@
         "tests/fixtures/action-feedback/state.ts",
         "tests/fixtures/book-detail/api.ts",
         "tests/fixtures/catalog-search/api.ts",
+        "tests/fixtures/home/data.ts",
         "tests/fixtures/library-interactions/main.tsx",
         "tests/fixtures/library-renewal/api.ts",
         "tests/fixtures/library-tasks/api.ts",

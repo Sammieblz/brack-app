@@ -268,6 +268,7 @@ test('reading route has explicit Back to its book', async ({ page }) => {
 
 test('Dashboard Daily Focus capture restores its own invoker', async ({ page }) => {
   await open(page, 'dashboard', 'dailyFocus');
+  await page.getByText('Journey details', { exact: true }).click();
   const trigger = page.getByRole('region', { name: 'A few more pages' }).getByRole('button', { name: 'Log progress', exact: true });
   await trigger.click(); await logger(page).getByLabel('Page reached').fill('86');
   await logger(page).getByRole('button', { name: 'Save progress', exact: true }).click();

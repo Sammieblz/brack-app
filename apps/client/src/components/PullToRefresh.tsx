@@ -4,10 +4,14 @@ import { useHapticFeedback } from "@/hooks/useHapticFeedback";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { getScrollParent, getScrollTop } from "@/utils/scroll";
-import { getLocalGestureTouch, observeTouchCancellation } from "@/utils/touchGesture";
+import {
+  getLocalGestureTouch,
+  observeTouchCancellation,
+} from "@/utils/touchGesture";
 
 interface PullToRefreshProps {
-  onRefresh: () => Promise<void>;
+  /** False means the owner could not confirm a fresh result; suppress success feedback. */
+  onRefresh: () => Promise<void | boolean>;
   children: ReactNode;
   disabled?: boolean;
 }
@@ -15,7 +19,11 @@ interface PullToRefreshProps {
 const PULL_THRESHOLD = 76;
 const MAX_PULL_DISTANCE = 96;
 
-export const PullToRefresh = ({ onRefresh, children, disabled = false }: PullToRefreshProps) => {
+export const PullToRefresh = ({
+  onRefresh,
+  children,
+  disabled = false,
+}: PullToRefreshProps) => {
   const isMobile = useIsMobile();
   const { triggerHaptic } = useHapticFeedback();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -52,9 +60,13 @@ export const PullToRefresh = ({ onRefresh, children, disabled = false }: PullToR
 
   const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
     resetPull();
-    if (disabled || refreshingRef.current || !isMobile || !containerRef.current) return;
+    if (disabled || refreshingRef.current || !isMobile || !containerRef.current)
+      return;
 
-    const touch = getLocalGestureTouch(event.nativeEvent, '.library-book-primary');
+    const touch = getLocalGestureTouch(
+      event.nativeEvent,
+      ".library-book-primary"
+    );
     if (!touch) return;
 
     const scrollParent = getScrollParent(containerRef.current);
@@ -63,7 +75,10 @@ export const PullToRefresh = ({ onRefresh, children, disabled = false }: PullToR
     trackingRef.current = true;
     startYRef.current = touch.clientY;
     startXRef.current = touch.clientX;
-    removeContactListeners.current = observeTouchCancellation(touch.identifier, resetPull);
+    removeContactListeners.current = observeTouchCancellation(
+      touch.identifier,
+      resetPull
+    );
   };
 
   const handleTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
@@ -112,8 +127,8 @@ export const PullToRefresh = ({ onRefresh, children, disabled = false }: PullToR
       refreshingRef.current = true;
       setRefreshing(true);
       triggerHaptic("medium");
-      await onRefresh();
-      triggerHaptic("success");
+      const confirmed = await onRefresh();
+      if (confirmed !== false) triggerHaptic("success");
     } finally {
       refreshingRef.current = false;
       setRefreshing(false);
@@ -122,7 +137,8 @@ export const PullToRefresh = ({ onRefresh, children, disabled = false }: PullToR
 
   // Keep the page ancestor mounted when resizing or disabling the gesture.
   // Switching div -> Fragment remounts descendants and loses input focus/caret.
-  const visibleDistance = disabled || !isMobile ? 0 : refreshing ? 48 : pullDistance;
+  const visibleDistance =
+    disabled || !isMobile ? 0 : refreshing ? 48 : pullDistance;
   const progress = Math.min(1, visibleDistance / PULL_THRESHOLD);
 
   return (
@@ -151,10 +167,18 @@ export const PullToRefresh = ({ onRefresh, children, disabled = false }: PullToR
               refreshing && "animate-spin"
             )}
             style={{
-              transform: refreshing ? undefined : `rotate(${Math.round(progress * 180)}deg)`,
+              transform: refreshing
+                ? undefined
+                : `rotate(${Math.round(progress * 180)}deg)`,
             }}
           />
-          <span>{refreshing ? "Refreshing" : progress >= 1 ? "Release to refresh" : "Pull to refresh"}</span>
+          <span>
+            {refreshing
+              ? "Refreshing"
+              : progress >= 1
+              ? "Release to refresh"
+              : "Pull to refresh"}
+          </span>
         </div>
       </div>
       {children}

@@ -1,0 +1,503 @@
+{
+  "date": "2026-12-07",
+  "baseline": "3e6ee0d",
+  "delivery_commit": "the commit containing this manifest",
+  "status": "implemented_browser_verified_delivery_authorized",
+  "scope": "F13a actual Home composition and reading/Journey/Goals invokers; bounded reward/refresh/protection ownership",
+  "distinct_new_browser_cases": 122,
+  "baseline_cases": 2,
+  "existing_regressions": 174,
+  "unit_tests": 80,
+  "reports": [
+    {
+      "path": "test-results/f13a-baseline.json",
+      "sha256": "6dee80652b0f4a66d5cc503f864b38c24874354311081aad02150c758e323e42",
+      "stats": {
+        "startTime": "2026-12-07T17:27:44.707Z",
+        "duration": 18013.526,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-behavior.json",
+      "sha256": "be5817c1cf357a023cb73146cc4ebdc14940ad5e6cf36a9eb121ede7b7cbffdd",
+      "stats": {
+        "startTime": "2026-12-07T18:14:12.817Z",
+        "duration": 134664.25,
+        "expected": 35,
+        "skipped": 2,
+        "unexpected": 4,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-diagnostic-fixed.json",
+      "sha256": "7f2de0c1d1df5dd6faef76837456545120d6bb166a5f0ca70f0038b187defc25",
+      "stats": {
+        "startTime": "2026-12-07T18:21:07.239Z",
+        "duration": 28893.315000000002,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-final-v2.json",
+      "sha256": "117f07b832a97c60ee8f75eb73e1b9e9bb4c1a4d47d12526b1cfa2b2e4440580",
+      "stats": {
+        "startTime": "2026-12-07T18:48:54.602Z",
+        "duration": 357140.513,
+        "expected": 121,
+        "skipped": 7,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-final.json",
+      "sha256": "e2ae934ca826191b2584ada699365287ee1c8ecd2cf1390e8857998bc1fb94ea",
+      "stats": {
+        "startTime": "2026-12-07T18:35:03.941Z",
+        "duration": 192020.809,
+        "expected": 65,
+        "skipped": 58,
+        "unexpected": 6,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-hud-final.json",
+      "sha256": "62d79c8a2c030c43b6105ea4d1799937856d676196215dd6065775e723c74d4c",
+      "stats": {
+        "startTime": "2026-12-07T19:12:04.449Z",
+        "duration": 58322.896,
+        "expected": 20,
+        "skipped": 17,
+        "unexpected": 2,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-hud-verified.json",
+      "sha256": "0c262fc78bcc20849f7e73fe05dba7c6f29a9ef4b472e6bc48b8e0c9c3fce80c",
+      "stats": {
+        "startTime": "2026-12-07T19:14:35.226Z",
+        "duration": 128294.70199999999,
+        "expected": 39,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-motion-lifecycle.json",
+      "sha256": "057957a231f44e54440108c2d62c1851ec8c8cdd645b56bc255d5ebc060a1a86",
+      "stats": {
+        "startTime": "2026-12-07T18:28:18.996Z",
+        "duration": 16346.743999999999,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-protection.json",
+      "sha256": "bf8ec73564698b87ad512e4f6629c46b4f3d4dceef029c6e100f8565f4ccad6f",
+      "stats": {
+        "startTime": "2026-12-07T18:07:11.295Z",
+        "duration": 23625.982,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-smoke-owned.json",
+      "sha256": "af22fc2fe7a1d0b06f03eadff1d8c11abe6339f17d649e27bc039ffbc3010c78",
+      "stats": {
+        "startTime": "2026-12-07T17:56:02.613Z",
+        "duration": 17701.715999999997,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-smoke-retry.json",
+      "sha256": "f21eda83fc66fcaceb7f49982affa72ceced352e93ec1f4cc9eef8122a0aedea",
+      "stats": {
+        "startTime": "2026-12-07T17:54:21.906Z",
+        "duration": 26896.399,
+        "expected": 1,
+        "skipped": 2,
+        "unexpected": 2,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-visual-cover-final.json",
+      "sha256": "6c97df9de74cbd8cac10db0dd2c99ce4bf16f0aba13fa799a91f8a4524a2a9a9",
+      "stats": {
+        "startTime": "2026-12-07T19:00:12.314Z",
+        "duration": 99949.564,
+        "expected": 30,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "label": "reading-progress",
+      "path": "test-results/f11b-f13a-regression.json",
+      "sha256": "160200405bed576b9b099375cba1b2d34f8908cbfa465b65af9a90c5d54eb488",
+      "stats": {
+        "startTime": "2026-12-07T19:02:31.469Z",
+        "duration": 418672.62,
+        "expected": 132,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "label": "session-entries",
+      "path": "test-results/f11c-f13a-entries.json",
+      "sha256": "c2bf890d610ce05cc143345de80f19e1735b90b631dd29190ec9d349a555b7ac",
+      "stats": {
+        "startTime": "2026-12-07T19:09:52.291Z",
+        "duration": 90661.979,
+        "expected": 30,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "label": "shared-header",
+      "path": "test-results/f09-adaptive-shell-summary.json",
+      "sha256": "1b40b25d546bae3af60fb8e805c292821d064499e1ec5819b8d924136c898b54",
+      "stats": {
+        "startTime": "2026-12-07T19:16:58.055Z",
+        "duration": 56572.253,
+        "expected": 12,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "captures": [
+    {
+      "path": "after-composition-compact200-other-books.png",
+      "sha256": "78957ef7d7d45cf8849133c3889eecd55d7594e4f9804e28fdbcf6cfdad34485"
+    },
+    {
+      "path": "after-composition-compact200-progress-and-groups.png",
+      "sha256": "fae7615013ee8c0891dd4172206310d0a9185ca3fb515fd65aae137dfd0f6ca1"
+    },
+    {
+      "path": "after-composition-compact200-reading-action.png",
+      "sha256": "aa9906ef5afc10755b18cbedcef18e28bdcbfd46d7069eb6882d8947910969c8"
+    },
+    {
+      "path": "after-composition-compact200-reading-focus.png",
+      "sha256": "ddd66817782130db6d61c9dee23b29538132b1c75fb1632c35d1cee9b34f69e2"
+    },
+    {
+      "path": "after-composition-dark-other-books.png",
+      "sha256": "820910729f1ddcd31e83acfd05d565dc344a8a2cb1175d04573eef2b20e7a2e0"
+    },
+    {
+      "path": "after-composition-dark-progress-and-groups.png",
+      "sha256": "14fb854ced3b8bfb89ea86b1e756b56deeddc7c9b3719a7626d8f19ac269bfb4"
+    },
+    {
+      "path": "after-composition-dark-reading-action.png",
+      "sha256": "14fb854ced3b8bfb89ea86b1e756b56deeddc7c9b3719a7626d8f19ac269bfb4"
+    },
+    {
+      "path": "after-composition-dark-reading-focus.png",
+      "sha256": "14fb854ced3b8bfb89ea86b1e756b56deeddc7c9b3719a7626d8f19ac269bfb4"
+    },
+    {
+      "path": "after-composition-desktop-other-books.png",
+      "sha256": "c54f3c9712a9ede765390c4672a37336a3aaa7eb8436c9a5c40f8d8b6b58b285"
+    },
+    {
+      "path": "after-composition-desktop-progress-and-groups.png",
+      "sha256": "e7352aea54c73292008857bb673dfa08537b502f4c8371a91fc1addcc69ab682"
+    },
+    {
+      "path": "after-composition-desktop-reading-action.png",
+      "sha256": "e7352aea54c73292008857bb673dfa08537b502f4c8371a91fc1addcc69ab682"
+    },
+    {
+      "path": "after-composition-desktop-reading-focus.png",
+      "sha256": "fb89b9aa8c672449a3e2e87642c9457b2daa9e732f88663a04d8d7d5b79b6d6a"
+    },
+    {
+      "path": "after-composition-landscape-other-books.png",
+      "sha256": "1c5da6a4164c62336fcd8616713f3db61532a6c74aca7a6bf4423e380371485f"
+    },
+    {
+      "path": "after-composition-landscape-progress-and-groups.png",
+      "sha256": "2bc4250085a156d8a01ef0083e10b79fe64ecee059cf509d78dec73ec08f311e"
+    },
+    {
+      "path": "after-composition-landscape-reading-action.png",
+      "sha256": "d51d33139b0ea476ec07a443db5e13886f82633c4d5a285c5cd3977636a0c2d7"
+    },
+    {
+      "path": "after-composition-landscape-reading-focus.png",
+      "sha256": "c6058068c382aa33d45a68548ceb73814f53c924c49ca5974e1ae819713bd1bd"
+    },
+    {
+      "path": "after-composition-paper-other-books.png",
+      "sha256": "68e312c5db168ec17cd02eafbb9c9c7e95c6db6b66fb9e1210dbcafd1ebe6744"
+    },
+    {
+      "path": "after-composition-paper-progress-and-groups.png",
+      "sha256": "5a32c58c52137429cacd026fdc961650d7945e732d898a815c0f9f1c15177304"
+    },
+    {
+      "path": "after-composition-paper-reading-action.png",
+      "sha256": "5a32c58c52137429cacd026fdc961650d7945e732d898a815c0f9f1c15177304"
+    },
+    {
+      "path": "after-composition-paper-reading-focus.png",
+      "sha256": "e69945383748ffd6514056d8c9bc098ba0e6d16bf19f16d0d107a432681dc24c"
+    },
+    {
+      "path": "after-composition-phone-browser-other-books.png",
+      "sha256": "de853f0bcb873bf52446b937b20d89102149b2a436bb23e47ae7e9db8527ba42"
+    },
+    {
+      "path": "after-composition-phone-browser-progress-and-groups.png",
+      "sha256": "5fe418fe0ba845ee0668e2558d9c2dc0f5955a4f8337061d4bb106e17cbe1bf1"
+    },
+    {
+      "path": "after-composition-phone-browser-reading-action.png",
+      "sha256": "5fe418fe0ba845ee0668e2558d9c2dc0f5955a4f8337061d4bb106e17cbe1bf1"
+    },
+    {
+      "path": "after-composition-phone-browser-reading-focus.png",
+      "sha256": "5fe418fe0ba845ee0668e2558d9c2dc0f5955a4f8337061d4bb106e17cbe1bf1"
+    },
+    {
+      "path": "after-composition-phone-native-other-books.png",
+      "sha256": "fe28fee8b9bdf7d722233d143768be77f1a46e114e0a82d04c972085c73f68d7"
+    },
+    {
+      "path": "after-composition-phone-native-progress-and-groups.png",
+      "sha256": "a57a0e4adc77190f37e99ffc1f79c0b99bce164a26616bb027241d97e37278b5"
+    },
+    {
+      "path": "after-composition-phone-native-reading-action.png",
+      "sha256": "a57a0e4adc77190f37e99ffc1f79c0b99bce164a26616bb027241d97e37278b5"
+    },
+    {
+      "path": "after-composition-phone-native-reading-focus.png",
+      "sha256": "a57a0e4adc77190f37e99ffc1f79c0b99bce164a26616bb027241d97e37278b5"
+    },
+    {
+      "path": "after-composition-tablet-other-books.png",
+      "sha256": "f558f045b62b016aec72a57107fb3ff7f272af0acb53aa1a0ed4b3116b8bb464"
+    },
+    {
+      "path": "after-composition-tablet-progress-and-groups.png",
+      "sha256": "73189574934e7a63978ab5bcd3321906414b0232e165be99166d90fc754af26c"
+    },
+    {
+      "path": "after-composition-tablet-reading-action.png",
+      "sha256": "73189574934e7a63978ab5bcd3321906414b0232e165be99166d90fc754af26c"
+    },
+    {
+      "path": "after-composition-tablet-reading-focus.png",
+      "sha256": "73189574934e7a63978ab5bcd3321906414b0232e165be99166d90fc754af26c"
+    },
+    {
+      "path": "after-composition-tablet200-other-books.png",
+      "sha256": "58ee4a770344232916819e4cd0a14d6e5c56faea6442c629b435c179d0f1368f"
+    },
+    {
+      "path": "after-composition-tablet200-progress-and-groups.png",
+      "sha256": "b6c3a054002c2e31361d66f2fb002823a28e766e1c82292550e88270b7795059"
+    },
+    {
+      "path": "after-composition-tablet200-reading-action.png",
+      "sha256": "21407aa819834a06ef7c7c865f401606f48a478bb0b15eb9b39ef4cd57dec05a"
+    },
+    {
+      "path": "after-composition-tablet200-reading-focus.png",
+      "sha256": "af0a633b719901a89951e9a741649d7c394f1d0af99ff1df8d2dbb932732d902"
+    },
+    {
+      "path": "after-confirmed-protection-survives-refresh-failure-without-another-spend-confirmed-protection-refresh-failure.png",
+      "sha256": "43bb4898c30a7632087f2c8f61cd639ddd8e0263396fe09841c1ffc1de381f6a"
+    },
+    {
+      "path": "after-offscreen-reward-target-uses-a-visible-exact-amount-notice-reward-notice.png",
+      "sha256": "cad15a77290ca334469044433bb3f5fbb1bed2aa79ca00101d2d9b83a6d7e3ac"
+    },
+    {
+      "path": "before-baseline-home-390-Home-start.png",
+      "sha256": "1eedf64cda8c72b2665ae5bbf49c46100f3c5dee79dca49188ac88b39d9c0dfc"
+    },
+    {
+      "path": "before-baseline-home-390-Home-summary.png",
+      "sha256": "c914a89c33400a6b3abba0b1dcc5f229e2ced1ea8e7b3dc37154d428fbc53a62"
+    },
+    {
+      "path": "before-baseline-home-834-Home-start.png",
+      "sha256": "d3e1e96fd8ef1462d2f9aa1379f0b1684ebf9550d6313d22f13d9b89d942f34d"
+    },
+    {
+      "path": "before-baseline-home-834-Home-summary.png",
+      "sha256": "3fd6a57d9a95fd4632db916a8ea90c7e34d4257d43993e71010c00b76d1ceabb"
+    }
+  ],
+  "sources": [
+    {
+      "path": "apps/client/src/components/MobileHeader.tsx",
+      "sha256": "89a0dcd85f4e6b55c6a35a77e55431f111465b2b7fc380ea58790cc67a8d85ed"
+    },
+    {
+      "path": "apps/client/src/components/PullToRefresh.tsx",
+      "sha256": "5b2e81b8978b9df3d4c58c465f29cedb6cca2a5f7a0a1cd793673cf3bcb80557"
+    },
+    {
+      "path": "apps/client/src/components/ReaderHud.tsx",
+      "sha256": "76f8f2b9bc9322410ea928836b5e8b45bec510e4105a17e104f927e61ec4dd06"
+    },
+    {
+      "path": "apps/client/src/components/dashboard/ContinueReading.tsx",
+      "sha256": "9c9d3db48934bed22605492baf3b4bc6cf5efbaa5eb44a915bfb1557b53896d0"
+    },
+    {
+      "path": "apps/client/src/contexts/RewardFeedbackContext.tsx",
+      "sha256": "b3c50592c7e42b0c12bdec522de9427d87fa91bdd2131d57af48b4293e77051a"
+    },
+    {
+      "path": "apps/client/src/screens/Dashboard.tsx",
+      "sha256": "219ce82eab23d444d88a3ff04d74f27c82500a4f23a15e772a34f6cbdbdd5626"
+    },
+    {
+      "path": "tests/e2e/home-renewal.spec.ts",
+      "sha256": "48cc255f1653f0a33d1af04a09a705c8063c26051f62307837550ba2a283bbf7"
+    },
+    {
+      "path": "tests/fixtures/home/api.ts",
+      "sha256": "a17ddae44441fab68274efb34586a2b7e43fcdafc69674ca40e910d00ca2194f"
+    },
+    {
+      "path": "tests/fixtures/home/auth.ts",
+      "sha256": "25c4003da5a24db19b1a46690173ba7b3b60c0c34ddd1f8e84771fe0ab65971c"
+    },
+    {
+      "path": "tests/fixtures/home/boundary.ts",
+      "sha256": "0343d2d73f686b391a0816a315b13e0c5a3590e6b848d6f5bd4479e69ebc8edc"
+    },
+    {
+      "path": "tests/fixtures/home/data.ts",
+      "sha256": "20905ea2377899e65a13781c9b0567b24bd110a876a4cd19655dbc64c3734160"
+    },
+    {
+      "path": "tests/fixtures/home/index.html",
+      "sha256": "8340b3f530636a3687480e95b2956b2af5dc2e48a5c053644dfd322e2745a6dd"
+    },
+    {
+      "path": "tests/fixtures/home/main.tsx",
+      "sha256": "3932ddbd4d1f449127d6f52a81a9ac7566e7ac8853c8b9589d3ae66e4745f341"
+    },
+    {
+      "path": "tests/fixtures/home/onboarding.ts",
+      "sha256": "8e5e8643ee11d95897dc72858df1fb779307d91f498c80aadf46bd38fbe026b6"
+    },
+    {
+      "path": "tests/fixtures/home/vite.config.ts",
+      "sha256": "3a2bae36e2948477d14dc96abda337cd9e768c85246b512f91eed0e1363d88ef"
+    }
+  ],
+  "limits": [
+    "Controlled repository/read-model/service/device boundaries; no SQLite/server/native/AT/legal/performance certification",
+    "F13b goal writes/progress are separate; Home fixture goal writes deliberately throw",
+    "Inherited palette contrast repair required in F20 before release",
+    "Shared native320px/200% navigation density remains CR10",
+    "Ionic production adoption remains deferred by F06; existing router/accessible primitives preserved",
+    "Three unrelated native wrapper edits excluded"
+  ],
+  "overlap_note": "final-v2:121 passed/1 failed/7 skipped; visual-cover-final resolves one invalid-PNG Firefox fixture case and repeats29 passes; HUD verified follow-up repeats existing cases. Never add follow-up counts to122.",
+  "diagnostics": "Checkpoint40 records interrupted/failed runs and their actual dispositions; raw test-results remains local/ignored.",
+  "graph": {
+    "nodes": 11150,
+    "edges": 24359,
+    "communities": 771,
+    "obsidian_notes": 11921,
+    "update_exit": 1,
+    "update_disposition": "completed writes/readback verified; existing Gradle parser warning stderr triggered PowerShell nonzero wrapper",
+    "cluster_exit": 0,
+    "obsidian_first_redirected_exit": 1,
+    "obsidian_first_disposition": "no diagnostic output; partial note writes; resolved by direct retry",
+    "obsidian_direct_retry_exit": 0,
+    "html_exit": 0,
+    "cloud_processing": false
+  },
+  "census": {
+    "routes": 39,
+    "modules_styles": 539,
+    "presentation": 331,
+    "screens": 33,
+    "components": 294,
+    "presentation_without_static_source_path": 51
+  },
+  "checks": [
+    {
+      "name": "client types",
+      "path": "test-results/f13a-types-delivery.log",
+      "sha256": "bb631d2709a19aa869af67234a0c6f41ec667f518d693e5ce3fd5815b5e020bf"
+    },
+    {
+      "name": "fixture types",
+      "path": "test-results/f13a-fixture-types-delivery.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scoped lint - 2 pre-existing warnings",
+      "path": "test-results/f13a-lint-final.log",
+      "sha256": "8bc49694253116c290cfc36631beef74927dd204acdf29a74de2d6c7206426a1"
+    },
+    {
+      "name": "production build22.33s125precache4012.59KiB",
+      "path": "test-results/f13a-build.log",
+      "sha256": "bb8e3407636581f915013def306b517fe48bc4d22a50b921bc6ee341cfa1d3fc"
+    },
+    {
+      "name": "42 focused units before HUD changes",
+      "path": "test-results/f13a-units-final.log",
+      "sha256": "baacbe830e41a296759c2310dd4f95f0f2973a684630f9fcc231f91def87eeb0"
+    },
+    {
+      "name": "40/42 then corrected HUD expectations",
+      "path": "test-results/f13a-units-hud-final.log",
+      "sha256": "9ac40d49fadba24fa5bd1500ccb5d0724e9d7fff469140ae2af1c8f774294d45"
+    },
+    {
+      "name": "9 HUD retry units",
+      "path": "test-results/f13a-hud-unit-retry.log",
+      "sha256": "6508216c3dd05f61d81de29c2c656a9560e89d31726d02c40adf9b6e011fb06d"
+    },
+    {
+      "name": "38 domain units",
+      "path": "test-results/f13a-domain-regressions.log",
+      "sha256": "7772d34e04b0ae04c7cfb94c3edd034b31f3af39bb1ab7af293988c846c6b262"
+    }
+  ],
+  "source_hash_method": "Exact working-file bytes at verification; Git checkout newline conversion can change source byte hashes without a semantic source change. Capture hashes are exact image bytes."
+}

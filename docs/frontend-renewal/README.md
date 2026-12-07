@@ -2,7 +2,7 @@
 
 Date: 2026-09-27. Baseline commit: `8d3b35ecd778f30d52e40498509dc4beab056e42`.
 
-Current checkpoint: **[F12d import and backup](39-import-and-backup.md), implemented and browser-verified within scope; delivery authorized.** This pass has59 distinct new browser cases,87 existing Settings regressions,28 units, types/lint/build and42 captures. Partial/uncertain imports consume their previews and require a fresh library review. Physical file/share/AT, large-file performance and CR10 navigation density remain open. Commit/push, then continue [F13/checkpoint40](40-home-goals-history.md) and remaining main/corrective tickets without routine approval stops. Preserve the three unrelated native wrapper edits.
+Current checkpoint: **[F13b Goals](41-goals.md), source analysis complete; next implementation.** F13a Home is implemented/browser-verified in the commit containing [checkpoint40](40-home-goals-history.md):122 distinct new browser cases,174 existing regressions,80 units,42 captures,types/lint/build. F13c History/F13d Writing, F14-F21 and remaining corrective queues follow. Continue without routine approval stops; preserve unrelated native wrapper edits and native/AT/performance/contrast release gates.
 
 ## Outcome
 
@@ -62,7 +62,9 @@ The user's later instructions supersede this plan. The plan's proposed behavior 
 | [36 - F12c1 Barcode acquisition](36-barcode-acquisition.md) | Both scanner parents, camera ownership, native-close/recovery and bounded verification |
 | [37 - CR10a Scroll return](37-scroll-return.md) | Normal-flow return action, heading focus and correction of the observed shared floating-control overlap |
 | [38 - F12c2 Cover recognition](38-cover-recognition.md) | Implemented cover child: owned photo/worker lifetime, retained review, truthful handoffs and complete bounded evidence |
-| [39 - F12d Import and backup](39-import-and-backup.md) | Next child: actual Settings data task, safe fresh-preview recovery, visible partial outcomes and complete verification scope |
+| [39 - F12d Import and backup](39-import-and-backup.md) | Committed `3e6ee0d`: actual Settings data task, safe fresh-preview recovery, visible partial outcomes and complete verification scope |
+| [40 - F13a Home](40-home-goals-history.md) | Reading-first composition, actual invokers, scoped confirmation/reward lifetimes and verification |
+| [41 - F13b Goals](41-goals.md) | Next complete child: real page/sheet/form/progress/mutations and their source-backed plan |
 | [Fixture evidence](evidence/README.md) | Limited current-state visual inspection with screenshots and explicit limitations |
 
 ## User requirement traceability

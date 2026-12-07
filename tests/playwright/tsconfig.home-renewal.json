@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.reading-session.json",
+  "include": [
+    "home-renewal.config.ts",
+    "../e2e/home-renewal.spec.ts",
+    "../fixtures/home/**/*.ts",
+    "../fixtures/home/**/*.tsx",
+    "../../apps/client/src/vite-env.d.ts"
+  ]
+}
