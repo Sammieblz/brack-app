@@ -1,0 +1,415 @@
+{
+  "date": "2026-12-07",
+  "baseline": "0eea988",
+  "status": "implemented_browser_verified_delivery_authorized",
+  "scope": "CR10a normal-flow return shortcut in shared MobileLayout, heading focus and unobscured scanner controls",
+  "distinct_new_browser_cases": 21,
+  "existing_browser_regressions": 87,
+  "unit_tests": 4,
+  "latest_new_cases": [
+    {
+      "title": "inline return browser-phone stays below actual Library content and returns keyboard focus",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return native-phone stays below actual Library content and returns keyboard focus",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return native-tablet stays below actual Library content and returns keyboard focus",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return standalone-phone stays below actual Library content and returns keyboard focus",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return native-landscape stays below actual Library content and returns keyboard focus",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return sidebar stays below actual Library content and returns keyboard focus",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return compact200-utilities stays below actual Library content and returns keyboard focus",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return browser-phone stays below actual Library content and returns keyboard focus",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return native-phone stays below actual Library content and returns keyboard focus",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return native-tablet stays below actual Library content and returns keyboard focus",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return standalone-phone stays below actual Library content and returns keyboard focus",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return native-landscape stays below actual Library content and returns keyboard focus",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return sidebar stays below actual Library content and returns keyboard focus",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return compact200-utilities stays below actual Library content and returns keyboard focus",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return browser-phone stays below actual Library content and returns keyboard focus",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return native-phone stays below actual Library content and returns keyboard focus",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return native-tablet stays below actual Library content and returns keyboard focus",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return standalone-phone stays below actual Library content and returns keyboard focus",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return native-landscape stays below actual Library content and returns keyboard focus",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return sidebar stays below actual Library content and returns keyboard focus",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "inline return compact200-utilities stays below actual Library content and returns keyboard focus",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "path": "test-results/cr10a-pilot.json",
+      "stats": {
+        "startTime": "2026-12-07T08:18:17.968Z",
+        "duration": 17734.809999999998,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/cr10a-verified.json",
+      "stats": {
+        "startTime": "2026-12-07T08:20:19.368Z",
+        "duration": 85292.02,
+        "expected": 21,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/cr10a-fonts.json",
+      "stats": {
+        "startTime": "2026-12-07T08:26:55.247Z",
+        "duration": 75632.74699999999,
+        "expected": 21,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/cr10a-shell.json",
+      "stats": {
+        "startTime": "2026-12-07T08:21:47.977Z",
+        "duration": 273565.29000000004,
+        "expected": 63,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/f12c1-cr10a.json",
+      "stats": {
+        "startTime": "2026-12-07T08:28:13.803Z",
+        "duration": 59650.486,
+        "expected": 21,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "test-results/cr10a-composer.json",
+      "stats": {
+        "startTime": "2026-12-07T08:29:16.437Z",
+        "duration": 26397.584,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": []
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "apps/client/src/components/MobileLayout.tsx",
+      "sha256": "0bb242d33600e9c87b5cbbff8278f3b16b98ab16801adb34c08953c0b0ad5627"
+    },
+    {
+      "path": "apps/client/src/components/ScrollToTop.tsx",
+      "sha256": "1bd03a4d935a351256ca3d8a022f6748c78af3adf50260fa02b0a08862fd906d"
+    },
+    {
+      "path": "apps/client/src/index.css",
+      "sha256": "d4d2056d691049eb55ef5d106e47f48b92f7be2b0c9d79eed9777c9f282c59ad"
+    },
+    {
+      "path": "tests/e2e/scroll-return.spec.ts",
+      "sha256": "599c14a05c8c7165accfd75801de810ac0868c9d50b10407fafe20ec02cbb0b6"
+    },
+    {
+      "path": "tests/e2e/acquisition-scanner.spec.ts",
+      "sha256": "3fb871b27398b81f0960e072056b0a7b1a37dced7432bc6d90b2b9d7866c3d60"
+    }
+  ],
+  "before": {
+    "path": "docs/frontend-renewal/evidence/f12c1/after-barcode-composition-compact200-preview-actions.png",
+    "sha256": "cc85ab9959cd8b2818bc1246817a7d9b87619bc42385ebb881133a5c2a26a007"
+  },
+  "captures": [
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-compact200-idle.png",
+      "sha256": "dc1ad9b9786381eabb938cd30ca235fbde335dc0b606f4a7d1cbe12876d7169c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-compact200-preview-actions.png",
+      "sha256": "95216a05da6e6303256561f3678523a90942777bf81d2cc9c602495e672a0cd2"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-dark-idle.png",
+      "sha256": "a8ea10775850c4f645fa19b36b5fcd27edf1a1059ad84af3564935f420bbc8e3"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-dark-preview-actions.png",
+      "sha256": "0c1e0e1da86522c408cb06716f81455f855635dea2d3b30acff0485aec57fd7c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-desktop-idle.png",
+      "sha256": "87c7b2027d9800fadbbff9449eb19317c1b46faec8006f2a39ba86f1088c4ff3"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-desktop-preview-actions.png",
+      "sha256": "53f0b4cbe024cb2aa94991093233556fabad9fdfc59e477823b34a02c7b02970"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-paper-idle.png",
+      "sha256": "05ab0e3c9f5e430e495d7826d7ed651878e18c04bd74b054957d6276e92017b0"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-paper-preview-actions.png",
+      "sha256": "e64bf7b072840757018fc4ca90f244b0a37d98a83b51ce60eaa09a62e2611e56"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-phone-idle.png",
+      "sha256": "96a6320748823cf64ad1bd8a489d35d9740939fb08584d9edbbf95c2bbaeaacc"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-phone-preview-actions.png",
+      "sha256": "92daf667ac68ae8d443169df0fdae4d5b2bd323bcd657bcf4db7c52f91dba4d6"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-tablet-idle.png",
+      "sha256": "9c44a9160ad3b36e61a8c49b6e49a530c9b1876a1072b53d1734b9aa7b0123e8"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-barcode-composition-tablet-preview-actions.png",
+      "sha256": "d32e7230a70efba09d0ac7211a88e546d6b03fc960a9be50893e156dce9f769a"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-chromium-touch-tablet-can-scan-confirm-and-view-through-actual-controls-touch-preview.png",
+      "sha256": "661dcd4ae38580cacb480dfe8255749f380d8713a1e3459e56ebe90b3cba784f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-firefox-touch-tablet-can-scan-confirm-and-view-through-actual-controls-touch-preview.png",
+      "sha256": "cd2615308aefc160ea498979873a126be1ff07fcc9ddb2699e6ddbb7d626dded"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-inline-return-browser-phone-stays-below-actual-library-content-and-returns-keyboard-focus-inline-return.png",
+      "sha256": "5f8497141a2e011e12dea76473c9d5e05e999e6795b56b8148eda286642f613a"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-inline-return-compact200-utilities-stays-below-actual-library-content-and-returns-keyboard-focus-inline-return.png",
+      "sha256": "2a3434c0579803a85da9ab2107684a4078a62c6fbc397be78382d817dca9b925"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-inline-return-native-landscape-stays-below-actual-library-content-and-returns-keyboard-focus-inline-return.png",
+      "sha256": "526184cb08d8c71ac3c6cad42be49092f3182befb77e09b60bb6ac03069dc007"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-inline-return-native-phone-stays-below-actual-library-content-and-returns-keyboard-focus-inline-return.png",
+      "sha256": "114b0d71e3db37a6b0b9a6f5355c2caeb9a54e9335a4775d01fe616fc337d40c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-inline-return-native-tablet-stays-below-actual-library-content-and-returns-keyboard-focus-inline-return.png",
+      "sha256": "5067041962c008b1dbed7700257da95d543956e2bfeddeead17d789f236559dd"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-inline-return-sidebar-stays-below-actual-library-content-and-returns-keyboard-focus-inline-return.png",
+      "sha256": "4c9f27712d88d199340a6986fd9d5559cad8628400bac50c17c4755f37152697"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-inline-return-standalone-phone-stays-below-actual-library-content-and-returns-keyboard-focus-inline-return.png",
+      "sha256": "114b0d71e3db37a6b0b9a6f5355c2caeb9a54e9335a4775d01fe616fc337d40c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10a/after-webkit-touch-tablet-can-scan-confirm-and-view-through-actual-controls-touch-preview.png",
+      "sha256": "d49dd2b3a9e89bedb166da0a1551ae4d4870d9e278dd3cd80be0eb84cc5a9113"
+    }
+  ],
+  "checks": {
+    "client_types": "passed after scrollTo test-double overload correction",
+    "fixture_types": "passed for scroll/scanner",
+    "changed_source_test_lint": "zero errors/warnings",
+    "production_build": "passed;29.84s;125 precache entries;3997.42KiB;existing large-chunk warning",
+    "unit_log": "test-results/cr10a-unit-final.log"
+  },
+  "graph": {
+    "nodes": 10978,
+    "edges": 24060,
+    "communities": 734,
+    "obsidian_notes": 11697,
+    "preserved_note_conflicts": 15,
+    "pruned_generated_notes": 102,
+    "existing_gradle_parser_warnings": 3,
+    "html_community_nodes": 734,
+    "html_cross_community_edges": 1645,
+    "readback": [
+      "ScrollToTop().md",
+      "MobileLayout.tsx.md"
+    ],
+    "logs": [
+      "test-results/cr10a-graphify.log",
+      "test-results/cr10a-cluster.log",
+      "test-results/cr10a-obsidian.log",
+      "test-results/cr10a-html.log"
+    ]
+  },
+  "source_census": {
+    "routes": 39,
+    "modules_styles": 537,
+    "presentation": 330,
+    "screens": 33,
+    "components": 293,
+    "presentation_without_source_path": 51,
+    "mobile_layout_direct_screens": 25
+  },
+  "limits": [
+    "Controlled browser fixtures; no physical native/PWA installation/AT/safe-area/IME/system-gesture/performance/legal acceptance",
+    "Normal-flow shortcut is at the end of content; ordinary mid-list scrolling remains",
+    "Native navigation density at200% remains separately tracked",
+    "Twenty-five source consumers inherit geometry; this is not individual visual acceptance for every family",
+    "Cover OCR F12c2 and import F12d remain next"
+  ],
+  "next": "Commit CR10a then continue cover recognition checkpoint38 and remaining main/corrective tickets autonomously",
+  "delivery_commit": "the commit containing this manifest"
+}

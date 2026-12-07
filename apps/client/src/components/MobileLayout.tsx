@@ -134,8 +134,8 @@ export const MobileLayout = ({ children, showBottomNav = true, showTopNav = true
         <div className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-background">
           <main ref={scrollRef} data-app-scroll-container="true" className="app-scroll-container min-w-0 flex-1">
             {children}
+            <ScrollToTop containerRef={scrollRef} resetKey={location.pathname} />
           </main>
-          <ScrollToTop containerRef={scrollRef} resetKey={location.pathname} />
           <div ref={footerRef} data-shell-footer className="app-shell-footer" hidden={editing}>
             <ShellUtilitiesSlot />
             {showTabs && <MobileBottomNav />}

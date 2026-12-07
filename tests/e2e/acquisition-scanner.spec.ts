@@ -167,6 +167,32 @@ for (const profile of [
         () => document.documentElement.scrollWidth <= innerWidth + 1
       )
     ).toBe(true);
+    for (const name of [
+      "Add to Library",
+      "Review details",
+      "Scan another",
+      "Enter book manually",
+    ]) {
+      const action = page.getByRole("button", { name, exact: true });
+      await action.scrollIntoViewIfNeeded();
+      await expect(action).toBeInViewport({ ratio: 1 });
+      expect(
+        await action.evaluate((node) => {
+          const bounds = node.getBoundingClientRect();
+          return [0.15, 0.5, 0.85].every((x) =>
+            [0.15, 0.5, 0.85].every((y) =>
+              node.contains(
+                document.elementFromPoint(
+                  bounds.x + bounds.width * x,
+                  bounds.y + bounds.height * y
+                )
+              )
+            )
+          );
+        })
+      ).toBe(true);
+    }
+    await add.scrollIntoViewIfNeeded();
     await info.attach("preview-actions", {
       body: await page.screenshot(),
       contentType: "image/png",

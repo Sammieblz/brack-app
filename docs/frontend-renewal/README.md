@@ -2,7 +2,7 @@
 
 Date: 2026-09-27. Baseline commit: `8d3b35ecd778f30d52e40498509dc4beab056e42`.
 
-Current checkpoint: **[F12c1 barcode acquisition](36-barcode-acquisition.md), implemented/browser-verified within scope; delivery authorized.** F12b is committed as `d69e749`. Barcode verification:84 new browser cases,36 existing regressions,54 units,types/lint/build,17 captures and local graph/Obsidian/census. Next: fix the observed floating ScrollToTop overlap as CR10a, then F12c2 cover OCR/F12d import and remaining main/corrective tickets. The user authorized continued work/commits without routine review stops; preserve unrelated native wrapper edits and device/AT/performance gates.
+Current checkpoint: **[CR10a unobscured scroll return](37-scroll-return.md), implemented/browser-verified within scope; delivery authorized.** F12c1 is committed as `0eea988`. CR10a verifies21 new browser cases,87 existing regressions,4 units,types/lint/build and22 captures; the known floating return-control overlap is corrected by normal-flow ownership. Continue [F12c2 cover recognition](38-cover-recognition.md), F12d import and remaining main/corrective tickets. The user permits continuous work/commits; preserve unrelated native wrapper edits and device/AT/performance gates.
 
 ## Outcome
 
@@ -57,9 +57,11 @@ The user's later instructions supersede this plan. The plan's proposed behavior 
 | [31 - F11a Book Detail](31-book-detail.md) | Committed in `ee0081e`: early reading controls, custom composition, stable tasks and bounded evidence |
 | [32 - F11b Reading capture](32-reading-capture.md) | Committed in `6e68b57`: custom capture/correction/history, every live entry, persistence guards and verified evidence |
 | [33 - F11c/F11d Sessions and editing](33-timer-and-book-editing.md) | Implementation committed in31ebf35; scoped closeout verified and authorized for delivery2026-12-07; final evidence and continuation |
-| [34 - F12a Catalog search](34-catalog-search.md) | Current child: custom catalog rows, truthful search/cache states, latest-request ownership, query/method continuity and actual parent evidence |
+| [34 - F12a Catalog search](34-catalog-search.md) | Committed search child: custom catalog rows, truthful search/cache states, latest-request ownership, query/method continuity and actual parent evidence |
 | [35 - F12b Manual/review entry](35-manual-book-entry.md) | Grouped form, owned draft, validated create/retry lifecycle and next acquisition work |
 | [36 - F12c1 Barcode acquisition](36-barcode-acquisition.md) | Both scanner parents, camera ownership, native-close/recovery and bounded verification |
+| [37 - CR10a Scroll return](37-scroll-return.md) | Normal-flow return action, heading focus and correction of the observed shared floating-control overlap |
+| [38 - F12c2 Cover recognition](38-cover-recognition.md) | Next child: verified source findings, native photo/worker boundaries, retained review and complete verification scope |
 | [Fixture evidence](evidence/README.md) | Limited current-state visual inspection with screenshots and explicit limitations |
 
 ## User requirement traceability

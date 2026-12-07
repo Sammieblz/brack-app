@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.adaptive-shell.json","include":["scroll-return.config.ts","../e2e/scroll-return.spec.ts","../fixtures/adaptive-shell/**/*.ts","../fixtures/adaptive-shell/**/*.tsx","../../apps/client/src/vite-env.d.ts"]}

@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-Current checkpoint: **[F12c1 barcode acquisition](36-barcode-acquisition.md), implemented/browser-verified within scope; delivery authorized.** F12b is committed as `d69e749`. Barcode verification:84 new browser cases,36 existing regressions,54 units,types/lint/build,17 captures and local graph/Obsidian/census. Next: fix the observed floating ScrollToTop overlap as CR10a, then F12c2 cover OCR/F12d import and remaining main/corrective tickets. The user authorized continued work/commits without routine review stops; preserve unrelated native wrapper edits and device/AT/performance gates.
+Current checkpoint: **[CR10a unobscured scroll return](37-scroll-return.md), implemented/browser-verified within scope; delivery authorized.** F12c1 is committed as `0eea988`. CR10a verifies21 new browser cases,87 existing regressions,4 units,types/lint/build and22 captures; the known floating return-control overlap is corrected by normal-flow ownership. Continue [F12c2 cover recognition](38-cover-recognition.md), F12d import and remaining main/corrective tickets. The user permits continuous work/commits; preserve unrelated native wrapper edits and device/AT/performance gates.
 
 Current reading-family dispositions supplement the historical reconciliation below:
 
@@ -13,6 +13,8 @@ Current reading-family dispositions supplement the historical reconciliation bel
 | F11d / S08 EditBook, committed `31ebf35` | Actual editor reached from Book Detail and Library action owners; grouped metadata, local loading/save, concurrent progress preservation, media drafts and guarded Back | Implemented and browser-verified within actual-entry/form/media/large-text scope in checkpoint33. AddBook/discovery remains F12; device camera/IME/AT and live synchronization are unverified. See the [book-editing contract](../ui-book-editing.md). |
 
 Closeout visual observation (2026-12-06), owned by **CR10/F10 global shell acceptance**: the [320px/200% Library capture](evidence/f11c/after/library-compact200-shell.png) shows the existing fixed scroll-to-top control overlapping inline content when combined utilities/tabs consume most of the height. Horizontal wrapping was corrected and tested; unobscured global floating-control geometry remains open. This capture is not whole-screen visual acceptance.
+
+CR10a/checkpoint37 subsequently corrects the floating ScrollToTop overlap within its browser scope by moving the return action to normal flow and preserving heading focus. The original occluded captures remain historical evidence; native navigation density, individual family composition and physical native/AT acceptance remain open.
 
 F12a adds actual AddBook/BookSearch continuity and a container-only MobileLayout reveal correction, with57 new/21 existing browser cases and22 units in checkpoint34. The read-only source census maps the remaining tab-panel screen families; this does not close their composition/AT acceptance. F12b now implements reader-owned manual drafts and guarded create/readback, with75 new/105 existing browser cases and71 units in checkpoint35. Scanner/OCR remains F12c; import F12d.
 
