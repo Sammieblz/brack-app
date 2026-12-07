@@ -45,3 +45,7 @@ Use the [real-shell fixture](../tests/fixtures/adaptive-shell/README.md) plus ex
 Review actual composition separately. Library's duplicate filters/per-book action rows remain F10; Goals' stacked composition remains F13. Primitive passes do not complete those tickets or establish latency/accessibility conformance.
 
 References checked 2026-09-28: [Ionic tab bar](https://ionicframework.com/docs/api/tab-bar), [MDN VisualViewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport), [W3C focus not obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html). Production retains React Router/Radix under F06.
+
+## Tab-panel focus during touch activation
+
+F12a source/trace investigation found Safari focusing the Radix tab panel after touchend but before click. MobileLayout's custom reveal previously scrolled that entire container, moving the touched button before click dispatch. The reveal callback now excludes role=tabpanel containers; individual fields, buttons and heading fallbacks retain their existing clearance handling. Browser focus behavior and user scrolling remain available. The actual catalog touch test follows Scan to Search, expands the window, and verifies one tap opens the selected edition's manual review. Checkpoint34 records source evidence, the shared consumer disposition and the existing shell/reading regressions; physical device/IME/AT checks remain separate.

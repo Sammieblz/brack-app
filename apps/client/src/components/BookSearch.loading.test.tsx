@@ -38,7 +38,7 @@ describe("BookSearch branded wait", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
-    expect(screen.getByRole("button", { name: "Searching..." })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Searching..." })).toHaveAttribute("aria-disabled", "true");
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
 
     act(() => vi.advanceTimersByTime(BRACK_LOADER_TIMING.appearanceDelayMs));
@@ -50,6 +50,6 @@ describe("BookSearch branded wait", () => {
       await Promise.resolve();
     });
 
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(document.querySelector('[data-variant="section"]')).not.toBeInTheDocument();
   });
 });

@@ -3,6 +3,16 @@
 Source date: 2026-06-19  
 Scope: book search, manual add, barcode-to-library flow, provider gateway, and duplicate handling.
 
+## F12a catalog presentation (2026-12-07)
+
+The frontend reconstruction is recorded in [checkpoint34](../frontend-renewal/34-catalog-search.md). BookSearch renders a semantic edition list in the page's main scroll flow. Each row identifies cover/title/author and edition metadata, with Add book, Review details or an existing-book View book action. Secondary description/ISBN/genre/rating data is disclosed under About this edition. Themes, typefaces, Iconoir and the existing API/cache/identity contracts remain authoritative.
+
+Initial search accepts both `/add-book?query=...` (review links) and `?search=...` (cover recognition). Only the search tab remains mounted while changing methods, preserving typed query, results and the pending request. Manual values remain owned by AddBook; scanner tabs keep their existing mount/cleanup behavior. This is process-memory method continuity, not a durable manual draft or protection from browser/process termination.
+
+Catalog presentation distinguishes idle, loading, empty success, error with retry, retained previous results and cached/stale results. A request generation ignores obsolete responses and unmounted tasks. Cancel search stops applying its response; the transport itself exposes no AbortSignal and is not claimed to be aborted. A repeated pending query is synchronously rejected while an aria-disabled Search control retains keyboard focus. A new query may supersede it. Row adds are serialized with retained query/edition feedback after rejection; the actual create outcome remains parent/service-owned.
+
+F12b still owns the manual/review form, numeric validation, reader-owned durable draft and account/pending save lifecycle. F12c owns scanner/OCR hardware and route recovery; F12d owns import presentation via Settings. Their behavior is not certified by a search fixture. Existing ordinary-add success navigation is immediate and remains documented in the action-feedback contract.
+
 ## Surfaces
 
 Brack has three acquisition paths:

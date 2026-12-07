@@ -2,7 +2,7 @@
 
 Date: 2026-09-27. Baseline commit: `8d3b35ecd778f30d52e40498509dc4beab056e42`.
 
-Current checkpoint: **[F11c reading sessions and F11d book editing](33-timer-and-book-editing.md): implemented and browser-verified within scope; delivery authorized2026-12-07.** Implementation is committed in `31ebf35`;2026-12-06 closeout fixes and evidence are included in the delivery commit containing this record. Evidence:204 distinct new browser cases across saved matrices and affected retests,45 existing regressions,162 units, types/lint/build,57 retained captures and local Graphify/Obsidian. Checkpoint33 owns commands, failures and limits. Full F11 native/AT and other corrective gates remain open. Next main implementation: **F12 add/search/scan/import**.
+Current checkpoint: **[F12a catalog search](34-catalog-search.md), implemented and verified within scope; continued delivery authorized.** Baseline `117885a` preserves the committed F11 closeout. This batch reconstructs BookSearch, retains actual AddBook method/query context and corrects tab-panel touch focus in MobileLayout. Verification:57 new browser cases,21 existing regressions,22 units, types/lint/build,19 captures and local Graphify/Obsidian. F12b manual/review, F12c scanner/OCR and F12d import remain open, together with the earlier corrective/native/AT/performance gates. Next child: **F12b manual/review creation**.
 
 ## Outcome
 
@@ -57,6 +57,7 @@ The user's later instructions supersede this plan. The plan's proposed behavior 
 | [31 - F11a Book Detail](31-book-detail.md) | Committed in `ee0081e`: early reading controls, custom composition, stable tasks and bounded evidence |
 | [32 - F11b Reading capture](32-reading-capture.md) | Committed in `6e68b57`: custom capture/correction/history, every live entry, persistence guards and verified evidence |
 | [33 - F11c/F11d Sessions and editing](33-timer-and-book-editing.md) | Implementation committed in31ebf35; scoped closeout verified and authorized for delivery2026-12-07; final evidence and continuation |
+| [34 - F12a Catalog search](34-catalog-search.md) | Current child: custom catalog rows, truthful search/cache states, latest-request ownership, query/method continuity and actual parent evidence |
 | [Fixture evidence](evidence/README.md) | Limited current-state visual inspection with screenshots and explicit limitations |
 
 ## User requirement traceability

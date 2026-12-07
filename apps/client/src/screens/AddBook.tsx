@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -45,7 +44,7 @@ const AddBook = () => {
   // Get ISBN from URL params if present
   const isbnFromUrl = searchParams.get('isbn') || '';
   // Get search query from URL params (from cover scan)
-  const searchFromUrl = searchParams.get('search') || '';
+  const searchFromUrl = searchParams.get('search') || searchParams.get('query') || '';
   
   const [formData, setFormData] = useState({
     title: "",
@@ -344,16 +343,16 @@ const AddBook = () => {
         )}
 
         {/* Form Card */}
-        <Card className="animate-scale-in max-w-4xl mx-auto">
-          <CardHeader className="text-center pb-4">
-            <CardTitle className="font-display text-xl font-bold text-foreground">
+        <section className="acquisition-page">
+          <header className="acquisition-page__heading">
+            <h2>
               Add a New Book
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
+            </h2>
+          </header>
+          <div>
             <fieldset disabled={loading} aria-busy={loading} className="min-w-0">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="w-full grid grid-cols-3 mb-6">
+              <TabsList className="acquisition-methods w-full grid grid-cols-3 mb-6">
                 <TabsTrigger value="search" className="flex items-center gap-2">
                   <Search className="h-4 w-4" />
                   <span>Search</span>
@@ -369,7 +368,7 @@ const AddBook = () => {
               </TabsList>
 
               {/* Search Tab */}
-              <TabsContent value="search" className="space-y-4 mt-0">
+              <TabsContent value="search" forceMount hidden={activeTab !== "search"} className="space-y-4 mt-0">
                 <BookSearch 
                   onSelectBook={handleSelectBook}
                   onQuickAdd={handleQuickAdd}
@@ -559,8 +558,8 @@ const AddBook = () => {
               </TabsContent>
             </Tabs>
             </fieldset>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       </div>
     </MobileLayout>
   );

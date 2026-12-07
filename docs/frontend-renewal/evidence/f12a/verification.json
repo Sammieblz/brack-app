@@ -1,0 +1,674 @@
+{
+  "date": "2026-12-07",
+  "baseline": "117885abca9676027fe06082955c4afedccc46a1",
+  "status": "implemented_verified_delivery_authorized",
+  "scope": "F12a catalog search, real AddBook method/query integration and scoped shared tab-panel focus reveal correction",
+  "distinct_new_browser_cases": 57,
+  "existing_browser_regressions": 21,
+  "baseline_capture_cases": 2,
+  "latest_new_cases": [
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition phone",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition tablet",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition desktop",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition compact200",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition landscape",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition dark",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition paper",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "idle empty error and retry have truthful distinct content",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "latest search wins and cancel ignores late response without losing the query",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "previous results remain labelled while refreshing and after failure",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "saved and stale catalog results disclose freshness",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "query aliases from reviews and cover scan populate the real search",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "method and width changes retain actual query results manual draft and pending search",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "known duplicate has View book instead of an unexplained add failure",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "review transfers existing provider fields to the actual manual form",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "pending add is single intent and returns immediately to the actual Library after resolve",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "failed add retains its edition and query then retries",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "keyboard search and disclosure keep a visible usable focus target",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition phone",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition tablet",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition desktop",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition compact200",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition landscape",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition dark",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition paper",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "idle empty error and retry have truthful distinct content",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "latest search wins and cancel ignores late response without losing the query",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "previous results remain labelled while refreshing and after failure",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "saved and stale catalog results disclose freshness",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "query aliases from reviews and cover scan populate the real search",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "method and width changes retain actual query results manual draft and pending search",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "known duplicate has View book instead of an unexplained add failure",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "review transfers existing provider fields to the actual manual form",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "pending add is single intent and returns immediately to the actual Library after resolve",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "failed add retains its edition and query then retries",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "keyboard search and disclosure keep a visible usable focus target",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition phone",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition tablet",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition desktop",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition compact200",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition landscape",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition dark",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "catalog composition paper",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "idle empty error and retry have truthful distinct content",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "latest search wins and cancel ignores late response without losing the query",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "previous results remain labelled while refreshing and after failure",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "saved and stale catalog results disclose freshness",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "query aliases from reviews and cover scan populate the real search",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "method and width changes retain actual query results manual draft and pending search",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "known duplicate has View book instead of an unexplained add failure",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "review transfers existing provider fields to the actual manual form",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "pending add is single intent and returns immediately to the actual Library after resolve",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "failed add retains its edition and query then retries",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "keyboard search and disclosure keep a visible usable focus target",
+      "project": "firefox",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "touch tablet retains its catalog when changing method and expanding",
+      "project": "chromium",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "touch tablet retains its catalog when changing method and expanding",
+      "project": "webkit",
+      "status": "expected"
+    },
+    {
+      "file": "catalog-search.spec.ts",
+      "title": "touch tablet retains its catalog when changing method and expanding",
+      "project": "firefox",
+      "status": "expected"
+    }
+  ],
+  "units": {
+    "passed": 22,
+    "files": 4,
+    "catalog_ownership": 9,
+    "loader": 1,
+    "existing_add_feedback": 9,
+    "existing_scanner_service": 3,
+    "original_diagnostic": "16/21 due to test beforeEach returning a cleanup function; fixed harness21/21; final focus/duplicate regression increases distinct count to22/22"
+  },
+  "types": {
+    "client": true,
+    "catalog_fixture": true
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "fixture_exception": "HMR disabled entry export warning only"
+  },
+  "build": {
+    "passed": true,
+    "modules": 4320,
+    "precache_entries": 130,
+    "precache_kib": 3999.33,
+    "log": "test-results/f12a-build-final.log",
+    "existing_warnings": [
+      "stale browser data",
+      "transform deprecation",
+      "Tailwind easing ambiguity",
+      "mixed sync-engine imports",
+      "large app chunk"
+    ]
+  },
+  "reports": [
+    {
+      "path": "test-results/f12a-baseline-ready.json",
+      "stats": {
+        "startTime": "2026-12-07T06:26:03.417Z",
+        "duration": 11306.319,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "path": "test-results/f12a-pilot.json",
+      "stats": {
+        "startTime": "2026-12-07T06:29:56.139Z",
+        "duration": 29590.385000000002,
+        "expected": 17,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "path": "test-results/f12a-final.json",
+      "stats": {
+        "startTime": "2026-12-07T06:31:47.713Z",
+        "duration": 127293.114,
+        "expected": 51,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "path": "test-results/f12a-input.json",
+      "stats": {
+        "startTime": "2026-12-07T06:34:52.534Z",
+        "duration": 49176.193999999996,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "nonpassing": [
+        {
+          "file": "catalog-search.spec.ts",
+          "title": "keyboard search and disclosure keep a visible usable focus target",
+          "project": "firefox",
+          "status": "unexpected"
+        },
+        {
+          "file": "catalog-search.spec.ts",
+          "title": "touch tablet retains its catalog when changing method and expanding",
+          "project": "webkit",
+          "status": "unexpected"
+        }
+      ]
+    },
+    {
+      "path": "test-results/f12a-input-retest.json",
+      "stats": {
+        "startTime": "2026-12-07T06:37:15.062Z",
+        "duration": 32746.188,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "nonpassing": [
+        {
+          "file": "catalog-search.spec.ts",
+          "title": "touch tablet retains its catalog when changing method and expanding",
+          "project": "webkit",
+          "status": "unexpected"
+        }
+      ]
+    },
+    {
+      "path": "test-results/f12a-touch-diagnosis.json",
+      "stats": {
+        "startTime": "2026-12-07T06:38:16.789Z",
+        "duration": 14707.448999999999,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "nonpassing": [
+        {
+          "file": "catalog-search.spec.ts",
+          "title": "touch tablet retains its catalog when changing method and expanding",
+          "project": "webkit",
+          "status": "unexpected"
+        }
+      ]
+    },
+    {
+      "path": "test-results/f12a-touch-geometry.json",
+      "stats": {
+        "startTime": "2026-12-07T06:39:13.395Z",
+        "duration": 14699.418,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "nonpassing": [
+        {
+          "file": "catalog-search.spec.ts",
+          "title": "touch tablet retains its catalog when changing method and expanding",
+          "project": "webkit",
+          "status": "unexpected"
+        }
+      ]
+    },
+    {
+      "path": "test-results/f12a-verified.json",
+      "stats": {
+        "startTime": "2026-12-07T06:40:47.667Z",
+        "duration": 130115.803,
+        "expected": 57,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "path": "test-results/f12a-shell.json",
+      "stats": {
+        "startTime": "2026-12-07T06:43:45.432Z",
+        "duration": 90991.964,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f11b-f12a-focus.json",
+      "stats": {
+        "startTime": "2026-12-07T06:45:42.309Z",
+        "duration": 25116.862,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "captures": [
+    {
+      "path": "after-catalog-composition-compact200-edition-actions.png",
+      "sha256": "24ade1886fbcada4fafb88ca16955f92f630d64ec8739a9c8041b743d3502bc1"
+    },
+    {
+      "path": "after-catalog-composition-compact200-results.png",
+      "sha256": "0d65b1b07051d85a85d61a04e75ec10081308855f6e46dc6be66ea9f34c96819"
+    },
+    {
+      "path": "after-catalog-composition-dark-edition-actions.png",
+      "sha256": "358e0090a0ee839d032be5b9b3c79d2da561424efe771d578ef3a200ccf17d9d"
+    },
+    {
+      "path": "after-catalog-composition-dark-results.png",
+      "sha256": "b0125d9adecf605efd9cadb9b88a1b6f23c6cfd7888e4194b3faa9bec17891df"
+    },
+    {
+      "path": "after-catalog-composition-desktop-edition-actions.png",
+      "sha256": "afafb2cc0e6b7df8e674f91cab2f0bc0bcdb935656fc5c1853a4e845395785fc"
+    },
+    {
+      "path": "after-catalog-composition-desktop-results.png",
+      "sha256": "0697f8f1014ba7354d707a6bf886c41da0b5923363c33d06170f62137781e4b9"
+    },
+    {
+      "path": "after-catalog-composition-landscape-edition-actions.png",
+      "sha256": "a4fd4289079ddcad268f50f519e984e503aae6e752cae93cb9746756b78f08b5"
+    },
+    {
+      "path": "after-catalog-composition-landscape-results.png",
+      "sha256": "68d8949a379fb29411046cfd2b64b4a47eb69a9fbe40ea0ae1f133de22e5d091"
+    },
+    {
+      "path": "after-catalog-composition-paper-edition-actions.png",
+      "sha256": "7931aee5ef232c81e884c80e18b1cfb6ed100459bc903f5efa685359982ba319"
+    },
+    {
+      "path": "after-catalog-composition-paper-results.png",
+      "sha256": "204dc32cfd4010b9720137a00e152729584bb12a7211ab7b96948d11b7d5fdab"
+    },
+    {
+      "path": "after-catalog-composition-phone-edition-actions.png",
+      "sha256": "94449be1050df089f86105c41ac56f472bdca248227b09433a11f3f719dc1758"
+    },
+    {
+      "path": "after-catalog-composition-phone-results.png",
+      "sha256": "e509cb921b88ad3487ae694c176cc2efcd5e15b211ec0fc0a98b11d48ce879c2"
+    },
+    {
+      "path": "after-catalog-composition-tablet-edition-actions.png",
+      "sha256": "42b6c0a4cfb04a36fc20437a61080286a6b636df0c0ddcb25f6916367faec79a"
+    },
+    {
+      "path": "after-catalog-composition-tablet-results.png",
+      "sha256": "bbf99b7d0fb82dcddaa7fed8a98e2463dff70ed0a01b5076d9d10ca948e62762"
+    },
+    {
+      "path": "after-chromium-touch-tablet-retains-its-catalog-when-changing-method-and-expanding-touch-tablet-review.png",
+      "sha256": "2d3af79984d975631aaaac7d5ffba6b63e4b006fcb098fb6db2c4e0c85a472ec"
+    },
+    {
+      "path": "after-firefox-touch-tablet-retains-its-catalog-when-changing-method-and-expanding-touch-tablet-review.png",
+      "sha256": "893c0ed24c3121cffee53b089f5d8c15f1273ae2f98efd9732f2f8a05b442b06"
+    },
+    {
+      "path": "after-webkit-touch-tablet-retains-its-catalog-when-changing-method-and-expanding-touch-tablet-review.png",
+      "sha256": "3cba02d96c7eca1e464c74c95e332c9462df173c3675ca7aa9827c2c5a386b9f"
+    },
+    {
+      "path": "before-baseline-catalog-390-baseline.png",
+      "sha256": "9aeb524771c4301b09bde6030030ec65d7ddcc99f07aed4a63775128c6a53e17"
+    },
+    {
+      "path": "before-baseline-catalog-834-baseline.png",
+      "sha256": "0897412f4ce0930fbf36689bdfd30b4af157a143c11b17c1df51d543945f9c62"
+    }
+  ],
+  "verified_source_hashes": {
+    "apps/client/src/components/BookSearch.tsx": "8384694728c78d7bd1adf1f034966275128bac3c6fc9316e172c8859aaaaaa69",
+    "apps/client/src/components/MobileLayout.tsx": "a8fe008436e5725abe7cfe57ae8ab3411968bf9c0c2a34de57ef9d5819fb27b4",
+    "apps/client/src/screens/AddBook.tsx": "4ff82e1e283e9d64e42305995deb179caa6f0e073d931550547a2c66108b25a2",
+    "apps/client/src/components/acquisition/catalog-search.css": "282c7bdb09a7b54cc36408b5a3534adab13ccc61c57f10506f489a45861777c5"
+  },
+  "graph": {
+    "local_ast_only": true,
+    "nodes": 10837,
+    "edges": 23820,
+    "communities": 742,
+    "obsidian_notes": 11572,
+    "preserved_conflicts": 7,
+    "pruned_generated_notes": 57,
+    "existing_gradle_parser_warnings": 3,
+    "html_aggregated_community_nodes": 742,
+    "html_cross_community_edges": 1565,
+    "readback": [
+      "BookSearch.tsx.md",
+      "AddBook().md",
+      "MobileLayout.tsx.md"
+    ],
+    "logs": [
+      "test-results/f12a-final-graphify.log",
+      "test-results/f12a-final-cluster.log",
+      "test-results/f12a-final-obsidian.log",
+      "test-results/f12a-final-html.log"
+    ]
+  },
+  "source_census": {
+    "routes": 39,
+    "modules_styles": 534,
+    "presentation": 328,
+    "screens": 33,
+    "components": 291,
+    "presentation_without_source_path": 50
+  },
+  "diagnosis": {
+    "firefox": "Native disabled Search loses focus; aria-disabled with synchronous pending-query guard retains focus and blocks repeated requests.",
+    "webkit": "pointerdown/touchstart/pointerup/touchend targeted Review details at(1058,521), then click retargeted article after custom panel reveal moved main scrollTop0 to187. MobileLayout now excludes whole tab-panel containers from custom reveal; the original tap succeeds.",
+    "transport_cancel": "UI invalidates presentation; transport is not aborted."
+  },
+  "limits": [
+    "Controlled API/repository/create/native boundaries",
+    "BookDetail destination is a receipt; full review screens source-traced but not rendered",
+    "No physical native camera/IME/safe-area/system gesture or actual AT acceptance",
+    "No SQLite/outbox/sync, live provider/backend, cross-window or cross-account create guarantee",
+    "No measured latency/performance or legal conformance claim",
+    "Existing global floating ScrollToTop geometry debt remains tracked"
+  ],
+  "remaining_F12_children": {
+    "F12b": "manual/review form, validation, account/pending create lifecycle, durable reader-owned draft",
+    "F12c": "barcode/OCR, permissions, route/camera recovery",
+    "F12d": "Settings import file/preview/commit/result presentation"
+  },
+  "next": "Continue F12b autonomously; user authorized commits and removed routine review stops2026-12-07",
+  "delivery_commit": "the commit containing this manifest"
+}

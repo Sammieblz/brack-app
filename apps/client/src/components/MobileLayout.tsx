@@ -81,6 +81,10 @@ export const MobileLayout = ({ children, showBottomNav = true, showTopNav = true
     const reveal = () => {
       const focused = document.activeElement;
       if (!(focused instanceof HTMLElement) || !owner.contains(focused) || header?.contains(focused)) return;
+      // Safari can focus a tab panel between touchend and click. Revealing the
+      // entire task then moves the tapped control before its click is dispatched.
+      // Leave container focus to the browser; reveal its individual fields/actions.
+      if (focused.getAttribute("role") === "tabpanel") return;
       const bounds = owner.getBoundingClientRect();
       const field = focused.getBoundingClientRect();
       const styles = getComputedStyle(owner);

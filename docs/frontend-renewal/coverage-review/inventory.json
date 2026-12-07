@@ -1,12 +1,12 @@
 {
-  "baseline": "31ebf35b950df30fe7c2b20e33baa8151c2ddeea",
+  "baseline": "117885abca9676027fe06082955c4afedccc46a1",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
-    "modules": 533,
-    "presentation": 327,
+    "modules": 534,
+    "presentation": 328,
     "screens": 33,
-    "components": 290,
+    "components": 291,
     "presentationWithoutSourcePath": 50
   },
   "commits": {
@@ -581,6 +581,21 @@
       ],
       "sourceReachable": true,
       "routeImportReachability": []
+    },
+    {
+      "path": "apps/client/src/components/acquisition/catalog-search.css",
+      "role": "component",
+      "imports": [],
+      "importedBy": [
+        "apps/client/src/components/BookSearch.tsx"
+      ],
+      "jsx": [],
+      "directTestImporters": [],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/add-book"
+      ]
     },
     {
       "path": "apps/client/src/components/AddBooksToListDialog.tsx",
@@ -1525,13 +1540,8 @@
       "path": "apps/client/src/components/BookSearch.tsx",
       "role": "component",
       "imports": [
+        "apps/client/src/components/acquisition/catalog-search.css",
         "apps/client/src/components/animations/LogoSpinner.tsx",
-        "apps/client/src/components/ui/badge.tsx",
-        "apps/client/src/components/ui/button.tsx",
-        "apps/client/src/components/ui/card.tsx",
-        "apps/client/src/components/ui/input.tsx",
-        "apps/client/src/config/iconography.ts",
-        "apps/client/src/hooks/use-toast.ts",
         "apps/client/src/services/api/index.ts",
         "apps/client/src/utils/bookIdentity.ts"
       ],
@@ -1539,27 +1549,32 @@
         "apps/client/src/screens/AddBook.tsx"
       ],
       "jsx": [
-        "APP_ICONS.dashboard.coverFallback",
-        "Badge",
+        "BookIcon",
         "BrackLoader",
-        "Button",
-        "Camera",
-        "Card",
-        "CardContent",
-        "Input",
-        "Plus",
-        "Refresh",
         "Search",
-        "SearchResultCard",
-        "Star",
+        "article",
+        "button",
+        "dd",
+        "details",
         "div",
+        "dl",
+        "dt",
         "form",
         "h3",
         "img",
-        "p"
+        "input",
+        "label",
+        "li",
+        "ol",
+        "p",
+        "section",
+        "span",
+        "strong",
+        "summary"
       ],
       "directTestImporters": [
-        "apps/client/src/components/BookSearch.loading.test.tsx"
+        "apps/client/src/components/BookSearch.loading.test.tsx",
+        "apps/client/src/components/BookSearch.test.tsx"
       ],
       "changedIn": [
         "F02/F03"
@@ -7150,6 +7165,7 @@
       "directTestImporters": [
         "apps/client/src/components/ShellUtilities.test.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
+        "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
@@ -9233,7 +9249,6 @@
         "apps/client/src/components/BadgeDetailsDialog.tsx",
         "apps/client/src/components/BadgeDisplay.tsx",
         "apps/client/src/components/BookCard.tsx",
-        "apps/client/src/components/BookSearch.tsx",
         "apps/client/src/components/DailyFocusCard.tsx",
         "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/JournalEntryCard.tsx",
@@ -9366,7 +9381,6 @@
         "apps/client/src/components/BarcodeScannerFlow.tsx",
         "apps/client/src/components/BookCard.tsx",
         "apps/client/src/components/BookListManager.tsx",
-        "apps/client/src/components/BookSearch.tsx",
         "apps/client/src/components/DailyFocusCard.tsx",
         "apps/client/src/components/DarkModeToggle.tsx",
         "apps/client/src/components/FloatingActionButton.tsx",
@@ -9549,7 +9563,6 @@
       "importedBy": [
         "apps/client/src/components/BadgeDisplay.tsx",
         "apps/client/src/components/BookCard.tsx",
-        "apps/client/src/components/BookSearch.tsx",
         "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/JournalEntriesList.tsx",
         "apps/client/src/components/JournalEntryCard.tsx",
@@ -9592,7 +9605,6 @@
         "apps/client/src/components/social/ReviewCard.tsx",
         "apps/client/src/components/social/ReviewComments.tsx",
         "apps/client/src/components/social/UserCard.tsx",
-        "apps/client/src/screens/AddBook.tsx",
         "apps/client/src/screens/Analytics.tsx",
         "apps/client/src/screens/Auth.tsx",
         "apps/client/src/screens/BookClubDetail.tsx",
@@ -9622,7 +9634,6 @@
       "sourceReachable": true,
       "routeImportReachability": [
         "/achievements",
-        "/add-book",
         "/analytics",
         "/app-permissions",
         "/auth",
@@ -10262,7 +10273,6 @@
       ],
       "importedBy": [
         "apps/client/src/components/BookListManager.tsx",
-        "apps/client/src/components/BookSearch.tsx",
         "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/JournalEntriesList.tsx",
         "apps/client/src/components/JournalEntryDialog.tsx",
@@ -11265,6 +11275,7 @@
         "Sonner"
       ],
       "directTestImporters": [
+        "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
@@ -11566,6 +11577,7 @@
         "apps/client/src/screens/BookListDetail.tasks.test.tsx",
         "tests/fixtures/action-feedback/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
+        "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
         "tests/fixtures/journal-save/main.tsx",
         "tests/fixtures/library-interactions/main.tsx",
@@ -11821,7 +11833,6 @@
         "apps/client/src/components/BadgeEmblem.tsx",
         "apps/client/src/components/BookCard.tsx",
         "apps/client/src/components/BookListManager.tsx",
-        "apps/client/src/components/BookSearch.tsx",
         "apps/client/src/components/FloatingActionButton.tsx",
         "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/GoalsSheet.tsx",
@@ -12104,6 +12115,7 @@
         "tests/fixtures/action-feedback/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/back-ownership/main.tsx",
+        "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
@@ -12170,6 +12182,7 @@
         "tests/fixtures/action-feedback/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/book-detail/timer.ts",
+        "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/journal-save/main.tsx",
         "tests/fixtures/library-interactions/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
@@ -12586,7 +12599,6 @@
         "apps/client/src/components/AddBooksToListDialog.tsx",
         "apps/client/src/components/AddToListDialog.tsx",
         "apps/client/src/components/BookListManager.tsx",
-        "apps/client/src/components/BookSearch.tsx",
         "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/OfflineIndicator.tsx",
         "apps/client/src/components/ProgressLogger.tsx",
@@ -12807,6 +12819,7 @@
         "apps/client/src/hooks/useUIEnvironment.test.tsx",
         "tests/fixtures/adaptive-overlays/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
+        "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
@@ -14804,6 +14817,7 @@
         "tests/fixtures/adaptive-overlays/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/back-ownership/main.tsx",
+        "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/date-picker/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
         "tests/fixtures/ionic-fit/baseline.tsx",
@@ -16028,7 +16042,6 @@
         "apps/client/src/components/animations/BrandedLoadingScreen.tsx",
         "apps/client/src/components/mobile/MobileInput.tsx",
         "apps/client/src/components/ui/button.tsx",
-        "apps/client/src/components/ui/card.tsx",
         "apps/client/src/components/ui/input.tsx",
         "apps/client/src/components/ui/label.tsx",
         "apps/client/src/components/ui/select.tsx",
@@ -16057,10 +16070,6 @@
         "BrandedLoadingScreen",
         "Button",
         "Camera",
-        "Card",
-        "CardContent",
-        "CardHeader",
-        "CardTitle",
         "EditPencil",
         "Input",
         "Label",
@@ -16082,13 +16091,16 @@
         "fieldset",
         "form",
         "h2",
+        "header",
         "p",
+        "section",
         "span"
       ],
       "directTestImporters": [
         "apps/client/src/screens/AddBook.feedback.test.tsx",
         "tests/fixtures/action-feedback/main.tsx",
-        "tests/fixtures/adaptive-shell/main.tsx"
+        "tests/fixtures/adaptive-shell/main.tsx",
+        "tests/fixtures/catalog-search/main.tsx"
       ],
       "changedIn": [
         "F04/F05",
@@ -17186,6 +17198,7 @@
       ],
       "directTestImporters": [
         "tests/fixtures/adaptive-shell/main.tsx",
+        "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
@@ -21494,7 +21507,8 @@
       "directTestImporters": [
         "apps/client/src/components/BookSearch.loading.test.tsx",
         "apps/client/src/services/scannerBookFlow.test.ts",
-        "tests/fixtures/action-feedback/state.ts"
+        "tests/fixtures/action-feedback/state.ts",
+        "tests/fixtures/catalog-search/api.ts"
       ],
       "changedIn": [],
       "sourceReachable": false,
