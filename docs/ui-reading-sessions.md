@@ -24,7 +24,7 @@ Preserve the existing themes, fonts, Iconoir icons, reading domain rules and loc
 
 ## Session interaction
 
-The strip identifies the book, textual reading/paused/saving state, elapsed time and Details/Review action. Elapsed text has an accessible name and is not a per-second live announcement. Details expose Pause/Resume, Finish and explicit cancellation. No decorative motion delays a control, a confirmed save or navigation.
+The strip identifies the book, textual reading/paused/saving state, elapsed time and Details/Review action. Elapsed text has an accessible name and is not a per-second live announcement. Details expose Pause/Resume, Finish and explicit cancellation. No decorative motion delays a control, a confirmed save or navigation. Primary session actions use foreground/background tokens with an inset brand accent, retaining readable labels through hover in the tested palettes.
 
 Finish first pauses the current session and shows the measured time, rounded minutes and the fact that saved page position is unchanged. Back to session retains that paused time. The explicit Save session action submits the timed session; notes or page logging are not mandatory detours. A zero-time session cannot save. Progress capture remains the separate [reading capture](ui-reading-capture.md) task, with its own page/activity semantics.
 
@@ -59,7 +59,7 @@ Timestamp restoration is not proof that a native process runs indefinitely in th
 The helper retains the existing two-stage repository contract:
 
 1. Resolve the book alias and validate the owned, nondeleted local book. Verify any existing session with the submitted local ID or stable `client_session_id`; otherwise call `sessionsRepo.createPending`.
-2. Read the latest local book. Apply only the existing to-read-to-reading and missing-start-date rules, retaining its current page and other fields. Queue `booksRepo.upsertLocal` only if those reading fields still need changing.
+2. Read the latest local book. Apply only the existing to-read-to-reading and missing-start-date rules, retaining its current page and other fields. Queue `booksRepo.upsertLocal` only if those reading fields or the frozen save recency still need changing.
 
 Each repository atomically writes its own row and outbox entry. The session and book stages are not one atomic transaction. A saved session followed by a failed book update is reported as that partial result. Retry verifies the original session and completes the outstanding book update; it does not intentionally queue another session create.
 

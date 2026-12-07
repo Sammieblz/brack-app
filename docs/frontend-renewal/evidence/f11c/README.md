@@ -1,6 +1,6 @@
 # Reading sessions and book editing evidence
 
-Batch: [F11c/F11d](../../33-timer-and-book-editing.md), baseline `6e68b57`. Final acceptance remains pending until the checkpoint and verification manifest record completed checks.
+Batch: [F11c/F11d](../../33-timer-and-book-editing.md), baseline `6e68b57`. Bounded browser verification is complete; [verification manifest](verification.json) records204 distinct new cases,45 existing regressions and162 units. Implementation is committed in `31ebf35`; closeout delivery was authorized2026-12-07.
 
 | Surface | Before | Reconstructed |
 | --- | --- | --- |
@@ -28,3 +28,11 @@ Visual inspection led to two corrections before final captures: session footer a
 The fixture can prove frontend request identity, pending/failed behavior, account invalidation, completion restore/readback, local-vs-remote feedback and parent/task continuity under its controlled responses. Its session records survive page reload in fixture sessionStorage; that does not prove production IndexedDB/SQLite, OS process termination, cross-window synchronization, server idempotency or native notification delivery. Separate unit tests exercise adapter/helper branches, including canonical acknowledgement and deleted-session readback.
 
 No production latency improvement, full accessibility/legal conformance, entire F11 acceptance or completion of the original frontend renewal is claimed. Physical device and assistive-technology gates remain open. The execution checkpoint owns final commands, results, failures and the next main ticket.
+
+## Closeout evidence
+
+On2026-12-06 the updated session action screenshots replaced28 captures after the primary button contrast correction. The default small label previously measured2.84:1. The new normal/hover checks pass4.5:1 in the three tested fixture palettes, across Chromium/WebKit/Firefox. Source uses foreground/background tokens and an orange inset accent. This measures those controls/palettes only.
+
+There are57 retained PNGs:10 baseline and47 after captures. The additional [Library at320px/200%](after/library-compact200-shell.png) documents corrected horizontal wrapping and the remaining existing scroll-to-top/content overlap under CR10/F10 global shell acceptance. It must not be presented as unobscured whole-screen acceptance. Physical devices, real toolbars/IME and assistive technology remain separate gates.
+
+Quick actions unit tests now mount the real shared picker provider and real confirmation provider; successful start changes its mocked session identity, and declining replacement retains the picker and returns focus. Earlier mock-provider failures and the inappropriate synthetic confirmation/focus assertions are preserved in the checkpoint, not counted as product passes.

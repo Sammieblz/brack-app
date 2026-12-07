@@ -27,6 +27,7 @@
 .library-reading-row .library-physical-book-card { width: 4rem; height: 6rem; }
 .library-reading-row__title { overflow-wrap: anywhere; font-family: Merriweather, serif; font-size: 1rem; font-weight: 700; line-height: 1.55; }
 .library-reading-row__author { overflow-wrap: anywhere; margin-top: .25rem; font-family: Inter, sans-serif; font-size: .875rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+.library-reading-row__body p { overflow-wrap: anywhere; }
 .library-reading-row__progress { margin-top: .75rem; max-width: 20rem; }
 .library-reading-row__actions { position: relative; z-index: 1; margin-top: .75rem; }
 .library-book-action-disclosure { display: grid; gap: .5rem; }

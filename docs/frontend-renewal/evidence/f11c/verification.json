@@ -1,0 +1,2062 @@
+{
+  "date": "2026-12-06",
+  "implementation_commit": "31ebf35b950df30fe7c2b20e33baa8151c2ddeea",
+  "original_baseline": "6e68b570e6ab50b75c6ac702f7e32795b8b2adf5",
+  "status": "implemented_browser_verified_within_scope_delivery_authorized",
+  "distinct_new_browser_cases": 204,
+  "new_cases_latest_outcome": [
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition phone",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition tablet",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition desktop",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition compact200",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition landscape",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition dark",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition paper",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor enters from BookDetail More and returns to the updated real book",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor enters from the Library book action and cancels to its actual book",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor uses the local book offline and preserves unrelated optional values",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor shows load failure and preserves the route through retry",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor waits for its local book and does not show an empty form during a deferred load",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor explains an unavailable offline book without accepting a save",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor title-only save preserves a reading position changed after opening",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor revalidates a page-count correction against newer reading and keeps edited metadata",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor validates raw numbers before save and keeps zero, null, rating and half-book meanings",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor rejects an invalid date draft and preserves the valid ordered dates",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor tag draft participates in Back protection and saves even before Add tag",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor failed save retains the draft and retry commits once",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor serializes a pending save and blocks app Back until completion",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor obsolete pending save cannot mutate or navigate the replacement account",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor cover upload keeps concurrent text and its task through resize; retry applies only on Save",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor obsolete upload does not replace another reader cover or draft",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-readiness-retry.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition phone",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition tablet",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition desktop",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition compact200",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition landscape",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition dark",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition paper",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor enters from BookDetail More and returns to the updated real book",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor enters from the Library book action and cancels to its actual book",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor uses the local book offline and preserves unrelated optional values",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor shows load failure and preserves the route through retry",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor waits for its local book and does not show an empty form during a deferred load",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor explains an unavailable offline book without accepting a save",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor title-only save preserves a reading position changed after opening",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor revalidates a page-count correction against newer reading and keeps edited metadata",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor validates raw numbers before save and keeps zero, null, rating and half-book meanings",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor rejects an invalid date draft and preserves the valid ordered dates",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor tag draft participates in Back protection and saves even before Add tag",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor failed save retains the draft and retry commits once",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor serializes a pending save and blocks app Back until completion",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor obsolete pending save cannot mutate or navigate the replacement account",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor cover upload keeps concurrent text and its task through resize; retry applies only on Save",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor obsolete upload does not replace another reader cover or draft",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition phone",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition tablet",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition desktop",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition compact200",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition landscape",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition dark",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor composition paper",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor enters from BookDetail More and returns to the updated real book",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor enters from the Library book action and cancels to its actual book",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor uses the local book offline and preserves unrelated optional values",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor shows load failure and preserves the route through retry",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor waits for its local book and does not show an empty form during a deferred load",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor explains an unavailable offline book without accepting a save",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor title-only save preserves a reading position changed after opening",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor revalidates a page-count correction against newer reading and keeps edited metadata",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor validates raw numbers before save and keeps zero, null, rating and half-book meanings",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor rejects an invalid date draft and preserves the valid ordered dates",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor tag draft participates in Back protection and saves even before Add tag",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor failed save retains the draft and retry commits once",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor serializes a pending save and blocks app Back until completion",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor obsolete pending save cannot mutate or navigate the replacement account",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor cover upload keeps concurrent text and its task through resize; retry applies only on Save",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-editor.spec.ts",
+      "title": "editor obsolete upload does not replace another reader cover or draft",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Dashboard Daily Focus waits for timer permission and then starts the primary book",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Dashboard streak Read now starts reading even when notifications are denied",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Dashboard Daily Focus resumes its paused book without replacing elapsed time",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey overview quest picks an actual reading book and starts that book",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey Quests starts its only reading book without an unnecessary picker",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey timer quest with no reading books opens the actual Library",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey choosing another book respects Keep current in replacement confirmation",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey permission result cannot start the old reader book after account replacement",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Dashboard Daily Focus waits for timer permission and then starts the primary book",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Dashboard streak Read now starts reading even when notifications are denied",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Dashboard Daily Focus resumes its paused book without replacing elapsed time",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey overview quest picks an actual reading book and starts that book",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey Quests starts its only reading book without an unnecessary picker",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey timer quest with no reading books opens the actual Library",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey choosing another book respects Keep current in replacement confirmation",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey permission result cannot start the old reader book after account replacement",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Dashboard Daily Focus waits for timer permission and then starts the primary book",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Dashboard streak Read now starts reading even when notifications are denied",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Dashboard Daily Focus resumes its paused book without replacing elapsed time",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey overview quest picks an actual reading book and starts that book",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey Quests starts its only reading book without an unnecessary picker",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey timer quest with no reading books opens the actual Library",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey choosing another book respects Keep current in replacement confirmation",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "Journey permission result cannot start the old reader book after account replacement",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition phone",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition tablet",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition desktop",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition compact200",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition tablet200",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition landscape",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition dark",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition paper",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition android",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition ios",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "real picker entry 390 starts selected book and survives resize",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "real picker entry 834 starts selected book and survives resize",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "real picker entry 1440 starts selected book and survives resize",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "picker empty state has real Library and Add Book routes",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "book entry permission delay rejects duplicates and late account outcome",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "permission denial still starts an owned timer and elapsed time survives background and reload",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "review pauses without saving and permits deliberate return to reading",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "save pending locks native Back Escape duplicate stop and keeps actual task through route replacement",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session failure retains exact paused payload and retry produces one local record",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "committed session response failure is verified without a duplicate outbox mutation",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "book-stage failure persists frozen completion through reload without repeating saved time",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "native stop validates session identity and never opens a journal",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "account switch hides and pauses the first reader without losing their timer",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "owned legacy timer migrates without accepting another readers record",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "recovery validates raw minutes and blocks pending Back before one reviewed save",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "discard recovery needs explicit confirmation and no reading record is created",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "cancel active session protects recorded time until explicit discard",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "choosing the active paused book in Quick actions resumes it and closes the picker",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "another-book selection retains the current timer unless replacement is confirmed",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "departing reader pending save cannot lock or close the next reader session",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "saved session journal can be skipped and restores focus to visible page content",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "partial recovery reload focuses an enabled retry and verifies the saved time once",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition phone",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition tablet",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition desktop",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition compact200",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition tablet200",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition landscape",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition dark",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition paper",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition android",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition ios",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "real picker entry 390 starts selected book and survives resize",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "real picker entry 834 starts selected book and survives resize",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "real picker entry 1440 starts selected book and survives resize",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "picker empty state has real Library and Add Book routes",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "book entry permission delay rejects duplicates and late account outcome",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "permission denial still starts an owned timer and elapsed time survives background and reload",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "review pauses without saving and permits deliberate return to reading",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "save pending locks native Back Escape duplicate stop and keeps actual task through route replacement",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session failure retains exact paused payload and retry produces one local record",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "committed session response failure is verified without a duplicate outbox mutation",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "book-stage failure persists frozen completion through reload without repeating saved time",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "native stop validates session identity and never opens a journal",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "account switch hides and pauses the first reader without losing their timer",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "owned legacy timer migrates without accepting another readers record",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "recovery validates raw minutes and blocks pending Back before one reviewed save",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "discard recovery needs explicit confirmation and no reading record is created",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "cancel active session protects recorded time until explicit discard",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "choosing the active paused book in Quick actions resumes it and closes the picker",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "another-book selection retains the current timer unless replacement is confirmed",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "departing reader pending save cannot lock or close the next reader session",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "saved session journal can be skipped and restores focus to visible page content",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "partial recovery reload focuses an enabled retry and verifies the saved time once",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition phone",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition tablet",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition desktop",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition compact200",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition tablet200",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition landscape",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition dark",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition paper",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition android",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session composition ios",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "real picker entry 390 starts selected book and survives resize",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "real picker entry 834 starts selected book and survives resize",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "real picker entry 1440 starts selected book and survives resize",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-final.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "picker empty state has real Library and Add Book routes",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "book entry permission delay rejects duplicates and late account outcome",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "permission denial still starts an owned timer and elapsed time survives background and reload",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "review pauses without saving and permits deliberate return to reading",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "save pending locks native Back Escape duplicate stop and keeps actual task through route replacement",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session failure retains exact paused payload and retry produces one local record",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "committed session response failure is verified without a duplicate outbox mutation",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "book-stage failure persists frozen completion through reload without repeating saved time",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "native stop validates session identity and never opens a journal",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "account switch hides and pauses the first reader without losing their timer",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "owned legacy timer migrates without accepting another readers record",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "recovery validates raw minutes and blocks pending Back before one reviewed save",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "discard recovery needs explicit confirmation and no reading record is created",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "cancel active session protects recorded time until explicit discard",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "choosing the active paused book in Quick actions resumes it and closes the picker",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "another-book selection retains the current timer unless replacement is confirmed",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "departing reader pending save cannot lock or close the next reader session",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "saved session journal can be skipped and restores focus to visible page content",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "partial recovery reload focuses an enabled retry and verifies the saved time once",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session and picker use one retained sheet without preventing browser pinch",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session and picker use one retained sheet without preventing browser pinch",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session and picker use one retained sheet without preventing browser pinch",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "shared picker keeps loading and read failure distinct from empty, then retries actual rows without writing",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "shared picker drops the former account list and ignores its pending permission after account replacement",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "shared picker keeps loading and read failure distinct from empty, then retries actual rows without writing",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "shared picker drops the former account list and ignores its pending permission after account replacement",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "shared picker keeps loading and read failure distinct from empty, then retries actual rows without writing",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session-entries.spec.ts",
+      "title": "shared picker drops the former account list and ignores its pending permission after account replacement",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session completion advances actual stored Library recency without changing the saved page",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session completion advances actual stored Library recency without changing the saved page",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session completion advances actual stored Library recency without changing the saved page",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-verified.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session primary actions retain readable contrast across palettes and hover",
+      "browser": "chromium",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session primary actions retain readable contrast across palettes and hover",
+      "browser": "webkit",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    },
+    {
+      "file": "reading-session.spec.ts",
+      "title": "session primary actions retain readable contrast across palettes and hover",
+      "browser": "firefox",
+      "status": "expected",
+      "latest_report": "test-results/f11c-closeout.json"
+    }
+  ],
+  "existing_regressions": {
+    "shell": 18,
+    "reading_capture": 27
+  },
+  "units": {
+    "passed": 162,
+    "files": 16,
+    "focused_group": 149,
+    "quick_actions": 13,
+    "quick_actions_diagnostics": "Absent app-owned provider caused13 failures; updated harness passed12/13; synthetic confirmation focus follow-ups failed; real confirmation provider passed13/13."
+  },
+  "types": {
+    "client": true,
+    "reading_session_fixture": true
+  },
+  "lint": {
+    "errors": 0,
+    "existing_warnings": [
+      "TimerContext react-refresh export"
+    ]
+  },
+  "build": {
+    "passed": true,
+    "modules": 4319,
+    "precache_entries": 129,
+    "precache_kib": 3994.47,
+    "log": "test-results/f11c-closeout-build.log",
+    "warnings": [
+      "stale browser data",
+      "transform deprecation",
+      "two ambiguous Tailwind easing classes",
+      "mixed sync-engine static/dynamic imports",
+      "large app chunk"
+    ]
+  },
+  "contrast": {
+    "before_default": 2.8400014367340076,
+    "after_threshold": 4.5,
+    "states": [
+      "normal",
+      "hover"
+    ],
+    "palettes": [
+      "default",
+      "dark",
+      "paper-library"
+    ],
+    "scope": "Finish session and Save session labels in three browser engines"
+  },
+  "source_census": {
+    "baseline": "31ebf35",
+    "routes": 39,
+    "modules_styles": 533,
+    "presentation": 327,
+    "screens": 33,
+    "components": 290,
+    "presentation_without_source_path": 50
+  },
+  "graph": {
+    "nodes": 10790,
+    "edges": 23764,
+    "communities": 709,
+    "obsidian_notes": 11494,
+    "local_ast_only": true,
+    "preserved_conflicting_notes": 5,
+    "gradle_parser_warnings": [
+      "android/app/build.gradle:3",
+      "android/app/capacitor.build.gradle:5",
+      "android/build.gradle:27"
+    ],
+    "logs": [
+      "test-results/f11c-delivery-graphify.log",
+      "test-results/f11c-delivery-cluster.log",
+      "test-results/f11c-delivery-obsidian.log",
+      "test-results/f11c-delivery-html.log"
+    ],
+    "readback_sources": [
+      "apps/client/src/contexts/TimerContext.tsx",
+      "apps/client/src/components/reading-session/ReadingSessionTasks.tsx",
+      "apps/client/src/screens/EditBook.tsx"
+    ]
+  },
+  "reports": [
+    {
+      "path": "test-results/f11c-baseline.json",
+      "stats": {
+        "startTime": "2026-10-01T23:24:56.466Z",
+        "duration": 71656.221,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 4,
+        "flaky": 0
+      },
+      "nonpassing_cases": [
+        {
+          "file": "reading-session-baseline.spec.ts",
+          "title": "baseline picker 390",
+          "browser": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "reading-session-baseline.spec.ts",
+          "title": "baseline empty-picker 390",
+          "browser": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "reading-session-baseline.spec.ts",
+          "title": "baseline picker 834",
+          "browser": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "reading-session-baseline.spec.ts",
+          "title": "baseline empty-picker 834",
+          "browser": "chromium",
+          "status": "unexpected"
+        }
+      ]
+    },
+    {
+      "path": "test-results/f11c-baseline-picker.json",
+      "stats": {
+        "startTime": "2026-10-01T23:30:40.244Z",
+        "duration": 12244.047,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing_cases": []
+    },
+    {
+      "path": "test-results/f11c-pilot.json",
+      "stats": {
+        "startTime": "2026-10-01T23:38:52.475Z",
+        "duration": 71176.111,
+        "expected": 25,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "nonpassing_cases": [
+        {
+          "file": "reading-session.spec.ts",
+          "title": "book-stage failure persists frozen completion through reload without repeating saved time",
+          "browser": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "reading-session.spec.ts",
+          "title": "owned legacy timer migrates without accepting another readers record",
+          "browser": "chromium",
+          "status": "unexpected"
+        }
+      ]
+    },
+    {
+      "path": "test-results/f11c-editor-pilot.json",
+      "stats": {
+        "startTime": "2026-10-01T23:41:00.780Z",
+        "duration": 44078.115,
+        "expected": 22,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "nonpassing_cases": [
+        {
+          "file": "reading-session-editor.spec.ts",
+          "title": "editor tag draft participates in Back protection and saves even before Add tag",
+          "browser": "chromium",
+          "status": "unexpected"
+        }
+      ]
+    },
+    {
+      "path": "test-results/f11c-editor-followup.json",
+      "stats": {
+        "startTime": "2026-10-01T23:51:33.086Z",
+        "duration": 11105.991,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing_cases": []
+    },
+    {
+      "path": "test-results/f11c-entries-pilot.json",
+      "stats": {
+        "startTime": "2026-10-01T23:50:43.793Z",
+        "duration": 19984.76,
+        "expected": 8,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing_cases": []
+    },
+    {
+      "path": "test-results/f11c-final.json",
+      "stats": {
+        "startTime": "2026-10-01T23:52:51.091Z",
+        "duration": 546461.18,
+        "expected": 187,
+        "skipped": 0,
+        "unexpected": 5,
+        "flaky": 0
+      },
+      "nonpassing_cases": [
+        {
+          "file": "reading-session-editor.spec.ts",
+          "title": "editor obsolete upload does not replace another reader cover or draft",
+          "browser": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "reading-session.spec.ts",
+          "title": "saved session journal can be skipped and restores focus to visible page content",
+          "browser": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "reading-session.spec.ts",
+          "title": "permission denial still starts an owned timer and elapsed time survives background and reload",
+          "browser": "webkit",
+          "status": "unexpected"
+        },
+        {
+          "file": "reading-session.spec.ts",
+          "title": "book-stage failure persists frozen completion through reload without repeating saved time",
+          "browser": "webkit",
+          "status": "unexpected"
+        },
+        {
+          "file": "reading-session.spec.ts",
+          "title": "saved session journal can be skipped and restores focus to visible page content",
+          "browser": "firefox",
+          "status": "unexpected"
+        }
+      ]
+    },
+    {
+      "path": "test-results/f11c-readiness-retry.json",
+      "stats": {
+        "startTime": "2026-10-02T00:04:34.410Z",
+        "duration": 9677.165,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing_cases": []
+    },
+    {
+      "path": "test-results/f11c-verified.json",
+      "stats": {
+        "startTime": "2026-10-02T00:09:16.139Z",
+        "duration": 215441.927,
+        "expected": 66,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing_cases": []
+    },
+    {
+      "path": "test-results/f11c-contrast-before.json",
+      "stats": {
+        "startTime": "2026-12-07T04:25:49.576Z",
+        "duration": 11825.7,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "nonpassing_cases": [
+        {
+          "file": "reading-session.spec.ts",
+          "title": "session primary actions retain readable contrast across palettes and hover",
+          "browser": "chromium",
+          "status": "unexpected"
+        }
+      ]
+    },
+    {
+      "path": "test-results/f11c-closeout.json",
+      "stats": {
+        "startTime": "2026-12-07T04:26:20.183Z",
+        "duration": 171387.79400000002,
+        "expected": 39,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing_cases": []
+    },
+    {
+      "path": "test-results/f11c-shell-closeout.json",
+      "stats": {
+        "startTime": "2026-12-07T04:29:52.944Z",
+        "duration": 210307.64599999998,
+        "expected": 14,
+        "skipped": 0,
+        "unexpected": 4,
+        "flaky": 0
+      },
+      "nonpassing_cases": [
+        {
+          "file": "adaptive-shell.spec.ts",
+          "title": "/edit-book/fixture-book-0: real form keeps its draft and save action clear of native phone and tablet chrome",
+          "browser": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "adaptive-shell.spec.ts",
+          "title": "320px with large text keeps combined utilities and quick-action tasks reachable",
+          "browser": "chromium",
+          "status": "unexpected"
+        },
+        {
+          "file": "adaptive-shell.spec.ts",
+          "title": "/edit-book/fixture-book-0: real form keeps its draft and save action clear of native phone and tablet chrome",
+          "browser": "webkit",
+          "status": "unexpected"
+        },
+        {
+          "file": "adaptive-shell.spec.ts",
+          "title": "/edit-book/fixture-book-0: real form keeps its draft and save action clear of native phone and tablet chrome",
+          "browser": "firefox",
+          "status": "unexpected"
+        }
+      ]
+    },
+    {
+      "path": "test-results/f11c-shell-followup.json",
+      "stats": {
+        "startTime": "2026-12-07T04:33:48.747Z",
+        "duration": 33317.523,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "nonpassing_cases": [
+        {
+          "file": "adaptive-shell.spec.ts",
+          "title": "320px with large text keeps combined utilities and quick-action tasks reachable",
+          "browser": "chromium",
+          "status": "unexpected"
+        }
+      ]
+    },
+    {
+      "path": "test-results/f11c-shell-verified.json",
+      "stats": {
+        "startTime": "2026-12-07T04:35:07.757Z",
+        "duration": 67752.198,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing_cases": []
+    },
+    {
+      "path": "test-results/f11b-f11c-closeout.json",
+      "stats": {
+        "startTime": "2026-12-07T04:36:45.249Z",
+        "duration": 99271.981,
+        "expected": 27,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "nonpassing_cases": []
+    }
+  ],
+  "captures": [
+    {
+      "path": "after/chromium-session-and-picker-use-one-retained-sheet-without-preventing-browser-pinch-touch-tablet-picker.png",
+      "sha256": "c0345ab3d9da4dbeb7583b211254951bb03d26a6c26e2e29507ecbc4e41a9a4a"
+    },
+    {
+      "path": "after/chromium-session-and-picker-use-one-retained-sheet-without-preventing-browser-pinch-touch-tablet-session.png",
+      "sha256": "37400b2a6f336a0c87a51f1a9a4768ba2440d54f589434efeb7e78284d459f50"
+    },
+    {
+      "path": "after/editor-composition-compact200-editor-details-and-actions.png",
+      "sha256": "2221d56326840310bf905840e2ca21666d08a5d9c2507c2d594dce892284d85d"
+    },
+    {
+      "path": "after/editor-composition-compact200-editor-essentials.png",
+      "sha256": "7dc861152ebcb520cb03152a80a4cb166a4b81fa96628ca200a4972c903e067a"
+    },
+    {
+      "path": "after/editor-composition-dark-editor-details-and-actions.png",
+      "sha256": "42cd25c7cc4437720b61f62b41fa5c9cc717fd9327420286c4009573212969f1"
+    },
+    {
+      "path": "after/editor-composition-dark-editor-essentials.png",
+      "sha256": "eea0154e7d3979bd63abd2247377f4623394a9220bac026e6738f1431078d26b"
+    },
+    {
+      "path": "after/editor-composition-desktop-editor-details-and-actions.png",
+      "sha256": "d4c2edd51fcb53c663cd87058e4a0291664fd4ec1aa79bbd7f75bccfed475d58"
+    },
+    {
+      "path": "after/editor-composition-desktop-editor-essentials.png",
+      "sha256": "dfd3d19dee23e2a4d7600deb13f9324d0833ca62983cf6c6d14ebea4e36377cc"
+    },
+    {
+      "path": "after/editor-composition-landscape-editor-details-and-actions.png",
+      "sha256": "0b69b66bb7de167a222c3646b4f3f69a16e9f0e4086b02d256cc060b27d1a5fe"
+    },
+    {
+      "path": "after/editor-composition-landscape-editor-essentials.png",
+      "sha256": "2fb5ffbca614861682bb3cc90ff925fe892b2c036f80ce8a209cf6ae6e6c19ec"
+    },
+    {
+      "path": "after/editor-composition-paper-editor-details-and-actions.png",
+      "sha256": "a546355a93a904ea747d45c9e0a34ea31924859022ddc8512d156836b84d188d"
+    },
+    {
+      "path": "after/editor-composition-paper-editor-essentials.png",
+      "sha256": "15d0993f070e006e37c0d587de35c52955a8a50ba333888cb06a679529d07215"
+    },
+    {
+      "path": "after/editor-composition-phone-editor-details-and-actions.png",
+      "sha256": "17c24ae9e281c5ff53523ca4a60b793cc0130f6df316cd9aab450e7ee6dc295e"
+    },
+    {
+      "path": "after/editor-composition-phone-editor-essentials.png",
+      "sha256": "aae2b0d682d8a22adb86670896389b678c7d1e579d972b201321a3bac63e7767"
+    },
+    {
+      "path": "after/editor-composition-tablet-editor-details-and-actions.png",
+      "sha256": "228ded6fa78999a7f5e5ee81d12572027c13a5f823b9280e1895cfd387281960"
+    },
+    {
+      "path": "after/editor-composition-tablet-editor-essentials.png",
+      "sha256": "8618f42d858b39c4910bf26bd790e094fcf85fc93737cd463397c0b39501544d"
+    },
+    {
+      "path": "after/firefox-session-and-picker-use-one-retained-sheet-without-preventing-browser-pinch-touch-tablet-picker.png",
+      "sha256": "277654ec4b1788abed6894a13a6d5b51ec51a5797df3d50ce13d5e96eb8110ff"
+    },
+    {
+      "path": "after/firefox-session-and-picker-use-one-retained-sheet-without-preventing-browser-pinch-touch-tablet-session.png",
+      "sha256": "4f47e45d59c550d62ee5cf10121ed04af00ebde7fc57e16f37c9262fe74c2168"
+    },
+    {
+      "path": "after/library-compact200-shell.png",
+      "sha256": "7d8eb335334571a5d6bd5a9bd8797ea2711a6114503593ad5f0e8c8840d7aa97"
+    },
+    {
+      "path": "after/real-picker-entry-1440-starts-selected-book-and-survives-resize-picker.png",
+      "sha256": "0718f3bf329ed970fd8096748bae4937b73322b9194bd7d9954a75579d81562f"
+    },
+    {
+      "path": "after/real-picker-entry-390-starts-selected-book-and-survives-resize-picker.png",
+      "sha256": "1c3d8235f26ac02f0f0a790237fe8d01ed0cf9e85371a8f819ff18c71a86bb12"
+    },
+    {
+      "path": "after/real-picker-entry-834-starts-selected-book-and-survives-resize-picker.png",
+      "sha256": "c8398cc32f15a6acb89ddfc26f7cd3a95c3f0e9a5b7d67d6028b8945449fe732"
+    },
+    {
+      "path": "after/recovery-validates-raw-minutes-and-blocks-pending-Back-before-one-reviewed-save-recovery.png",
+      "sha256": "a719947a106389cce9fa065ae2f177d49d2fa911c568ccb785791a8aed6db427"
+    },
+    {
+      "path": "after/session-composition-android-finish-review.png",
+      "sha256": "083036d0733b375279307a1fabb9a93bd6f26355275ab408e3ab2208d16d9441"
+    },
+    {
+      "path": "after/session-composition-android-session.png",
+      "sha256": "866cd63dcf911ad74a28529fec9a34afc78f9303f201430d2e9c18b80627887b"
+    },
+    {
+      "path": "after/session-composition-compact200-finish-actions.png",
+      "sha256": "8df7b2dd7a80fea99bba464a941841215cd9da0a5624f13583f85b36fee16e44"
+    },
+    {
+      "path": "after/session-composition-compact200-finish-review.png",
+      "sha256": "5b1048308a1b3d164edddf04f8760d2d909099ff0fab36c5a7c93a107aa84d5b"
+    },
+    {
+      "path": "after/session-composition-compact200-session.png",
+      "sha256": "9fb4d742443fc1b44094839ce56c83af83fb57a99aff8f4a49281da27586b0da"
+    },
+    {
+      "path": "after/session-composition-dark-finish-review.png",
+      "sha256": "43f4609f0659fa16262c58266d4501236798048a6cb2690f5d92797d51d68a4b"
+    },
+    {
+      "path": "after/session-composition-dark-session.png",
+      "sha256": "ab29ffff5cc2248aeec299531316eb438ac9da6c83a9fe34614a76a1da4e42c4"
+    },
+    {
+      "path": "after/session-composition-desktop-finish-review.png",
+      "sha256": "d7bad4060f2d8fa9eb07737602789705eaf7b3543fb6934a91dd337d0ae168ab"
+    },
+    {
+      "path": "after/session-composition-desktop-session.png",
+      "sha256": "1a4d31dbdd79674388c5baa1b690869d3e626f4e6cddf3aa47a643e49ba73b8f"
+    },
+    {
+      "path": "after/session-composition-ios-finish-review.png",
+      "sha256": "35cc707ace09d41a40ef466d58e932004a15bdecd179a895404e8b4d6a9bb466"
+    },
+    {
+      "path": "after/session-composition-ios-session.png",
+      "sha256": "eaac69360bb2469bbf77901d48d0c592bb49412c67508397753a7e7ea23564c1"
+    },
+    {
+      "path": "after/session-composition-landscape-finish-actions.png",
+      "sha256": "e8331b4bcff1740ff6c62e5d9899a3465461de334ef23d957c633927d8779a3f"
+    },
+    {
+      "path": "after/session-composition-landscape-finish-review.png",
+      "sha256": "9b7fcceb4e6df4841f9c720b84d698b46a71a5eb83a1e766a210bfc1e147de59"
+    },
+    {
+      "path": "after/session-composition-landscape-session.png",
+      "sha256": "e6826adf6edb1bcc8ebdb2d71a1d54c8d0a01a47c38b1226c0628ef8af4790d3"
+    },
+    {
+      "path": "after/session-composition-paper-finish-review.png",
+      "sha256": "4aab92157e5a06066ceacf6c89d9f33c79dea4075f75e743e1ebc189a37a5baa"
+    },
+    {
+      "path": "after/session-composition-paper-session.png",
+      "sha256": "89fa053604f8d589e625017b1155a0fc6e592ac02b7ad104171eee52290aca9f"
+    },
+    {
+      "path": "after/session-composition-phone-finish-review.png",
+      "sha256": "ad7a9a4f447d1c70ae3660b5573c6ed646e913e79dfd2eaffbd2c16dcc37f194"
+    },
+    {
+      "path": "after/session-composition-phone-session.png",
+      "sha256": "2df72c6002e5c6480c009f5578c4308cbc727305ef8766724dc22f5a21dc282a"
+    },
+    {
+      "path": "after/session-composition-tablet-finish-review.png",
+      "sha256": "de05403feb497a28f5b02906481d77bcf81406558053af52723a6d88db4fffcc"
+    },
+    {
+      "path": "after/session-composition-tablet-session.png",
+      "sha256": "fff02e874d86ae01088963c254f858b1dae2a7bbfa0eb39debadeafa08c09c41"
+    },
+    {
+      "path": "after/session-composition-tablet200-finish-review.png",
+      "sha256": "820af36b71d514303bb155f19aeaff96bfb84434086c396ecf0008063057359e"
+    },
+    {
+      "path": "after/session-composition-tablet200-session.png",
+      "sha256": "2bcc94a189101b7a34787bb549d5adee2b192d4c99f60558eb93acee596a3452"
+    },
+    {
+      "path": "after/webkit-session-and-picker-use-one-retained-sheet-without-preventing-browser-pinch-touch-tablet-picker.png",
+      "sha256": "f17bb98366615b160ebba071ae618304909f0b0faa521978679a892c9ea2316e"
+    },
+    {
+      "path": "after/webkit-session-and-picker-use-one-retained-sheet-without-preventing-browser-pinch-touch-tablet-session.png",
+      "sha256": "de071a1879f0a602ff7a5b1509143305dabe7895cdd51997c06ed2bdf9ded20e"
+    },
+    {
+      "path": "before/active-390.png",
+      "sha256": "f5c8c652295692f27d8c524b6834dc9c7ea124f4113bb04a61ce660469d8968e"
+    },
+    {
+      "path": "before/active-834.png",
+      "sha256": "ea0068cb27f74865cd573ccbd179e50f6be3c7487cd93104e453335ba6265824"
+    },
+    {
+      "path": "before/edit-390.png",
+      "sha256": "1ea402326f7878b8eaac3f4bfc8a771cc90e2c8104ad63a39da1985d29eaf1c5"
+    },
+    {
+      "path": "before/edit-834.png",
+      "sha256": "aaaefb9a6be7c78bf2d597dffbe6af622f0874e956c917fa3833bff4a4a2cdf0"
+    },
+    {
+      "path": "before/empty-picker-390.png",
+      "sha256": "a441c07946f5bd4716d86e6233eb18fb18c894ba18b8408911451382ac177cd7"
+    },
+    {
+      "path": "before/empty-picker-834.png",
+      "sha256": "505847e3e44c87b53fbfbd585b2fd67bf5b8726a0e6e2a97e76e96c63b790d93"
+    },
+    {
+      "path": "before/picker-390.png",
+      "sha256": "7677ce0fb97142c149a75703bd0664b2bc04e142ab4d718782c2c42478f04b1f"
+    },
+    {
+      "path": "before/picker-834.png",
+      "sha256": "1f626f9182259279e65569a56338e81df77e63e3a585bc23b7d7a7d8df95d2ec"
+    },
+    {
+      "path": "before/recovery-390.png",
+      "sha256": "c08eb891f68e99b427079342c0d72415bc264a5b97da8c045d85d655017d400f"
+    },
+    {
+      "path": "before/recovery-834.png",
+      "sha256": "eae2d0940586745ecbe1806871ec10980581de1aee27e8bc3aa58f0d68783fad"
+    }
+  ],
+  "remaining_acceptance": [
+    "CR10/F10 fixed ScrollToTop overlaps Library inline content at320px/200% text with combined utilities and tabs; see library-compact200-shell.png",
+    "Physical native lifecycle/notifications/IME/safe areas/system gestures",
+    "Real assistive technology and legal conformance",
+    "Production repository driver, cross-window and live sync",
+    "Tablet panes and measured performance"
+  ],
+  "next": "F12 add/search/scan/import; physical native/AT and other acceptance gates remain open",
+  "delivery": {
+    "authorized_date": "2026-12-07",
+    "branch": "frontend-renewal",
+    "commit_reference": "the commit containing this manifest",
+    "open_pull_request_for_branch": false,
+    "unrelated_native_wrapper_edits_excluded": true,
+    "release_or_main_merge_claimed": false
+  }
+}

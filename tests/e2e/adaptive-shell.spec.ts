@@ -37,7 +37,12 @@ async function noHorizontalOverflow(page: Page) {
     available: document.querySelector<HTMLElement>('[data-app-scroll-container]')!.clientWidth }));
   expect(widths.document).toBeLessThanOrEqual(widths.window + 1);
   expect(widths.body).toBeLessThanOrEqual(widths.window + 1);
-  expect(widths.scroll).toBeLessThanOrEqual(widths.available + 1);
+  const overflowing = widths.scroll > widths.available + 1 ? await page.locator('[data-app-scroll-container]').evaluate(root => {
+    const edge = root.getBoundingClientRect().left + root.clientWidth;
+    return [...root.querySelectorAll<HTMLElement>('*')].filter(node => node.getClientRects().length && node.getBoundingClientRect().right > edge + 1)
+      .slice(0, 10).map(node => ({ tag: node.tagName, class: node.className, text: node.textContent?.slice(0, 60), right: node.getBoundingClientRect().right, edge }));
+  }) : [];
+  expect(widths.scroll, JSON.stringify(overflowing)).toBeLessThanOrEqual(widths.available + 1);
 }
 async function visibleInsideViewport(locator: Locator, page: Page) {
   const rect = await locator.boundingBox();

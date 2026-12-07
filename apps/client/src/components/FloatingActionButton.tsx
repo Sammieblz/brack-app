@@ -38,11 +38,11 @@ export const FloatingActionButton = ({ placement = "floating" }: { placement?: "
   ];
 
   return <>
-    <div className={placement === "floating" ? "fixed right-4 z-40 max-w-[calc(100%-2rem)]" : "shrink-0"} data-shell-float={placement === "floating" ? "action" : undefined} hidden={placement === "floating" && !compactNavigation}>
+    <div className={placement === "floating" ? "fixed right-4 z-40 max-w-[calc(100%-2rem)]" : "min-w-0 max-w-full"} data-shell-float={placement === "floating" ? "action" : undefined} hidden={placement === "floating" && !compactNavigation}>
       <Button ref={triggerRef} type="button" variant="outline"
-        className={placement === "floating" ? "h-auto min-h-11 gap-2 whitespace-normal rounded-full bg-background px-4 py-2 shadow-sm hover:translate-y-0" : "h-auto min-h-11 gap-2 whitespace-normal border-0 bg-transparent px-2 py-2 shadow-none hover:translate-y-0"}
+        className={placement === "floating" ? "h-auto min-h-11 max-w-full gap-2 whitespace-normal rounded-full bg-background px-4 py-2 shadow-sm hover:translate-y-0" : "h-auto min-h-11 max-w-full gap-2 whitespace-normal border-0 bg-transparent px-2 py-2 shadow-none hover:translate-y-0"}
         aria-haspopup="dialog" aria-expanded={isOpen} onClick={() => setIsOpen(true)}>
-        <Plus aria-hidden="true" /><span>Quick actions</span>
+        <Plus aria-hidden="true" /><span className="min-w-0 [overflow-wrap:anywhere]">Quick actions</span>
       </Button>
     </div>
     <ActionSheet title="Quick actions" description="Add a book, start reading or review your progress."

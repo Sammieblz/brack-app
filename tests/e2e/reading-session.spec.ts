@@ -62,6 +62,31 @@ for (const profile of profiles) test(`session composition ${profile.name}`, asyn
   await expect(page.getByRole('button', { name: 'Open timer details', exact: true })).toBeFocused(); expect((await state(page)).outbox).toHaveLength(0);
 });
 
+test('session primary actions retain readable contrast across palettes and hover', async ({ page }) => {
+  for (const palette of ['', 'theme=dark', 'palette=paper-library']) {
+    await open(page, '/book/book-1', `timer=paused&${palette}`);
+    await page.getByRole('button', { name: 'Open timer details', exact: true }).click();
+    for (const label of ['Finish session', 'Save session']) {
+      const button = page.getByRole('button', { name: label, exact: true });
+      for (const hover of [false, true]) {
+        if (hover) await button.hover();
+        const ratio = await button.evaluate(node => {
+          const style = getComputedStyle(node);
+          const luminance = (color: string) => {
+            const channels = color.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(value => value / 255)
+              .map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+            return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+          };
+          const a = luminance(style.color), b = luminance(style.backgroundColor);
+          return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+        });
+        expect(ratio, `${palette || 'default'} ${label}, hover=${hover}`).toBeGreaterThanOrEqual(4.5);
+      }
+      if (label === 'Finish session') await button.click();
+    }
+  }
+});
+
 for (const width of [390, 834, 1440]) test(`real picker entry ${width} starts selected book and survives resize`, async ({ page }, info) => {
   await openPicker(page, width); await fonts(page); const original = await picker(page).elementHandle();
   await info.attach('picker', { body: await page.screenshot(), contentType: 'image/png' });

@@ -1,14 +1,13 @@
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Dialog } from "@/components/ui/dialog";
-import { AdaptiveDialogContent, AdaptiveDialogTitle } from "@/components/ui/adaptive-dialog";
+import { ConfirmDialogProvider, useConfirmDialog } from "@/contexts/ConfirmDialogContext";
 import type { UIEnvironment } from "@/services/uiEnvironment";
 
 const mocks = vi.hoisted(() => ({
   windowClass: "medium" as UIEnvironment["windowClass"],
-  startTimer: vi.fn(), retry: vi.fn(), streak: vi.fn(),
+  session: null as string | null, listeners: new Set<() => void>(), startTimer: vi.fn(), retry: vi.fn(), streak: vi.fn(),
   books: {
     books: [{ id: "reading-book", title: "A book in progress", author: "A reader", status: "reading", pages: 320, current_page: 0, date_finished: null as string | null }],
     loading: false, refreshing: false, hasLoaded: true, error: null as string | null,
@@ -17,7 +16,10 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "reader" } }) }));
 vi.mock("@/hooks/useBooks", () => ({ useBooks: () => ({ ...mocks.books, refetchBooks: mocks.retry }) }));
 vi.mock("@/hooks/useStreaks", () => ({ useStreaks: mocks.streak }));
-vi.mock("@/contexts/TimerContext", () => ({ useTimer: () => ({ startTimer: mocks.startTimer }) }));
+vi.mock("@/contexts/TimerContext", () => ({ useTimer: () => ({
+  clientSessionId: useSyncExternalStore(callback => { mocks.listeners.add(callback); return () => { mocks.listeners.delete(callback); }; }, () => mocks.session),
+  startTimer: mocks.startTimer,
+}) }));
 vi.mock("@/hooks/useHapticFeedback", () => ({ useHapticFeedback: () => ({ triggerHaptic: vi.fn() }) }));
 vi.mock("@/hooks/useUIEnvironment", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/hooks/useUIEnvironment")>(),
@@ -25,14 +27,22 @@ vi.mock("@/hooks/useUIEnvironment", async (importOriginal) => ({
     selector({ windowClass: mocks.windowClass }),
 }));
 import { FloatingActionButton } from "./FloatingActionButton";
+import { ReadingSessionTasksProvider } from "./reading-session/ReadingSessionTasks";
+function QuickActionsFixture() { return <ReadingSessionTasksProvider><FloatingActionButton /></ReadingSessionTasksProvider>; }
 
-const fixture = <MemoryRouter><FloatingActionButton /></MemoryRouter>;
+const fixture = <MemoryRouter><QuickActionsFixture /></MemoryRouter>;
 const openActions = () => fireEvent.click(screen.getByRole("button", { name: "Quick actions" }));
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.windowClass = "medium";
+  mocks.session = null;
   mocks.startTimer.mockReset();
+  mocks.startTimer.mockImplementation(() => { mocks.session = "started-session"; mocks.listeners.forEach(callback => callback()); });
+  // JSDOM has no layout; mirror visibility for connected versus hidden invokers.
+  vi.spyOn(HTMLElement.prototype, "getClientRects").mockImplementation(function (this: HTMLElement) {
+    return (this.closest("[hidden]") ? [] : [this.getBoundingClientRect()]) as unknown as DOMRectList;
+  });
   mocks.streak.mockReturnValue({ streakData: { currentStreak: 4 }, loading: false });
   mocks.books = {
     books: [{ id: "reading-book", title: "A book in progress", author: "A reader", status: "reading", pages: 320, current_page: 0, date_finished: null }],
@@ -59,7 +69,7 @@ describe("Library quick actions", () => {
     ["Reading History", "/history"],
   ])("keeps %s connected to its canonical destination", async (action, destination) => {
     render(<MemoryRouter initialEntries={["/my-books"]}><Routes>
-      <Route path="/my-books" element={<FloatingActionButton />} />
+      <Route path="/my-books" element={<QuickActionsFixture />} />
       <Route path={destination} element={<h1>Requested destination</h1>} />
     </Routes></MemoryRouter>);
     openActions();
@@ -83,21 +93,24 @@ describe("Library quick actions", () => {
 
   it("preserves a replacement confirmation opened by the timer provider", async () => {
     function TimerOwner() {
-      const [confirm, setConfirm] = useState(false);
-      mocks.startTimer.mockImplementation(() => setConfirm(true));
-      return <MemoryRouter><FloatingActionButton /><Dialog open={confirm} onOpenChange={setConfirm}>
-        <AdaptiveDialogContent aria-describedby={undefined}>
-          <AdaptiveDialogTitle>Replace the current timer?</AdaptiveDialogTitle>
-          <button type="button">Keep current timer</button>
-        </AdaptiveDialogContent>
-      </Dialog></MemoryRouter>;
+      const confirm = useConfirmDialog();
+      mocks.startTimer.mockImplementation(() => { void confirm({ title: "Replace the current timer?", cancelText: "Keep current timer" }); });
+      return <QuickActionsFixture />;
     }
-    render(<TimerOwner />);
+    render(<MemoryRouter><ConfirmDialogProvider><TimerOwner /></ConfirmDialogProvider></MemoryRouter>);
     openActions();
     fireEvent.click(screen.getByRole("button", { name: "Start Reading Timer" }));
-    fireEvent.click(screen.getByRole("button", { name: /A book in progress/ }));
+    const selectedBook = screen.getByRole("button", { name: /A book in progress/ });
+    selectedBook.focus();
+    fireEvent.click(selectedBook);
     await waitFor(() => expect(screen.getByRole("button", { name: "Keep current timer" })).toHaveFocus());
-    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    // Replacement is a nested decision; keeping the timer must retain its picker.
+    const picker = screen.getByRole("dialog", { name: "Start reading timer" });
+    expect(screen.getByRole("dialog", { name: "Replace the current timer?" })).not.toBe(picker);
+    fireEvent.click(screen.getByRole("button", { name: "Keep current timer" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Replace the current timer?" })).not.toBeInTheDocument());
+    expect(screen.getByRole("dialog", { name: "Start reading timer" })).toBe(picker);
+    await waitFor(() => expect(within(picker).getByRole("button", { name: /A book in progress/ })).toHaveFocus());
   });
 
   it("distinguishes timer loading and failure from an empty reading list, with retry", async () => {
@@ -106,16 +119,16 @@ describe("Library quick actions", () => {
     openActions();
     fireEvent.click(screen.getByRole("button", { name: "Start Reading Timer" }));
     expect(screen.getByLabelText("Loading books for the reading timer")).toHaveAttribute("aria-busy", "true");
-    expect(screen.queryByText("No books currently being read")).not.toBeInTheDocument();
+    expect(screen.queryByText("No reading books")).not.toBeInTheDocument();
     mocks.books = { ...mocks.books, loading: false, error: "offline" };
-    view.rerender(<MemoryRouter><FloatingActionButton /></MemoryRouter>);
+    view.rerender(<MemoryRouter><QuickActionsFixture /></MemoryRouter>);
     expect(screen.getByRole("alert")).toHaveTextContent("Reading books could not be refreshed.");
-    expect(screen.queryByText("No books currently being read")).not.toBeInTheDocument();
+    expect(screen.queryByText("No reading books")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(mocks.retry).toHaveBeenCalledOnce();
     mocks.books = { ...mocks.books, error: null, hasLoaded: true };
-    view.rerender(<MemoryRouter><FloatingActionButton /></MemoryRouter>);
-    expect(screen.getByText("No books currently being read")).toBeInTheDocument();
+    view.rerender(<MemoryRouter><QuickActionsFixture /></MemoryRouter>);
+    expect(screen.getByText("No reading books")).toBeInTheDocument();
     fireEvent.keyDown(document, { key: "Escape" });
     await waitFor(() => expect(screen.getByRole("button", { name: "Quick actions" })).toHaveFocus());
   });
@@ -139,14 +152,14 @@ describe("Library quick actions", () => {
   });
 
   it.each(["Quick actions", "Start reading timer", "Quick stats"])("preserves the open %s task after expansion and closes to the page heading", async (surface) => {
-    const tree = <MemoryRouter><main data-app-scroll-container><h1>Library</h1><FloatingActionButton /></main></MemoryRouter>;
+    const tree = <MemoryRouter><main data-app-scroll-container><h1>Library</h1><QuickActionsFixture /></main></MemoryRouter>;
     const view = render(tree);
     openActions();
     if (surface === "Start reading timer") fireEvent.click(screen.getByRole("button", { name: "Start Reading Timer" }));
     if (surface === "Quick stats") fireEvent.click(screen.getByRole("button", { name: "Quick Stats" }));
     const dialog = await screen.findByRole("dialog", { name: surface });
     mocks.windowClass = "expanded";
-    view.rerender(<MemoryRouter><main data-app-scroll-container><h1>Library</h1><FloatingActionButton /></main></MemoryRouter>);
+    view.rerender(<MemoryRouter><main data-app-scroll-container><h1>Library</h1><QuickActionsFixture /></main></MemoryRouter>);
     expect(screen.getByRole("dialog", { name: surface })).toBe(dialog);
     expect(screen.queryByRole("button", { name: "Quick actions" })).not.toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));

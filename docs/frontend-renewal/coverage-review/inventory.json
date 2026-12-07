@@ -1,5 +1,5 @@
 {
-  "baseline": "6e68b570e6ab50b75c6ac702f7e32795b8b2adf5",
+  "baseline": "31ebf35b950df30fe7c2b20e33baa8151c2ddeea",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
@@ -6129,6 +6129,7 @@
         "ul"
       ],
       "directTestImporters": [
+        "apps/client/src/components/FloatingActionButton.test.tsx",
         "apps/client/src/components/FloatingTimerWidget.test.tsx"
       ],
       "changedIn": [],
@@ -8908,9 +8909,7 @@
         "div",
         "span"
       ],
-      "directTestImporters": [
-        "apps/client/src/components/FloatingActionButton.test.tsx"
-      ],
+      "directTestImporters": [],
       "changedIn": [
         "F08"
       ],
@@ -10041,7 +10040,6 @@
         "span"
       ],
       "directTestImporters": [
-        "apps/client/src/components/FloatingActionButton.test.tsx",
         "apps/client/src/components/ui/action-sheet.test.tsx",
         "apps/client/src/components/ui/back-layers.test.tsx",
         "tests/fixtures/back-ownership/main.tsx",
@@ -12165,6 +12163,7 @@
         "MobileAlertDialog"
       ],
       "directTestImporters": [
+        "apps/client/src/components/FloatingActionButton.test.tsx",
         "apps/client/src/components/dateFieldContexts.test.tsx",
         "apps/client/src/screens/AddBook.feedback.test.tsx",
         "apps/client/src/screens/EditBook.back.test.tsx",

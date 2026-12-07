@@ -17,7 +17,10 @@ export const getCurrentAuthUser = async () => user;
 export const isBookAlreadyExistsError = () => false;
 export const searchBooks = async () => ({ books: [] });
 export const fetchBookById = async () => ({ ...readFixtureCollection().books[0] });
-export const booksRepo = { get: async (id: string) => readFixtureCollection().books.find(book => book.id === id) ?? null,
+export const booksRepo = { get: async (id: string) => {
+  const book = readFixtureCollection().books.find(book => book.id === id);
+  return book ? { ...book, user_id: user.id } : null;
+},
   upsertRemoteManyPreservingLocal: async (_userId: string, books: unknown[]) => books };
 export const createLocalId = () => `fixture-cover-${Date.now()}`;
 export const uploadPublicStorageFile = rejectWrite;
