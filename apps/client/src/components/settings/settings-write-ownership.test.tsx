@@ -63,7 +63,7 @@ import { PrivacySettings } from "./PrivacySettings";
 
 const user: User = { id: "reader", email: "reader@example.test", app_metadata: { providers: ["email"] } };
 const parsed = { payload: { books: [{ title: "A book" }] }, sourceFormat: "csv" };
-const preview = { import_id: "import", valid: 1, mergeable: 0, skipped: 0, invalid: 0, books: [] };
+const preview = { import_id: "import", valid: 1, mergeable: 0, skipped: 0, invalid: 0, issues: [], books: [{ source_index: 0, action: "create", book: { title: "A book" }, warnings: [] }] };
 function deferred<T>() {
   let resolve!: (value: T) => void;
   let reject!: (reason: unknown) => void;
@@ -90,7 +90,7 @@ beforeEach(() => {
   mocks.notificationSave.mockResolvedValue(undefined);
   mocks.register.mockResolvedValue(undefined); mocks.unregister.mockResolvedValue(undefined);
   mocks.parse.mockResolvedValue(parsed); mocks.preview.mockResolvedValue(preview);
-  mocks.commit.mockResolvedValue({ created: 1, merged: 0, failed: 0 });
+  mocks.commit.mockResolvedValue({ created: 1, merged: 0, skipped: 0, failed: 0, errors: [] });
   mocks.collect.mockResolvedValue({ csv: "Title\nA book", archive: new Uint8Array([1]) });
   mocks.encrypt.mockResolvedValue(new Uint8Array([2])); mocks.exportFile.mockResolvedValue(undefined);
   mocks.privacyRead.mockResolvedValue({ data: { profile_visibility: "public", show_online_status: false }, error: null });
@@ -101,28 +101,33 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe("Settings write ownership", () => {
-  it("serializes import preview, locks its source and preserves preview/file on rejected commit", async () => {
+  it("serializes preview and requires a fresh preview after a rejected commit", async () => {
     const read = deferred<typeof parsed>();
     mocks.parse.mockReturnValueOnce(read.promise);
     mocks.commit.mockRejectedValueOnce(new Error("Import unavailable"));
     render(<DataBackupSettings user={user} />);
+    fireEvent.click(screen.getByText("Keep a backup"));
     const file = attach();
     const button = screen.getByRole("button", { name: "Preview import" });
     act(() => { fireEvent.click(button); fireEvent.click(button); });
     expect(mocks.parse).toHaveBeenCalledExactlyOnceWith(file, undefined);
     expect(screen.getByLabelText("Import backup file")).toBeDisabled();
     expect(screen.getByRole("checkbox", { name: /Include owned/ })).toBeDisabled();
-    expect(task()).toEqual({ dirty: true, pending: true });
+    expect(task()).toMatchObject({ dirty: true, pending: true });
     await act(async () => read.resolve(parsed));
-    fireEvent.click(await screen.findByRole("button", { name: "Import 1 records" }));
-    expect(await screen.findByText("Import unavailable")).toHaveAttribute("role", "alert");
-    expect(screen.getByRole("heading", { name: "Import preview" })).toBeInTheDocument();
-    expect(task()).toEqual({ dirty: true, pending: false });
-    fireEvent.click(screen.getByRole("button", { name: "Import 1 records" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Import 1 book" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Import unavailable");
+    expect(screen.queryByRole("heading", { name: "Import preview" })).not.toBeInTheDocument();
+    expect(task()).toMatchObject({ dirty: true, pending: false });
+    expect(mocks.commit).toHaveBeenCalledOnce();
+    const fresh = { ...preview, import_id: "fresh-import" };
+    mocks.preview.mockResolvedValueOnce(fresh);
+    fireEvent.click(screen.getByRole("button", { name: "Preview import" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Import 1 book" }));
     await waitFor(() => expect(screen.queryByRole("heading", { name: "Import preview" })).not.toBeInTheDocument());
     expect(mocks.commit).toHaveBeenCalledTimes(2);
-    expect(mocks.commit.mock.calls[1]).toEqual([user.id, parsed, preview]);
-    expect(task()).toEqual({ dirty: false, pending: false });
+    expect(mocks.commit.mock.calls[1]).toEqual([user.id, parsed, fresh]);
+    expect(task()).toMatchObject({ dirty: false, pending: false });
   });
 
   it("retains the selected import file after parsing fails and allows retry", async () => {
@@ -151,6 +156,7 @@ describe("Settings write ownership", () => {
   it("does not invoke a download after export collection outlives its task", async () => {
     const collect = deferred<{ csv: string; archive: Uint8Array }>(); mocks.collect.mockReturnValueOnce(collect.promise);
     const view = render(<DataBackupSettings user={user} />);
+    fireEvent.click(screen.getByText("Keep a backup"));
     const exportButton = screen.getByRole("button", { name: "Export library CSV" });
     act(() => { fireEvent.click(exportButton); fireEvent.click(exportButton); });
     expect(mocks.collect).toHaveBeenCalledTimes(1);

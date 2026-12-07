@@ -1,0 +1,949 @@
+{
+  "date": "2026-12-07",
+  "baseline": "be578a1",
+  "status": "implemented_browser_verified_delivery_authorized",
+  "delivery_commit": "the commit containing this manifest",
+  "scope": "F12d actual Settings import/backup presentation and fresh-preview recovery; existing service/domain semantics retained",
+  "distinct_new_browser_cases": 59,
+  "existing_browser_regressions": 87,
+  "baseline_capture_cases": 2,
+  "unit_tests": 28,
+  "captures": [
+    {
+      "path": "after-composition-desktop-book-review.png",
+      "sha256": "9d0f3db367d7f2a5247c9aaeed658d920a180fd200fb809f9120b9d5eacefbfc"
+    },
+    {
+      "path": "after-composition-desktop-import-action.png",
+      "sha256": "e1101665126a393ce6176cb9c7fab2eac99511a3c7fd28a6dc766dd6e13f055b"
+    },
+    {
+      "path": "after-composition-desktop-import-result.png",
+      "sha256": "34ce876c690f07df17d68a99fd2489697805857234db463874ad16e58a415974"
+    },
+    {
+      "path": "after-composition-desktop-import-start.png",
+      "sha256": "928e3905c08035005c0eaf6ffcc5e257b2a580457412b2a8944982c9fd4be198"
+    },
+    {
+      "path": "after-composition-fold-narrow-large-text-book-review.png",
+      "sha256": "0ba6f4232f574b684cb8f0e89145bc9b0ca7fdf8026504bd8c65a28787f7eac7"
+    },
+    {
+      "path": "after-composition-fold-narrow-large-text-import-action.png",
+      "sha256": "2e97fc1cfb471b45d5f72c5274d7420cb0b34c5906280ad4f51b27c6d40e054b"
+    },
+    {
+      "path": "after-composition-fold-narrow-large-text-import-result.png",
+      "sha256": "f794019f6ebeabb6ec0ef32375cabacec375178ba0971d1874098b8868c58d7c"
+    },
+    {
+      "path": "after-composition-fold-narrow-large-text-import-start.png",
+      "sha256": "38c8fbe62878481ce29f6af1a9c87686c002734011c52959616fcdffe4925da3"
+    },
+    {
+      "path": "after-composition-green-dark-phone-book-review.png",
+      "sha256": "6f0bf252524928594d27cb8d5f7b8d7794ccbb26420268485c0f9bb3a304f3ac"
+    },
+    {
+      "path": "after-composition-green-dark-phone-import-action.png",
+      "sha256": "c5202967b8f4f1baf81c0a0bb66ad303bdb3240945d9f0841743867fbf27f872"
+    },
+    {
+      "path": "after-composition-green-dark-phone-import-result.png",
+      "sha256": "b858d5fd156bb881ecfc46bfdcfd2de6bf889653afea25a9f928c4144440e5aa"
+    },
+    {
+      "path": "after-composition-green-dark-phone-import-start.png",
+      "sha256": "b831ed1ad8df4a55ca391d3f05edccc56018facc269ff59da0f0a2d73707abd6"
+    },
+    {
+      "path": "after-composition-landscape-book-review.png",
+      "sha256": "21a81583244d0f925f5fd26c09fb0d82947a80de8494990074abbed276259d35"
+    },
+    {
+      "path": "after-composition-landscape-import-action.png",
+      "sha256": "06158900ab6400fa1c1f322775fb98b873093ccaeb926d3753ade24d164f6757"
+    },
+    {
+      "path": "after-composition-landscape-import-result.png",
+      "sha256": "f27b59e3562616c19f33121c42a58b5368ddb269cef7a9110f5fdb1c8d75f83e"
+    },
+    {
+      "path": "after-composition-landscape-import-start.png",
+      "sha256": "cf863d273aa28da85b2c6c17d1f40dd9af444be7e98b0747fc533c8166e8c907"
+    },
+    {
+      "path": "after-composition-paper-tablet-book-review.png",
+      "sha256": "b89e942ddd92143f345b5df3222348809eb384bdca616cedca56aa338b4c1c4d"
+    },
+    {
+      "path": "after-composition-paper-tablet-import-action.png",
+      "sha256": "d38d5881ad96657023363f1065d772bd92dec9d6620509c600d922ee572d5579"
+    },
+    {
+      "path": "after-composition-paper-tablet-import-result.png",
+      "sha256": "0be1002c12f9bf02e9ff29e0baa01aa0e5ff44c9387d142702dd014562bcd2a6"
+    },
+    {
+      "path": "after-composition-paper-tablet-import-start.png",
+      "sha256": "911a16626952e22afad7052411e7327baa32e1778c2a988c37d51f0c2e77bac7"
+    },
+    {
+      "path": "after-composition-phone-browser-book-review.png",
+      "sha256": "78917e8d167a39403c6745027e9e431949ce625cc8de0b596a2f061e90b6d719"
+    },
+    {
+      "path": "after-composition-phone-browser-import-action.png",
+      "sha256": "0326a4703d5fd3ac444411f9987c47c5c6352017634281926804556720bf8eb1"
+    },
+    {
+      "path": "after-composition-phone-browser-import-result.png",
+      "sha256": "0cf9f5398f3efe865365b674dd282d5de2a826b97c00902f3b79f5efc5b41fdf"
+    },
+    {
+      "path": "after-composition-phone-browser-import-start.png",
+      "sha256": "3168e6e3e577391f56128b8683666794058f518bbe38dc4e159dc38c8ad26687"
+    },
+    {
+      "path": "after-composition-phone-native-book-review.png",
+      "sha256": "50bebf50a374fa915a9ac1c9e865583d8280b88a60f92b24c0c44c603ec65eb6"
+    },
+    {
+      "path": "after-composition-phone-native-import-action.png",
+      "sha256": "617f1d2e5a1ef69cd1fd82b2af7c70319a7380ecf2cb0977b62ad2597d643b71"
+    },
+    {
+      "path": "after-composition-phone-native-import-result.png",
+      "sha256": "0ec7128a93f9e832ff7664b875939254bf578797cea746eee65af072db95f2d6"
+    },
+    {
+      "path": "after-composition-phone-native-import-start.png",
+      "sha256": "e1f4ac9b6da40cbac49d75009621fdc46fc546cb4b9d3c8c55f7d03660787106"
+    },
+    {
+      "path": "after-composition-tablet-book-review.png",
+      "sha256": "9e06707ea23b7ff999061732a7266b9ff5490b4b8bd6e57d61eefee8824743a0"
+    },
+    {
+      "path": "after-composition-tablet-import-action.png",
+      "sha256": "9e06707ea23b7ff999061732a7266b9ff5490b4b8bd6e57d61eefee8824743a0"
+    },
+    {
+      "path": "after-composition-tablet-import-result.png",
+      "sha256": "8b2babe3b367480dc6972e9c0c800a5677129d11eaa792b5da23421b2c6911ea"
+    },
+    {
+      "path": "after-composition-tablet-import-start.png",
+      "sha256": "e397fd53efe805249679538ccac5c9499beeb31c96a2d9cb702a40c112ac7db5"
+    },
+    {
+      "path": "after-composition-tablet-large-text-book-review.png",
+      "sha256": "847ea064433134008cbe93781d615289cf276782c2f1e252dd9119695c7c14fc"
+    },
+    {
+      "path": "after-composition-tablet-large-text-import-action.png",
+      "sha256": "fc784befd324958206829bb77074469096bf9ca356022aee22f4128c8d2b3684"
+    },
+    {
+      "path": "after-composition-tablet-large-text-import-result.png",
+      "sha256": "ad09a26512db1d4c5d5a2dc0bf4b209c7cf77c5e46517a110b71e68b9215f4a7"
+    },
+    {
+      "path": "after-composition-tablet-large-text-import-start.png",
+      "sha256": "1b7aafd134fa6799ba41ea000b07c260b8a5af40c054c428efa27e7bbe3b1a21"
+    },
+    {
+      "path": "after-export-formats-encryption-and-unconfirmed-share-preserve-honest-outcomes-backup-options.png",
+      "sha256": "f80040523d59a75c1764ac4efe0dd3c01012586fbbbf0e28571da7d09a1175c5"
+    },
+    {
+      "path": "after-partial-result-retains-source-expires-preview-and-rechecks-before-retry-partial-result.png",
+      "sha256": "1775dd444bf43059f657ed5be78e0a846b8552ca58ead54c8ee7e7dd4138e828"
+    },
+    {
+      "path": "before-baseline-import-390-baseline-data.png",
+      "sha256": "98290af1cf055dc7bebcdbe4225f9a70c1b0297d493db2a7a88031647a594022"
+    },
+    {
+      "path": "before-baseline-import-390-baseline-preview.png",
+      "sha256": "46f1cf58bdc0398ec4b5bd1763920f5e15b9de94cd817eaf32b77021a2f62ee9"
+    },
+    {
+      "path": "before-baseline-import-834-baseline-data.png",
+      "sha256": "07cfdf86431a9c396fa59c7eae9083a74e252f3348efb3ba28b815760f0a41be"
+    },
+    {
+      "path": "before-baseline-import-834-baseline-preview.png",
+      "sha256": "6282ec9e77bfecd5b88f021ba2b7dc2141c2838d8b705e27e159c9959d4e3d77"
+    }
+  ],
+  "latest_new_cases": [
+    {
+      "title": "partial result retains source, expires preview and rechecks before retry",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "ambiguous write locks pending Back, suppresses duplicate and requires fresh preview",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "canceled file selection retains review; explicit clear and replacement expire it",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "unreadable file retains selection and can be previewed again",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "invalid books are readable but cannot submit an empty import",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "independent preferences remain importable without books",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "long previews disclose additional rows without hiding the action",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "account replacement suppresses late preview and import outcomes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "export formats, encryption and unconfirmed share preserve honest outcomes",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition phone-native",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "composition phone-browser",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "composition fold-narrow-large-text",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "composition tablet",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition tablet-large-text",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition landscape",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition desktop",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition paper-tablet",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition green-dark-phone",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "partial result retains source, expires preview and rechecks before retry",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "ambiguous write locks pending Back, suppresses duplicate and requires fresh preview",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "canceled file selection retains review; explicit clear and replacement expire it",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "unreadable file retains selection and can be previewed again",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "invalid books are readable but cannot submit an empty import",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "independent preferences remain importable without books",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "long previews disclose additional rows without hiding the action",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "account replacement suppresses late preview and import outcomes",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "export formats, encryption and unconfirmed share preserve honest outcomes",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition phone-native",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "composition phone-browser",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "composition fold-narrow-large-text",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "composition tablet",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition tablet-large-text",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition landscape",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition desktop",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition paper-tablet",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition green-dark-phone",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "partial result retains source, expires preview and rechecks before retry",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "ambiguous write locks pending Back, suppresses duplicate and requires fresh preview",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "canceled file selection retains review; explicit clear and replacement expire it",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "unreadable file retains selection and can be previewed again",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "invalid books are readable but cannot submit an empty import",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "independent preferences remain importable without books",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "long previews disclose additional rows without hiding the action",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "account replacement suppresses late preview and import outcomes",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "export formats, encryption and unconfirmed share preserve honest outcomes",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition phone-native",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "composition phone-browser",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "composition fold-narrow-large-text",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "composition tablet",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition tablet-large-text",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition landscape",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition desktop",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition paper-tablet",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "composition green-dark-phone",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "tablet touch commits once and backup disclosure supports keyboard",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "tablet touch commits once and backup disclosure supports keyboard",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-final"
+    },
+    {
+      "title": "preview lookup rejection retains a long file and locks its task until settled",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "preview lookup rejection retains a long file and locks its task until settled",
+      "project": "webkit",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    },
+    {
+      "title": "preview lookup rejection retains a long file and locks its task until settled",
+      "project": "firefox",
+      "status": "expected",
+      "results": [
+        "passed"
+      ],
+      "run": "f12d-recovery-verified"
+    }
+  ],
+  "report_summaries": {
+    "baseline": {
+      "startTime": "2026-12-07T09:15:01.801Z",
+      "duration": 15326.016,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "diagnostic": {
+      "startTime": "2026-12-07T16:51:26.886Z",
+      "duration": 293687.384,
+      "expected": 44,
+      "skipped": 7,
+      "unexpected": 6,
+      "flaky": 0
+    },
+    "final": {
+      "startTime": "2026-12-07T16:58:25.925Z",
+      "duration": 160552.665,
+      "expected": 56,
+      "skipped": 7,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "recovery_verified": {
+      "startTime": "2026-12-07T17:10:39.884Z",
+      "duration": 65873.478,
+      "expected": 18,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "existing_settings": {
+      "startTime": "2026-12-07T17:01:58.234Z",
+      "duration": 435690.95499999996,
+      "expected": 87,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "affected_settings_followup": "6 passed, overlaps the87 regressions; list reporter preserves full original JSON"
+  },
+  "checks": {
+    "client_types": "passed",
+    "fixture_types": "passed",
+    "scoped_lint": "passed; zero warnings",
+    "production_build": "passed;28.76s;125 precache entries;4005.00KiB;existing large-chunk/tooling warnings",
+    "units": "28 passed; jsdom/fake IndexedDB; actual service/repositories with connectivity/telemetry controlled"
+  },
+  "graph": {
+    "nodes": 11073,
+    "edges": 24185,
+    "communities": 771,
+    "obsidian_notes": 11830,
+    "preserved_note_conflicts": 14,
+    "pruned_generated_notes": 81,
+    "existing_gradle_parser_warnings": 3,
+    "html_community_nodes": 771,
+    "html_cross_community_edges": 1643,
+    "update_exit": 1,
+    "obsidian_exit": 1,
+    "explanation": "PowerShell reported NativeCommandError/nonzero on warning stderr; both tools reported completed writes. Cluster and HTML exited0. Source graph and exported notes were read back; preserved unrelated Gradle parsing/note collisions were not silently fixed.",
+    "readback": [
+      "DataBackupSettings.tsx.md",
+      "SettingsTaskState.md"
+    ]
+  },
+  "source_census": {
+    "routes": 39,
+    "modules_styles": 538,
+    "presentation": 330,
+    "screens": 33,
+    "components": 293,
+    "presentation_without_source_path": 51
+  },
+  "source_hashes": [
+    {
+      "path": "apps/client/src/components/settings/DataBackupSettings.tsx",
+      "sha256": "6404de7700db461eea9079b90ba70a5413375743372105283170073a6c2531d6"
+    },
+    {
+      "path": "apps/client/src/contexts/SettingsTaskContext.ts",
+      "sha256": "c68aebc8b8b2f718b035493e678c74b134319949b8d9c9aaf247266c7055fd6a"
+    },
+    {
+      "path": "apps/client/src/contexts/SettingsTaskProvider.tsx",
+      "sha256": "fa4653a9fb773df2eb39a8240bb13840ade0b244e7587d0c69362d0c1288de49"
+    },
+    {
+      "path": "apps/client/src/screens/Settings.tsx",
+      "sha256": "d19677fbdd14328a77534e59fedb83918e70d6fe0f8789fd42025da06378b082"
+    },
+    {
+      "path": "apps/client/src/services/dataPortability.ts",
+      "sha256": "a9affe5befd13659d16feacb1e03df3de0a31ceffcd24d2f4fc8a863d31a16ed"
+    },
+    {
+      "path": "apps/client/src/services/dataPortability.test.ts",
+      "sha256": "2ec25023328647be0ef9dc318d5adcce6c23ddca1643a1da80370d3b568b4dd7"
+    },
+    {
+      "path": "apps/client/src/components/settings/settings-write-ownership.test.tsx",
+      "sha256": "7c1a9d84c46632ef4f52250f6795cd339c1c76b2bebf9f9b6efa11ffc39acdad"
+    },
+    {
+      "path": "apps/client/src/contexts/SettingsTaskContext.test.tsx",
+      "sha256": "95637911c4329d86343d54fa5baeb1ce4ac4145e06c6e900af22045e6a760990"
+    },
+    {
+      "path": "tests/e2e/acquisition-import.spec.ts",
+      "sha256": "38a6d46cfe669874c6ada1b7c49e90b04ea83c585ff75b6aa91e52edf197ba7b"
+    },
+    {
+      "path": "tests/e2e/settings-continuity.spec.ts",
+      "sha256": "c0e5b956596b37c2ac10054f1a84eb78826546f6782707fd14ab9d3bac06349a"
+    },
+    {
+      "path": "tests/fixtures/settings-continuity/main.tsx",
+      "sha256": "e86a1542e666ed967872b1f5245fdd81b8eb09de89f85ed3c397f1ad516923d4"
+    },
+    {
+      "path": "tests/fixtures/settings-continuity/state.ts",
+      "sha256": "4f3ed71a11ffdc57db367ec61b2e70497921607f726d5dd62a053f7ed667fcdf"
+    },
+    {
+      "path": "tests/fixtures/settings-continuity/portability.ts",
+      "sha256": "7c40c2e8a905ad3c42157fb6d38432069eca8e5ef8b694706fc48c32fc497b83"
+    },
+    {
+      "path": "tests/fixtures/settings-continuity/import.vite.config.ts",
+      "sha256": "1014e0a268610ea317fc596b21c801bd1c328f5083ddb78bde8f556dd59eedeb"
+    },
+    {
+      "path": "tests/playwright/acquisition-import.config.ts",
+      "sha256": "f79959ec259c4e1ab350760981eb6142cf8ee480186cb7be571331bc63839065"
+    },
+    {
+      "path": "tests/playwright/tsconfig.acquisition-import.json",
+      "sha256": "6cb1d0a205030b5bc2144198ea8f17f0b4864f5e287fa217bb36d5cc72b5fd03"
+    }
+  ],
+  "raw_artifact_hashes": [
+    {
+      "path": "test-results/f12d-baseline.json",
+      "sha256": "3eaaed1bd49bb9344dbc1ee8a9509f52b80d228c6d3d4fba0d8daa1c7ae7102b"
+    },
+    {
+      "path": "test-results/f12d-behavior.json",
+      "sha256": "6a90d4e8088f893f25560648fabf3147118641f078f347c99ab01e12322b2579"
+    },
+    {
+      "path": "test-results/f12d-final.json",
+      "sha256": "ae3d07634eafda251f7b1bd24695c5fc2b3c88879e09c0853dd4e0a27c419699"
+    },
+    {
+      "path": "test-results/f12d-recovery-verified.json",
+      "sha256": "08d98600024910d6bef3d8a37ec8605cc6a0f170fa3f40ca39b2d70dad39f17d"
+    },
+    {
+      "path": "test-results/cr03-settings-continuity-summary.json",
+      "sha256": "9bba541996ae2a37572c2a6db3c47e072dc3f347dd8801792b4877e4cadca089"
+    },
+    {
+      "path": "test-results/f12d-settings-followup.log",
+      "sha256": "a8df3de3759fa9b73aa31cc73d2ae57a62d36c8b94fdde6a14a96e51d9e45e0b"
+    },
+    {
+      "path": "test-results/f12d-units.log",
+      "sha256": "16ee1f6d6cff0b4bb38fd3274957dfa200f4993f37cfad81e34e9a7594657ce6"
+    },
+    {
+      "path": "test-results/f12d-units-final.log",
+      "sha256": "c5c72c641fc4620dfcb0e83b5b8ab32cf162feeac9a79ed57328bfc39f4d431b"
+    },
+    {
+      "path": "test-results/f12d-types.log",
+      "sha256": "311d2b1a9c6b41ff60621eb934dfa10fe1e04d07dcb11161129a92a01094f061"
+    },
+    {
+      "path": "test-results/f12d-fixture-types.log",
+      "sha256": "ac25063d341965b8fd79b3100fc9cfa3a3789cff26416956d5eb8b76b550c84a"
+    },
+    {
+      "path": "test-results/f12d-types-delivery.log",
+      "sha256": "bb631d2709a19aa869af67234a0c6f41ec667f518d693e5ce3fd5815b5e020bf"
+    },
+    {
+      "path": "test-results/f12d-fixture-types-delivery.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test-results/f12d-lint-delivery.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test-results/f12d-build.log",
+      "sha256": "c27a2eb02519d902a10755df927a7585bb76cd2561a62843763959e57c9e0cb7"
+    },
+    {
+      "path": "test-results/f12d-graphify.log",
+      "sha256": "d607817bf943fc737c8c39d1977ec2ab039a922591a450e711637b879bfbb17e"
+    },
+    {
+      "path": "test-results/f12d-cluster.log",
+      "sha256": "07a8cf6c49119a0d810e338a9ab4d4ba76f6f357f6249eb05e86e582689b2bcf"
+    },
+    {
+      "path": "test-results/f12d-obsidian.log",
+      "sha256": "9b8905ab08e872adab4667cc553f15de8cadafd9edfbafd3f17cbd74288bba1c"
+    },
+    {
+      "path": "test-results/f12d-html.log",
+      "sha256": "08fa3a04b6350dd439c6946663e046e0e9baae50a5aa69099f72fd010e3dae0e"
+    },
+    {
+      "path": "test-results/f12d-census.log",
+      "sha256": "c49571918661872eba2ca00124ded920e7ee5c37d38a74454f42d00f46dc7d2d"
+    }
+  ],
+  "diagnostic_findings": [
+    "Initial sandbox/root unit startup failed before tests; proper client-workspace escalated retry passed",
+    "Initial fixture extends path and unsupported replaceAll type-target error corrected",
+    "Diagnostic6 browser failures: populated-file change was incorrectly called cancel; desktop was incorrectly expected to have compact All settings. Corrected tests passed across engines.",
+    "Final filename/full-row and local fresh-review action refinements were rechecked with18 new-suite cases and6 affected existing cases; overlapping cases not double-counted."
+  ],
+  "limits": [
+    "Controlled browser service/device responses and native runtime shims, not packaged Capacitor or real AT",
+    "Fresh preview uses existing identity matching; no atomic rollback, within-file duplicate elimination or cross-window exactly-once guarantee",
+    "No physical file picker/share/filesystem/SQLite/media restoration/lifecycle proof; an export-prepared response does not prove saved/shared delivery",
+    "No persisted decrypted backup/passphrase recovery; reload requires selecting original file again",
+    "Native320px/200% shell navigation density remains CR10; repeated parent heading composition remains F16",
+    "No measured large-file/import/offline persistence/performance, live synchronization, broad accessibility/legal or release certification"
+  ],
+  "next": "Commit/push, then F13a actual Home in checkpoint40; Goals/History/Journal children and F14-F21/remaining CR still follow; no routine approval stop"
+}

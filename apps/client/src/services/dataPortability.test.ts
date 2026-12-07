@@ -104,6 +104,39 @@ describe("CSV import parsing", () => {
 });
 
 describe("reading import commit", () => {
+  it("imports independent preferences when a backup has no books", async () => {
+    const userId = `user-${crypto.randomUUID()}`;
+    const bytes = new TextEncoder().encode("[]");
+    const parsed = await parseReadingImport({ name: "empty.json", arrayBuffer: async () => bytes.buffer } as File);
+    parsed.payload.preferences = { reading_motivation: "A few quiet pages" };
+    const checked = await previewReadingImport(userId, parsed);
+    expect(checked.valid).toBe(0);
+    expect(await commitReadingImport(userId, parsed, checked)).toMatchObject({ created: 0, failed: 0 });
+    const { profilePreferencesRepo } = await import("@/services/local");
+    expect(await profilePreferencesRepo.get(userId)).toMatchObject({ id: userId, reading_motivation: "A few quiet pages" });
+  });
+  it("rechecks saved identity after a partial commit and preserves newer progress on retry", async () => {
+    const userId = `user-${crypto.randomUUID()}`;
+    const source = [makeBook({ id: "source-a", isbn: "9780807083697" }),
+      makeBook({ id: "source-b", title: "Another book", isbn: null })];
+    const bytes = new TextEncoder().encode(JSON.stringify(source));
+    const parsed = await parseReadingImport({ name: "library.json", arrayBuffer: async () => bytes.buffer } as File);
+    const first = await previewReadingImport(userId, parsed);
+    const realWrite = booksRepo.upsertLocal.bind(booksRepo);
+    const write = vi.spyOn(booksRepo, "upsertLocal").mockImplementationOnce(realWrite).mockRejectedValueOnce(new Error("Local write interrupted"));
+    try {
+      expect(await commitReadingImport(userId, parsed, first)).toMatchObject({ created: 1, failed: 1 });
+      const saved = (await booksRepo.list(userId))[0];
+      await realWrite(userId, { ...saved, current_page: 200 }, "update");
+      const fresh = await previewReadingImport(userId, parsed);
+      expect(fresh.import_id).not.toBe(first.import_id);
+      expect(fresh.books[0]).toMatchObject({ action: "merge", existing_book_id: saved.id });
+      expect(fresh.books[1].action).toBe("create");
+      expect(await commitReadingImport(userId, parsed, fresh)).toMatchObject({ created: 1, merged: 1, failed: 0 });
+      expect(await booksRepo.list(userId)).toHaveLength(2);
+      expect(await booksRepo.get(saved.id)).toMatchObject({ current_page: 200 });
+    } finally { write.mockRestore(); }
+  });
   it.each([0, 23])("fills a missing completion date with the local import day at hour %i", async (hour) => {
     vi.useFakeTimers({ toFake: ["Date"] });
     const now = new Date(2026, 11, 31, hour, 30);

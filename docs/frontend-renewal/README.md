@@ -2,7 +2,7 @@
 
 Date: 2026-09-27. Baseline commit: `8d3b35ecd778f30d52e40498509dc4beab056e42`.
 
-Current checkpoint: **[F12c2 cover recognition](38-cover-recognition.md), implemented/browser-verified within scope; delivery authorized.** Barcode `0eea988` and scroll return `2fff650` are committed. Cover verification:90 new browser cases,141 existing regressions,64 units,types/lint/build,19 captures and local Graphify/Obsidian/census. Continue [F12d import/backup](39-import-and-backup.md), then F13 and remaining main/corrective tickets. The user permits continuous work/commits; preserve unrelated native wrapper edits and device/AT/performance gates.
+Current checkpoint: **[F12d import and backup](39-import-and-backup.md), implemented and browser-verified within scope; delivery authorized.** This pass has59 distinct new browser cases,87 existing Settings regressions,28 units, types/lint/build and42 captures. Partial/uncertain imports consume their previews and require a fresh library review. Physical file/share/AT, large-file performance and CR10 navigation density remain open. Commit/push, then continue [F13/checkpoint40](40-home-goals-history.md) and remaining main/corrective tickets without routine approval stops. Preserve the three unrelated native wrapper edits.
 
 ## Outcome
 

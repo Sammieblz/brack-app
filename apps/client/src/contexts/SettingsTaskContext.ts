@@ -1,6 +1,10 @@
 import { createContext, useContext, useLayoutEffect, useRef } from "react";
 
-export type SettingsTaskState = { dirty: boolean; pending: boolean };
+export type SettingsTaskState = {
+  dirty: boolean;
+  pending: boolean;
+  leaveDescription?: string;
+};
 export type SettingsLeave = (action: () => void) => Promise<void>;
 export type SettingsSignOut = (beforeOpen?: () => void) => Promise<void>;
 type SettingsTask = {
@@ -10,7 +14,9 @@ type SettingsTask = {
   signOut: SettingsSignOut;
 };
 export const SettingsTaskContext = createContext<SettingsTask | null>(null);
-const leaveDirectly: SettingsLeave = async (action) => { action(); };
+const leaveDirectly: SettingsLeave = async (action) => {
+  action();
+};
 
 /** Optional so existing standalone consumers keep their own navigation contract. */
 export function useSettingsTask(state: SettingsTaskState): void {

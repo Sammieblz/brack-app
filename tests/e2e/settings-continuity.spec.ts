@@ -248,15 +248,19 @@ test('Personal date text and the open calendar retain node, selection and Back o
   await expect(guard(page)).toHaveCount(0); await appBack(page); await keep(page);
 });
 
-test('Data import preview and file survive rejected commit and cannot be replaced while importing', async ({ page }) => {
+test('Data import file survives rejected commit and requires a fresh preview before retry', async ({ page }) => {
   const entry = entries[4]; await open(page, 'data'); await fill(page, entry);
   const owner = editor(page, entry); await configure(page, 'import-commit', 'defer');
-  await owner.getByRole('button', { name: 'Import 2 records', exact: true }).dblclick(); await pending(page, 'import-commit');
+  await owner.getByRole('button', { name: 'Import 2 books', exact: true }).dblclick(); await pending(page, 'import-commit');
   await expect(owner.getByLabel('Import backup file')).toBeDisabled(); await page.setViewportSize({ width: 834, height: 1112 });
   await page.getByRole('button', { name: 'All settings', exact: true }).click(); await expect(guard(page)).toHaveCount(0);
   expect((await calls(page, 'import-commit')).length).toBe(1); await settle(page, 'import-commit', 'reject');
-  await expect(owner.getByRole('alert').filter({ hasText: 'Fixture import-commit failed' })).toBeVisible(); await expectDraft(page, entry);
-  await configure(page, 'import-commit', 'resolve'); await owner.getByRole('button', { name: 'Import 2 records', exact: true }).click();
+  await expect(owner.getByRole('alert').filter({ hasText: 'Fixture import-commit failed' })).toBeVisible();
+  await expect(owner.getByLabel(entry.field, { exact: true })).toHaveValue(entry.value);
+  expect(await owner.getByLabel('Import backup file').evaluate((input: HTMLInputElement) => input.files?.[0]?.name)).toBe(backup.name);
+  await expect(owner.getByRole('heading', { name: 'Import preview', exact: true })).toHaveCount(0);
+  await owner.getByRole('button', { name: 'Preview import', exact: true }).click();
+  await configure(page, 'import-commit', 'resolve'); await owner.getByRole('button', { name: 'Import 2 books', exact: true }).click();
   await expect(owner.getByRole('heading', { name: 'Import preview', exact: true })).toHaveCount(0);
   expect(await owner.getByLabel('Import backup file').evaluate((input: HTMLInputElement) => input.files?.length)).toBe(0);
   await page.getByRole('button', { name: 'All settings', exact: true }).click(); await expect(guard(page)).toHaveCount(0);
@@ -391,7 +395,7 @@ for (const [name, viewport, query] of [
       const writingPath = info.outputPath(`${name}-${entry.section}-writing.png`);
       await page.screenshot({ path: writingPath, fullPage: true }); await info.attach(`${entry.section}-writing`, { path: writingPath, contentType: 'image/png' });
       const action = entry.save ? owner.getByRole('button', { name: entry.save, exact: true }) : entry.section === 'data'
-        ? owner.getByRole('button', { name: 'Import 2 records', exact: true }) : entry.section === 'account'
+        ? owner.getByRole('button', { name: 'Import 2 books', exact: true }) : entry.section === 'account'
           ? owner.getByRole('button', { name: 'Update password', exact: true }) : field;
       await reveal(action);
       // The real password form requires an external CAPTCHA, which this fixture

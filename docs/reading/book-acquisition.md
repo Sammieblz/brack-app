@@ -195,6 +195,20 @@ Do not collapse these into a single generic error. The recovery action differs f
 
 ## Release QA Checklist
 
+### Settings import and backup (F12d, implemented/browser-verified within checkpoint39 scope)
+
+The actual `Settings?section=data` task owns selected file, passphrases, parsed payload and preview in memory. It is keyed to the current reader and survives responsive category/sidebar reflow. Do not persist decrypted backups or passphrases into browser storage. A reload requires selecting the source file again. Empty/canceled selection preserves the deliberate task; replacement or explicit Clear invalidates its preview.
+
+Import preview counts refer to books, while related file counts are separately disclosed. Lists, goals and preferences can import without books; progress, journal, sessions and list entries require mapped books. A file with no actionable book or independent records cannot submit. Preview is not validation or a promised success count for every related record. Keep the service's merge/identity/progress rules intact.
+
+Every commit attempt consumes its preview, including partial and thrown outcomes. A failure may follow local writes: retain the source and visible issues, then require a new preview against the current local library before another attempt. Do not resubmit the previous create actions, call the import atomic, promise rollback or describe retry as only failed records. Fresh preview uses the existing identity matcher; it is not a cross-window exactly-once guarantee or a new within-file deduplication algorithm. Source service counts created/merged/skipped books and related-record errors separately; unmatched related records may be silently skipped.
+
+Full success can clear source secrets/selection while leaving a readable result. Partial/uncertain outcomes keep the review task dirty, and departure copy explains that saved records remain. One pending owner rejects repeated submissions and Settings app Back/category/sign-out departure; already-issued service writes cannot be revoked on unmount/account change.
+
+Backup options use the existing export service and native file input/filesystem/share adapters. A resolved export means prepared, not proof a browser download was saved or a native recipient received it. Rejections remain unconfirmed; do not infer reliable share cancellation from every error. Full archives may include owned media/encryption; CSV contains books only. Backup passphrases are separate from account credentials. Physical native/AT/large-file/media/performance acceptance remains gated; see checkpoint39 for the final verification status.
+
+### Existing scanner release checks
+
 - Web webcam shows live preview and viewfinder on `localhost`.
 - Web scanner detects a known ISBN barcode through ZXing.
 - Native scanner opens the platform camera and detects the same ISBN on Android and iOS.

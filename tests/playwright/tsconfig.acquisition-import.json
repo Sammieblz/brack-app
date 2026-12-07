@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.settings-continuity.json",
+  "include": [
+    "acquisition-import.config.ts",
+    "../e2e/acquisition-import.spec.ts",
+    "../fixtures/settings-continuity/**/*.ts",
+    "../fixtures/settings-continuity/**/*.tsx",
+    "../../apps/client/src/vite-env.d.ts"
+  ]
+}

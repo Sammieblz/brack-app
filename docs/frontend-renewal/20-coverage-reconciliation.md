@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-Current checkpoint: **[F12c2 cover recognition](38-cover-recognition.md), implemented/browser-verified within scope; delivery authorized.** Barcode `0eea988` and scroll return `2fff650` are committed. Cover verification:90 new browser cases,141 existing regressions,64 units,types/lint/build,19 captures and local Graphify/Obsidian/census. Continue [F12d import/backup](39-import-and-backup.md), then F13 and remaining main/corrective tickets. The user permits continuous work/commits; preserve unrelated native wrapper edits and device/AT/performance gates.
+Current checkpoint: **[F12d import and backup](39-import-and-backup.md), implemented and browser-verified within scope; delivery authorized.** This pass has59 distinct new browser cases,87 existing Settings regressions,28 units, types/lint/build and42 captures. Partial/uncertain imports consume their previews and require a fresh library review. Physical file/share/AT, large-file performance and CR10 navigation density remain open. Commit/push, then continue [F13/checkpoint40](40-home-goals-history.md) and remaining main/corrective tickets without routine approval stops. Preserve the three unrelated native wrapper edits.
 
 Current reading-family dispositions supplement the historical reconciliation below:
 
@@ -19,6 +19,8 @@ CR10a/checkpoint37 subsequently corrects the floating ScrollToTop overlap within
 F12a adds actual AddBook/BookSearch continuity and a container-only MobileLayout reveal correction, with57 new/21 existing browser cases and22 units in checkpoint34. The read-only source census maps the remaining tab-panel screen families; this does not close their composition/AT acceptance. F12b now implements reader-owned manual drafts and guarded create/readback, with75 new/105 existing browser cases and71 units in checkpoint35. Scanner/OCR remains F12c; import F12d.
 
 F12c2/checkpoint38 now reconstructs the actual cover-review screen and worker lifetime, with90 new/141 existing browser cases and64 units. It also fixes owner-scoped unverified manual transfer, search intent with a retained manual draft, intentional empty manual persistence and Unicode query preservation. Import remains F12d; native photo restoration, actual OCR/AT and other device gates remain open.
+
+F12d/checkpoint39 reconstructs the actual Settings import/backup task with59 distinct new browser cases,87 existing Settings regressions and28 units. It owns partial/uncertain result presentation and mandatory fresh-library preview after every commit attempt; does not claim atomic import, within-file deduplication, physical file/share/AT or large-file performance acceptance. Its source-verified standalone lists/goals/preferences case corrects the original zero-valid-book guard proposal.
 
 These scoped changes do not close F13 Home/history, F14 Journey/social composition, F19 motion/performance or the remaining CR queues merely because their timer entry components were exercised.
 

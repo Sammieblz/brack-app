@@ -1,5 +1,5 @@
 {
-  "baseline": "2fff650d2c443080dd230c0a919a22066f2ebeb0",
+  "baseline": "be578a10edd14753bf605a4b69bb7e15c4e10e60",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
@@ -6768,45 +6768,42 @@
       "path": "apps/client/src/components/settings/DataBackupSettings.tsx",
       "role": "component",
       "imports": [
-        "apps/client/src/components/ui/alert.tsx",
         "apps/client/src/components/ui/app-icon.tsx",
         "apps/client/src/components/ui/button.tsx",
-        "apps/client/src/components/ui/card.tsx",
-        "apps/client/src/components/ui/checkbox.tsx",
         "apps/client/src/components/ui/input.tsx",
         "apps/client/src/components/ui/label.tsx",
         "apps/client/src/config/iconography.ts",
         "apps/client/src/contexts/SettingsTaskContext.ts",
-        "apps/client/src/hooks/use-toast.ts",
         "apps/client/src/services/dataPortability.ts"
       ],
       "importedBy": [
         "apps/client/src/screens/Settings.tsx"
       ],
       "jsx": [
-        "Alert",
-        "AlertDescription",
         "AppIcon",
         "Button",
-        "Card",
-        "CardContent",
-        "CardHeader",
-        "CardTitle",
-        "Checkbox",
         "DataBackupSettingsContent",
         "Input",
         "Label",
         "dd",
+        "details",
         "div",
         "dl",
         "dt",
         "fieldset",
-        "h2",
         "h3",
+        "header",
+        "input",
         "label",
         "legend",
+        "li",
+        "ol",
         "p",
-        "span"
+        "section",
+        "span",
+        "strong",
+        "summary",
+        "ul"
       ],
       "directTestImporters": [
         "apps/client/src/components/settings/settings-write-ownership.test.tsx"
@@ -9087,7 +9084,6 @@
       ],
       "importedBy": [
         "apps/client/src/components/OfflineIndicator.tsx",
-        "apps/client/src/components/settings/DataBackupSettings.tsx",
         "apps/client/src/components/settings/SupportContact.tsx"
       ],
       "jsx": [
@@ -9632,7 +9628,6 @@
         "apps/client/src/components/messaging/ConversationsList.tsx",
         "apps/client/src/components/settings/AccountSettings.tsx",
         "apps/client/src/components/settings/AppPreferences.tsx",
-        "apps/client/src/components/settings/DataBackupSettings.tsx",
         "apps/client/src/components/settings/NotificationSettings.tsx",
         "apps/client/src/components/settings/PersonalInfo.tsx",
         "apps/client/src/components/settings/PrivacySettings.tsx",
@@ -9751,7 +9746,6 @@
       "importedBy": [
         "apps/client/src/components/AddBooksToListDialog.tsx",
         "apps/client/src/components/AddToListDialog.tsx",
-        "apps/client/src/components/settings/DataBackupSettings.tsx",
         "apps/client/src/components/settings/SupportContact.tsx"
       ],
       "jsx": [
@@ -9767,7 +9761,6 @@
         "/books",
         "/lists/:listId",
         "/my-books",
-        "/settings",
         "/support"
       ]
     },
@@ -12648,7 +12641,6 @@
         "apps/client/src/components/ReadingStatsWidget.tsx",
         "apps/client/src/components/SyncReviewDialog.tsx",
         "apps/client/src/components/settings/AccountSettings.tsx",
-        "apps/client/src/components/settings/DataBackupSettings.tsx",
         "apps/client/src/components/settings/NotificationSettings.tsx",
         "apps/client/src/components/settings/PersonalInfo.tsx",
         "apps/client/src/components/settings/ProfileSettings.tsx",
