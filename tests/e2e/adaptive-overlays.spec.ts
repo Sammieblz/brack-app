@@ -322,6 +322,9 @@ test('real Goals create form and nested calendar retain their drafts through win
   await expect(calendar).toHaveCount(0);
   await expect(form.getByRole('button', { name: 'Choose date: End Date', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
+  await expect(form.getByRole('region', {name:'Discard goal draft confirmation'})).toBeVisible();
+  await expect(target).toHaveValue('52');
+  await form.getByRole('button', {name:'Discard draft',exact:true}).click();
   await expect(form).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Create Goal', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');

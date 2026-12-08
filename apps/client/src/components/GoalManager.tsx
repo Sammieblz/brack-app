@@ -1,622 +1,574 @@
-import { type MutableRefObject, useId, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { format } from "date-fns";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
+import type { Goal } from "@/types";
+import { useGoals } from "@/hooks/useGoals";
+import { useAuth } from "@/hooks/useAuth";
+import { GoalEditor } from "@/components/goals/GoalEditor";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { DatePicker } from "@/components/ui/date-picker";
-import { Dialog, DialogTrigger } from "@/components/ui/dialog";
-import { AdaptiveDialogBody, AdaptiveDialogContent, AdaptiveDialogDescription, AdaptiveDialogHeader, AdaptiveDialogTitle } from "@/components/ui/adaptive-dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Confetti } from "@/components/animations/Confetti";
-import { PremiumEmptyState } from "@/components/empty/PremiumEmptyState";
-import { TrophyReveal } from "@/components/animations/TrophyReveal";
-import { LoadingError, LoadingRegion } from "@/components/loading/LoadingRegion";
+import { Dialog } from "@/components/ui/dialog";
+import {
+  AdaptiveDialogBody,
+  AdaptiveDialogContent,
+  AdaptiveDialogDescription,
+  AdaptiveDialogHeader,
+  AdaptiveDialogTitle,
+} from "@/components/ui/adaptive-dialog";
+import {
+  LoadingError,
+  LoadingRegion,
+} from "@/components/loading/LoadingRegion";
 import { GoalsSkeleton } from "@/components/skeletons/ReadingRouteSkeletons";
-import { Skeleton } from "@/components/ui/skeleton";
+import { PremiumEmptyState } from "@/components/empty/PremiumEmptyState";
+import { todayDateOnly, toLocalDate } from "@/lib/dateOnly";
+import {
+  goalStage,
+  isGoalTarget,
+  goalCountingRule,
+  goalTarget,
+  goalUnit,
+  projectGoalProgress,
+} from "@/lib/goalProgress";
+import {
+  clearGoalCreateRecovery,
+  readGoalCreateRecovery,
+  type GoalCreateRecovery,
+} from "@/lib/goalDraftRecovery";
 import { APP_ICONS } from "@/config/iconography";
-import { AppIcon } from "@/components/ui/app-icon";
-import { BRACK_GOALS_IMAGE, BRACK_TROPHY_IMAGE } from "@/config/brackAssets";
-import { useGoals, type Goal } from "@/hooks/useGoals";
-import { useToast } from "@/hooks/use-toast";
-import { countUp } from "@/lib/animations/gsap-presets";
-import { normalizeDateOnly, toLocalDate } from "@/lib/dateOnly";
 
-interface GoalManagerProps {
-  userId: string;
-}
-
-type GoalType = "books_count" | "pages_count" | "reading_time";
-type PeriodType = "monthly" | "quarterly" | "yearly" | "custom";
-
-const formatGoalDate = (value: string, pattern: string) => {
-  const date = toLocalDate(normalizeDateOnly(value));
-  return date ? format(date, pattern) : normalizeDateOnly(value) ?? "Date unavailable";
+type EditorTask = {
+  goal: Goal | null;
+  recovery: GoalCreateRecovery | null;
+  invoker: HTMLElement | null;
 };
-
-export const GoalManager = ({ userId }: GoalManagerProps) => {
-  const targetInputId = useId();
-  const { goals, activeGoals, loading, refreshing, hasLoaded, error, refetch, createGoal, deleteGoal, completeGoal } = useGoals(userId);
-  const { toast } = useToast();
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [goalType, setGoalType] = useState<GoalType>("books_count");
-  const [periodType, setPeriodType] = useState<PeriodType>("yearly");
-  const [targetValue, setTargetValue] = useState("");
-  const [startDate, setStartDate] = useState<string | null>(null);
-  const [endDate, setEndDate] = useState<string | null>(null);
-  const [startDateValid, setStartDateValid] = useState(true);
-  const [endDateValid, setEndDateValid] = useState(true);
-  const [showConfetti, setShowConfetti] = useState(false);
-  const [completedGoalId, setCompletedGoalId] = useState<string | null>(null);
-  const progressRefs = useRef<Record<string, HTMLSpanElement | null>>({});
-
-  const completedGoals = goals.filter((goal) => goal.is_completed);
-
-  const handleCreate = async () => {
-    if (!startDateValid || !endDateValid) return;
-    if (!targetValue || !startDate || !endDate) {
-      toast({
-        variant: "destructive",
-        title: "Missing information",
-        description: "Please fill in all required fields",
-      });
-      return;
-    }
-    if (!normalizeDateOnly(startDate) || !normalizeDateOnly(endDate) || endDate < startDate) {
-      toast({ variant: "destructive", title: "Check your goal dates", description: "Choose an end date on or after your start date." });
-      return;
-    }
-
-    const numericTarget = Math.max(1, Number.parseInt(targetValue, 10) || 0);
-    const goalData: Record<string, unknown> = {
-      goal_type: goalType,
-      period_type: periodType,
-      start_date: startDate,
-      end_date: endDate,
-      is_active: true,
-    };
-
-    if (goalType === "books_count") {
-      goalData.target_books = numericTarget;
-    } else if (goalType === "pages_count") {
-      goalData.target_pages = numericTarget;
-    } else {
-      goalData.target_minutes = numericTarget;
-    }
-
-    const result = await createGoal(goalData);
-    if (result) {
-      toast({
-        title: "Goal created",
-        description: "Your reading goal has been created successfully",
-      });
-      setIsCreateOpen(false);
-      setTargetValue("");
-      setStartDate(null);
-      setEndDate(null);
-    }
-  };
-
-  const handleDelete = async (goalId: string) => {
-    await deleteGoal(goalId);
-    toast({
-      title: "Goal deleted",
-      description: "Your goal has been removed",
-    });
-  };
-
-  const handleComplete = async (goalId: string) => {
-    await completeGoal(goalId);
-    setCompletedGoalId(goalId);
-    setShowConfetti(true);
-    window.setTimeout(() => setShowConfetti(false), 3000);
-    toast({
-      title: "Goal completed!",
-      description: "Congratulations on achieving your reading goal",
-    });
-  };
-
-  const totalActiveTarget = activeGoals.reduce((sum, goal) => sum + getGoalTarget(goal), 0);
-
-  return (
-    <>
-      {showConfetti && <Confetti trigger={showConfetti} />}
-
-      <div className="mx-auto w-full max-w-6xl space-y-5 lg:space-y-6">
-        <div className="overflow-hidden rounded-lg border border-border bg-card">
-          <div className="grid gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-            <div className="flex min-w-0 items-center gap-4">
-              <img
-                src={BRACK_GOALS_IMAGE}
-                alt=""
-                aria-hidden="true"
-                className="h-16 w-16 shrink-0 rounded-md border border-border/70 object-cover sm:h-20 sm:w-20"
-                draggable={false}
-              />
-              <div className="min-w-0">
-                <h1 className="font-display text-2xl font-bold leading-tight sm:text-3xl">
-                  Reading Goals
-                </h1>
-                <p className="mt-1 max-w-2xl font-sans text-sm text-muted-foreground">
-                  Set targets that keep your reading plan visible, measurable, and easy to act on.
-                </p>
-              </div>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-[1fr_auto] lg:w-[29rem] lg:grid-cols-1">
-              <section className="grid grid-cols-3 gap-2">
-                <GoalMetric label="Active" value={activeGoals.length.toString()} loading={loading} />
-                <GoalMetric label="Done" value={completedGoals.length.toString()} loading={loading} />
-                <GoalMetric label="Target" value={totalActiveTarget.toString()} loading={loading} />
-              </section>
-
-              <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-                <DialogTrigger asChild>
-                  <Button className="h-11 w-full sm:w-auto lg:w-full">
-                    <AppIcon icon={APP_ICONS.common.add} variant="action" />
-                    Create Goal
-                  </Button>
-                </DialogTrigger>
-                <AdaptiveDialogContent size="compact">
-                  <AdaptiveDialogHeader>
-                    <AdaptiveDialogTitle>Create New Goal</AdaptiveDialogTitle>
-                    <AdaptiveDialogDescription>Choose your reading target and the dates you want to work toward it.</AdaptiveDialogDescription>
-                  </AdaptiveDialogHeader>
-                  <AdaptiveDialogBody className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor={`${targetInputId}-type`}>Goal Type</Label>
-                      <Select value={goalType} onValueChange={(value) => setGoalType(value as GoalType)}>
-                        <SelectTrigger id={`${targetInputId}-type`}>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="books_count">Books Count</SelectItem>
-                          <SelectItem value="pages_count">Pages Count</SelectItem>
-                          <SelectItem value="reading_time">Reading Time (minutes)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor={`${targetInputId}-period`}>Period</Label>
-                      <Select value={periodType} onValueChange={(value) => setPeriodType(value as PeriodType)}>
-                        <SelectTrigger id={`${targetInputId}-period`}>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="monthly">Monthly</SelectItem>
-                          <SelectItem value="quarterly">Quarterly</SelectItem>
-                          <SelectItem value="yearly">Yearly</SelectItem>
-                          <SelectItem value="custom">Custom</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor={targetInputId}>Target</Label>
-                      <Input
-                        id={targetInputId}
-                        type="number"
-                        min={1}
-                        placeholder={
-                          goalType === "books_count"
-                            ? "e.g., 12"
-                            : goalType === "pages_count"
-                              ? "e.g., 5000"
-                              : "e.g., 3600"
-                        }
-                        value={targetValue}
-                        onChange={(event) => setTargetValue(event.target.value)}
-                      />
-                    </div>
-
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <DatePicker
-                        id="goal-start-date"
-                        label="Start Date"
-                        value={startDate}
-                        onChange={setStartDate}
-                        maxDate={endDate}
-                        showToday
-                        required
-                        onValidityChange={setStartDateValid}
-                      />
-                      <DatePicker
-                        id="goal-end-date"
-                        label="End Date"
-                        value={endDate}
-                        onChange={setEndDate}
-                        minDate={startDate}
-                        showToday
-                        required
-                        onValidityChange={setEndDateValid}
-                      />
-                    </div>
-
-                    <Button onClick={handleCreate} disabled={!startDateValid || !endDateValid} className="w-full">
-                      Create Goal
-                    </Button>
-                  </AdaptiveDialogBody>
-                </AdaptiveDialogContent>
-              </Dialog>
-            </div>
-          </div>
-        </div>
-
-        <LoadingRegion loading={loading} refreshing={refreshing} label="Loading reading goals">
-        {error && <LoadingError message="Reading goals could not be updated. Your saved goals are safe." onRetry={() => void refetch()} />}
-        {loading ? (
-          <GoalsSkeleton />
-        ) : !error || hasLoaded ? (
-          <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
-            <section className="space-y-3">
-              <SectionHeader
-                title="Active Goals"
-                subtitle="The targets currently shaping your reading plan."
-                count={activeGoals.length}
-              />
-
-              {activeGoals.length === 0 ? (
-                <EmptyGoalState />
-              ) : (
-                <div className="grid gap-4">
-                  {activeGoals.map((goal) => (
-                    <GoalCard
-                      key={goal.id}
-                      goal={goal}
-                      completedGoalId={completedGoalId}
-                      onComplete={handleComplete}
-                      onDelete={handleDelete}
-                      progressRefs={progressRefs}
-                    />
-                  ))}
-                </div>
-              )}
-            </section>
-
-            <aside className="space-y-4 xl:sticky xl:top-20 xl:self-start">
-              <GoalSnapshot
-                activeGoals={activeGoals}
-                completedGoals={completedGoals}
-                totalActiveTarget={totalActiveTarget}
-              />
-              <CompletedGoalsPanel goals={completedGoals} />
-            </aside>
-          </div>
-        ) : null}
-        </LoadingRegion>
-      </div>
-    </>
-  );
-};
-
-const GoalCard = ({
-  goal,
-  completedGoalId,
-  onComplete,
-  onDelete,
-  progressRefs,
-}: {
+type ActionTask = {
+  kind: "complete" | "delete";
   goal: Goal;
-  completedGoalId: string | null;
-  onComplete: (goalId: string) => Promise<void>;
-  onDelete: (goalId: string) => Promise<void>;
-  progressRefs: MutableRefObject<Record<string, HTMLSpanElement | null>>;
-}) => {
-  const target = getGoalTarget(goal);
-  const current = 0;
-  const progress = target > 0 ? (current / target) * 100 : 0;
-  const progressPercentage = Math.round(progress);
-  const unit = getGoalTypeLabel(goal.goal_type).toLowerCase();
+  invoker: HTMLElement | null;
+};
+const actionClass = "min-h-11 h-auto max-w-full whitespace-normal py-3";
+const dateLabel = (value: string | null) => {
+  const date = toLocalDate(value);
+  return date ? format(date, "PP") : value ? "Date needs review" : null;
+};
+const windowLabel = (goal: Goal) =>
+  `${dateLabel(goal.start_date) ?? "Open start"} – ${
+    dateLabel(goal.end_date) ?? "Open end"
+  }`;
+const targetLabel = (goal: Goal) =>
+  `${goalTarget(goal)?.toLocaleString() ?? "Unspecified"} ${
+    goalUnit(goal.goal_type) ?? "target"
+  }`;
 
-  return (
-    <Card className="overflow-hidden">
-      <CardContent className="p-0">
-        <div className="grid gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_16rem]">
-          <div className="space-y-5">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-3">
-                <img
-                  src={BRACK_GOALS_IMAGE}
-                  alt=""
-                  aria-hidden="true"
-                  className="h-12 w-12 shrink-0 rounded-md border border-border/70 object-cover"
-                  draggable={false}
+export const GoalManager = ({ userId }: { userId: string }) => {
+  const data = useGoals(userId),
+    { user, loading: authLoading } = useAuth();
+  const [editor, setEditor] = useState<EditorTask | null>(null),
+    [action, setAction] = useState<ActionTask | null>(null);
+  const [pending, setPending] = useState(false),
+    [actionError, setActionError] = useState<string | null>(null),
+    [notice, setNotice] = useState("");
+  const [recovery, setRecovery] = useState(() =>
+    readGoalCreateRecovery(userId)
+  );
+  const [clearReview, setClearReview] = useState(false);
+  const resumeRef = useRef<HTMLButtonElement>(null);
+  const createRef = useRef<HTMLButtonElement>(null),
+    lock = useRef(false),
+    mounted = useRef(false),
+    scope = useRef({ id: user?.id, loading: authLoading });
+  if (scope.current.id !== user?.id || scope.current.loading !== authLoading)
+    scope.current = { id: user?.id, loading: authLoading };
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  const ready = !authLoading && user?.id === userId;
+  const beginCreate = (invoker: HTMLElement) => {
+    const saved = readGoalCreateRecovery(userId);
+    setRecovery(saved);
+    if (saved === "invalid") {
+      setNotice(
+        "A saved retry record needs review. Refresh and check your goals before clearing it."
+      );
+      return;
+    }
+    setEditor({ goal: null, recovery: saved, invoker });
+  };
+  const beginAction = (
+    kind: ActionTask["kind"],
+    goal: Goal,
+    invoker: HTMLElement
+  ) => {
+    setActionError(null);
+    setAction({ kind, goal, invoker });
+  };
+  const finishAction = async () => {
+    if (
+      !ready ||
+      !action ||
+      lock.current ||
+      !mounted.current ||
+      scope.current.id !== userId ||
+      scope.current.loading
+    )
+      return;
+    const task = action,
+      owner = scope.current;
+    const current = () => mounted.current && scope.current === owner;
+    lock.current = true;
+    setPending(true);
+    setActionError(null);
+    try {
+      const options = { expectedUpdatedAt: task.goal.updated_at };
+      const result =
+        task.kind === "delete"
+          ? await data.deleteGoal(task.goal.id, options)
+          : await data.completeGoal(task.goal.id, options);
+      if (!current()) return;
+      if (result?.saved) {
+        setNotice(
+          task.kind === "delete"
+            ? "Goal removed on this device. It will sync automatically."
+            : "Goal marked complete on this device. It will sync automatically."
+        );
+        setAction(null);
+      } else
+        setActionError(
+          result?.saved === false
+            ? result.error
+            : "This change was not confirmed. The goal has been kept for review."
+        );
+    } catch {
+      if (current())
+        setActionError(
+          "This change was not confirmed. Refresh and review the goal before retrying."
+        );
+    } finally {
+      if (current()) {
+        lock.current = false;
+        setPending(false);
+      }
+    }
+  };
+  const restore = (invoker: HTMLElement | null, event: Event) => {
+    event.preventDefault();
+    const target =
+      invoker?.isConnected &&
+      invoker.getClientRects().length &&
+      !invoker.matches(":disabled")
+        ? invoker
+        : recoveryFocus();
+    target?.focus();
+  };
+  const recoveryFocus = () =>
+    [resumeRef.current, createRef.current].find(
+      (node) =>
+        node?.isConnected && node.getClientRects().length && !node.disabled
+    ) ?? null;
+  const today = todayDateOnly();
+  const groups = [
+    ["Active goals", "active"],
+    ["Upcoming goals", "upcoming"],
+    ["Past goal windows", "past"],
+    ["Completed goals", "completed"],
+    ["Inactive goals", "inactive"],
+    ["Goals to review", "review"],
+  ].map(([title, stage]) => ({
+    title,
+    primary: stage === "active",
+    goals: data.goals.filter((goal) => goalStage(goal, today) === stage),
+  }));
+  const row = (goal: Goal) => {
+    const stage = goalStage(goal, today);
+    const target = goalTarget(goal),
+      current = data.progress ? projectGoalProgress(goal, data.progress) : null;
+    const targetValid = isGoalTarget(target);
+    return (
+      <article
+        key={goal.id}
+        aria-label={`${targetLabel(goal)}: ${windowLabel(goal)}`}
+        className="min-w-0 space-y-4 border-b border-border py-5"
+      >
+        <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0 flex-[1_1_12rem]">
+            <h3 className="break-words font-display text-2xl font-semibold">
+              {targetLabel(goal)}
+            </h3>
+            <p className="mt-1 break-words text-sm capitalize">
+              {goal.period_type} · {windowLabel(goal)}
+            </p>
+          </div>
+          <p className="text-sm">
+            {goal.is_completed
+              ? "Marked complete"
+              : stage === "upcoming"
+              ? "Upcoming"
+              : stage === "past"
+              ? "Window ended"
+              : stage === "review"
+              ? "Needs review"
+              : goal.is_active
+              ? "Open target"
+              : "Inactive"}
+          </p>
+        </div>
+        {!goal.is_completed && (
+          <div className="space-y-2">
+            {data.progressLoading ? (
+              <p role="status" className="text-sm">
+                Reading progress saved on this device…
+              </p>
+            ) : current != null && targetValid ? (
+              <>
+                <p className="break-words text-sm">
+                  Saved here:{" "}
+                  <strong>
+                    {current.toLocaleString()} of {target!.toLocaleString()}{" "}
+                    {goalUnit(goal.goal_type)}
+                  </strong>
+                  . {Math.max(0, target! - current).toLocaleString()} remaining.
+                </p>
+                <Progress
+                  value={Math.min(100, Math.max(0, (current / target!) * 100))}
+                  aria-label={`${targetLabel(
+                    goal
+                  )} progress saved on this device`}
+                  getValueLabel={() =>
+                    `${current} of ${target} ${goalUnit(
+                      goal.goal_type
+                    )} saved on this device`
+                  }
                 />
-                <div className="min-w-0">
-                  <h3 className="truncate font-display text-xl font-semibold">
-                    {target} {getGoalTypeLabel(goal.goal_type)}
-                  </h3>
-                  <p className="font-sans text-sm text-muted-foreground">
-                    {getPeriodTypeLabel(goal.period_type)} goal
-                  </p>
-                </div>
-              </div>
-              <Badge variant="secondary">
-                <span
-                  ref={(element) => {
-                    progressRefs.current[goal.id] = element;
-                    if (element) {
-                      countUp(element, 0, progressPercentage, { duration: 1 });
-                    }
-                  }}
-                >
-                  {progressPercentage}
-                </span>
-                %
-              </Badge>
-            </div>
-
-            <div className="rounded-lg border border-border/70 bg-muted/20 p-4">
-              <div className="flex items-end justify-between gap-4">
-                <div>
-                  <p className="font-sans text-sm text-muted-foreground">Progress</p>
-                  <p className="font-sans text-2xl font-semibold">
-                    {current}{" "}
-                    <span className="text-sm font-normal text-muted-foreground">
-                      of {target} {unit}
-                    </span>
-                  </p>
-                </div>
-                <p className="font-sans text-sm text-muted-foreground">{target - current} remaining</p>
-              </div>
-              <Progress
-                value={Math.min(current, target)}
-                max={target}
-                variant="dimensional"
-                className="mt-3"
-                aria-label={`${getPeriodTypeLabel(goal.period_type)} ${unit} goal progress`}
-                getValueLabel={(value, maximum) => `${value} of ${maximum} ${unit}`}
-              />
-            </div>
-
-            {completedGoalId === goal.id && (
-              <div className="flex items-center justify-center py-2">
-                <TrophyReveal show size={48} />
-              </div>
+              </>
+            ) : (
+              <p className="text-sm">
+                {!targetValid
+                  ? "This target needs review. Edit the goal to set a valid target."
+                  : stage === "review"
+                  ? "This goal’s dates need review. Edit the goal to choose a valid window."
+                  : "Progress saved on this device is unavailable. Refresh to try again."}
+              </p>
             )}
           </div>
-
-          <div className="flex flex-col justify-between gap-4 rounded-lg border border-border/70 bg-background/45 p-4">
+        )}
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            className={actionClass}
+            onClick={(event) =>
+              setEditor({ goal, recovery: null, invoker: event.currentTarget })
+            }
+          >
+            Edit goal
+          </Button>
+          {!goal.is_completed && (
+            <Button
+              variant="outline"
+              className={actionClass}
+              onClick={(event) =>
+                beginAction("complete", goal, event.currentTarget)
+              }
+            >
+              Mark complete
+            </Button>
+          )}
+          <details className="min-w-0 max-w-full">
+            <summary className="min-h-11 cursor-pointer rounded-sm px-3 py-3 text-sm font-medium">
+              More options
+            </summary>
+            <div className="space-y-3 border-l-2 border-border px-3 py-3 text-sm">
+              <p>{goalCountingRule(goal.goal_type)}</p>
+              <p>
+                These are records saved on this device, using their recorded
+                activity dates. Other-device changes appear after sync. Marking
+                a goal complete closes your target; it does not change reading
+                history.
+              </p>
+              <Button
+                variant="outline"
+                className={actionClass}
+                onClick={(event) =>
+                  beginAction("delete", goal, event.currentTarget)
+                }
+              >
+                Delete goal
+              </Button>
+            </div>
+          </details>
+        </div>
+      </article>
+    );
+  };
+  return (
+    <div className="mx-auto w-full max-w-4xl space-y-6 text-foreground">
+      <div className="flex min-w-0 flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
+        <div className="min-w-0 flex-[1_1_15rem]">
+          <h2 className="font-display text-2xl font-semibold">
+            Your reading targets
+          </h2>
+          <p className="mt-2 max-w-xl text-sm">
+            Make room for your next chapter. Keep books, pages and reading time
+            as separate targets.
+          </p>
+        </div>
+        <Button
+          ref={createRef}
+          className={actionClass}
+          disabled={!ready || Boolean(recovery)}
+          onClick={(event) => beginCreate(event.currentTarget)}
+        >
+          <APP_ICONS.common.add
+            className="mr-2 h-4 w-4 shrink-0"
+            aria-hidden="true"
+          />
+          Create Goal
+        </Button>
+      </div>
+      <p role="status" className={notice ? "text-sm" : "sr-only"}>
+        {notice}
+      </p>
+      {recovery && (
+        <section
+          aria-label="Previous goal save recovery"
+          className="space-y-3 border-l-2 border-primary pl-4 text-sm"
+        >
+          <p>
+            {recovery === "invalid"
+              ? "A previous goal save could not be recovered. Review your saved goals before starting again."
+              : "A previous goal save still needs review. Resume it to check its status and avoid another copy."}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {recovery !== "invalid" && (
+              <Button
+                ref={resumeRef}
+                variant="outline"
+                className={actionClass}
+                onClick={(event) => beginCreate(event.currentTarget)}
+              >
+                Resume goal save
+              </Button>
+            )}
+            <Button
+              variant="outline"
+              className={actionClass}
+              onClick={() => setClearReview(true)}
+            >
+              Review before starting again
+            </Button>
+          </div>
+          {clearReview && (
             <div className="space-y-3">
-              {goal.start_date && goal.end_date && (
-                <div className="space-y-1">
-                  <p className="font-sans text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Goal window
+              <p>
+                Review your saved goals before starting again. The previous goal
+                may already exist; clearing this reminder does not undo that
+                save.
+              </p>
+              <Button
+                variant="outline"
+                className={actionClass}
+                onClick={() => {
+                  try {
+                    clearGoalCreateRecovery(userId);
+                    setRecovery(null);
+                    setClearReview(false);
+                    requestAnimationFrame(() => createRef.current?.focus());
+                  } catch {
+                    setNotice(
+                      "Could not clear this reminder. Check device storage and privacy permissions, then try again."
+                    );
+                  }
+                }}
+              >
+                I reviewed my goals; start again
+              </Button>
+            </div>
+          )}
+        </section>
+      )}
+      <LoadingRegion
+        loading={data.loading}
+        refreshing={data.refreshing}
+        label="Reading goals"
+      >
+        {data.error && (
+          <LoadingError
+            message={data.error}
+            onRetry={() => void data.refetch()}
+          />
+        )}
+        {data.progressError && (
+          <LoadingError
+            message={data.progressError}
+            onRetry={() => void data.refetch()}
+          />
+        )}
+        {data.loading ? (
+          <GoalsSkeleton />
+        ) : (
+          (!data.error || data.hasLoaded) && (
+            <div className="space-y-6">
+              {data.goals.length === 0 ? (
+                <PremiumEmptyState
+                  asset="emptyGoals"
+                  title="Choose a reading target"
+                  description="Start with one clear goal. Your reading still counts when you have no goal."
+                />
+              ) : (
+                groups.map((group) =>
+                  group.primary ? (
+                    <section key={group.title} aria-label={group.title}>
+                      <h2 className="font-display text-lg font-semibold">
+                        {group.title} ({group.goals.length})
+                      </h2>
+                      {group.goals.length ? (
+                        group.goals.map(row)
+                      ) : (
+                        <p className="py-4 text-sm">
+                          No current targets. Upcoming and past windows are
+                          available below.
+                        </p>
+                      )}
+                    </section>
+                  ) : (
+                    group.goals.length > 0 && (
+                      <details
+                        key={group.title}
+                        className="border-b border-border"
+                      >
+                        <summary className="min-h-11 cursor-pointer py-3 font-display text-lg font-semibold">
+                          {group.title} ({group.goals.length})
+                        </summary>
+                        {group.goals.map(row)}
+                      </details>
+                    )
+                  )
+                )
+              )}
+            </div>
+          )
+        )}
+      </LoadingRegion>
+      {data.progress && (
+        <p className="text-sm">
+          Device progress snapshot:{" "}
+          {Number.isFinite(Date.parse(data.progress.readAt))
+            ? format(new Date(data.progress.readAt), "PPp")
+            : "read time unavailable"}
+          .
+        </p>
+      )}
+      <Button
+        variant="outline"
+        className={actionClass}
+        disabled={data.refreshing || data.progressRefreshing}
+        onClick={() => void data.refetch()}
+      >
+        {data.refreshing || data.progressRefreshing
+          ? "Refreshing goals…"
+          : "Refresh goals"}
+      </Button>
+      {ready && editor && (
+        <GoalEditor
+          userId={userId}
+          goal={editor.goal}
+          recovery={editor.recovery}
+          invoker={editor.invoker}
+          fallbackFocus={recoveryFocus}
+          save={(payload) =>
+            editor.goal
+              ? data.updateGoal(editor.goal.id, payload, {
+                  expectedUpdatedAt: editor.goal.updated_at,
+                })
+              : data.createGoal(payload)
+          }
+          onSaved={() => {
+            setEditor(null);
+            setRecovery(readGoalCreateRecovery(userId));
+            setNotice(
+              "Goal saved on this device. It will sync automatically. Review its current target below."
+            );
+          }}
+          onClose={() => {
+            setEditor(null);
+            setRecovery(readGoalCreateRecovery(userId));
+          }}
+        />
+      )}
+      {ready && action && (
+        <Dialog
+          open
+          onOpenChange={(open) => {
+            if (!open && !lock.current) setAction(null);
+          }}
+        >
+          <AdaptiveDialogContent
+            size="compact"
+            onCloseAutoFocus={(event) => restore(action.invoker, event)}
+          >
+            <AdaptiveDialogHeader>
+              <AdaptiveDialogTitle>
+                {action.kind === "delete"
+                  ? "Delete Goal"
+                  : "Mark goal complete?"}
+              </AdaptiveDialogTitle>
+              <AdaptiveDialogDescription>
+                {targetLabel(action.goal)} · {windowLabel(action.goal)}
+              </AdaptiveDialogDescription>
+            </AdaptiveDialogHeader>
+            <AdaptiveDialogBody className="space-y-4">
+              <p className="text-sm">
+                {action.kind === "delete"
+                  ? "Delete this goal on this device and sync the change automatically. Your books and reading history stay available."
+                  : "Mark this goal complete when you are ready to close it. Your recorded reading progress stays separate."}
+              </p>
+              {actionError && (
+                <div className="space-y-3">
+                  <p role="alert" className="text-sm">
+                    {actionError}
                   </p>
-                  <div className="flex items-start gap-2 font-sans text-sm">
-                    <AppIcon icon={APP_ICONS.bookDetail.progressDate} variant="inline" className="mt-0.5 text-primary" />
-                    <span>
-                      {formatGoalDate(goal.start_date, "MMM dd")} -{" "}
-                      {formatGoalDate(goal.end_date, "MMM dd, yyyy")}
-                    </span>
-                  </div>
+                  <Button
+                    variant="outline"
+                    className={actionClass}
+                    onClick={() => {
+                      setAction(null);
+                      void data.refetch();
+                    }}
+                  >
+                    Refresh and review goals
+                  </Button>
                 </div>
               )}
-
-              <div className="space-y-1">
-                <p className="font-sans text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                  Target type
-                </p>
-                <p className="font-sans text-sm">{getGoalTypeLabel(goal.goal_type)}</p>
+              {pending && (
+                <p role="status">Saving this change on your device…</p>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="outline"
+                  disabled={pending}
+                  className={actionClass}
+                  onClick={() => setAction(null)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  disabled={pending}
+                  className={actionClass}
+                  onClick={() => void finishAction()}
+                >
+                  {pending
+                    ? "Saving…"
+                    : action.kind === "delete"
+                    ? "Delete"
+                    : "Mark complete"}
+                </Button>
               </div>
-            </div>
-
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" className="flex-1" onClick={() => onComplete(goal.id)}>
-                <AppIcon icon={APP_ICONS.common.checkCircle} variant="action" />
-                Complete
-              </Button>
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button variant="outline" size="sm" aria-label="Delete goal">
-                    <AppIcon icon={APP_ICONS.common.delete} variant="action" />
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle className="font-display">Delete Goal</AlertDialogTitle>
-                    <AlertDialogDescription className="font-sans">
-                      Are you sure you want to delete this goal? This action cannot be undone.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => onDelete(goal.id)}>Delete</AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </div>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-};
-
-const SectionHeader = ({
-  title,
-  subtitle,
-  count,
-}: {
-  title: string;
-  subtitle: string;
-  count: number;
-}) => (
-  <div className="flex items-start justify-between gap-3">
-    <div>
-      <h2 className="font-display text-xl font-semibold">{title}</h2>
-      <p className="font-sans text-sm text-muted-foreground">{subtitle}</p>
-    </div>
-    <Badge variant="outline">{count}</Badge>
-  </div>
-);
-
-const GoalSnapshot = ({
-  activeGoals,
-  completedGoals,
-  totalActiveTarget,
-}: {
-  activeGoals: Goal[];
-  completedGoals: Goal[];
-  totalActiveTarget: number;
-}) => {
-  const totalGoals = activeGoals.length + completedGoals.length;
-  const completedRate = totalGoals > 0 ? Math.round((completedGoals.length / totalGoals) * 100) : 0;
-  const nextDeadline = activeGoals
-    .filter((goal) => normalizeDateOnly(goal.end_date))
-    .sort((a, b) => normalizeDateOnly(a.end_date)!.localeCompare(normalizeDateOnly(b.end_date)!))[0];
-
-  return (
-    <Card>
-      <CardContent className="space-y-4 p-4">
-        <div>
-          <h3 className="font-display text-lg font-semibold">Goal Snapshot</h3>
-          <p className="font-sans text-sm text-muted-foreground">A quick read on your current targets.</p>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 xl:grid-cols-1">
-          <SnapshotRow label="Active target" value={totalActiveTarget.toString()} />
-          <SnapshotRow label="Completion rate" value={`${completedRate}%`} />
-          <SnapshotRow
-            label="Next deadline"
-            value={nextDeadline?.end_date ? formatGoalDate(nextDeadline.end_date, "MMM dd") : "None"}
-          />
-        </div>
-
-        <div>
-          <div className="mb-2 flex justify-between font-sans text-xs text-muted-foreground">
-            <span>Completed goals</span>
-            <span>
-              {completedGoals.length}/{totalGoals || 0}
-            </span>
-          </div>
-          <Progress
-            value={completedGoals.length}
-            max={totalGoals || 1}
-            className="h-2"
-            aria-label="Completed goals"
-            getValueLabel={() => `${completedGoals.length} of ${totalGoals} goals completed`}
-          />
-        </div>
-      </CardContent>
-    </Card>
-  );
-};
-
-const SnapshotRow = ({ label, value }: { label: string; value: string }) => (
-  <div className="rounded-md border border-border/70 bg-background/45 p-3">
-    <p className="font-sans text-[11px] uppercase tracking-wide text-muted-foreground">{label}</p>
-    <p className="mt-1 truncate font-sans text-lg font-semibold">{value}</p>
-  </div>
-);
-
-const CompletedGoalsPanel = ({ goals }: { goals: Goal[] }) => (
-  <Card>
-    <CardContent className="space-y-4 p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="font-display text-lg font-semibold">Completed</h3>
-          <p className="font-sans text-sm text-muted-foreground">Goals you have already closed.</p>
-        </div>
-        <Badge variant="outline">{goals.length}</Badge>
-      </div>
-
-      {goals.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border p-4 text-center font-sans text-sm text-muted-foreground">
-          Completed goals will appear here.
-        </div>
-      ) : (
-        <div className="native-scroll max-h-[26rem] space-y-3 overflow-y-auto pr-1">
-          {goals.map((goal) => (
-            <CompletedGoalRow key={goal.id} goal={goal} />
-          ))}
-        </div>
+            </AdaptiveDialogBody>
+          </AdaptiveDialogContent>
+        </Dialog>
       )}
-    </CardContent>
-  </Card>
-);
-
-const CompletedGoalRow = ({ goal }: { goal: Goal }) => (
-  <div className="flex items-center justify-between gap-3 rounded-lg border border-border/70 bg-background/45 p-3">
-    <div className="flex min-w-0 items-center gap-3">
-      <img
-        src={BRACK_TROPHY_IMAGE}
-        alt=""
-        aria-hidden="true"
-        className="h-10 w-10 shrink-0 rounded-md border border-border/70 object-cover"
-        draggable={false}
-      />
-      <div className="min-w-0">
-        <p className="truncate font-sans font-medium">
-          {getGoalTarget(goal)} {getGoalTypeLabel(goal.goal_type)}
-        </p>
-        <p className="font-sans text-xs text-muted-foreground">
-          {goal.completed_at ? format(new Date(goal.completed_at), "MMM dd, yyyy") : "Completed"}
-        </p>
-      </div>
     </div>
-    <Badge variant="outline" className="shrink-0 border-primary/30 bg-primary/10 text-primary">
-      Achieved
-    </Badge>
-  </div>
-);
-
-const GoalMetric = ({
-  label,
-  value,
-  loading,
-}: {
-  label: string;
-  value: string;
-  loading?: boolean;
-}) => (
-  <div className="rounded-md border border-border/70 bg-background/45 p-3">
-    <div className="min-w-0">
-      <div className="font-sans text-lg font-semibold leading-none">{loading ? <Skeleton className="h-[18px] w-8" /> : value}</div>
-      <p className="mt-1 truncate font-sans text-[11px] text-muted-foreground">{label}</p>
-    </div>
-  </div>
-);
-
-const EmptyGoalState = () => (
-  <PremiumEmptyState
-    asset="emptyGoals"
-    title="No active goals"
-    description="Create one clear target to keep your dashboard and reading plan focused."
-  />
-);
-
-const getGoalTarget = (goal: Goal) =>
-  goal.target_books || goal.target_pages || goal.target_minutes || 0;
-
-const getGoalTypeLabel = (type: string) => {
-  switch (type) {
-    case "books_count":
-      return "Books";
-    case "pages_count":
-      return "Pages";
-    case "reading_time":
-      return "Minutes";
-    default:
-      return type;
-  }
-};
-
-const getPeriodTypeLabel = (type: string) => {
-  switch (type) {
-    case "monthly":
-      return "Monthly";
-    case "quarterly":
-      return "Quarterly";
-    case "yearly":
-      return "Yearly";
-    case "custom":
-      return "Custom";
-    default:
-      return type;
-  }
+  );
 };

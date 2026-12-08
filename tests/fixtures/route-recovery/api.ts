@@ -19,6 +19,8 @@ export const fetchGoals = async (id: string): Promise<Goal[]> => [{
   start_date: '2026-01-01', end_date: '2026-12-31', reminder_time: null, created_at: '2026-01-01T12:00:00Z', updated_at: null, deleted_at: null,
 }];
 const unsupported = async () => { throw new Error('Mutation outside route-recovery fixture'); };
+/** Auth/route fixture does not supply local progress records; keep that state explicitly unavailable. */
+export const readGoalProgressSnapshot = async () => { throw new Error('Progress snapshot outside auth-return fixture'); };
 export const createGoal = unsupported, updateGoal = unsupported, deleteGoal = unsupported, completeGoal = unsupported;
 export const signInWithEmailPassword = async () => { controls.setAuth('shell-reader'); };
 export const signInWithOAuth = unsupported, signUpWithEmail = unsupported, resendSignUpEmail = unsupported,

@@ -33,12 +33,12 @@ for (const path of ['/lists', '/book-lists', '/goals-management']) {
     await page.getByLabel('Password', { exact: true }).fill('FixturePassword12!');
     await page.getByRole('button', { name: 'Sign In', exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
-    await expect(page.getByRole('heading', { name: path === '/goals-management' ? '7 Books' : 'Weekend reading', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: path === '/goals-management' ? '7 books' : 'Weekend reading', exact: true })).toBeVisible();
     expect(await page.evaluate(() => sessionStorage.getItem('brack:auth-return:v1'))).toBeNull();
   });
   test(`session loss and resolving old account tear down ${path}`, async ({ page }) => {
     await open(page, path);
-    const heading = page.getByRole('heading', { name: path === '/goals-management' ? '7 Books' : 'Weekend reading', exact: true });
+    const heading = page.getByRole('heading', { name: path === '/goals-management' ? '7 books' : 'Weekend reading', exact: true });
     await expect(heading).toBeVisible();
     await page.evaluate(() => window.routeRecovery!.setAuth('shell-reader', true));
     await expect(heading).toHaveCount(0);
@@ -48,7 +48,7 @@ for (const path of ['/lists', '/book-lists', '/goals-management']) {
     await expect(heading).toHaveCount(0);
     await page.evaluate(() => window.routeRecovery!.setAuth('another-reader'));
     await expect(page.getByRole('heading', { name: /Sign in to/ })).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: path === '/goals-management' ? '12 Books' : 'Weekend reading', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: path === '/goals-management' ? '12 books' : 'Weekend reading', exact: true })).toBeVisible();
   });
 }
 

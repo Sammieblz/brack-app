@@ -333,6 +333,9 @@ test("Goals invoker, dialog and nested create draft survive all header boundarie
     .poll(() => page.evaluate(() => window.home!.native().active))
     .toBe(1);
   await page.evaluate(() => window.home!.back());
+  await expect(create.getByRole('region', {name:'Discard goal draft confirmation'})).toBeVisible();
+  await expect(target).toHaveValue('52');
+  await create.getByRole('button', {name:'Discard draft',exact:true}).click();
   await expect(create).toHaveCount(0);
   await page.evaluate(() => window.home!.back());
   await expect(

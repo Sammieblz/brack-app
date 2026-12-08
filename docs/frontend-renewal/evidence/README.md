@@ -41,3 +41,7 @@ The intended compact Library has a title/context action, a search field, one sta
 ## F13a Home (2026-12-07)
 
 [Checkpoint40](../40-home-goals-history.md) and its [verification manifest](f13a/verification.json) record122 distinct new browser cases,174 existing regressions,80 units and42 before/after captures. Captures use the actual Home, branded fonts/palette tokens and real timer/reward task owners with controlled data/service/device boundaries. [Palette math](f13a/contrast-review.json) records inherited token failures required for F20 repair; it is not a contrast, native, AT, performance or legal acceptance report. Full Goals/History/Writing remain separate F13 children.
+
+## F13b Goals (2026-12-08)
+
+[Checkpoint41](../41-goals.md) and [Goals evidence](f13b/README.md) preserve143 distinct new browser passes,36 existing regressions,47 units and88 actual page/sheet/form/failure captures. Production build/types/lint and local graph/vault/census are verified within scope. Native/AT/storage/server/performance/contrast acceptance and History/Writing remain separate.

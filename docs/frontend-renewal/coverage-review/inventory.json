@@ -1,13 +1,13 @@
 {
-  "baseline": "3e6ee0d9b11707dc5aead19a8ed4eb2818a62da2",
+  "baseline": "b4c2ba8fef9736142fa75f1b65d88db2c0233f02",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
-    "modules": 539,
-    "presentation": 331,
+    "modules": 544,
+    "presentation": 332,
     "screens": 33,
-    "components": 294,
-    "presentationWithoutSourcePath": 51
+    "components": 295,
+    "presentationWithoutSourcePath": 52
   },
   "commits": {
     "F01": "229dd67",
@@ -864,7 +864,6 @@
       ],
       "importedBy": [
         "apps/client/src/components/BadgeCelebrationOverlay.tsx",
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/JourneyLevelUpObserver.tsx",
         "apps/client/src/components/StreakDisplay.tsx"
       ],
@@ -875,9 +874,7 @@
       "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [
-        "/achievements",
-        "/dashboard",
-        "/goals-management"
+        "/achievements"
       ]
     },
     {
@@ -1008,20 +1005,15 @@
         "apps/client/src/hooks/useReducedMotion.ts",
         "apps/client/src/lib/utils.ts"
       ],
-      "importedBy": [
-        "apps/client/src/components/GoalManager.tsx"
-      ],
+      "importedBy": [],
       "jsx": [
         "div",
         "img"
       ],
       "directTestImporters": [],
       "changedIn": [],
-      "sourceReachable": true,
-      "routeImportReachability": [
-        "/dashboard",
-        "/goals-management"
-      ]
+      "sourceReachable": false,
+      "routeImportReachability": []
     },
     {
       "path": "apps/client/src/components/AppBackButton.tsx",
@@ -2965,90 +2957,49 @@
       "path": "apps/client/src/components/GoalManager.tsx",
       "role": "component",
       "imports": [
-        "apps/client/src/components/animations/Confetti.tsx",
-        "apps/client/src/components/animations/TrophyReveal.tsx",
         "apps/client/src/components/empty/PremiumEmptyState.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
         "apps/client/src/components/loading/LoadingRegion.tsx",
         "apps/client/src/components/skeletons/ReadingRouteSkeletons.tsx",
         "apps/client/src/components/ui/adaptive-dialog.tsx",
-        "apps/client/src/components/ui/alert-dialog.tsx",
-        "apps/client/src/components/ui/app-icon.tsx",
-        "apps/client/src/components/ui/badge.tsx",
         "apps/client/src/components/ui/button.tsx",
-        "apps/client/src/components/ui/card.tsx",
-        "apps/client/src/components/ui/date-picker.tsx",
         "apps/client/src/components/ui/dialog.tsx",
-        "apps/client/src/components/ui/input.tsx",
-        "apps/client/src/components/ui/label.tsx",
         "apps/client/src/components/ui/progress.tsx",
-        "apps/client/src/components/ui/select.tsx",
-        "apps/client/src/components/ui/skeleton.tsx",
-        "apps/client/src/config/brackAssets.ts",
         "apps/client/src/config/iconography.ts",
-        "apps/client/src/hooks/use-toast.ts",
+        "apps/client/src/hooks/useAuth.ts",
         "apps/client/src/hooks/useGoals.ts",
-        "apps/client/src/lib/animations/gsap-presets.ts",
-        "apps/client/src/lib/dateOnly.ts"
+        "apps/client/src/lib/dateOnly.ts",
+        "apps/client/src/lib/goalDraftRecovery.ts",
+        "apps/client/src/lib/goalProgress.ts"
       ],
       "importedBy": [
         "apps/client/src/components/GoalsSheet.tsx",
         "apps/client/src/screens/GoalsManagement.tsx"
       ],
       "jsx": [
+        "APP_ICONS.common.add",
         "AdaptiveDialogBody",
         "AdaptiveDialogContent",
         "AdaptiveDialogDescription",
         "AdaptiveDialogHeader",
         "AdaptiveDialogTitle",
-        "AlertDialog",
-        "AlertDialogAction",
-        "AlertDialogCancel",
-        "AlertDialogContent",
-        "AlertDialogDescription",
-        "AlertDialogFooter",
-        "AlertDialogHeader",
-        "AlertDialogTitle",
-        "AlertDialogTrigger",
-        "AppIcon",
-        "Badge",
         "Button",
-        "Card",
-        "CardContent",
-        "CompletedGoalRow",
-        "CompletedGoalsPanel",
-        "Confetti",
-        "DatePicker",
         "Dialog",
-        "DialogTrigger",
-        "EmptyGoalState",
-        "GoalCard",
-        "GoalMetric",
-        "GoalSnapshot",
+        "GoalEditor",
         "GoalsSkeleton",
-        "Input",
-        "Label",
         "LoadingError",
         "LoadingRegion",
         "PremiumEmptyState",
         "Progress",
-        "SectionHeader",
-        "Select",
-        "SelectContent",
-        "SelectItem",
-        "SelectTrigger",
-        "SelectValue",
-        "Skeleton",
-        "SnapshotRow",
-        "TrophyReveal",
-        "aside",
+        "article",
+        "details",
         "div",
-        "h1",
         "h2",
         "h3",
-        "img",
         "p",
         "section",
-        "span"
+        "strong",
+        "summary"
       ],
       "directTestImporters": [
         "apps/client/src/components/dateFieldContexts.test.tsx"
@@ -3057,6 +3008,54 @@
         "F02/F03",
         "F08"
       ],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/dashboard",
+        "/goals-management"
+      ]
+    },
+    {
+      "path": "apps/client/src/components/goals/GoalEditor.tsx",
+      "role": "component",
+      "imports": [
+        "apps/client/src/components/ui/adaptive-dialog.tsx",
+        "apps/client/src/components/ui/button.tsx",
+        "apps/client/src/components/ui/date-picker.tsx",
+        "apps/client/src/components/ui/dialog.tsx",
+        "apps/client/src/components/ui/input.tsx",
+        "apps/client/src/components/ui/label.tsx",
+        "apps/client/src/hooks/useAppBackGuard.ts",
+        "apps/client/src/hooks/useAuth.ts",
+        "apps/client/src/lib/dateOnly.ts",
+        "apps/client/src/lib/goalDraftRecovery.ts",
+        "apps/client/src/lib/goalProgress.ts",
+        "apps/client/src/services/local/index.ts"
+      ],
+      "importedBy": [
+        "apps/client/src/components/GoalManager.tsx"
+      ],
+      "jsx": [
+        "AdaptiveDialogBody",
+        "AdaptiveDialogContent",
+        "AdaptiveDialogDescription",
+        "AdaptiveDialogHeader",
+        "AdaptiveDialogTitle",
+        "Button",
+        "DatePicker",
+        "Dialog",
+        "Input",
+        "Label",
+        "div",
+        "fieldset",
+        "form",
+        "legend",
+        "option",
+        "p",
+        "section",
+        "select"
+      ],
+      "directTestImporters": [],
+      "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [
         "/dashboard",
@@ -3385,6 +3384,7 @@
       "directTestImporters": [
         "apps/client/src/components/JournalPromptHandler.test.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/reading-session/main.tsx"
       ],
@@ -7267,6 +7267,7 @@
         "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
@@ -9010,6 +9011,7 @@
         "apps/client/src/components/ProgressLogger.tsx",
         "apps/client/src/components/QuickJournalEntryDialog.tsx",
         "apps/client/src/components/clubs/CreateClubDialog.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
         "apps/client/src/components/library/LibraryBookshelfSelection.tsx",
         "apps/client/src/components/library/LibraryToolbar.tsx",
         "apps/client/src/components/reading-session/ReadingSessionTasks.tsx",
@@ -9074,7 +9076,6 @@
         "apps/client/src/lib/utils.ts"
       ],
       "importedBy": [
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/SyncReviewDialog.tsx",
         "apps/client/src/components/journey/JourneyShop.tsx",
         "apps/client/src/components/social/FollowButton.tsx"
@@ -9186,7 +9187,6 @@
       "importedBy": [
         "apps/client/src/components/AppSidebar.tsx",
         "apps/client/src/components/BookListManager.tsx",
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/LibraryBookCard.tsx",
         "apps/client/src/components/NativeHeader.tsx",
         "apps/client/src/components/ReaderHud.tsx",
@@ -9352,7 +9352,6 @@
         "apps/client/src/components/BadgeDisplay.tsx",
         "apps/client/src/components/BookCard.tsx",
         "apps/client/src/components/DailyFocusCard.tsx",
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/JournalEntryCard.tsx",
         "apps/client/src/components/JournalEntryDialog.tsx",
         "apps/client/src/components/ProfileDrawer.tsx",
@@ -9517,6 +9516,7 @@
         "apps/client/src/components/dashboard/ContinueReading.tsx",
         "apps/client/src/components/dashboard/DashboardStreakCard.tsx",
         "apps/client/src/components/empty/EmptyBooks.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
         "apps/client/src/components/journal/JournalEditorFeedback.tsx",
         "apps/client/src/components/journey/JourneyFreshnessNotice.tsx",
         "apps/client/src/components/journey/JourneyLeague.tsx",
@@ -9662,7 +9662,6 @@
       "importedBy": [
         "apps/client/src/components/BadgeDisplay.tsx",
         "apps/client/src/components/BookCard.tsx",
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/JournalEntriesList.tsx",
         "apps/client/src/components/JournalEntryCard.tsx",
         "apps/client/src/components/ProgressLogItem.tsx",
@@ -10045,7 +10044,7 @@
         "apps/client/src/lib/utils.ts"
       ],
       "importedBy": [
-        "apps/client/src/components/GoalManager.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
         "apps/client/src/components/settings/PersonalInfo.tsx",
         "apps/client/src/screens/EditBook.tsx",
         "apps/client/src/screens/Onboarding.tsx"
@@ -10113,6 +10112,7 @@
         "apps/client/src/components/SyncReviewDialog.tsx",
         "apps/client/src/components/clubs/ClubChatThread.tsx",
         "apps/client/src/components/clubs/CreateClubDialog.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
         "apps/client/src/components/journey/JourneyQuests.tsx",
         "apps/client/src/components/library/LibraryBookshelfSelection.tsx",
         "apps/client/src/components/library/LibraryToolbar.tsx",
@@ -10364,7 +10364,6 @@
       ],
       "importedBy": [
         "apps/client/src/components/BookListManager.tsx",
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/JournalEntriesList.tsx",
         "apps/client/src/components/JournalEntryDialog.tsx",
         "apps/client/src/components/NativeHeader.tsx",
@@ -10374,6 +10373,7 @@
         "apps/client/src/components/TagManager.tsx",
         "apps/client/src/components/clubs/ClubChatThread.tsx",
         "apps/client/src/components/clubs/CreateClubDialog.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
         "apps/client/src/components/messaging/ConversationsList.tsx",
         "apps/client/src/components/messaging/MessageThread.tsx",
         "apps/client/src/components/mobile/MobileDatePicker.tsx",
@@ -10454,11 +10454,11 @@
       ],
       "importedBy": [
         "apps/client/src/components/BookListManager.tsx",
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/JournalEntryDialog.tsx",
         "apps/client/src/components/QuickJournalEntryDialog.tsx",
         "apps/client/src/components/ReadingHabitsSection.tsx",
         "apps/client/src/components/clubs/CreateClubDialog.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
         "apps/client/src/components/mobile/MobileDatePicker.tsx",
         "apps/client/src/components/mobile/MobileFloatingInput.tsx",
         "apps/client/src/components/mobile/MobileFloatingTextarea.tsx",
@@ -10953,7 +10953,6 @@
         "apps/client/src/lib/utils.ts"
       ],
       "importedBy": [
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/JournalEntriesList.tsx",
         "apps/client/src/components/JournalEntryDialog.tsx",
         "apps/client/src/components/ReadingHabitsSection.tsx",
@@ -10997,9 +10996,7 @@
         "/book/:id",
         "/books",
         "/clubs/:clubId",
-        "/dashboard",
         "/feed",
-        "/goals-management",
         "/my-books",
         "/onboarding",
         "/settings",
@@ -11241,7 +11238,6 @@
       ],
       "importedBy": [
         "apps/client/src/components/FloatingQuickStatsWidget.tsx",
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/JournalEntriesList.tsx",
         "apps/client/src/components/NativeHeader.tsx",
         "apps/client/src/components/OptimizedImage.tsx",
@@ -11357,6 +11353,7 @@
       "directTestImporters": [
         "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
@@ -11588,6 +11585,7 @@
       "directTestImporters": [
         "tests/fixtures/action-feedback/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/journal-save/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
@@ -11663,6 +11661,7 @@
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/journal-save/main.tsx",
         "tests/fixtures/library-interactions/main.tsx",
@@ -11805,7 +11804,6 @@
       "imports": [],
       "importedBy": [
         "apps/client/src/components/CurrencyIcon.tsx",
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/StreakCelebrationOverlay.tsx",
         "apps/client/src/components/StreakDisplay.tsx",
         "apps/client/src/components/ThemeAwareLogo.tsx",
@@ -12205,6 +12203,7 @@
         "tests/fixtures/back-ownership/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
@@ -12275,6 +12274,7 @@
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/book-detail/timer.ts",
         "tests/fixtures/catalog-search/main.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/journal-save/main.tsx",
         "tests/fixtures/library-interactions/main.tsx",
@@ -12400,6 +12400,7 @@
       ],
       "directTestImporters": [
         "apps/client/src/contexts/RewardFeedbackContext.test.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx"
       ],
       "changedIn": [],
@@ -12588,6 +12589,7 @@
       ],
       "directTestImporters": [
         "apps/client/src/contexts/TimerContext.test.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/reading-session/main.tsx"
       ],
@@ -12693,7 +12695,6 @@
         "apps/client/src/components/AddBooksToListDialog.tsx",
         "apps/client/src/components/AddToListDialog.tsx",
         "apps/client/src/components/BookListManager.tsx",
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/OfflineIndicator.tsx",
         "apps/client/src/components/ProgressLogger.tsx",
         "apps/client/src/components/QuoteCollection.tsx",
@@ -12826,6 +12827,7 @@
       "importedBy": [
         "apps/client/src/components/BarcodeScannerFlow.tsx",
         "apps/client/src/components/BookListManager.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
         "apps/client/src/components/messaging/ConversationsList.tsx",
         "apps/client/src/contexts/SettingsTaskProvider.tsx",
         "apps/client/src/hooks/useUnsavedAppBack.ts",
@@ -12847,7 +12849,9 @@
         "/add-book",
         "/book-lists",
         "/books",
+        "/dashboard",
         "/edit-book/:id",
+        "/goals-management",
         "/lists",
         "/lists/:listId",
         "/messages",
@@ -12920,6 +12924,7 @@
         "tests/fixtures/adaptive-overlays/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
@@ -12953,6 +12958,7 @@
         "apps/client/src/components/AppSidebar.tsx",
         "apps/client/src/components/BarcodeScannerFlow.tsx",
         "apps/client/src/components/FloatingQuickStatsWidget.tsx",
+        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/GoalsSheet.tsx",
         "apps/client/src/components/JournalEntriesList.tsx",
         "apps/client/src/components/JournalPromptHandler.tsx",
@@ -12967,6 +12973,7 @@
         "apps/client/src/components/ReadingSyncIndicator.tsx",
         "apps/client/src/components/SwipeableBookListsCarousel.tsx",
         "apps/client/src/components/clubs/CreateClubDialog.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
         "apps/client/src/components/reading-session/ReadingSessionTasks.tsx",
         "apps/client/src/components/settings/SupportContact.tsx",
         "apps/client/src/components/social/CommentThread.tsx",
@@ -12982,6 +12989,7 @@
         "apps/client/src/hooks/useBookClubs.ts",
         "apps/client/src/hooks/useConversations.ts",
         "apps/client/src/hooks/useFollowing.ts",
+        "apps/client/src/hooks/useGoals.ts",
         "apps/client/src/hooks/useJournalEditor.ts",
         "apps/client/src/hooks/useMessages.ts",
         "apps/client/src/hooks/usePostComments.ts",
@@ -13718,15 +13726,21 @@
       "path": "apps/client/src/hooks/useGoals.ts",
       "role": "hook",
       "imports": [
+        "apps/client/src/hooks/useAuth.ts",
         "apps/client/src/hooks/useRetainedReaderResource.ts",
         "apps/client/src/lib/dashboardQueries.ts",
-        "apps/client/src/services/api/index.ts"
+        "apps/client/src/lib/goalErrors.ts",
+        "apps/client/src/services/api/client.ts",
+        "apps/client/src/services/api/index.ts",
+        "apps/client/src/services/goalProgress.ts"
       ],
       "importedBy": [
         "apps/client/src/components/GoalManager.tsx"
       ],
       "jsx": [],
-      "directTestImporters": [],
+      "directTestImporters": [
+        "apps/client/src/hooks/useGoals.test.tsx"
+      ],
       "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [
@@ -13757,7 +13771,6 @@
         "/achievements",
         "/dashboard",
         "/feed",
-        "/goals-management",
         "/posts/:postId",
         "/users/:userId"
       ]
@@ -14399,7 +14412,6 @@
         "/books",
         "/dashboard",
         "/goals",
-        "/goals-management",
         "/my-books",
         "/onboarding",
         "/questionnaire",
@@ -14923,6 +14935,7 @@
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/date-picker/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/ionic-fit/baseline.tsx",
         "tests/fixtures/ionic-fit/main.tsx",
@@ -15059,11 +15072,8 @@
       "jsx": [],
       "directTestImporters": [],
       "changedIn": [],
-      "sourceReachable": true,
-      "routeImportReachability": [
-        "/dashboard",
-        "/goals-management"
-      ]
+      "sourceReachable": false,
+      "routeImportReachability": []
     },
     {
       "path": "apps/client/src/lib/animations/gsap-presets.ts",
@@ -15072,17 +15082,13 @@
         "apps/client/src/lib/animations/easing.ts"
       ],
       "importedBy": [
-        "apps/client/src/components/GoalManager.tsx",
         "apps/client/src/components/StreakDisplay.tsx"
       ],
       "jsx": [],
       "directTestImporters": [],
       "changedIn": [],
-      "sourceReachable": true,
-      "routeImportReachability": [
-        "/dashboard",
-        "/goals-management"
-      ]
+      "sourceReachable": false,
+      "routeImportReachability": []
     },
     {
       "path": "apps/client/src/lib/appHistory.ts",
@@ -15401,12 +15407,15 @@
       "imports": [],
       "importedBy": [
         "apps/client/src/components/GoalManager.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
         "apps/client/src/components/library/libraryBookUtils.ts",
         "apps/client/src/components/settings/PersonalInfo.tsx",
         "apps/client/src/components/ui/date-picker-calendar.tsx",
         "apps/client/src/components/ui/date-picker.tsx",
         "apps/client/src/contexts/TimerContext.tsx",
         "apps/client/src/lib/bookEditor.ts",
+        "apps/client/src/lib/goalDraftRecovery.ts",
+        "apps/client/src/lib/goalProgress.ts",
         "apps/client/src/lib/progressCapture.ts",
         "apps/client/src/lib/sessionCapture.ts",
         "apps/client/src/screens/BookDetail.tsx",
@@ -15561,6 +15570,106 @@
       "routeImportReachability": [
         "/achievements",
         "/dashboard"
+      ]
+    },
+    {
+      "path": "apps/client/src/lib/goalDraftRecovery.ts",
+      "role": "support",
+      "imports": [
+        "apps/client/src/lib/dateOnly.ts",
+        "apps/client/src/lib/goalProgress.ts"
+      ],
+      "importedBy": [
+        "apps/client/src/components/GoalManager.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx"
+      ],
+      "jsx": [],
+      "directTestImporters": [
+        "apps/client/src/lib/goalDraftRecovery.test.ts"
+      ],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/dashboard",
+        "/goals-management"
+      ]
+    },
+    {
+      "path": "apps/client/src/lib/goalErrors.ts",
+      "role": "support",
+      "imports": [],
+      "importedBy": [
+        "apps/client/src/hooks/useGoals.ts",
+        "apps/client/src/services/api/goals.ts"
+      ],
+      "jsx": [],
+      "directTestImporters": [
+        "apps/client/src/hooks/useGoals.test.tsx"
+      ],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "*",
+        "/",
+        "/achievements",
+        "/add-book",
+        "/analytics",
+        "/app-permissions",
+        "/auth",
+        "/auth/reset-password",
+        "/book-lists",
+        "/book/:id",
+        "/book/:id/progress",
+        "/books",
+        "/clubs",
+        "/clubs/:clubId",
+        "/dashboard",
+        "/edit-book/:id",
+        "/feed",
+        "/goals",
+        "/goals-management",
+        "/history",
+        "/lists",
+        "/lists/:listId",
+        "/messages",
+        "/my-books",
+        "/onboarding",
+        "/posts/:postId",
+        "/profile",
+        "/questionnaire",
+        "/readers",
+        "/reviews",
+        "/reviews/:reviewId",
+        "/scan",
+        "/scan-barcode",
+        "/scan-cover",
+        "/settings",
+        "/support",
+        "/users/:userId",
+        "/welcome"
+      ]
+    },
+    {
+      "path": "apps/client/src/lib/goalProgress.ts",
+      "role": "support",
+      "imports": [
+        "apps/client/src/lib/dateOnly.ts"
+      ],
+      "importedBy": [
+        "apps/client/src/components/GoalManager.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
+        "apps/client/src/lib/goalDraftRecovery.ts"
+      ],
+      "jsx": [],
+      "directTestImporters": [
+        "apps/client/src/lib/goalProgress.test.ts",
+        "tests/fixtures/goals/api.ts"
+      ],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/dashboard",
+        "/goals-management"
       ]
     },
     {
@@ -16714,6 +16823,7 @@
         "span"
       ],
       "directTestImporters": [
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
@@ -16935,6 +17045,7 @@
       ],
       "directTestImporters": [
         "apps/client/src/screens/Dashboard.goals.test.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx"
@@ -17117,9 +17228,11 @@
         "MobileHeader",
         "MobileLayout",
         "ReaderSignInPrompt",
-        "main"
+        "div",
+        "h1"
       ],
       "directTestImporters": [
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/route-recovery/main.tsx"
       ],
       "changedIn": [
@@ -17340,6 +17453,7 @@
         "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
+        "tests/fixtures/goals/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
@@ -18787,6 +18901,7 @@
         "apps/client/src/components/settings/PrivacySettings.tsx",
         "apps/client/src/components/settings/ProfileSettings.tsx",
         "apps/client/src/hooks/useConversations.ts",
+        "apps/client/src/hooks/useGoals.ts",
         "apps/client/src/hooks/useJournalEntries.ts",
         "apps/client/src/hooks/useMessages.ts",
         "apps/client/src/hooks/usePostComments.ts",
@@ -19131,6 +19246,7 @@
       "role": "support",
       "imports": [
         "apps/client/src/integrations/supabase/client.ts",
+        "apps/client/src/lib/goalErrors.ts",
         "apps/client/src/services/api/auth.ts",
         "apps/client/src/services/connectivity.ts",
         "apps/client/src/services/local/index.ts",
@@ -19140,7 +19256,9 @@
         "apps/client/src/services/api/index.ts"
       ],
       "jsx": [],
-      "directTestImporters": [],
+      "directTestImporters": [
+        "apps/client/src/services/api/goals.test.ts"
+      ],
       "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [
@@ -20686,6 +20804,26 @@
       ]
     },
     {
+      "path": "apps/client/src/services/goalProgress.ts",
+      "role": "support",
+      "imports": [
+        "apps/client/src/services/local/index.ts"
+      ],
+      "importedBy": [
+        "apps/client/src/hooks/useGoals.ts"
+      ],
+      "jsx": [],
+      "directTestImporters": [
+        "apps/client/src/services/goalProgress.test.ts"
+      ],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/dashboard",
+        "/goals-management"
+      ]
+    },
+    {
       "path": "apps/client/src/services/imageCache.ts",
       "role": "support",
       "imports": [],
@@ -20774,6 +20912,7 @@
       ],
       "importedBy": [
         "apps/client/src/components/ProgressLogger.tsx",
+        "apps/client/src/components/goals/GoalEditor.tsx",
         "apps/client/src/contexts/TimerContext.tsx",
         "apps/client/src/hooks/useBooks.ts",
         "apps/client/src/hooks/useJournalEntries.ts",
@@ -20792,6 +20931,7 @@
         "apps/client/src/services/api/reading.ts",
         "apps/client/src/services/contentSnapshots.ts",
         "apps/client/src/services/dataPortability.ts",
+        "apps/client/src/services/goalProgress.ts",
         "apps/client/src/services/scannerBookFlow.ts",
         "apps/client/src/services/sync/engine.ts",
         "apps/client/src/utils/offlineOperation.ts"
@@ -20800,7 +20940,9 @@
       "directTestImporters": [
         "apps/client/src/contexts/TimerContext.test.tsx",
         "apps/client/src/hooks/useProgressLogs.test.tsx",
+        "apps/client/src/services/api/goals.test.ts",
         "apps/client/src/services/dataPortability.test.ts",
+        "apps/client/src/services/goalProgress.test.ts",
         "apps/client/src/services/sync/engine.test.ts"
       ],
       "changedIn": [],
@@ -21690,9 +21832,11 @@
         "apps/client/src/contexts/TimerContext.test.tsx",
         "apps/client/src/hooks/libraryLoading.test.tsx",
         "apps/client/src/hooks/useBookLists.mutations.test.tsx",
+        "apps/client/src/hooks/useGoals.test.tsx",
         "apps/client/src/lib/badgeImages.test.ts",
         "apps/client/src/lib/bookEditor.test.ts",
         "apps/client/src/lib/dashboardGamification.test.ts",
+        "apps/client/src/lib/goalProgress.test.ts",
         "apps/client/src/lib/progressCapture.test.ts",
         "apps/client/src/lib/sessionCapture.test.ts",
         "apps/client/src/screens/AddBook.feedback.test.tsx",
@@ -21701,8 +21845,10 @@
         "apps/client/src/screens/Onboarding.substance.test.tsx",
         "apps/client/src/services/api/bookLists.loading.test.ts",
         "apps/client/src/services/api/books.dateOnly.test.ts",
+        "apps/client/src/services/api/goals.test.ts",
         "apps/client/src/services/contentSnapshots.test.ts",
         "apps/client/src/services/dataPortability.test.ts",
+        "apps/client/src/services/goalProgress.test.ts",
         "apps/client/src/services/local/bookIdentityRemap.test.ts",
         "apps/client/src/services/local/repositories.test.ts",
         "apps/client/src/services/onboardingDraft.test.ts",
@@ -21716,6 +21862,7 @@
         "tests/fixtures/action-feedback/state.ts",
         "tests/fixtures/book-detail/api.ts",
         "tests/fixtures/catalog-search/api.ts",
+        "tests/fixtures/goals/api.ts",
         "tests/fixtures/home/data.ts",
         "tests/fixtures/library-interactions/main.tsx",
         "tests/fixtures/library-renewal/api.ts",

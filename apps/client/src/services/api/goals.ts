@@ -4,6 +4,7 @@ import { getCurrentAuthUser } from "./auth";
 import { isConnectivityAvailable } from "@/services/connectivity";
 import { readingCoreSync } from "@/services/sync/engine";
 import type { Goal } from "@/types";
+import { GoalChangeError } from "@/lib/goalErrors";
 
 const syncGoals = (userId: string) => {
   if (!isConnectivityAvailable()) return;
@@ -11,10 +12,18 @@ const syncGoals = (userId: string) => {
 };
 
 export type { Goal } from "@/types";
+const visibleGoals = (userId: string, rows: Goal[]) =>
+  rows
+    .filter((goal) => goal.user_id === userId && !goal.deleted_at)
+    .sort(
+      (left, right) =>
+        (Date.parse(right.created_at) || 0) -
+          (Date.parse(left.created_at) || 0) || left.id.localeCompare(right.id)
+    );
 
 export const fetchGoals = async (userId: string): Promise<Goal[]> => {
   const localGoals = await goalsRepo.list(userId);
-  if (!isConnectivityAvailable()) return localGoals as Goal[];
+  if (!isConnectivityAvailable()) return visibleGoals(userId, localGoals);
 
   const { data, error } = await supabase
     .from("goals")
@@ -24,8 +33,11 @@ export const fetchGoals = async (userId: string): Promise<Goal[]> => {
     .order("created_at", { ascending: false });
 
   if (error) throw error;
-  await goalsRepo.upsertRemoteMany(userId, (data as Goal[]) || []);
-  return (data as Goal[]) || [];
+  await goalsRepo.upsertRemoteManyPreservingLocal(
+    userId,
+    ((data as Goal[]) || []).filter((goal) => goal.user_id === userId)
+  );
+  return visibleGoals(userId, await goalsRepo.list(userId));
 };
 
 export const fetchLatestGoal = async (userId: string): Promise<Goal | null> => {
@@ -50,6 +62,15 @@ export const createGoal = async (
   userId: string,
   goal: Partial<Goal>
 ): Promise<Goal> => {
+  // A caller-owned identity permits canonical readback after a lost response.
+  if (goal.id) {
+    const existing = await goalsRepo.get(goal.id);
+    if (existing) {
+      if (existing.user_id !== userId) throw new GoalChangeError("foreign");
+      if (existing.deleted_at) throw new GoalChangeError("removed");
+      return existing;
+    }
+  }
   const timestamp = new Date().toISOString();
   const localGoal = {
     id: goal.id || createLocalId(),
@@ -76,34 +97,57 @@ export const createGoal = async (
 
 export const updateGoal = async (
   goalId: string,
-  updates: Partial<Goal>
-): Promise<void> => {
+  updates: Partial<Goal>,
+  options: GoalMutationOptions = {}
+): Promise<Goal> => {
   const user = await getCurrentAuthUser();
-  if (!user) throw new Error("Not authenticated");
+  if (!user) throw new GoalChangeError("authentication");
 
   const existing = await goalsRepo.get(goalId);
-  if (!existing) throw new Error("This goal is not available locally yet");
-  await goalsRepo.upsertLocal(user.id, {
+  if (!existing) throw new GoalChangeError("unavailable");
+  checkGoalOwner(existing, user.id, options);
+  if (existing.deleted_at) throw new GoalChangeError("removed");
+  if (
+    Object.entries(updates).every(
+      ([key, value]) => existing[key as keyof Goal] === value
+    )
+  )
+    return existing;
+  checkGoalVersion(existing, options);
+  const savedGoal = {
     ...existing,
     ...updates,
+    id: existing.id,
+    user_id: existing.user_id,
     updated_at: new Date().toISOString(),
-  } as Goal, "update");
+  } as Goal;
+  await goalsRepo.upsertLocal(user.id, savedGoal, "update");
   syncGoals(user.id);
+  return savedGoal;
 };
 
-export const deleteGoal = async (goalId: string): Promise<void> => {
+export const deleteGoal = async (
+  goalId: string,
+  options: GoalMutationOptions = {}
+): Promise<void> => {
   const user = await getCurrentAuthUser();
-  if (!user) throw new Error("Not authenticated");
+  if (!user) throw new GoalChangeError("authentication");
 
   const existing = await goalsRepo.get(goalId);
-  if (!existing) throw new Error("This goal is not available locally yet");
+  if (!existing) throw new GoalChangeError("unavailable");
+  checkGoalOwner(existing, user.id, options);
+  if (existing.deleted_at) return;
+  checkGoalVersion(existing, options);
   await goalsRepo.softDeleteLocal(user.id, { ...existing, is_active: false });
   syncGoals(user.id);
 };
 
-export const completeGoal = async (goalId: string): Promise<void> => {
+export const completeGoal = async (
+  goalId: string,
+  options: GoalMutationOptions = {}
+): Promise<Goal> => {
   const user = await getCurrentAuthUser();
-  if (!user) throw new Error("Not authenticated");
+  if (!user) throw new GoalChangeError("authentication");
   const updates = {
     is_completed: true,
     completed_at: new Date().toISOString(),
@@ -112,7 +156,38 @@ export const completeGoal = async (goalId: string): Promise<void> => {
   };
 
   const existing = await goalsRepo.get(goalId);
-  if (!existing) throw new Error("This goal is not available locally yet");
-  await goalsRepo.upsertLocal(user.id, { ...existing, ...updates } as Goal, "update");
+  if (!existing) throw new GoalChangeError("unavailable");
+  checkGoalOwner(existing, user.id, options);
+  if (existing.deleted_at) throw new GoalChangeError("removed");
+  if (existing.is_completed) return existing;
+  checkGoalVersion(existing, options);
+  const savedGoal = { ...existing, ...updates } as Goal;
+  await goalsRepo.upsertLocal(user.id, savedGoal, "update");
   syncGoals(user.id);
+  return savedGoal;
 };
+
+export interface GoalMutationOptions {
+  expectedUserId?: string;
+  expectedUpdatedAt?: string | null;
+  isCurrent?: () => boolean;
+}
+function checkGoalOwner(
+  goal: Goal,
+  userId: string,
+  options: GoalMutationOptions
+) {
+  if (
+    goal.user_id !== userId ||
+    (options.expectedUserId && options.expectedUserId !== userId) ||
+    options.isCurrent?.() === false
+  )
+    throw new GoalChangeError("owner");
+}
+function checkGoalVersion(goal: Goal, options: GoalMutationOptions) {
+  if (
+    "expectedUpdatedAt" in options &&
+    goal.updated_at !== options.expectedUpdatedAt
+  )
+    throw new GoalChangeError("version");
+}

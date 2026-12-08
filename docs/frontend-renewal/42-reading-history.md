@@ -1,0 +1,29 @@
+# F13c — Reading history
+
+Status: **source analysis only2026-12-08; not implemented**. F13b is implemented/browser-verified in the commit containing [checkpoint41](41-goals.md). Commit/push that completed slice before production History changes. Continuous implementation/commit authorization remains active; preserve the three unrelated native wrapper edits.
+
+## Verified scope
+
+Graph query `ReadingHistory fetchReadingHistory ProgressLogItem JournalEntryDialog`, generated Obsidian `ReadingHistory().md`, source and incoming searches identify `/history` in App.tsx, the ReadingHistory screen and one production consumer of `fetchReadingHistory`. Home and Analytics expose history entry links. Existing frontend-semantics and navigation-recovery fixtures/tests render the real screen. A truncated graph is a navigation aid, not exhaustive coverage.
+
+The current screen has two tab types (progress logs and journals), search in component state and tab in URL query. Each entry is a semantic Link to the book; it does not currently select an exact record. Search is lost after detail→Back. Repeated Card/Badge composition competes with book identity, titles/authors are truncated, groups are not dated, and timestamp formatting assumes valid input. Auth loading keeps the old user ID supplied to the retained resource even though content shows skeletons. Trace account/search/query ownership before changing it.
+
+The current `services/api/activity.ts::fetchReadingHistory` makes sequential remote-only reads and throws the whole result if either collection fails. It returns partial column projections joined to book titles/covers. This does not represent pending local captures or complete rich journal records. F11 already established local progress/correction ownership in Book Detail; preserve it. Never hydrate these abbreviated history projections into full local journal records: doing so could erase rich text/attachment fields. Inspect complete entity schemas and local repository merge/tombstone contracts before choosing a local/cache read model. Distinguish available cached/local records, remote refresh failure, access rejection and unknown data; do not turn failed reads into empty results or invite duplicate logging.
+
+## Complete child boundary
+
+Build a chronological reading timeline with plain record rows, clear book identity, recorded date/time, unit/type and readable excerpts. Group by date without inventing today for malformed dates. Retain the two supported collections and compact search/type filtering; expose deeper filters without a permanent control stack. Search/tab/filter context must survive detail→Back in reader-bound Router state without adding competing scroll/navigation owners. Do not place private note-search text in shareable URLs by default.
+
+Trace Book Detail's actual tab/model/record ownership before selecting direct-record navigation; known current tab labels include Overview, Progress, Reviews, Journal and Logs. Do not invent an unhandled query/hash. A full record view and its correction/editor handoff must use actual owners, with correct loading/failure/missing-book and account behavior. F13d still owns full journal composition; F13c cannot claim that child from a history preview.
+
+Collect a baseline of the actual screen before production edits. Verify long titles/notes/tags, no records versus no filtered match, missing/malformed timestamps/book/cover, initial/auth loading, retained read failure, independent partial failure, offline/pending capture meaning, account replacement, query/back/scroll and every entry type. Use phone native/browser, tablet, landscape, desktop and320px/200% profiles with actual fonts/themes. Test real keyboard/touch navigation and accessible names, plus any actual preview/correction task. Run existing semantic/navigation/reading regressions appropriate to changed owners, meaningful units/types/lint/build, review captures, refresh local graph/Obsidian/census and living contract, then commit/push and continue F13d Writing. Device/AT/server/performance acceptance remains separate.
+
+## Next exact action
+
+Finish/commit F13b. Revalidate the History source at that parent, trace Book Detail's tab/record routing and complete local entity shapes, then choose the smallest truthful read-model change and capture the real baseline. Record proposals separately from implemented results and preserve diagnostic failures. F14–F21 and open CR work still follow the F13 family.
+
+## Further source tracing during F13b verification
+
+BookDetail currently keeps `selectedTab` in local state, initialized to Overview; it has no existing query/state handler for an exact history record. Its Logs pane renders real ProgressLogItem and useProgressLogs, which already publishes owned local records before remote hydration and preserves pending/tombstones. JournalEntriesList owns its search/type and actual JournalEntryDialog, with full entries from useJournalEntries. An exact-record History link therefore needs an explicitly implemented/verified destination contract; merely appending a guessed tab/hash would not work.
+
+JournalEntry full shape includes content_format/content_json/content_html/photo_url and deletion/update metadata; History remote projections omit those fields. Preserve full cached entries and never hydrate the projection into journalRepo. Existing useJournalEntries is per-book and can be a correction/editor handoff owner after tracing its account/loading/mount semantics, not an arbitrary whole-account History API. A possible read model merges in-memory remote projections with full local projections and retains independent collection outcomes; this remains a proposal until source and tests prove it. Malformed timestamps and orphan book references need explicit display/recovery rather than silent hiding.

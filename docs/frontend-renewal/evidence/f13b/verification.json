@@ -1,0 +1,769 @@
+{
+  "date": "2026-12-08",
+  "baseline": "b4c2ba8",
+  "delivery_commit": "the commit containing this manifest",
+  "status": "implemented_browser_verified_delivery_authorized",
+  "scope": "F13b actual GoalsManagement and Home GoalsSheet, custom target rows, full editor and local projection/mutation ownership",
+  "distinct_new_browser_cases": 143,
+  "baseline_cases": 2,
+  "existing_regressions": 36,
+  "unit_tests": 47,
+  "reports": [
+    {
+      "path": "test-results/f13b-baseline.json",
+      "sha256": "f115da5d0cc395e1c2bdbdb586235040b350de0370c6b8cd3eed975685090996",
+      "stats": {
+        "startTime": "2026-12-07T19:41:04.154Z",
+        "duration": 16758.807,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-behavior.json",
+      "sha256": "fa70eb3907d6b279c8c869ec234d75e646a08b855dd1e1f6ab48cb36aaf09507",
+      "stats": {
+        "startTime": "2026-12-08T16:51:21.568Z",
+        "duration": 45328.668999999994,
+        "expected": 22,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-composition-smoke.json",
+      "sha256": "4b73317ba56ff764a7b50a7964f030951584377739445a3bd46d070ffeadc5d3",
+      "stats": {
+        "startTime": "2026-12-08T16:52:51.804Z",
+        "duration": 48407.804,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-date-control-layout.json",
+      "sha256": "4d72c1dc2d04cb948e71f2ac3887cf5ce933b061690db97bc4af52c40fdd8aa8",
+      "stats": {
+        "startTime": "2026-12-08T16:57:49.337Z",
+        "duration": 54066.236,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-delivery.json",
+      "sha256": "ad05a02171776bbbaa93a46c127742b81f4d59c75fc4d249131254338a10132a",
+      "stats": {
+        "startTime": "2026-12-08T17:36:42.784Z",
+        "duration": 524527.6140000001,
+        "expected": 143,
+        "skipped": 7,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-final.json",
+      "sha256": "135adcfb412f35eb59bec862f3c087e6f0f73f1860bb0bf13ee5ef6068bc3f52",
+      "stats": {
+        "startTime": "2026-12-08T16:59:49.813Z",
+        "duration": 407284.559,
+        "expected": 122,
+        "skipped": 7,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-invariants-final.json",
+      "sha256": "f224f4b7957a024c19fba56f2a936728f208c0606f8925e286e1f45da59fe1e3",
+      "stats": {
+        "startTime": "2026-12-08T17:16:43.168Z",
+        "duration": 44613.228,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-outcomes-final.json",
+      "sha256": "bc2fc19610ccfcdddca79c07a44631d27efd50dab97c287e2a61ab192260875d",
+      "stats": {
+        "startTime": "2026-12-08T17:32:37.175Z",
+        "duration": 33803.569,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-overlay-delivery.json",
+      "sha256": "e0e5ee21e83df63fadafdbe97bafdda6bb327bb34fa6f8607949030c97f6bd7d",
+      "stats": {
+        "startTime": "2026-12-08T17:45:56.132Z",
+        "duration": 17059.075999999997,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-recovery-confirmed.json",
+      "sha256": "69858918c75483f494dae35a5cf1b85bf50d79fae5680c426390bcbad7e2cc9b",
+      "stats": {
+        "startTime": "2026-12-08T17:34:03.510Z",
+        "duration": 126689.03499999999,
+        "expected": 30,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-recovery-final.json",
+      "sha256": "51a0aca66117d48bbece26f52d1a3314e3221f2ada84014c4c87e359e9357953",
+      "stats": {
+        "startTime": "2026-12-08T17:30:34.937Z",
+        "duration": 93411.237,
+        "expected": 21,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-smoke-date-input.json",
+      "sha256": "61dca64165b682096e95743f3b0dee020b057523a2b925a72396b4b396037dc2",
+      "stats": {
+        "startTime": "2026-12-07T20:06:34.168Z",
+        "duration": 11489.472000000002,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-smoke-mounted.json",
+      "sha256": "06797453ab43be646ab70dbe16e0923ca7b483874e22753e656050b2867991b0",
+      "stats": {
+        "startTime": "2026-12-07T20:01:56.876Z",
+        "duration": 57458.235,
+        "expected": 1,
+        "skipped": 1,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-smoke.json",
+      "sha256": "e1c87775bcce615064abed17113b0eabc088657d8b288a40ae4648dd31cb547f",
+      "stats": {
+        "startTime": "2026-12-07T20:00:22.021Z",
+        "duration": 4854.445,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13a-f13b-regressions.json",
+      "sha256": "ca77acab10410d4a05a8d65eb2072f545f08f5ae027ab1aee5db3449ca80e3e6",
+      "stats": {
+        "startTime": "2026-12-08T17:09:03.082Z",
+        "duration": 57198.588,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13b-overlay-delivery.json",
+      "sha256": "e0e5ee21e83df63fadafdbe97bafdda6bb327bb34fa6f8607949030c97f6bd7d",
+      "stats": {
+        "startTime": "2026-12-08T17:45:56.132Z",
+        "duration": 17059.075999999997,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/cr06b-f13b-regressions.json",
+      "sha256": "72c9ad4cb6515977116b8055a7112e8fc386c1b38a105ed188f7385826c8f249",
+      "stats": {
+        "startTime": "2026-12-08T17:13:41.392Z",
+        "duration": 130338.81599999999,
+        "expected": 24,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "captures": [
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-compact200-goal-form.png",
+      "sha256": "ea0b939f52438a79e55aed9400c0fb7764d7ae818a1da408cd57472315985fec"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-compact200-goal-save-action.png",
+      "sha256": "8e3ff5d9fdd4d3c3dbedd6472983e32b40da9bb106e66218d0f960ba22397d27"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-compact200-goals-start.png",
+      "sha256": "7bdf54c20f542a0a56065926c348d990c8bfe08bbc212bbd252365f84c1752c2"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-compact200-saved-goal.png",
+      "sha256": "f87716e8e04e9c04f8e24acde3b629115e5ce8e3f1129688a952e3df12a88435"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-dark-goal-form.png",
+      "sha256": "197e1637d384be240b02cf9574da90fa69986e61338cde9da1b4ac4d2abbb61c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-dark-goal-save-action.png",
+      "sha256": "c21fd482ceadc2e2342070c7ef214414e596bb8d1295e323b2ade05d7a0c0ccd"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-dark-goals-start.png",
+      "sha256": "59cf4ab26f303f191c726e2122edeb648a2f8290093613885cd9286329e9ba39"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-dark-saved-goal.png",
+      "sha256": "b68a067cf5dff2157b80f65fe6efe3e91ef3592c5b7eed27047fdc23b64878c3"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-desktop-goal-form.png",
+      "sha256": "cf4f34daba73c382fb3ee84fc062088f1406b0d95601c76e07f68ac25485225a"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-desktop-goal-save-action.png",
+      "sha256": "e52256d1597737b256483c796e839fcffc5f9cd2be7e668b070118f6ed76bcfe"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-desktop-goals-start.png",
+      "sha256": "a3621ddefc7bc2ade0be44be704c1639ec6820be49d9a24cbc48dc38831de21c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-desktop-saved-goal.png",
+      "sha256": "3a4eced170f8a95d757aee299507cd6d31822015ef7d61208ad185386333716a"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-landscape-goal-form.png",
+      "sha256": "92eb991796d831cb0864aa8c3e717fd5d16ae5e216fc10819c2449a612332ab6"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-landscape-goal-save-action.png",
+      "sha256": "2509ff171fc06c0300f127ed4b5cd4c0a60d86d5e69998674e6e46a94e51ef4a"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-landscape-goals-start.png",
+      "sha256": "d22e37bd734eb3dab336066f0d1d0e4cbb201395aa888c3e6a1ec81846ab2895"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-landscape-saved-goal.png",
+      "sha256": "2325fa76a5259dc383af382d3a728ed9489053470d1244554aec797a6e632986"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-paper-goal-form.png",
+      "sha256": "758b19fef7f81075327e75acb5cd8e86dcf5aab4c6bd81d9954489ffdabcfb42"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-paper-goal-save-action.png",
+      "sha256": "e37674ae8b9100bb81607c65b8855335cef4225b204d41bf807c7bc6076fa18d"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-paper-goals-start.png",
+      "sha256": "8deabcf9fed8f4244aa5549bf3559d9f1bdc2d957627c0dd17e1ced6ebb0b6f6"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-paper-saved-goal.png",
+      "sha256": "1d55552fbedf8213616b629965950c9b7fbea810cba5410b6b90913cd027a8bf"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-phone-browser-goal-form.png",
+      "sha256": "38fda4c1b5fa3946a2789c51130d392cbd42a7b017d2146b2933c5c45afe746c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-phone-browser-goal-save-action.png",
+      "sha256": "4a7b57aad4792932226eda8d40d974def20e5bff8f739c79405332bd5cba4c1f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-phone-browser-goals-start.png",
+      "sha256": "5a8bb5afba57c1bd2b13dcbc721f6de4338f13496042b66c7124d65bb386d74f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-phone-browser-saved-goal.png",
+      "sha256": "d032e20470496e0da75e1524a04b030465e90f84fb58b6333edd8c18239c34fb"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-phone-native-goal-form.png",
+      "sha256": "38fda4c1b5fa3946a2789c51130d392cbd42a7b017d2146b2933c5c45afe746c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-phone-native-goal-save-action.png",
+      "sha256": "4a7b57aad4792932226eda8d40d974def20e5bff8f739c79405332bd5cba4c1f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-phone-native-goals-start.png",
+      "sha256": "3e39a075e55a9c6fb2695b1603042b60858824869df4222fdf6a5f3bccc99f54"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-phone-native-saved-goal.png",
+      "sha256": "f9cd41634e802dae59f424bd7b9e8c8647e83259855b215ddbaa33f4d654edcf"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-tablet-goal-form.png",
+      "sha256": "5b52f36b3edd9a05f7a76eebcc42fd9695ce081397dace915b69be1bf6381a73"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-tablet-goal-save-action.png",
+      "sha256": "a55495f8d25360a083b4d74181878a6c0465ea69f8d53dc863bf83b74ace251c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-tablet-goals-start.png",
+      "sha256": "123fb2252d1d49285eac9fb14b6fd81375998c7eaeceeb28db8e32fa6d2be0c2"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-tablet-saved-goal.png",
+      "sha256": "e0a6b3d5dae40b353a897ca82645cd8d53eb3f0c2271906d6e882a365972586d"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-tablet200-goal-form.png",
+      "sha256": "f1e9b867cb4a5e4225bdf0be58182f0a6451e8c1e5722ba9503cbf31a5fc14a1"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-tablet200-goal-save-action.png",
+      "sha256": "917e2918f30ab7f4b0e7ff2a1d3cddafea9e5de05382df34be6b794cab193846"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-tablet200-goals-start.png",
+      "sha256": "a7dbd9255e3bdc3f1ee37fb6c0868998eebfbef4b87a2b221ca4f0d5ca5ec0fd"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-page-tablet200-saved-goal.png",
+      "sha256": "931a18ce0cbbb47dd01034803f92dd6d01449130090cd3c234f653ed7b54ff1e"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-compact200-goal-form.png",
+      "sha256": "d5df5607f92e663683ebb8558be6f7ecabd7171b5edb36850c5f33adb0c20517"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-compact200-goal-save-action.png",
+      "sha256": "cc8997da39bfb5c580e625ef21f4b2c8af7e3a3ebbd9870f04e5e86641940d4d"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-compact200-goals-start.png",
+      "sha256": "c7065291f6ad136afc5b5da7e64e585b43b6972f07e3aa6f3d84f76d37919ce4"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-compact200-saved-goal.png",
+      "sha256": "ba3178b5b0a5984f5b0ddf03f17e9712a77d84ea5e0abf5e3f070452040cde64"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-dark-goal-form.png",
+      "sha256": "5ea66edccd9496e28ea300ce65ce4db8ffff680cd36fa8eb6e9d546bf595dcea"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-dark-goal-save-action.png",
+      "sha256": "bc9fab61646d547d1fcfe0dff3c14f343b4912a94dacccddcf0946699b918ee5"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-dark-goals-start.png",
+      "sha256": "7afbba228e394b40712d8278e72ffd326d0721c9cf4c9857fe5357ae82eea2ac"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-dark-saved-goal.png",
+      "sha256": "cc24269144f7210e756c1aacfd409337b0080aee3baeab873ab24b2dcf27f459"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-desktop-goal-form.png",
+      "sha256": "5da25750f76144d455aa2e2c111f04f4770567f16eacb0869061c3adf54bb1dc"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-desktop-goal-save-action.png",
+      "sha256": "e66d636628460a775d1f10e57042414f6e0521c95728acbd65a118d558cf1c9e"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-desktop-goals-start.png",
+      "sha256": "9bdea4c981802cd1bb878ecbf22b4001ec61038dc1acad396947b610659a258e"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-desktop-saved-goal.png",
+      "sha256": "200debe40c05183816216034629873165b047c4d2e9c77e47f502e6c0437645f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-landscape-goal-form.png",
+      "sha256": "26014ac073f6acd415b589334fb06f475b4d1252d5c949e3202292d8313fd955"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-landscape-goal-save-action.png",
+      "sha256": "fdc0a177987d5b32a790016c682da3057a7c6b037454b6f5bad38fdb6ca8e2b4"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-landscape-goals-start.png",
+      "sha256": "0c52416944d1914ffb904c4a23ee6dd665d85701382f031f51f356a231c15683"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-landscape-saved-goal.png",
+      "sha256": "4ee87b8bbf0025e45b31bbac752f34db4be7da0b7f0c4c464eb3df4f9bebde4a"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-paper-goal-form.png",
+      "sha256": "81ca52cd72916d9a5d8b17ef061a8ae4d3cb225518351d234cc822d7a9b80349"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-paper-goal-save-action.png",
+      "sha256": "db82709b1bb1481884df25df3765a87b1e5e9189321549a88b52b5d3b48ec909"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-paper-goals-start.png",
+      "sha256": "fd594574a24f5afb4c38ec092429eefda102e35bbd220f12e062fc48e37b6818"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-paper-saved-goal.png",
+      "sha256": "775754a0f2fb845fb8258e4c25496722c4ec73a6a398f3754aae57bb7a383592"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-phone-browser-goal-form.png",
+      "sha256": "d175331b15f8382ed9910bdd84434359545e8ede59a3976b10ec630514af237f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-phone-browser-goal-save-action.png",
+      "sha256": "ca04723f02f4b30b4f58cf164a4357d2834d254901e8253cc8759a3719b1677c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-phone-browser-goals-start.png",
+      "sha256": "53b1bf19c9de15e2a16caec6db3e7dcfec318b54b5cbaed857ee0e6df7bd7d74"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-phone-browser-saved-goal.png",
+      "sha256": "beff1bed4f060320e4b40047a625a719cdb5321b6db4d61c87101dd8b8839372"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-phone-native-goal-form.png",
+      "sha256": "d175331b15f8382ed9910bdd84434359545e8ede59a3976b10ec630514af237f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-phone-native-goal-save-action.png",
+      "sha256": "ca04723f02f4b30b4f58cf164a4357d2834d254901e8253cc8759a3719b1677c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-phone-native-goals-start.png",
+      "sha256": "53b1bf19c9de15e2a16caec6db3e7dcfec318b54b5cbaed857ee0e6df7bd7d74"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-phone-native-saved-goal.png",
+      "sha256": "beff1bed4f060320e4b40047a625a719cdb5321b6db4d61c87101dd8b8839372"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-tablet-goal-form.png",
+      "sha256": "47a56a32d7b47277e9e968fcffa49c71aca9d982a455e098b75acd0e0bb45245"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-tablet-goal-save-action.png",
+      "sha256": "90e1cd7c0a316df00028c678005a8011cf4c2ea0504129344199d0a27b5d3fd7"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-tablet-goals-start.png",
+      "sha256": "ce989d3adbe0bda6f97ce33291a647c6ed48030d7ec514689571384c479cf593"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-tablet-saved-goal.png",
+      "sha256": "6668d1eb362db73d8252ca9a8860ee52f9e47360c1723d0629fbf9c92ed6df62"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-tablet200-goal-form.png",
+      "sha256": "6797219f4759db0741f2000173ad9bc4e6ef51c14b383ce01d269b3d04b3f973"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-tablet200-goal-save-action.png",
+      "sha256": "7dc545a149d85149abc92576b6e725c1e2fae6a733083f0fe7c0977f0c4280a9"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-tablet200-goals-start.png",
+      "sha256": "d4af8546c41d1ed62e6da2180f145929114d541be89ca0117a8cc1e629484064"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-composition-sheet-tablet200-saved-goal.png",
+      "sha256": "790354963da70740b6a26158480a8aa8625e747962090742d666c12a592844ec"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-create-compact200-failure-retry.png",
+      "sha256": "246c65fba5e914823e3c373677e63da6040a790443cd3585563323f69f52318e"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-create-compact200-failure-review.png",
+      "sha256": "2aa9215fef55df52995fe67269a200b949b040803f731fea0e5d79f227376b93"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-create-phone-native-failure-retry.png",
+      "sha256": "9f96099668aa93aefe0fad48abe80fc1b6313e3f34ecffa9e8d717fbe8d4e365"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-create-phone-native-failure-review.png",
+      "sha256": "7abc7b54843f1246580e68fea48f8a48f36ea1dc74a8105139399b2f07724dc1"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-create-tablet-failure-retry.png",
+      "sha256": "852ded766608854abb3cb70e39914ccdc8007bb0256b5d54483afc68791b932d"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-create-tablet-failure-review.png",
+      "sha256": "c19397ff4fabb9694a7fdd886eee862ada98bbf84bbffec329266cc1c9ca5320"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-delete-compact200-failure-retry.png",
+      "sha256": "6688ac8185847bdc55fa0068dae72f9b86d0f65e31c8fef57c3967a95199535e"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-delete-compact200-failure-review.png",
+      "sha256": "bf29bfba1491524172b8ae146598a68e2a15d387385efe0f310e920047550c96"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-delete-phone-native-failure-retry.png",
+      "sha256": "3c12cb65e5087a6260d3c287f37ae0b5c66965fa7427c40c92be2ac8c3285bb5"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-delete-phone-native-failure-review.png",
+      "sha256": "3b03f6e474ec1182cdb54078fe812eb397cda0c989fd284cbcc55ffa537304d4"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-delete-tablet-failure-retry.png",
+      "sha256": "8ac480f75f61d95594dd3754eecca1cffb44356b1707823872cf77c4029d6b76"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/after-failure-composition-delete-tablet-failure-review.png",
+      "sha256": "91819f583b3bb15fedf5894680ca7b9b30e8382c1009411b112c414ce8607c4d"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/before-baseline-goals-390-goal-form.png",
+      "sha256": "ba8ac55c474f9b252386261ebc1b1a4467f86454f15306f07a731f57ec6653d7"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/before-baseline-goals-390-goals-start.png",
+      "sha256": "05bda2ff4c530c8d41c9b0fa0c8c42fcfd9b14c01f4c215a7e209740e66b8608"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/before-baseline-goals-834-goal-form.png",
+      "sha256": "9035543e7ea481d3e45222d983a7c0382aed6a40c8c0fd55b31935fdec6ac9a8"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/f13b/before-baseline-goals-834-goals-start.png",
+      "sha256": "6226d797e19f4825909eac34d345740a2e03dd3d198eb89eea9d913fdf76ec86"
+    }
+  ],
+  "sources": [
+    {
+      "path": "apps/client/src/components/GoalManager.tsx",
+      "sha256": "9da6e6371ebd0267e8539e3cb204f1b5e851925b40e0e3b6489377a91621051b"
+    },
+    {
+      "path": "apps/client/src/components/GoalsSheet.test.tsx",
+      "sha256": "724f4636f1182beb8a651656d1a90ecb0325378c969bd2a5e886668826feb15d"
+    },
+    {
+      "path": "apps/client/src/components/GoalsSheet.tsx",
+      "sha256": "6246ee1ce468f3ba7369668fc92aa2d26888e0b617c8960b61455560bd6f1c6c"
+    },
+    {
+      "path": "apps/client/src/components/dateFieldContexts.test.tsx",
+      "sha256": "10e5f34f8fa08abe71d0e5bd2ace666897d65cc25bc9646e1b2bdd63e249fbf7"
+    },
+    {
+      "path": "apps/client/src/components/goals/GoalEditor.tsx",
+      "sha256": "1cdabccfcdeceabad8961d610c0ff4acf0c80f5f5fc7734754fa9f403a3c7bb3"
+    },
+    {
+      "path": "apps/client/src/hooks/useGoals.test.tsx",
+      "sha256": "262dee644799b712b8a231e0c3a42d30541825acf4d812a4de3e48d52765e1e7"
+    },
+    {
+      "path": "apps/client/src/hooks/useGoals.ts",
+      "sha256": "07b9008a4f1f2c10aedc0015a72fbf4cac90bb3ecad93a56871d0761970654e6"
+    },
+    {
+      "path": "apps/client/src/lib/goalDraftRecovery.test.ts",
+      "sha256": "d6afae0f25be26ec6dc8d86cba38a8b72e3bada1748a478ccd55ba7b7451ce4f"
+    },
+    {
+      "path": "apps/client/src/lib/goalDraftRecovery.ts",
+      "sha256": "5a423c6acb85bb05f1e325ff408176821241446dbe48a27c0ec5450ad83629e5"
+    },
+    {
+      "path": "apps/client/src/lib/goalErrors.ts",
+      "sha256": "5513a41fb280b9af791979bc6168aefed18dad17a145eb038fb46023a6a8374c"
+    },
+    {
+      "path": "apps/client/src/lib/goalProgress.test.ts",
+      "sha256": "874874dfb5b4112cddacbef11149e7306b4dee25ceae031cc5aa2717dd82f57c"
+    },
+    {
+      "path": "apps/client/src/lib/goalProgress.ts",
+      "sha256": "f5c779c8151c664fafac1981e47406e5ab8ece819acb09142a93fa3ebe68add5"
+    },
+    {
+      "path": "apps/client/src/screens/Dashboard.goals.test.tsx",
+      "sha256": "37270a662bb4fa746fa9455e4ffa56d36dbc0a7fe1bf0fcc84fc66e9741554ca"
+    },
+    {
+      "path": "apps/client/src/screens/GoalsManagement.tsx",
+      "sha256": "906d5757dd4fb8d4cfae97783991b247a3e7637f7931bd882951f9e815857fef"
+    },
+    {
+      "path": "apps/client/src/services/api/goals.test.ts",
+      "sha256": "4c7b651db9f73aa1e75c65556c50f5563d5c96d4ae3e7c82957d6d0a5baa6863"
+    },
+    {
+      "path": "apps/client/src/services/api/goals.ts",
+      "sha256": "5cb9005083b40d338ca533ec9e66c097811ad1c934eedf3c37319d69333cb0dd"
+    },
+    {
+      "path": "apps/client/src/services/goalProgress.test.ts",
+      "sha256": "bdcb1746eb7644dfc5499cea1c85571ccb2b423fc5bdc4706627c115495af619"
+    },
+    {
+      "path": "apps/client/src/services/goalProgress.ts",
+      "sha256": "ec528acc2274b3311f8904d489e6ef9f29e18d0120e47026641a0d078139b51d"
+    },
+    {
+      "path": "tests/e2e/adaptive-overlays.spec.ts",
+      "sha256": "b2992271db3be2b1c0cef201234efcbd1d0361d524514eb4b14d23528d61de35"
+    },
+    {
+      "path": "tests/e2e/goals-renewal.spec.ts",
+      "sha256": "638ba5cfc27aadbd134b3c779f2d8aceb2a3b043d8af9c1de7b1a3580ac975fb"
+    },
+    {
+      "path": "tests/e2e/home-renewal.spec.ts",
+      "sha256": "78f02e83fa88c957f07193cc752358e6cb2fbd4a560e81e55c2d1c9662591810"
+    },
+    {
+      "path": "tests/e2e/route-recovery.spec.ts",
+      "sha256": "63dd583e4f91a44420c83b1067aa33f9a303709ced868f83a391e43ae7b14704"
+    },
+    {
+      "path": "tests/fixtures/adaptive-overlays/reader-data.ts",
+      "sha256": "9d681adfbf7047e9e4a1739b7a9ece9db28356ce2d34a8163ce371ef5338ebb1"
+    },
+    {
+      "path": "tests/fixtures/adaptive-overlays/vite.config.ts",
+      "sha256": "80a4dede9fbc6780625e358ab2d7d8cbac6742ce6b64d4bd8c8cde293c943a87"
+    },
+    {
+      "path": "tests/fixtures/goals/README.md",
+      "sha256": "d605c355599fdea2ea8449ee52600e4bc57d42b5a09cd1a8aeed0d847840777e"
+    },
+    {
+      "path": "tests/fixtures/goals/api.ts",
+      "sha256": "492a2a453b9aaba3881b5a3fb772eb8bd06041ddb7ba4970c24c76b1412810fe"
+    },
+    {
+      "path": "tests/fixtures/goals/index.html",
+      "sha256": "8340b3f530636a3687480e95b2956b2af5dc2e48a5c053644dfd322e2745a6dd"
+    },
+    {
+      "path": "tests/fixtures/goals/main.tsx",
+      "sha256": "20733dc3f22c13e8c6ec49adcf497a4cce3489d5f5807c92cc408b0bf2861c55"
+    },
+    {
+      "path": "tests/fixtures/goals/vite.config.ts",
+      "sha256": "189ea05cbe7c771f0635494d7fb3b8a6eadf234c7aadf1547494952ceead27da"
+    },
+    {
+      "path": "tests/fixtures/route-recovery/api.ts",
+      "sha256": "94bc3598a35499b214f237aad9c497129095b6e1f47045ac14d3d1cf26497036"
+    },
+    {
+      "path": "tests/fixtures/route-recovery/vite.config.ts",
+      "sha256": "0cff5492eaaa2832e05d470685b902d21f1a7a3cdb07bb34f755ed5bf7586b62"
+    },
+    {
+      "path": "tests/playwright/goals-renewal.config.ts",
+      "sha256": "31088b0a21435dd514b11fbbc960cd1b782d81c12011199796e3a3423e5a0b8a"
+    },
+    {
+      "path": "tests/playwright/tsconfig.goals-renewal.json",
+      "sha256": "8d65b5346fd959e01d6bce90dcf93297ddb8bea21a8dad6ff6058e0fb8f36973"
+    }
+  ],
+  "checks": [
+    {
+      "path": "test-results/f13b-units-closeout.log",
+      "sha256": "63dd92099e6d884b73de99aab619dbee7b70741bd91b5a8f3cb284675e38950b"
+    },
+    {
+      "path": "test-results/f13b-types-closeout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test-results/f13b-fixture-types-closeout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test-results/f13b-lint-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test-results/f13b-lint-closeout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test-results/f13b-build-closeout.log",
+      "sha256": "14498eeeb746885e852987ba982089eb98a61914388101781e130fad48910c55"
+    },
+    {
+      "path": "test-results/f13b-graph-delivery.log",
+      "sha256": "c14e2680f9aa179077929dfea6ae2ffdd9583d5b9a3a8e15a1af90137b8070f9"
+    }
+  ],
+  "overlap_note": "Final delivery matrix owns143 distinct new passes; earlier full122 and all focused follow-ups overlap. Six baseline cases and unsupported Firefox touch are excluded. Baseline2 is separately historical.",
+  "diagnostics": "Checkpoint41 retains diagnostic failures and resolutions; raw logs/traces stay local/ignored.",
+  "graph": {
+    "nodes": 11242,
+    "edges": 24670,
+    "communities": 779,
+    "obsidian_notes": 12007,
+    "ast_update_exit": 0,
+    "cluster_exit": 0,
+    "obsidian_exit": 0,
+    "obsidian_preserved_collision_notes": 14,
+    "html_exit": 0,
+    "cloud_processing": false,
+    "note": "AST extraction reports three existing Gradle parser warnings. Final outputs/readback verified. An early cluster started before update completed; final cluster/export repeated sequentially."
+  },
+  "census": {
+    "routes": 39,
+    "modules_styles": 544,
+    "presentation": 332,
+    "screens": 33,
+    "components": 295,
+    "presentation_without_static_source_path": 52
+  },
+  "limits": [
+    "Controlled browser API/sessionStorage/native boundaries are not physical Capacitor/SQLite/IME/OS gesture/AT evidence",
+    "Local device progress follows current source metric rules; no atomic whole-account/server/timezone/reward parity claim",
+    "No encrypted storage or atomic cross-window exactly-once guarantee",
+    "No measured scale/navigation performance, usability or legal conformance claim",
+    "Inherited palette/button/date/ring contrast remains required F20 repair",
+    "Shared native320px200% navigation density remains CR10",
+    "Ionic production adoption remains deferred by F06",
+    "Three pre-existing native wrapper edits excluded"
+  ],
+  "source_hash_method": "Exact working-file bytes at verification; Git checkout newline conversion can change source hashes without semantic source changes. Capture hashes are exact image bytes."
+}

@@ -56,6 +56,9 @@ it("keeps the actual Goals invoker and create draft through Dashboard header ref
   expect(target).toHaveValue(52);
   expect(target).toHaveFocus();
   act(() => { expect(requestOverlayBack()).toBe(true); });
+  expect(screen.getByRole('region', { name: 'Discard goal draft confirmation' })).toBeInTheDocument();
+  expect(target).toHaveValue(52);
+  fireEvent.click(screen.getByRole('button', { name: 'Discard draft' }));
   await waitFor(() => expect(screen.queryByRole("dialog", { name: "Create New Goal" })).not.toBeInTheDocument());
   act(() => { expect(requestOverlayBack()).toBe(true); });
   await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());

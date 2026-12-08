@@ -85,7 +85,7 @@ An interrupted session should be resumable from this checkpoint without asking t
 
 ## Active implementation checkpoint
 
-Current checkpoint: **[F13b Goals](41-goals.md), source analysis complete; next implementation.** F13a Home is implemented/browser-verified in the commit containing [checkpoint40](40-home-goals-history.md):122 distinct new browser cases,174 existing regressions,80 units,42 captures,types/lint/build. F13c History/F13d Writing, F14-F21 and remaining corrective queues follow. Continue without routine approval stops; preserve unrelated native wrapper edits and native/AT/performance/contrast release gates.
+Current checkpoint: **[F13c Reading History](42-reading-history.md), source tracing before implementation.** F13b Goals is implemented/browser-verified in the commit containing [checkpoint41](41-goals.md) and [its manifest](evidence/f13b/verification.json):143 distinct new browser passes,36 existing regressions,47 units and88 retained captures. F13a Home is committed/pushed as `b4c2ba8`. Continue History, then F13d Writing, F14-F21 and remaining corrective queues without routine approval stops. Preserve three unrelated native wrapper edits and native/AT/performance/contrast release gates.
 
 F12d is committed/pushed as `3e6ee0d`; F13a is the next verified delivery. Checkpoint41 owns Goals;40 retains the Home evidence and family boundaries. F11/F12 physical lifecycle, file/camera/notification, input/gesture and assistive-technology gates remain open. Do not restart their completed children from historical baseline findings or claim whole-renewal acceptance.
 

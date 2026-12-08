@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.reading-session.json",
+  "include": [
+    "goals-renewal.config.ts",
+    "../e2e/goals-renewal.spec.ts",
+    "../fixtures/goals/**/*.ts",
+    "../fixtures/goals/**/*.tsx",
+    "../../apps/client/src/vite-env.d.ts"
+  ]
+}

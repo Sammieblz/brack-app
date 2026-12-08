@@ -94,7 +94,8 @@ beforeEach(() => {
   mocks.upsertPersonalInfo.mockResolvedValue(undefined);
   mocks.fetchBookById.mockResolvedValue({ ...book });
   mocks.updateBook.mockResolvedValue(undefined);
-  mocks.createGoal.mockResolvedValue({ id: "goal" });
+  mocks.createGoal.mockResolvedValue({ saved: true, goal: { id: "goal" } });
+  localStorage.removeItem('brack:goal-create-recovery:reader');
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 

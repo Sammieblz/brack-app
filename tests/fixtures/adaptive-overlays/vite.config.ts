@@ -10,6 +10,7 @@ export default defineConfig({
   cacheDir: path.resolve(__dirname, '../../../node_modules/.vite/adaptive-overlays'),
   root: __dirname, publicDir: path.join(client, 'public'), plugins: [react()],
   resolve: { alias: [
+    { find: /^@\/services\/local$/, replacement: path.join(__dirname, 'reader-data.ts') },
     ...['@/hooks/useAuth', '@/hooks/useGoals'].map((find) => ({ find, replacement: path.join(__dirname, 'reader-data.ts') })),
     ...['@capacitor/core', '@capacitor/haptics', '@capacitor/browser', '@capacitor/app-launcher'].map((find) => ({ find, replacement: path.join(__dirname, 'adapters.ts') })),
     { find: '@', replacement: path.join(client, 'src') },

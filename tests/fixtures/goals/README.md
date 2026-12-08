@@ -1,0 +1,9 @@
+# Goals renewal fixture
+
+Run `npx playwright test --config=tests/playwright/goals-renewal.config.ts` from the repo root. Set `F13B_RUN` to an independent artifact suffix. The fixture owns port8113 and its Vite cache; run browser matrices sequentially on this Windows workspace. Historical baseline cases run only with a suffix beginning `baseline`.
+
+The fixture renders actual GoalsManagement, GoalManager, GoalEditor, useGoals, GoalsSheet and Home with the real navigation/overlay, timer, date and reward owners inherited from the Home harness. API, reader, localStorage identity generation, progress source, native adapters and unrelated shell datasets are controlled. Real projection code is used. SessionStorage retains controlled canonical goals across reload; this is a test boundary, not production persistence. Real repository/outbox/pending/tombstone behaviors are tested separately in the client unit suite.
+
+Cases cover the actual page and Home sheet, all target groups, create/edit/complete/delete, uncertain save and reload, reviewed recovery reset, raw target/date validation, current and old-reader/auth continuations, pending duplicates, refresh failure, empty/loading/unavailable, retained focus/draft/DOM through reflow, nested calendar/app Back and touch. Composition covers compact native/browser, tablet, desktop, landscape,320px/200%, tablet200%, dark and paper themes with actual fonts. Failure screens have phone/tablet/compact200 captures. All form bounds and calendar/action hit tests supplement screenshots.
+
+The fixture does not prove physical Capacitor/SQLite/IME/OS gestures, accessibility technology, server rewards/parity, encrypted storage, cross-window exactly-once, realistic-scale performance, legal conformance or whole-app theme contrast. Preserve failures and explain bounded follow-ups; do not add overlapping test counts. Checkpoint41 and evidence/f13b/verification.json are the durable delivery record.

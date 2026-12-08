@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GoalsSheet } from "./GoalsSheet";
 import { requestOverlayBack } from "@/lib/backLayers";
 
-vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "reader" } }) }));
+const auth = vi.hoisted(()=>({user:{id:'reader'},loading:false}));
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => auth }));
 vi.mock("@/hooks/useHapticFeedback", () => ({ useHapticFeedback: () => ({ triggerHaptic: vi.fn() }) }));
 vi.mock("@/hooks/useGoals", () => ({ useGoals: () => ({
   goals: [], activeGoals: [], loading: false, refreshing: false, hasLoaded: true, error: null,
@@ -15,10 +16,18 @@ const resize = (width: number) => {
   Object.defineProperty(window, "innerWidth", { configurable: true, value: width });
   fireEvent(window, new Event("resize"));
 };
-beforeEach(() => { resize(390); });
+beforeEach(() => { auth.user={id:'reader'};auth.loading=false;resize(390); });
 afterEach(() => { cleanup(); resize(1024); });
 
 describe("GoalsSheet dismissal ownership", () => {
+  it('masks and closes an uncontrolled previous-reader task through auth loading and replacement',async()=>{
+    const {rerender}=render(<GoalsSheet/>);fireEvent.click(screen.getByRole('button',{name:'Goals'}));fireEvent.click(screen.getByRole('button',{name:'Create Goal'}));
+    fireEvent.change(screen.getByRole('spinbutton',{name:'Target'}),{target:{value:'52'}});
+    auth.loading=true;rerender(<GoalsSheet/>);expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    auth.user={id:'next-reader'};auth.loading=false;rerender(<GoalsSheet/>);expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button',{name:'Goals'}));fireEvent.click(screen.getByRole('button',{name:'Create Goal'}));
+    expect(screen.getByRole('spinbutton',{name:'Target'})).toHaveValue(null);
+  });
   it.each([390, 1280])("keeps app Back, Escape and visible Close on the controlled owner (width=%s)", async (width) => {
     resize(width);
     render(<GoalsSheet />);
@@ -41,7 +50,10 @@ describe("GoalsSheet dismissal ownership", () => {
     render(<GoalsSheet />);
     fireEvent.click(screen.getByRole("button", { name: "Goals" }));
     const parent = screen.getByRole("dialog", { name: "Reading Goals" });
-    fireEvent.click(screen.getByRole("button", { name: "Create Goal" }));
+    const invoker = screen.getByRole("button", { name: "Create Goal" });
+    // jsdom has no layout; the browser matrix verifies actual visible geometry.
+    vi.spyOn(invoker, "getClientRects").mockReturnValue([new DOMRect(0, 0, 120, 44)] as unknown as DOMRectList);
+    fireEvent.click(invoker);
     const create = screen.getByRole("dialog", { name: "Create New Goal" });
     const target = screen.getByRole("spinbutton", { name: "Target" });
     const date = screen.getByRole("textbox", { name: "Start Date" });
@@ -58,6 +70,9 @@ describe("GoalsSheet dismissal ownership", () => {
       expect(create).toHaveAttribute("data-presentation", width === 390 ? "sheet" : "center");
     }
     act(() => { expect(requestOverlayBack()).toBe(true); });
+    expect(screen.getByRole('region', { name: 'Discard goal draft confirmation' })).toBeInTheDocument();
+    expect(target).toHaveValue(24);
+    fireEvent.click(screen.getByRole('button', { name: 'Discard draft' }));
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Create New Goal" })).not.toBeInTheDocument());
     expect(screen.getByRole("dialog", { name: "Reading Goals" })).toBe(parent);
     await waitFor(() => expect(screen.getByRole("button", { name: "Create Goal" })).toHaveFocus());
