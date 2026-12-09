@@ -4,6 +4,8 @@ const boundary = vi.hoisted(() => ({
   reader: "",
   online: false,
   remote: [] as Goal[],
+  error: null as { message: string; code: string } | null,
+  status: 200,
 }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
@@ -12,7 +14,11 @@ vi.mock("@/integrations/supabase/client", () => ({
         select: () => query,
         eq: () => query,
         is: () => query,
-        order: async () => ({ data: boundary.remote, error: null }),
+        order: async () => ({
+          data: boundary.remote,
+          error: boundary.error,
+          status: boundary.status,
+        }),
       };
       return query;
     },
@@ -39,6 +45,8 @@ beforeEach(() => {
   boundary.reader = crypto.randomUUID();
   boundary.online = false;
   boundary.remote = [];
+  boundary.error = null;
+  boundary.status = 200;
 });
 afterEach(() => vi.restoreAllMocks());
 const create = () =>
@@ -49,6 +57,15 @@ const create = () =>
     end_date: "2026-12-31",
   });
 describe("goal local mutation and stale-read outcomes", () => {
+  it("retains the SDK response access status for the frontend ownership gate", async () => {
+    boundary.online = true;
+    boundary.error = { message: "Permission denied", code: "42501" };
+    boundary.status = 403;
+    await expect(fetchGoals(boundary.reader)).rejects.toMatchObject({
+      status: 403,
+      code: "42501",
+    });
+  });
   it("retains the existing newest-first order after merging local and remote records", async () => {
     const older = await createGoal(boundary.reader, {
       id: crypto.randomUUID(),

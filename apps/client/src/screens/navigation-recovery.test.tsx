@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {QueryClient,QueryClientProvider} from "@tanstack/react-query";
 
 const mocks = vi.hoisted(() => ({
   user: { id: "reader" } as { id: string } | null,
@@ -24,7 +25,10 @@ vi.mock("@/hooks/useUserProfile", () => ({ useUserProfile: () => ({
 vi.mock("@/hooks/useFollowing", () => ({ useFollowing: () => ({
   followersCount: 0, followingCount: 0, isMutual: false, messageEligibility: "restricted", loading: false,
 }) }));
-vi.mock("@/services/api", () => ({ fetchUserProfileTabData: mocks.profileData, fetchReadingHistory: mocks.historyData }));
+vi.mock("@/services/api", () => ({ fetchUserProfileTabData: mocks.profileData, fetchReadingHistory: mocks.historyData, HISTORY_PAGE_SIZE:50 }));
+// Destination fixture supplies no local records; real projections are covered separately.
+vi.mock("@/services/readingHistory",()=>({readLocalHistory:async()=>({items:[],pending:new Set(),removed:new Set(),removedBooks:new Set(),metadataUnavailable:false})}));
+vi.mock("@/services/connectivity",()=>({isConnectivityAvailable:()=>true}));
 vi.mock("@/components/MobileLayout", () => ({ MobileLayout: ({ children }: { children: ReactNode }) => <main>{children}</main> }));
 vi.mock("@/components/MobileHeader", () => ({ MobileHeader: () => null }));
 vi.mock("@/components/social/FollowButton", () => ({ FollowAction: () => <button type="button">Follow reader</button> }));
@@ -62,7 +66,7 @@ function SeedObservedEntries({ entries }: { entries: string[] }) {
 }
 function renderRoutes(initialEntries: string[]) {
   window.history.replaceState(window.history.state ?? { idx: 0 }, "", initialEntries[0]);
-  return render(<BrowserRouter><AppNavigationProvider accountScope={mocks.user?.id ?? null}>
+  return render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false,gcTime:Infinity}}})}><BrowserRouter><AppNavigationProvider accountScope={mocks.user?.id ?? null}>
     <SeedObservedEntries entries={initialEntries} />
     <LocationProbe />
     <Routes>
@@ -77,7 +81,7 @@ function renderRoutes(initialEntries: string[]) {
       <Route path="/" element={<Destination name="Home destination" />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
-  </AppNavigationProvider></BrowserRouter>);
+  </AppNavigationProvider></BrowserRouter></QueryClientProvider>);
 }
 
 function expectBrowserHandledModifier(link: HTMLElement, modifier: "ctrlKey" | "metaKey") {
@@ -145,7 +149,7 @@ describe("profile and history navigation", () => {
     const user = userEvent.setup();
     renderRoutes(["/history"]);
     const link = await screen.findByRole("link", { name: /Open The Left Hand of Darkness, progress log/ });
-    expect(link).toHaveAttribute("href", "/book/book-one");
+    expect(link).toHaveAttribute("href", "/book/book-one?tab=logs&record=log-one");
     expectBrowserHandledModifier(link, "metaKey");
     expect(screen.getByTestId("location")).toHaveTextContent("/history");
     link.focus();

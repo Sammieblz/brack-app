@@ -3,7 +3,11 @@ import { supabase } from "@/integrations/supabase/client";
 
 export interface EnhancedActivity {
   id: string;
-  type: "book_completed" | "book_started" | "progress_logged" | "reading_session";
+  type:
+    | "book_completed"
+    | "book_started"
+    | "progress_logged"
+    | "reading_session";
   description: string;
   timestamp: string;
   book?: {
@@ -77,7 +81,8 @@ export const fetchRecentActivity = async (
 
   sessions?.forEach((session) => {
     const bookTitle =
-      (session as { books?: { title?: string } }).books?.title || "Unknown Book";
+      (session as { books?: { title?: string } }).books?.title ||
+      "Unknown Book";
     const duration = Math.round((session.duration || 0) / 60);
     activities.push({
       id: `session-${session.id}`,
@@ -107,7 +112,8 @@ export const fetchRecentActivity = async (
 
   return activities
     .sort(
-      (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+      (a, b) =>
+        new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
     )
     .slice(0, 10);
 };
@@ -122,11 +128,12 @@ export interface ReadingHistoryProgressLog {
   logged_at: string;
   log_type: "manual" | "timer_based" | "automatic";
   time_spent_minutes: number | null;
+  user_id?: string;
   books: {
     title: string;
     author: string | null;
     cover_url: string | null;
-  };
+  } | null;
 }
 
 export interface ReadingHistoryJournalEntry {
@@ -138,73 +145,76 @@ export interface ReadingHistoryJournalEntry {
   page_reference: number | null;
   tags: string[] | null;
   created_at: string;
+  user_id?: string;
   books: {
     title: string;
     author: string | null;
     cover_url: string | null;
-  };
+  } | null;
 }
 
+export type ReadingHistoryCollection = "progressLogs" | "journalEntries";
 export interface ReadingHistoryData {
   progressLogs: ReadingHistoryProgressLog[];
   journalEntries: ReadingHistoryJournalEntry[];
+  failures?: Partial<Record<ReadingHistoryCollection, unknown>>;
+  hasMore?: Partial<Record<ReadingHistoryCollection, boolean>>;
 }
-
+export const HISTORY_PAGE_SIZE = 50;
 export const fetchReadingHistory = async (
-  userId: string
+  userId: string,
+  options: { collection?: ReadingHistoryCollection; offset?: number } = {}
 ): Promise<ReadingHistoryData> => {
-  const { data: logsData, error: logsError } = await supabase
-    .from("progress_logs")
-    .select(
-      `
-      id,
-      book_id,
-      page_number,
-      chapter_number,
-      paragraph_number,
-      notes,
-      logged_at,
-      log_type,
-      time_spent_minutes,
-      books (
-        title,
-        author,
-        cover_url
+  const offset = options.offset ?? 0;
+  const logs = async () => {
+    const { data, error, status } = await supabase
+      .from("progress_logs")
+      .select(
+        "id,user_id,book_id,page_number,chapter_number,paragraph_number,notes,logged_at,log_type,time_spent_minutes,books(title,author,cover_url)"
       )
-    `
-    )
-    .eq("user_id", userId)
-    .order("logged_at", { ascending: false });
-
-  if (logsError) throw logsError;
-
-  const { data: journalData, error: journalError } = await supabase
-    .from("journal_entries")
-    .select(
-      `
-      id,
-      book_id,
-      entry_type,
-      title,
-      content,
-      page_reference,
-      tags,
-      created_at,
-      books (
-        title,
-        author,
-        cover_url
+      .eq("user_id", userId)
+      .order("logged_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(offset, offset + HISTORY_PAGE_SIZE - 1);
+    if (error) throw Object.assign(new Error(error.message),error,{status:status ?? (error as {status?:number}).status});
+    return (data ?? []) as ReadingHistoryProgressLog[];
+  };
+  const journals = async () => {
+    const { data, error, status } = await supabase
+      .from("journal_entries")
+      .select(
+        "id,user_id,book_id,entry_type,title,content,page_reference,tags,created_at,books(title,author,cover_url)"
       )
-    `
-    )
-    .eq("user_id", userId)
-    .is("deleted_at", null)
-    .order("created_at", { ascending: false });
-
-  if (journalError) throw journalError;
-
+      .eq("user_id", userId)
+      .is("deleted_at", null)
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(offset, offset + HISTORY_PAGE_SIZE - 1);
+    if (error) throw Object.assign(new Error(error.message),error,{status:status ?? (error as {status?:number}).status});
+    return (data ?? []) as ReadingHistoryJournalEntry[];
+  };
+  const [progress, journal] = await Promise.allSettled([
+    options.collection === "journalEntries" ? Promise.resolve([]) : logs(),
+    options.collection === "progressLogs" ? Promise.resolve([]) : journals(),
+  ]);
   return {
-    progressLogs: (logsData || []) as ReadingHistoryProgressLog[],
-    journalEntries: (journalData || []) as ReadingHistoryJournalEntry[],
+    progressLogs: progress.status === "fulfilled" ? progress.value : [],
+    journalEntries: journal.status === "fulfilled" ? journal.value : [],
+    failures: {
+      ...(progress.status === "rejected"
+        ? { progressLogs: progress.reason }
+        : {}),
+      ...(journal.status === "rejected"
+        ? { journalEntries: journal.reason }
+        : {}),
+    },
+    hasMore: {
+      progressLogs:
+        progress.status === "fulfilled" &&
+        progress.value.length === HISTORY_PAGE_SIZE,
+      journalEntries:
+        journal.status === "fulfilled" &&
+        journal.value.length === HISTORY_PAGE_SIZE,
+    },
   };
 };

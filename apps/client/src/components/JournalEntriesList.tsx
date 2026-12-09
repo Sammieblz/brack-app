@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { ReadingRecordTarget } from "./ReadingRecordTarget";
 import { Button } from "@/components/ui/button";
 import { Plus } from "iconoir-react";
 import { JournalEntryCard } from "./JournalEntryCard";
@@ -23,9 +24,13 @@ import { Input } from "@/components/ui/input";
 
 interface JournalEntriesListProps {
   bookId: string;
+  targetEntryId?: string | null;
 }
 
-export const JournalEntriesList = ({ bookId }: JournalEntriesListProps) => {
+export const JournalEntriesList = ({
+  bookId,
+  targetEntryId,
+}: JournalEntriesListProps) => {
   const { user } = useAuth();
   const {
     entries,
@@ -37,11 +42,17 @@ export const JournalEntriesList = ({ bookId }: JournalEntriesListProps) => {
     addEntry,
     updateEntry,
     deleteEntry,
-  } = useJournalEntries(bookId, user?.id);
+  } = useJournalEntries(bookId, user?.id, targetEntryId);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingEntry, setEditingEntry] = useState<JournalEntry | null>(null);
   const [filterType, setFilterType] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
+  useEffect(() => {
+    if (targetEntryId) {
+      setFilterType("all");
+      setSearchQuery("");
+    }
+  }, [targetEntryId]);
 
   const handleEdit = (entry: JournalEntry) => {
     setEditingEntry(entry);
@@ -49,7 +60,7 @@ export const JournalEntriesList = ({ bookId }: JournalEntriesListProps) => {
   };
 
   const handleSave = async (
-    entry: Omit<JournalEntry, "id" | "user_id" | "created_at" | "updated_at">,
+    entry: Omit<JournalEntry, "id" | "user_id" | "created_at" | "updated_at">
   ) => {
     if (editingEntry) {
       return updateEntry(editingEntry.id, entry);
@@ -65,7 +76,7 @@ export const JournalEntriesList = ({ bookId }: JournalEntriesListProps) => {
       entry.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entry.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entry.tags?.some((tag) =>
-        tag.toLowerCase().includes(searchQuery.toLowerCase()),
+        tag.toLowerCase().includes(searchQuery.toLowerCase())
       );
     return matchesType && matchesSearch;
   });
@@ -75,15 +86,19 @@ export const JournalEntriesList = ({ bookId }: JournalEntriesListProps) => {
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         <div className="flex-1 w-full sm:w-auto">
           <Input
+            className="min-h-11"
             aria-label="Search entries"
             placeholder="Search entries..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
-        <div className="flex gap-2 w-full sm:w-auto">
+        <div className="flex min-w-0 flex-wrap gap-2 w-full sm:w-auto">
           <Select value={filterType} onValueChange={setFilterType}>
-            <SelectTrigger className="w-[140px]" aria-label="Entry type filter">
+            <SelectTrigger
+              className="min-h-11 h-auto min-w-0 w-[140px] max-w-full"
+              aria-label="Entry type filter"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -94,6 +109,7 @@ export const JournalEntriesList = ({ bookId }: JournalEntriesListProps) => {
             </SelectContent>
           </Select>
           <Button
+            className="min-h-11 h-auto max-w-full whitespace-normal"
             onClick={(event) => {
               event.currentTarget.focus();
               setEditingEntry(null);
@@ -117,6 +133,14 @@ export const JournalEntriesList = ({ bookId }: JournalEntriesListProps) => {
             onRetry={() => void refetchEntries()}
           />
         )}
+        {targetEntryId &&
+          !loading &&
+          !entries.some((entry) => entry.id === targetEntryId) && (
+            <p role="status">
+              This entry is not in the loaded records. Refresh or check your
+              connection before adding another.
+            </p>
+          )}
         {loading ? (
           <div
             className="space-y-4"
@@ -157,7 +181,13 @@ export const JournalEntriesList = ({ bookId }: JournalEntriesListProps) => {
             size="compact"
             variant="plain"
             action={
-              <Button onClick={(event) => { event.currentTarget.focus(); setEditingEntry(null); setDialogOpen(true); }}>
+              <Button
+                onClick={(event) => {
+                  event.currentTarget.focus();
+                  setEditingEntry(null);
+                  setDialogOpen(true);
+                }}
+              >
                 <Plus className="h-4 w-4 mr-2" />
                 Add Your First Entry
               </Button>
@@ -166,12 +196,17 @@ export const JournalEntriesList = ({ bookId }: JournalEntriesListProps) => {
         ) : (
           <div className="space-y-4">
             {filteredEntries.map((entry) => (
-              <JournalEntryCard
+              <ReadingRecordTarget
                 key={entry.id}
-                entry={entry}
-                onEdit={handleEdit}
-                onDelete={deleteEntry}
-              />
+                target={targetEntryId === entry.id}
+                owner={`${user?.id}:${bookId}:${entry.id}`}
+              >
+                <JournalEntryCard
+                  entry={entry}
+                  onEdit={handleEdit}
+                  onDelete={deleteEntry}
+                />
+              </ReadingRecordTarget>
             ))}
           </div>
         )}

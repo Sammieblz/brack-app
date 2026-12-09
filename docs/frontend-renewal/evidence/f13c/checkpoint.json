@@ -1,0 +1,499 @@
+{
+    "date":  "2026-12-08",
+    "parent":  "9021d72",
+    "status":  "implementation_complete_delivery_verification_incomplete_uncommitted",
+    "distinct_new_browser_passes":  116,
+    "intentional_browser_skips":  10,
+    "existing_book_detail_regressions":  75,
+    "unit_tests":  91,
+    "unit_files":  13,
+    "unit_note":  "91 total includes new and existing contracts, not91 new tests.",
+    "reports":  [
+                    {
+                        "path":  "test-results/f13c-baseline.json",
+                        "sha256":  "a14bc6cbe8c01f51a864bdefafb9328a13cb1502ce3beae45fadd725d646abb8",
+                        "stats":  {
+                                      "startTime":  "2026-12-08T17:48:51.206Z",
+                                      "duration":  20458.296,
+                                      "expected":  3,
+                                      "skipped":  0,
+                                      "unexpected":  0,
+                                      "flaky":  0
+                                  }
+                    },
+                    {
+                        "path":  "test-results/f13c-full.json",
+                        "sha256":  "01884bac187f2131b172d3be054cf6a7c869406350695d9261586e2acd8c6b0b",
+                        "stats":  {
+                                      "startTime":  "2026-12-08T18:37:09.683Z",
+                                      "duration":  359086.552,
+                                      "expected":  116,
+                                      "skipped":  10,
+                                      "unexpected":  0,
+                                      "flaky":  0
+                                  }
+                    },
+                    {
+                        "path":  "test-results/f11a-f13c-regressions.json",
+                        "sha256":  "695b60357405fb5529a49b22f0de725bcc1e85f35be9d0168b6c0d7f21deda89",
+                        "stats":  {
+                                      "startTime":  "2026-12-08T18:44:12.676Z",
+                                      "duration":  193022.264,
+                                      "expected":  75,
+                                      "skipped":  0,
+                                      "unexpected":  0,
+                                      "flaky":  0
+                                  }
+                    }
+                ],
+    "checks":  [
+                   {
+                       "path":  "test-results/f13c-units-final.log",
+                       "sha256":  "52d7d8fe1d2a230099b566bf1a9c29f2d2210d9b4d83f9a658131ab237dcfca5"
+                   },
+                   {
+                       "path":  "test-results/f13c-types-final.log",
+                       "sha256":  "bb631d2709a19aa869af67234a0c6f41ec667f518d693e5ce3fd5815b5e020bf"
+                   },
+                   {
+                       "path":  "test-results/f13c-fixture-types-final.log",
+                       "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                   },
+                   {
+                       "path":  "test-results/f13c-lint-final.log",
+                       "sha256":  "aa7ff9a8ff641944f94a54054c7aa2f34695e789e4c8a001ac6ae2a08e022774"
+                   },
+                   {
+                       "path":  "test-results/f13c-focus-unit-retry.log",
+                       "sha256":  "91b254586668d8318f91e0643059ca638d02cb4596f3acbfcf87b759da10be20"
+                   }
+               ],
+    "captures":  [
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-compact200-filters.png",
+                         "sha256":  "7e829e386103ce92aef167985bf6ae8403576d9b6a463ebdc58cc8290b4dbc9e"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-compact200-record.png",
+                         "sha256":  "a2d4a38eb0a0aff200f026ac5f3a67a55fdf4be6e4b687406ecda58ea7fd9dd9"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-compact200-timeline.png",
+                         "sha256":  "4b84500db9235d016659b66c88e5ad4d061ab732e06dcff6922c113eaeee870a"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-dark-filters.png",
+                         "sha256":  "b4b0ba94f1123a7e24a76ddb82a853367211beb94e09e85eafa92cfab086f040"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-dark-record.png",
+                         "sha256":  "c0c836a583b896a6b37ca52c6898151cfd625f29215401daaccb822c9d91cec4"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-dark-timeline.png",
+                         "sha256":  "156319c85936e6add8976023f3c93700a414e818655bd1f12d11cb7914279284"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-desktop-filters.png",
+                         "sha256":  "a0145f8d355967b287804e272436c93efef498e9ffe58dddd7eddf2bd18f18ee"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-desktop-record.png",
+                         "sha256":  "48a874e645cf5bc0d3df66a0d80697a2fc53eaee664756e80801569d4d403710"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-desktop-timeline.png",
+                         "sha256":  "96cbe73eea9232220cf97b9de811c4727e157929b653d7793058ceaee11be406"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-landscape-filters.png",
+                         "sha256":  "45ab2ea9c88004144ae872f2d12a3000444d2fe3890ecf0f22020b39c4a4a4bf"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-landscape-record.png",
+                         "sha256":  "d29c8c9ff8dd482773649ed81b47fe1e5d0118b7ef6eaf3c2e33ecd3037a107a"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-landscape-timeline.png",
+                         "sha256":  "d4d704bfac3fcfe09c423c9c2e47ad501a54de3394778b3bf30ee515dda8f718"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-paper-filters.png",
+                         "sha256":  "4ba11460013594934346f8ab8a4bfa904281147339992924d6dd047cbc320726"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-paper-record.png",
+                         "sha256":  "fabfa41920c25390691f20c90ec3beb10926cfa95d74d4be66a68cdd23fcf822"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-paper-timeline.png",
+                         "sha256":  "0a9782ddeb64d0e9a7fab8e0e1c1c81a48a38fcd8b8f635cee3c7f387290a373"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-phone-browser-filters.png",
+                         "sha256":  "bf2a37239afed321a61ca2d1daf1a08cf83426e9c291e5758a5d1a65c67b40c6"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-phone-browser-record.png",
+                         "sha256":  "77ca9189ec87a348c13fdc7208fbc02aa43812a1d7547d66770fd5e92afeb528"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-phone-browser-timeline.png",
+                         "sha256":  "3bfbb09a21896a83d055fcafda8762753a270cc163442b87810c484b26ede90a"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-phone-native-filters.png",
+                         "sha256":  "6ac0f2171d941549ae5466d741dd6c58821a847f96683ded2b8ffbebb26cc7ca"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-phone-native-record.png",
+                         "sha256":  "61d8a25462c06f7487fb124ffae4b0c087b954f3bd550e7520a0572e5e78b5b6"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-phone-native-timeline.png",
+                         "sha256":  "29643d1ac7cba3a77bdf27fdb2053117d304d59cd29d4be346accd7ed441cbf8"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-tablet200-filters.png",
+                         "sha256":  "88c5338bd80d4a83bece2b91545bf52d52e82f25fd7a066ee729749226256afa"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-tablet200-record.png",
+                         "sha256":  "71852be1e07d99a96d7e88a10f6caf62097460a7dbced2b40a69f619e1fb48db"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-tablet200-timeline.png",
+                         "sha256":  "f8a75d987ec01520af27bbe55056d2b1597083c8c1ce5314db78a01b131b337e"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-tablet-filters.png",
+                         "sha256":  "188a69f55aff02affd2036293e5fc05225419e7866a2812a6772cf864bfbacc1"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-tablet-record.png",
+                         "sha256":  "1b0f9db7e49ac4497abebdc01828c28ff31a38cb2e5dd47b9e7a49bd5d7e1637"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-journals-tablet-timeline.png",
+                         "sha256":  "88335867f11c8a4ef0f70970a8bf44aedb297db66742b8706382464975353692"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-compact200-filters.png",
+                         "sha256":  "7e829e386103ce92aef167985bf6ae8403576d9b6a463ebdc58cc8290b4dbc9e"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-compact200-record.png",
+                         "sha256":  "e7342d6c44991529c95815967c75831b8b7823036035d163906a3572c06f53e7"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-compact200-timeline.png",
+                         "sha256":  "4b84500db9235d016659b66c88e5ad4d061ab732e06dcff6922c113eaeee870a"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-dark-filters.png",
+                         "sha256":  "17b5c04fce1f38bff54a5a0c48c7c805888632caabdcf438c8d23e495710d09c"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-dark-record.png",
+                         "sha256":  "1f7ba4f06e76dad56d7066ceb8d6fdcf8d76fbe2915cafa1e0425f01311be1a1"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-dark-timeline.png",
+                         "sha256":  "413008862f78c3dbe73fe33275ed84bac2cda1ff0c27c2c8f8e44926003bf4fd"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-desktop-filters.png",
+                         "sha256":  "a9bd43d62c0ab4fed71bbfd26562a93edd7407c7fe10b206c30b9a4c59f3cd28"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-desktop-record.png",
+                         "sha256":  "39590373e1da7750738680a3ffa562acaaf4623834cf431c78f68f37d40d610a"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-desktop-timeline.png",
+                         "sha256":  "41647ee5d4e640bff402369addb690e2bd9afd6b588ee4631cd22068eb6792d5"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-landscape-filters.png",
+                         "sha256":  "88c3b4100d96386a4e36ab613c8ae5f0fd3e4c18f3d9d29c80ec4a21d0adcd7f"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-landscape-record.png",
+                         "sha256":  "b7de53983e3cc1e549e9e0562a111eb84fe160ee2ade6df9a1873e7a9864f9c7"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-landscape-timeline.png",
+                         "sha256":  "b7572be0e4a26e2459be00b5f274b97d38efde006c62faf6a10205965bb68c80"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-paper-filters.png",
+                         "sha256":  "9ecbe91294b6204eaca74e49a21fc10de017f37ed5cfabf3616678d49e6ef4f3"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-paper-record.png",
+                         "sha256":  "2a7ad77544deef0eba763b7b27f126efa4d912da9f0b8e9177318f9cc141e308"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-paper-timeline.png",
+                         "sha256":  "e2abff95a77b18eebc47ff30e09fea6a84418a9b869ee11523a61c2ece47e71c"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-phone-browser-filters.png",
+                         "sha256":  "b6dadaabd5e5e0c2876522be29ef8bfcf6eec341b5b7af2443f571b75b60276e"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-phone-browser-record.png",
+                         "sha256":  "66d51d892996bd36cbd773ec063d5c1742679c7a8291abcbda23602c6a293a20"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-phone-browser-timeline.png",
+                         "sha256":  "7ca7879b6ce14374f2e9575e9809fd0672ce71684262af3f4e0ddb3e0b1a9d70"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-phone-native-filters.png",
+                         "sha256":  "3b4029e7db365d54069cdd28f4212d5be7c64657f308657b9b95894ce51d4d39"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-phone-native-record.png",
+                         "sha256":  "ded4f0b0980fd1e0eecb4ddf1c655bae9a892fbe4063059cbf3e3f43b0f4baf9"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-phone-native-timeline.png",
+                         "sha256":  "78a9ba8d7ff4a5a312ddd21985f6f5502014a27ecc920914e5ab32f25f1ccee1"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-tablet200-filters.png",
+                         "sha256":  "2a71a426c6809ecc16923dc95b245f2969fafcf4e3ed119ab9003675a486d97f"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-tablet200-record.png",
+                         "sha256":  "63edfd783083ea52ff682c083e714e082450dd6da82adba87837754ca02b3e5c"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-tablet200-timeline.png",
+                         "sha256":  "d881f9a367443531c5e6471caad506417e443b66d335a5bbaf22eab8ee14e6b6"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-tablet-filters.png",
+                         "sha256":  "d6b0b873426558a576babe947409a3ccb30987da9408d0e7c167eaec68997dc5"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-tablet-record.png",
+                         "sha256":  "ad7ea24c56f864051c6e45a73a9af8e5c48ca0ea9d24200d67d3b774208367ea"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/after-composition-logs-tablet-timeline.png",
+                         "sha256":  "91840227ac4cd8035293e4678b7a787b82904541e22c9a3664963301dd472dba"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/before-baseline-history-1280-journals.png",
+                         "sha256":  "fde2fad8351b7f61c13c98d5fc93e9e4fe8f55a16c6206ae2c01e544164c5b90"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/before-baseline-history-1280-logs.png",
+                         "sha256":  "b69045838212a1e43a65b36d8a13b9d3043515ed1b7de589c277fcb0db41fa87"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/before-baseline-history-390-journals.png",
+                         "sha256":  "77db24b516acd106c9a515b9e62e69eae3006f7156f1d00cbbee6b981c71c38a"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/before-baseline-history-390-logs.png",
+                         "sha256":  "559f19f0b7605863dbf41cedc310740a4dfecdc2f086cd2cb924df6638a95d75"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/before-baseline-history-834-journals.png",
+                         "sha256":  "0c497acac21ea04b6470b8fe7c6d2a618dbdfe0a2f198b5b7655684c53ed3e91"
+                     },
+                     {
+                         "path":  "docs/frontend-renewal/evidence/f13c/before-baseline-history-834-logs.png",
+                         "sha256":  "91bdafda5430a244b719dadd902b6419bf59eefe3c843bfac88b774e872e4bd8"
+                     }
+                 ],
+    "sources":  [
+                    {
+                        "path":  "apps/client/src/components/JournalEntriesList.tsx",
+                        "sha256":  "415820e7ac72540d58d146ae86d022a17a10a176dbcbf292c5ce5dbdbe767749"
+                    },
+                    {
+                        "path":  "apps/client/src/components/JournalEntryCard.tsx",
+                        "sha256":  "34c11fc19bc4faf137730c0956df72aea705742b80785c79a5ff3aeab67d520c"
+                    },
+                    {
+                        "path":  "apps/client/src/components/MobileLayout.tsx",
+                        "sha256":  "f00a0c5aeef61752e01e0cfc445fcd69d96314a6902253ab87df1e4d3aa9d3cb"
+                    },
+                    {
+                        "path":  "apps/client/src/components/ProgressLogItem.tsx",
+                        "sha256":  "0908278382cc55d2eefbf06da6b33d05243a8d58095f5f78a2e474c6a470ef51"
+                    },
+                    {
+                        "path":  "apps/client/src/components/ReadingRecordTarget.test.tsx",
+                        "sha256":  "4c5b949fda1f9a0a419bc2bb8446b023c53a6ebcf7fdcb0308714944be85bb87"
+                    },
+                    {
+                        "path":  "apps/client/src/components/ReadingRecordTarget.tsx",
+                        "sha256":  "f81a687cc3e4c0748cc08dd0b156d31acfde714eafdb10fad0e0d8e4b6938729"
+                    },
+                    {
+                        "path":  "apps/client/src/hooks/useJournalEntries.loading.test.tsx",
+                        "sha256":  "d58d34550a322906ccac5afb915696ee8fe361d688d7543e6f947748be0707fe"
+                    },
+                    {
+                        "path":  "apps/client/src/hooks/useJournalEntries.ts",
+                        "sha256":  "8d8b4fcf0c8fb47d97d11960844a8e46ddf310d0d0e2c3c9e5398dbf68355b69"
+                    },
+                    {
+                        "path":  "apps/client/src/hooks/useProgressLogs.test.tsx",
+                        "sha256":  "a35cfefb99b30883eca9ad79a0eb0dddd0618ad6e6d082c22939bbdd799dfd42"
+                    },
+                    {
+                        "path":  "apps/client/src/hooks/useProgressLogs.ts",
+                        "sha256":  "d2746da75f9fc16adfdb6cc22474d42572028ef85f09f7e89f1f0f36796b9625"
+                    },
+                    {
+                        "path":  "apps/client/src/hooks/useReadingHistory.test.tsx",
+                        "sha256":  "df5bcd86bee6f6587484939a620662bcbc24aee9c5f1a867f98a3acd3ed14296"
+                    },
+                    {
+                        "path":  "apps/client/src/hooks/useReadingHistory.ts",
+                        "sha256":  "785be19b0835088e9869bb027cf6ba9714ff0ab116e0d16c9d2393ff0697a7f5"
+                    },
+                    {
+                        "path":  "apps/client/src/hooks/useScrollPosition.test.tsx",
+                        "sha256":  "96b1ef4eb9970ef98556551d745f56359f16f91dd2f4c83c43b6ff75347cd46f"
+                    },
+                    {
+                        "path":  "apps/client/src/hooks/useScrollPosition.ts",
+                        "sha256":  "5acf2748ccb363c7732b9ea8a5f19e08dcdd788f7be9899393d6f28a44a9dc41"
+                    },
+                    {
+                        "path":  "apps/client/src/lib/readingHistory.test.ts",
+                        "sha256":  "cf6026f198956dafdad5fb8e6fe56f9b5c288fdf316bc83dc59a2ccbf099ec40"
+                    },
+                    {
+                        "path":  "apps/client/src/lib/readingHistory.ts",
+                        "sha256":  "58c49964b23fbeb09de39ccae088d658f8782181c704fb41a9e0d91738563a31"
+                    },
+                    {
+                        "path":  "apps/client/src/screens/BookDetail.tsx",
+                        "sha256":  "37b4cc022122f9ad51a41581fb12f7c469fa777452c53ffcab455462fb9b073c"
+                    },
+                    {
+                        "path":  "apps/client/src/screens/navigation-recovery.test.tsx",
+                        "sha256":  "5dd201952583c31fe83a43ba5c3c8ccf2b3a4376d812657c5a2f46b46d4c2c8b"
+                    },
+                    {
+                        "path":  "apps/client/src/screens/ReadingHistory.tsx",
+                        "sha256":  "02a721fb41e36d53b92bfcd406c64b0d8c2d2b03697d34caa98dafd03631085c"
+                    },
+                    {
+                        "path":  "apps/client/src/services/api/activity.test.ts",
+                        "sha256":  "ef79c39fe822568c265cc255583fa90a86ad93e4f48c1ca5a189dd08ddb199ab"
+                    },
+                    {
+                        "path":  "apps/client/src/services/api/activity.ts",
+                        "sha256":  "f048cccb2401c5dfe0d18977341266e86910b8e66ab5cd50734d8d4f2c241231"
+                    },
+                    {
+                        "path":  "apps/client/src/services/api/goals.test.ts",
+                        "sha256":  "ccd8bd095f32b2d87b4f5a685f6529bad0cfcee96d3344e4f11c5594e482c34f"
+                    },
+                    {
+                        "path":  "apps/client/src/services/api/goals.ts",
+                        "sha256":  "efc3dfee3ac6115b162255497a00f9519c952c90d76d1712b9cd0f4a9c161e9a"
+                    },
+                    {
+                        "path":  "apps/client/src/services/api/historyTargets.test.ts",
+                        "sha256":  "fe2b2b6af4d86bd4124899fb82b9f20b57b610ae6e6f9157e9a6f5d12742eb9e"
+                    },
+                    {
+                        "path":  "apps/client/src/services/api/journal.ts",
+                        "sha256":  "c365024e571ba481de3f253964a83c67d0b4a0b01b0f2bbb112dfbd3fc6d0092"
+                    },
+                    {
+                        "path":  "apps/client/src/services/api/progress.ts",
+                        "sha256":  "7054dce7a1c09273e8c258a5acec68921942e4cb1ead745efb43d8323ae5dd03"
+                    },
+                    {
+                        "path":  "apps/client/src/services/readingHistory.test.ts",
+                        "sha256":  "f8b368327ef900f9b9e080f12ba740749a35b52adb8f1e62be1e1fef2f2e7e6d"
+                    },
+                    {
+                        "path":  "apps/client/src/services/readingHistory.ts",
+                        "sha256":  "5dea8db5ea260b443f3a521c70a7afe69cff162ada76ce07953a709d2f8f69e6"
+                    },
+                    {
+                        "path":  "tests/e2e/frontend-semantics.spec.ts",
+                        "sha256":  "e37b9c8a5e6235f155b4ba9e6be47ee7eb5bc0b2ecec685a7fbff2e664cdb71b"
+                    },
+                    {
+                        "path":  "tests/e2e/history-renewal.spec.ts",
+                        "sha256":  "387ba52062e8343b6be85bfb4823e6cd80a9a966775ba464541f95f46b30024c"
+                    },
+                    {
+                        "path":  "tests/fixtures/frontend-semantics/api.ts",
+                        "sha256":  "03c6fe370dea5ca757e6c9a4e48ecaff67d95119e900c8bb1b12bc243997ff21"
+                    },
+                    {
+                        "path":  "tests/fixtures/frontend-semantics/vite.config.ts",
+                        "sha256":  "77e235a81dcd8f564f8434eaf59cfad6247d1804d935c3e235991771c71b4d9d"
+                    },
+                    {
+                        "path":  "tests/fixtures/history/api.ts",
+                        "sha256":  "8bc0a83003eb8f6d347927e853502752d82bccd79acf3786fe175f2b1f4eb316"
+                    },
+                    {
+                        "path":  "tests/fixtures/history/index.html",
+                        "sha256":  "8340b3f530636a3687480e95b2956b2af5dc2e48a5c053644dfd322e2745a6dd"
+                    },
+                    {
+                        "path":  "tests/fixtures/history/main.tsx",
+                        "sha256":  "e8fd79549d934a318563dd7f2b280ce80fd49b48c9b48f0734f0226da3677a8a"
+                    },
+                    {
+                        "path":  "tests/fixtures/history/README.md",
+                        "sha256":  "7f1803d33d1bdf2c124f6554f4bcd516276efc9d0c36293f4a658b6cd334cd4b"
+                    },
+                    {
+                        "path":  "tests/fixtures/history/vite.config.ts",
+                        "sha256":  "c08f0e3b60d1e9bc57bb5b6da05fbd4e4b9df271d966bf7ed966d2a0363caf5e"
+                    },
+                    {
+                        "path":  "tests/fixtures/journal-save/api.ts",
+                        "sha256":  "808716e3a916817eaf1e087763fb4069e8bdb82dce8458d3a7abe752cba3b4ae"
+                    },
+                    {
+                        "path":  "tests/fixtures/live-composers/api.ts",
+                        "sha256":  "90a09f1f3572f077db24c918fb8463d10410b9204f212de3461676f913925a85"
+                    },
+                    {
+                        "path":  "tests/playwright/history-renewal.config.ts",
+                        "sha256":  "38a97fb2d51e2073d8fb1da79b32bdee09ccf805cbc1c81c020aac1975e438dc"
+                    },
+                    {
+                        "path":  "tests/playwright/tsconfig.history-renewal.json",
+                        "sha256":  "0a395c12899173069805dbbb3a2ac02f51ab62c3bd62df505d22e5076d0a8544"
+                    }
+                ],
+    "last_change_after_successful_matrix":  "Captured-container cleanup in the unused legacy useScrollPosition export; lint retry was rejected before execution.",
+    "blocked_action":  "Final scoped eslint --max-warnings=0",
+    "block_reason":  "Automatic approval review hit its usage limit; the lint command was not executed. No safety rejection or new permission requirement is inferred.",
+    "remaining":  [
+                      "Verify last scroll cleanup with actual types and zero-warning lint",
+                      "Remaining existing reading-progress/journal-save/frontend-semantics/shared-scroll regressions",
+                      "Production frontend build",
+                      "Regenerate source census and existing local AST graph, then sequential cluster/Obsidian/HTML exports",
+                      "Apply documented History skill guidance after reading permission requirements",
+                      "Finalize verification manifest/docs, commit/push scoped History changes"
+                  ],
+    "graph_note":  "History queries and existing Obsidian source links were consulted. The last generated graph/vault belongs to Goals and is stale for current History source; no History update/export is claimed.",
+    "limits":  [
+                   "Controlled browser/native/repository boundaries are not physical Capacitor/SQLite/IME/AT evidence",
+                   "No live RLS/server/timezone/reward parity or measured performance/legal conformance claim",
+                   "F20 contrast and CR10 native320px200% navigation density remain",
+                   "Three pre-existing native wrapper edits excluded",
+                   "F13d Writing, F14-F21 and corrective tickets remain"
+               ],
+    "hash_note":  "Exact final working-file bytes; Git newline conversion can change source hashes. Latest legacy cleanup postdates passed matrices."
+}

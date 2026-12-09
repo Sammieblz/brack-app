@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { RichTextRenderer } from "@/components/rich-text/RichTextRenderer";
 import { EditPencil, Trash, Book, Quote, LightBulb } from "iconoir-react";
 import { JournalEntry } from "@/hooks/useJournalEntries";
-import { formatDistanceToNow } from "date-fns";
+import { historyDate } from "@/lib/readingHistory";
 
 interface JournalEntryCardProps {
   entry: JournalEntry;
@@ -13,20 +13,39 @@ interface JournalEntryCardProps {
 }
 
 const entryTypeConfig = {
-  note: { icon: Book, label: "Note", color: "bg-blue-500/10 text-blue-500 border-blue-500/20" },
-  quote: { icon: Quote, label: "Quote", color: "bg-purple-500/10 text-purple-500 border-purple-500/20" },
-  reflection: { icon: LightBulb, label: "Reflection", color: "bg-amber-500/10 text-amber-500 border-amber-500/20" },
+  note: {
+    icon: Book,
+    label: "Note",
+    color: "bg-blue-500/10 text-blue-500 border-blue-500/20",
+  },
+  quote: {
+    icon: Quote,
+    label: "Quote",
+    color: "bg-purple-500/10 text-purple-500 border-purple-500/20",
+  },
+  reflection: {
+    icon: LightBulb,
+    label: "Reflection",
+    color: "bg-amber-500/10 text-amber-500 border-amber-500/20",
+  },
 };
 
-export const JournalEntryCard = ({ entry, onEdit, onDelete }: JournalEntryCardProps) => {
-  const config = entryTypeConfig[entry.entry_type];
+export const JournalEntryCard = ({
+  entry,
+  onEdit,
+  onDelete,
+}: JournalEntryCardProps) => {
+  const config = entryTypeConfig[entry.entry_type] ?? {
+    ...entryTypeConfig.note,
+    label: "Journal entry",
+  };
   const Icon = config.icon;
 
   return (
     <Card className="hover:shadow-md transition-shadow">
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center gap-2 flex-1">
+      <CardHeader className="p-[12px] sm:p-6">
+        <div className="flex min-w-0 flex-wrap items-start justify-between gap-4">
+          <div className="flex min-w-0 flex-[1_1_10rem] flex-wrap items-center gap-2">
             <Badge variant="outline" className={config.color}>
               <Icon className="w-3 h-3 mr-1" />
               {config.label}
@@ -37,13 +56,16 @@ export const JournalEntryCard = ({ entry, onEdit, onDelete }: JournalEntryCardPr
               </Badge>
             )}
           </div>
-          <div className="flex gap-1">
+          <div className="flex shrink-0 gap-1">
             <Button
               variant="ghost"
               size="icon"
               aria-label="Edit journal entry"
-              className="h-8 w-8"
-              onClick={(event) => { event.currentTarget.focus(); onEdit(entry); }}
+              className="h-11 w-11"
+              onClick={(event) => {
+                event.currentTarget.focus();
+                onEdit(entry);
+              }}
             >
               <EditPencil className="h-4 w-4" />
             </Button>
@@ -51,7 +73,7 @@ export const JournalEntryCard = ({ entry, onEdit, onDelete }: JournalEntryCardPr
               variant="ghost"
               size="icon"
               aria-label="Delete journal entry"
-              className="h-8 w-8 text-destructive hover:text-destructive"
+              className="h-11 w-11 text-destructive hover:text-destructive"
               onClick={() => onDelete(entry.id)}
             >
               <Trash className="h-4 w-4" />
@@ -59,10 +81,12 @@ export const JournalEntryCard = ({ entry, onEdit, onDelete }: JournalEntryCardPr
           </div>
         </div>
         {entry.title && (
-          <h3 className="font-serif font-semibold text-lg mt-2">{entry.title}</h3>
+          <h3 className="break-words font-serif font-semibold text-lg mt-2">
+            {entry.title}
+          </h3>
         )}
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-[12px] pt-0 sm:p-6 sm:pt-0">
         {entry.photo_url && (
           <div className="mb-3">
             <img
@@ -80,15 +104,19 @@ export const JournalEntryCard = ({ entry, onEdit, onDelete }: JournalEntryCardPr
           className="mb-3 font-serif text-muted-foreground"
         />
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div className="flex gap-1 flex-wrap">
+          <div className="flex min-w-0 max-w-full gap-1 flex-wrap">
             {entry.tags?.map((tag, index) => (
-              <Badge key={index} variant="outline" className="text-xs">
+              <Badge
+                key={index}
+                variant="outline"
+                className="max-w-full whitespace-normal break-all text-xs"
+              >
                 {tag}
               </Badge>
             ))}
           </div>
           <span className="font-sans text-xs text-muted-foreground">
-            {formatDistanceToNow(new Date(entry.created_at), { addSuffix: true })}
+            {historyDate(entry.created_at).full}
           </span>
         </div>
       </CardContent>

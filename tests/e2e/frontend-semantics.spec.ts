@@ -36,17 +36,17 @@ test.describe('F02 destination semantics', () => {
   test('history progress links support keyboard and a separate browser tab', async ({ page, context }) => {
     await load(page, '/history');
     const link = page.getByRole('link', { name: /Open The fixture reading book, progress log/ });
-    await expect(link).toHaveAttribute('href', '/book/fixture-book');
+    await expect(link).toHaveAttribute('href', '/book/fixture-book?tab=logs&record=log-one');
     expect(await link.locator('button,a,input,select,textarea').count()).toBe(0);
     await link.focus(); await link.press('Enter');
-    await expect(page.getByTestId('destination')).toHaveText('/book/fixture-book');
+    await expect(page.getByTestId('destination')).toHaveText('/book/fixture-book?tab=logs&record=log-one');
     await page.goBack();
     await expect(link).toBeVisible();
     const popupPromise = context.waitForEvent('page');
     await link.click({ modifiers: ['ControlOrMeta'] });
     const popup = await popupPromise;
     await waitForFixtureReady(popup);
-    await expect(popup.getByTestId('destination')).toHaveText('/book/fixture-book');
+    await expect(popup.getByTestId('destination')).toHaveText('/book/fixture-book?tab=logs&record=log-one');
     await expect(page).toHaveURL(/\/history$/);
     await popup.close();
   });
@@ -57,7 +57,7 @@ test.describe('F02 destination semantics', () => {
     await expect(page).toHaveURL(/keep=1.*tab=journals/);
     const link = page.getByRole('link', { name: /Open The fixture reading book, A remembered passage/ });
     await link.focus(); await link.press('Enter');
-    await expect(page.getByTestId('destination')).toHaveText('/book/fixture-book');
+    await expect(page.getByTestId('destination')).toHaveText('/book/fixture-book?tab=journal&record=journal-one');
     await page.goBack();
     await expect(page.getByRole('tab', { name: /Journal Entries/ })).toHaveAttribute('aria-selected', 'true');
     await page.reload();

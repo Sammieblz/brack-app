@@ -59,15 +59,32 @@ const normalizeJournalEntry = (entry: JournalRow): JournalEntry => ({
 export const fetchJournalEntries = async (
   bookId: string
 ): Promise<JournalEntry[]> => {
-  const { data, error } = await supabase
+  const { data, error, status } = await supabase
     .from("journal_entries")
     .select("*")
     .eq("book_id", bookId)
     .is("deleted_at", null)
     .order("created_at", { ascending: false });
 
-  if (error) throw error;
+  if (error) throw Object.assign(new Error(error.message),error,{status:status ?? (error as {status?:number}).status});
   return (data || []).map(normalizeJournalEntry);
+};
+
+export const fetchJournalEntryById = async (
+  userId: string,
+  bookId: string,
+  id: string
+): Promise<JournalEntry | null> => {
+  const { data, error, status } = await supabase
+    .from("journal_entries")
+    .select("*")
+    .eq("user_id", userId)
+    .eq("book_id", bookId)
+    .eq("id", id)
+    .is("deleted_at", null)
+    .maybeSingle();
+  if (error) throw Object.assign(new Error(error.message),error,{status:status ?? (error as {status?:number}).status});
+  return data ? normalizeJournalEntry(data) : null;
 };
 
 export type QuoteEntry = JournalEntry & {

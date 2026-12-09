@@ -10,6 +10,7 @@ export default defineConfig({
   root: __dirname, publicDir: path.join(client, 'public'), plugins: [react()],
   resolve: { alias: [
     { find: /^@\/services\/api$/, replacement: path.join(__dirname, 'api.ts') },
+    ...['services/readingHistory','services/connectivity'].map(module=>({find:`@/${module}`,replacement:path.join(__dirname,'api.ts')})),
     ...['hooks/useAuth', 'hooks/useUserProfile', 'hooks/useFollowing', 'hooks/useReviews', 'hooks/useFeatureFlags',
       'hooks/useHapticFeedback', 'services/api/client'].map((module) => ({ find: `@/${module}`, replacement: path.join(__dirname, 'adapters.ts') })),
     ...['components/MobileLayout', 'components/MobileHeader', 'components/social/FollowButton', 'components/social/PostCard']

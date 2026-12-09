@@ -2,6 +2,9 @@ import type { ReadingHistoryData } from '../../../apps/client/src/services/api/a
 import { fetchNotifications, markNotification } from './state';
 
 export type { GamificationNotification } from '../../../apps/client/src/services/api/userNotifications';
+export const HISTORY_PAGE_SIZE=50;
+export const isConnectivityAvailable=()=>true;
+export const readLocalHistory=async()=>({items:[],pending:new Set<string>(),removed:new Set<string>(),removedBooks:new Set<string>(),metadataUnavailable:false});
 export const getUserNotifications = fetchNotifications;
 export const markUserNotificationRead = (id: string) => markNotification(id);
 export const markAllUserNotificationsRead = () => markNotification(null);

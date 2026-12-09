@@ -50,12 +50,16 @@ const toActivityDate = (value: string | null | undefined) => {
   const timestamp = Date.parse(value ?? "");
   // These values are event timestamps; group their instants by the reader's
   // local day rather than treating the UTC timestamp's prefix as a civil date.
-  return Number.isFinite(timestamp) ? normalizeDateOnly(new Date(timestamp)) : null;
+  return Number.isFinite(timestamp)
+    ? normalizeDateOnly(new Date(timestamp))
+    : null;
 };
 
 export const buildProgressTimeline = (
-  logs: Array<Pick<ProgressLog, "logged_at" | "page_number" | "time_spent_minutes">>,
-  sessions: ReadingSessionTimelineInput[],
+  logs: Array<
+    Pick<ProgressLog, "logged_at" | "page_number" | "time_spent_minutes">
+  >,
+  sessions: ReadingSessionTimelineInput[]
 ): Pick<ProgressTrackingData, "dailyProgress" | "velocityData"> => {
   const dailyMap = new Map<string, { page: number | null; time: number }>();
 
@@ -107,18 +111,22 @@ export const buildProgressTimeline = (
       firstDate.getTime() > windowStart.getTime() ? firstDate : windowStart;
     const windowDays = Math.max(
       1,
-      Math.round((currentDate.getTime() - effectiveStart.getTime()) / 86_400_000) + 1,
+      Math.round(
+        (currentDate.getTime() - effectiveStart.getTime()) / 86_400_000
+      ) + 1
     );
     const baselineDate = sortedDates
       .slice(0, index)
       .reverse()
-      .find((candidate) => new Date(`${candidate}T00:00:00.000Z`) < windowStart);
+      .find(
+        (candidate) => new Date(`${candidate}T00:00:00.000Z`) < windowStart
+      );
     const baselinePages = baselineDate
       ? cumulativePagesByDate.get(baselineDate) ?? 0
       : 0;
     const averagePages = Math.max(
       0,
-      (cumulativePages - baselinePages) / windowDays,
+      (cumulativePages - baselinePages) / windowDays
     );
 
     return {
@@ -138,14 +146,31 @@ export const buildProgressTimeline = (
 export const fetchProgressLogs = async (
   bookId: string
 ): Promise<ProgressLog[]> => {
-  const { data, error } = await supabase
+  const { data, error, status } = await supabase
     .from("progress_logs")
     .select("*")
     .eq("book_id", bookId)
     .order("logged_at", { ascending: false });
 
-  if (error) throw error;
+  if (error) throw Object.assign(new Error(error.message),error,{status:status ?? (error as {status?:number}).status});
   return (data as ProgressLog[]) || [];
+};
+
+/** A linked record may be outside the default collection window. */
+export const fetchProgressLogById = async (
+  userId: string,
+  bookId: string,
+  id: string
+): Promise<ProgressLog | null> => {
+  const { data, error, status } = await supabase
+    .from("progress_logs")
+    .select("*")
+    .eq("user_id", userId)
+    .eq("book_id", bookId)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw Object.assign(new Error(error.message),error,{status:status ?? (error as {status?:number}).status});
+  return data as ProgressLog | null;
 };
 
 export const fetchProgressTrackingData = async (
@@ -177,7 +202,7 @@ export const fetchProgressTrackingData = async (
 
   const { dailyProgress, velocityData } = buildProgressTimeline(
     (logs ?? []) as ProgressLog[],
-    sessions ?? [],
+    sessions ?? []
   );
 
   const forecastData: CompletionForecast[] = [];
@@ -189,7 +214,9 @@ export const fetchProgressTrackingData = async (
         .reduce((sum, velocity) => sum + velocity.pages_per_day, 0) /
       Math.min(7, velocityData.length);
     const remainingPages = book.pages - (book.current_page || 0);
-    const daysToComplete = Math.ceil(remainingPages / Math.max(recentVelocity, 1));
+    const daysToComplete = Math.ceil(
+      remainingPages / Math.max(recentVelocity, 1)
+    );
     const today = new Date();
 
     velocityData.forEach((velocity) => {
@@ -228,7 +255,11 @@ export const updateBookStatusForActivity = async (
 
   const [progressLogs, readingSessions, journalEntries] = await Promise.all([
     supabase.from("progress_logs").select("id").eq("book_id", bookId).limit(1),
-    supabase.from("reading_sessions").select("id").eq("book_id", bookId).limit(1),
+    supabase
+      .from("reading_sessions")
+      .select("id")
+      .eq("book_id", bookId)
+      .limit(1),
     supabase
       .from("journal_entries")
       .select("id")

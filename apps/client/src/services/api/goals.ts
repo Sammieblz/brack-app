@@ -25,14 +25,17 @@ export const fetchGoals = async (userId: string): Promise<Goal[]> => {
   const localGoals = await goalsRepo.list(userId);
   if (!isConnectivityAvailable()) return visibleGoals(userId, localGoals);
 
-  const { data, error } = await supabase
+  const { data, error, status } = await supabase
     .from("goals")
     .select("*")
     .eq("user_id", userId)
     .is("deleted_at", null)
     .order("created_at", { ascending: false });
 
-  if (error) throw error;
+  if (error)
+    throw Object.assign(new Error(error.message), error, {
+      status: status ?? (error as { status?: number }).status,
+    });
   await goalsRepo.upsertRemoteManyPreservingLocal(
     userId,
     ((data as Goal[]) || []).filter((goal) => goal.user_id === userId)

@@ -1,90 +1,220 @@
-import { useState, useEffect } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+﻿import { useEffect, useRef } from "react";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
+import { Book, Search, Refresh } from "iconoir-react";
+import { MobileLayout } from "@/components/MobileLayout";
+import { MobileHeader } from "@/components/MobileHeader";
+import { AppBackButton } from "@/components/AppBackButton";
 import {
   LoadingError,
   LoadingRegion,
 } from "@/components/loading/LoadingRegion";
 import { ReadingHistorySkeleton } from "@/components/skeletons/ReadingRouteSkeletons";
-import { useRetainedReaderResource } from "@/hooks/useRetainedReaderResource";
-import { MobileLayout } from "@/components/MobileLayout";
-import { MobileHeader } from "@/components/MobileHeader";
-import { AppBackButton } from "@/components/AppBackButton";
-import { useUIEnvironmentValue } from "@/hooks/useUIEnvironment";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PremiumEmptyState } from "@/components/empty/PremiumEmptyState";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
-import { Book, Calendar, Clock, Search } from "iconoir-react";
-import { format } from "date-fns";
+import { useReadingHistory } from "@/hooks/useReadingHistory";
+import { useUIEnvironmentValue } from "@/hooks/useUIEnvironment";
 import {
-  fetchReadingHistory,
-  type ReadingHistoryJournalEntry,
-  type ReadingHistoryProgressLog,
-} from "@/services/api";
-
+  historyDate,
+  historyDestination,
+  matchesHistory,
+  type HistoryItem,
+} from "@/lib/readingHistory";
+const typeNames: Record<string, string> = {
+  manual: "Manual log",
+  timer_based: "Timer log",
+  automatic: "Automatic log",
+  note: "Note",
+  quote: "Quote",
+  reflection: "Reflection",
+};
+const action = "min-h-11 h-auto whitespace-normal py-2";
+function TimelineEntry({ item }: { item: HistoryItem }) {
+  const date = historyDate(item.at),
+    cover = useRef<HTMLImageElement>(null);
+  const bookTitle = item.book?.title || "Book details unavailable";
+  const validPage =
+    typeof item.page === "number" &&
+    Number.isFinite(item.page) &&
+    item.page >= 0;
+  const validMinutes =
+    typeof item.minutes === "number" &&
+    Number.isFinite(item.minutes) &&
+    item.minutes > 0;
+  const label = `Open ${bookTitle}, ${
+    item.collection === "progressLogs"
+      ? "progress log"
+      : item.title || typeNames[item.type] || "journal entry"
+  } from ${date.full}${validPage ? `, page ${item.page}` : ""}`;
+  const body = (
+    <>
+      <div
+        className="relative h-16 w-11 shrink-0 overflow-hidden rounded bg-muted"
+        aria-hidden="true"
+      >
+        <Book className="absolute inset-0 m-auto size-5" />
+        {item.book?.cover_url && (
+          <img
+            ref={cover}
+            src={item.book.cover_url}
+            alt=""
+            loading="lazy"
+            className="relative h-full w-full object-cover"
+            onError={(event) => {
+              event.currentTarget.style.display = "none";
+            }}
+          />
+        )}
+      </div>
+      <div className="min-w-0 flex-1 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
+          <span>{typeNames[item.type] || "Reading record"}</span>
+          <span>{date.time ?? "Time unavailable"}</span>
+        </div>
+        <h4 className="break-words font-serif text-lg font-semibold leading-snug">
+          {bookTitle}
+        </h4>
+        {item.book?.author && (
+          <p className="break-words text-sm">{item.book.author}</p>
+        )}
+        {item.title && (
+          <p className="break-words font-semibold">{item.title}</p>
+        )}
+        <p className="break-words text-sm">
+          {validPage
+            ? `Page ${item.page!.toLocaleString()}`
+            : "Page not recorded"}
+          {validMinutes ? ` · ${item.minutes!.toLocaleString()} min` : ""}
+          {Number.isFinite(item.chapter) && item.chapter > 0
+            ? ` · Chapter ${item.chapter}`
+            : ""}
+          {Number.isFinite(item.paragraph) && item.paragraph > 0
+            ? ` · Paragraph ${item.paragraph}`
+            : ""}
+        </p>
+        {item.text && (
+          <p className="line-clamp-3 break-words font-serif leading-relaxed">
+            {item.text}
+          </p>
+        )}
+        {item.tags.length > 0 && (
+          <p className="break-words text-sm">
+            {item.tags.slice(0, 2).join(" · ")}
+            {item.tags.length > 2 ? ` · +${item.tags.length - 2} tags` : ""}
+          </p>
+        )}
+        <p className="text-sm">
+          {item.source === "device" ? "Saved on this device" : "Loaded online"}
+          {!item.book ? " · Open the book to check its availability." : ""}
+        </p>
+      </div>
+    </>
+  );
+  return (
+    <li className="border-b border-border last:border-0">
+      {item.bookId ? (
+        <Link
+          to={historyDestination(item)}
+          aria-label={label}
+          className="flex min-h-11 min-w-0 gap-3 rounded-sm py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 hover:bg-muted/30"
+        >
+          {body}
+        </Link>
+      ) : (
+        <article
+          aria-label={label.replace(/^Open /, "")}
+          className="flex min-w-0 gap-3 py-5"
+        >
+          {body}
+          <span className="sr-only">Book link unavailable</span>
+        </article>
+      )}
+    </li>
+  );
+}
 export default function ReadingHistory() {
   const { user, loading: authLoading } = useAuth();
-  const navigate = useNavigate();
-  const {
-    data,
-    loading: historyLoading,
-    refreshing,
-    error,
-    refetch,
-  } = useRetainedReaderResource(user?.id, fetchReadingHistory);
-  const loading = authLoading || historyLoading;
-  const progressLogs: ReadingHistoryProgressLog[] = data?.progressLogs ?? [];
-  const journalEntries: ReadingHistoryJournalEntry[] =
-    data?.journalEntries ?? [];
-  const [searchQuery, setSearchQuery] = useState("");
-  const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab = searchParams.get("tab") === "journals" ? "journals" : "logs";
-  const setActiveTab = (tab: string) => {
-    setSearchParams((current) => {
-      const next = new URLSearchParams(current);
-      if (tab === "journals") next.set("tab", tab);
-      else next.delete("tab");
-      return next;
-    }, { replace: true });
+  const reader = authLoading ? undefined : user?.id;
+  const navigate = useNavigate(),
+    location = useLocation();
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("tab") === "journals" ? "journals" : "logs";
+  const logs = useReadingHistory("progressLogs"),
+    journals = useReadingHistory("journalEntries");
+  const compact = useUIEnvironmentValue(
+    (environment) => environment.windowClass !== "expanded"
+  );
+  const saved = location.state?.brackHistory;
+  const context = saved?.owner === reader && reader ? saved : {};
+  const query = typeof context.query === "string" ? context.query : "";
+  const options =
+    tab === "logs"
+      ? ["manual", "timer_based", "automatic"]
+      : ["note", "quote", "reflection"];
+  const type = options.includes(context.types?.[tab])
+    ? context.types[tab]
+    : "all";
+  const rawLimit = context.limits?.[tab];
+  const limit =
+    Number.isSafeInteger(rawLimit) && rawLimit >= 50 ? rawLimit : 50;
+  const update = (patch: object) => {
+    if (!reader) return;
+    navigate(
+      {
+        pathname: location.pathname,
+        search: location.search,
+        hash: location.hash,
+      },
+      {
+        replace: true,
+        state: {
+          ...location.state,
+          brackHistory: { ...context, ...patch, owner: reader },
+        },
+      }
+    );
   };
-  const compactNavigation = useUIEnvironmentValue((environment) => environment.windowClass !== "expanded");
-
   useEffect(() => {
-    if (authLoading) return;
-
-    if (!user) {
-      navigate("/auth");
-      return;
-    }
-  }, [user, authLoading, navigate]);
-
-  const filteredLogs = progressLogs.filter((log) => {
-    if (!log.books) return false;
-    const searchLower = searchQuery.toLowerCase();
-    return (
-      log.books.title?.toLowerCase().includes(searchLower) ||
-      log.notes?.toLowerCase().includes(searchLower)
-    );
-  });
-
-  const filteredJournals = journalEntries.filter((entry) => {
-    if (!entry.books) return false;
-    const searchLower = searchQuery.toLowerCase();
-    return (
-      entry.books.title?.toLowerCase().includes(searchLower) ||
-      entry.title?.toLowerCase().includes(searchLower) ||
-      entry.content?.toLowerCase().includes(searchLower) ||
-      entry.tags?.some((tag) => tag.toLowerCase().includes(searchLower))
-    );
-  });
-
+    if (!authLoading && !user) navigate("/auth");
+  }, [authLoading, user, navigate]);
+  const data = tab === "logs" ? logs : journals;
+  const filtered = data.items.filter((item) =>
+    matchesHistory(item, query, type)
+  );
+  const shown = filtered.slice(0, limit);
+  const groups = new Map<string, { label: string; items: HistoryItem[] }>();
+  for (const item of shown) {
+    const date = historyDate(item.at);
+    const group = groups.get(date.day) ?? { label: date.label, items: [] };
+    group.items.push(item);
+    groups.set(date.day, group);
+  }
+  const loading =
+    authLoading ||
+    data.loading ||
+    (data.pending &&
+      !data.onlineLoaded &&
+      !data.offline &&
+      data.items.length === 0);
+  const hasMore = filtered.length > shown.length || data.hasMore;
   return (
-    <MobileLayout>
-      {compactNavigation && (
+    <MobileLayout
+      scrollRestoration={{
+        key: `/history:${reader ?? "signed-out"}`,
+        ready: !loading && data.loaded,
+      }}
+    >
+      {compact && (
         <MobileHeader
           title="Reading History"
+          showNotifications={!authLoading}
           back={{
             label: "Back",
             ariaLabel: "Go back",
@@ -92,258 +222,226 @@ export default function ReadingHistory() {
           }}
         />
       )}
-      <div className="app-page">
-        {!compactNavigation && (
-          <div className="mb-6 flex items-center gap-4">
+      <div className="app-page mx-auto w-full max-w-4xl space-y-4 sm:space-y-6">
+        {!compact && (
+          <div className="flex flex-wrap items-center gap-3">
             <AppBackButton
               label="Back"
               ariaLabel="Go back"
               fallbackPath="/analytics"
               showLabel
               variant="outline"
-              className="border-border/70 bg-card/45 shadow-none hover:bg-accent"
+              className={action}
             />
-            <div>
-              <h1 className="font-display text-3xl font-bold mb-2">
-                Reading History
-              </h1>
-              <p className="text-muted-foreground">
-                View all your progress logs and journal entries
-              </p>
-            </div>
+            <h1 className="font-display text-3xl font-semibold">
+              Reading History
+            </h1>
           </div>
         )}
-
-        {/* Search */}
-        <div className="mb-6">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <div className="flex min-w-0 items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="font-display text-2xl font-semibold">
+              Reading, day by day
+            </h2>
+            <p className="mt-2 hidden text-sm lg:block">
+              Your saved places and words worth keeping.
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            className={`${action} min-w-11 shrink-0 px-3`}
+            aria-label="Refresh history"
+            disabled={authLoading || data.pending || !reader}
+            onClick={() => void data.refetch()}
+          >
+            <Refresh className="size-5" aria-hidden="true" />
+            <span className="sr-only lg:not-sr-only">Refresh history</span>
+          </Button>
+        </div>
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search
+              aria-hidden="true"
+              className="absolute left-3 top-1/2 size-4 -translate-y-1/2"
+            />
             <Input
+              className="min-h-11 pl-10"
               aria-label="Search reading history"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by book title, notes, or tags..."
-              className="pl-10"
+              placeholder="Search books, words or tags"
+              value={query}
+              disabled={authLoading}
+              onChange={(event) =>
+                update({
+                  query: event.target.value,
+                  limits: { ...context.limits, [tab]: 50 },
+                })
+              }
             />
           </div>
-        </div>
-
-        <LoadingRegion
-          loading={loading}
-          refreshing={refreshing}
-          label="Loading reading history"
-        >
-          {error && (
-            <LoadingError
-              message="Reading history could not be refreshed. Your saved entries are safe."
-              onRetry={() => void refetch()}
-            />
+          {query && (
+            <Button
+              className={action}
+              variant="outline"
+              onClick={() =>
+                update({ query: "", limits: { ...context.limits, [tab]: 50 } })
+              }
+            >
+              Clear search
+            </Button>
           )}
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="logs">
-                Progress Logs ({loading ? "…" : filteredLogs.length})
+        </div>
+        <Tabs
+          value={tab}
+          onValueChange={(next) => {
+            const value = new URLSearchParams(params);
+            if (next === "journals") value.set("tab", next);
+            else value.delete("tab");
+            setParams(value, { replace: true, state: location.state });
+          }}
+        >
+          <TabsList className="grid h-auto w-full grid-cols-2 rounded-none border-b bg-transparent p-0 shadow-none">
+            {(
+              [
+                ["logs", "Progress Logs", logs],
+                ["journals", "Journal Entries", journals],
+              ] as const
+            ).map(([value, label, state]) => (
+              <TabsTrigger
+                key={value}
+                value={value}
+                className="min-h-11 whitespace-normal rounded-none border-b-2 border-transparent bg-transparent px-2 py-3 shadow-none data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
+              >
+                {label} (
+                {authLoading || state.loading
+                  ? "…"
+                  : `${state.items.length} loaded`}
+                )
               </TabsTrigger>
-              <TabsTrigger value="journals">
-                Journal Entries ({loading ? "…" : filteredJournals.length})
-              </TabsTrigger>
-            </TabsList>
-
-            {/* Progress Logs Tab */}
-            <TabsContent value="logs" className="space-y-4">
+            ))}
+          </TabsList>
+          <TabsContent value={tab} className="mt-5 space-y-5">
+            <details className="border-b border-border pb-1">
+              <summary className="min-h-11 cursor-pointer content-center py-2">
+                Filters and sources
+                {type !== "all" ? ` · ${typeNames[type]}` : ""}
+              </summary>
+              <p className="py-3 text-sm">
+                {data.offline
+                  ? "Offline · showing available history. Entries marked Saved on this device are stored locally."
+                  : data.onlineLoaded
+                  ? "Showing entries available on this device and loaded online history."
+                  : "Reading history saved on this device; online history is checked when connected."}
+                {data.hasMore
+                  ? " More online history is available. Search and filters apply to loaded entries."
+                  : ""}
+              </p>
+              <div className="max-w-sm space-y-2 py-3">
+                <label
+                  htmlFor="history-type"
+                  className="block text-sm font-medium"
+                >
+                  Entry type
+                </label>
+                <select
+                  id="history-type"
+                  value={type}
+                  onChange={(event) =>
+                    update({
+                      types: { ...context.types, [tab]: event.target.value },
+                      limits: { ...context.limits, [tab]: 50 },
+                    })
+                  }
+                  className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+                >
+                  <option value="all">All types</option>
+                  {options.map((value) => (
+                    <option key={value} value={value}>
+                      {typeNames[value]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </details>
+            {data.offline && (
+              <p className="text-sm" role="status">
+                Offline · available history
+              </p>
+            )}
+            <LoadingRegion
+              loading={loading}
+              refreshing={data.refreshing}
+              label={
+                tab === "logs" ? "Reading progress history" : "Journal history"
+              }
+            >
+              {data.error && (
+                <LoadingError
+                  message={data.error}
+                  onRetry={() => void data.refetch()}
+                />
+              )}
               {loading ? (
                 <ReadingHistorySkeleton />
-              ) : error && !data ? null : filteredLogs.length === 0 ? (
+              ) : !data.loaded && data.error ? null : shown.length === 0 ? (
                 <PremiumEmptyState
-                  asset={searchQuery ? "noResults" : "emptyProgress"}
-                  title="No progress logs found"
-                  description={
-                    searchQuery
-                      ? "Try another book title or note."
-                      : "Log progress from a book page to build your history."
+                  asset={
+                    query || type !== "all"
+                      ? "noResults"
+                      : tab === "logs"
+                      ? "emptyProgress"
+                      : "emptyJournal"
                   }
+                  title={
+                    query || type !== "all"
+                      ? "No matching entries in loaded history"
+                      : tab === "logs"
+                      ? "No progress logs found"
+                      : "No journal entries found"
+                  }
+                  description={
+                    query || type !== "all"
+                      ? "Try another search or filter, or load more available history."
+                      : data.offline
+                      ? "Reconnect to check entries from your other devices."
+                      : tab === "logs"
+                      ? "Log progress from a book page to build your history."
+                      : "Notes, quotes and reflections from your books will appear here."
+                  }
+                  variant="plain"
                   size="compact"
                 />
               ) : (
-                filteredLogs.map((log) => (
-                  <Link
-                    key={log.id}
-                    to={`/book/${encodeURIComponent(log.book_id)}`}
-                    aria-label={`Open ${log.books.title}, progress log from ${format(new Date(log.logged_at), "PPp")}`}
-                    className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                  >
-                  <Card>
-                    <CardContent className="p-4">
-                      <div className="flex gap-4">
-                        {/* Book Cover */}
-                        <div className="flex-shrink-0">
-                          {log.books.cover_url ? (
-                            <img
-                              src={log.books.cover_url}
-                              alt={log.books.title}
-                              className="w-16 h-24 object-cover rounded shadow-sm"
-                            />
-                          ) : (
-                            <div className="w-16 h-24 bg-gradient-primary rounded flex items-center justify-center">
-                              <Book className="h-8 w-8 text-white" />
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Log Details */}
-                        <div className="flex-1 min-w-0">
-                          <h3 className="font-serif font-semibold truncate">
-                            {log.books.title}
-                          </h3>
-                          {log.books.author && (
-                            <p className="font-serif text-sm text-muted-foreground truncate">
-                              by {log.books.author}
-                            </p>
-                          )}
-
-                          <div className="flex flex-wrap gap-2 mt-2">
-                            <Badge variant="outline">
-                              Page {log.page_number}
-                            </Badge>
-                            {log.chapter_number && (
-                              <Badge variant="outline">
-                                Chapter {log.chapter_number}
-                              </Badge>
-                            )}
-                            {log.time_spent_minutes && (
-                              <Badge variant="secondary">
-                                <Clock className="h-3 w-3 mr-1" />
-                                {log.time_spent_minutes} min
-                              </Badge>
-                            )}
-                            <Badge variant="secondary" className="capitalize">
-                              {log.log_type.replace("_", " ")}
-                            </Badge>
-                          </div>
-
-                          {log.notes && (
-                            <p className="font-serif text-sm text-muted-foreground mt-2 line-clamp-2">
-                              {log.notes}
-                            </p>
-                          )}
-
-                          <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
-                            <Calendar className="h-3 w-3" />
-                            {format(new Date(log.logged_at), "PPp")}
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                  </Link>
-                ))
+                <div className="space-y-6">
+                  {[...groups].map(([day, group]) => (
+                    <section key={day} aria-label={group.label}>
+                      <h3 className="border-b border-border pb-3 font-display text-lg font-semibold">
+                        {group.label}
+                      </h3>
+                      <ol>
+                        {group.items.map((item) => (
+                          <TimelineEntry key={item.id} item={item} />
+                        ))}
+                      </ol>
+                    </section>
+                  ))}
+                </div>
               )}
-            </TabsContent>
-
-            {/* Journal Entries Tab */}
-            <TabsContent value="journals" className="space-y-4">
-              {loading ? (
-                <ReadingHistorySkeleton />
-              ) : error && !data ? null : filteredJournals.length === 0 ? (
-                <PremiumEmptyState
-                  asset={searchQuery ? "noResults" : "emptyJournal"}
-                  title="No journal entries found"
-                  description={
-                    searchQuery
-                      ? "Try another book title, tag, or phrase."
-                      : "Journal entries from book pages will appear here."
-                  }
-                  size="compact"
-                />
-              ) : (
-                filteredJournals.map((entry) => (
-                  <Link
-                    key={entry.id}
-                    to={`/book/${encodeURIComponent(entry.book_id)}`}
-                    aria-label={`Open ${entry.books.title}, ${entry.title || entry.entry_type} from ${format(new Date(entry.created_at), "PPp")}`}
-                    className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                  >
-                  <Card>
-                    <CardHeader>
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-1">
-                            <Badge variant="secondary" className="capitalize">
-                              {entry.entry_type}
-                            </Badge>
-                            {entry.page_reference && (
-                              <Badge variant="outline">
-                                Page {entry.page_reference}
-                              </Badge>
-                            )}
-                          </div>
-                          {entry.title && (
-                            <CardTitle className="font-serif text-lg">
-                              {entry.title}
-                            </CardTitle>
-                          )}
-                        </div>
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="flex gap-4">
-                        {/* Book Cover */}
-                        <div className="flex-shrink-0">
-                          {entry.books.cover_url ? (
-                            <img
-                              src={entry.books.cover_url}
-                              alt={entry.books.title}
-                              className="w-12 h-16 object-cover rounded shadow-sm"
-                            />
-                          ) : (
-                            <div className="w-12 h-16 bg-gradient-primary rounded flex items-center justify-center">
-                              <Book className="h-6 w-6 text-white" />
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="flex-1 min-w-0">
-                          <p className="font-serif text-sm font-medium truncate">
-                            {entry.books.title}
-                          </p>
-                          {entry.books.author && (
-                            <p className="font-serif text-xs text-muted-foreground truncate">
-                              by {entry.books.author}
-                            </p>
-                          )}
-
-                          <p className="font-serif text-sm mt-3 line-clamp-3">
-                            {entry.content}
-                          </p>
-
-                          {entry.tags && entry.tags.length > 0 && (
-                            <div className="flex flex-wrap gap-1 mt-3">
-                              {entry.tags.map((tag, idx) => (
-                                <Badge
-                                  key={idx}
-                                  variant="outline"
-                                  className="text-xs"
-                                >
-                                  {tag}
-                                </Badge>
-                              ))}
-                            </div>
-                          )}
-
-                          <div className="flex items-center gap-2 mt-3 text-xs text-muted-foreground">
-                            <Calendar className="h-3 w-3" />
-                            {format(new Date(entry.created_at), "PPp")}
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                  </Link>
-                ))
-              )}
-            </TabsContent>
-          </Tabs>
-        </LoadingRegion>
+            </LoadingRegion>
+            {hasMore && (
+              <Button
+                variant="outline"
+                className={`${action} w-full`}
+                disabled={data.pending}
+                onClick={() => {
+                  update({ limits: { ...context.limits, [tab]: limit + 50 } });
+                  if (filtered.length <= limit) void data.loadMore();
+                }}
+              >
+                {data.pending ? "Loading more history…" : "Load more history"}
+              </Button>
+            )}
+          </TabsContent>
+        </Tabs>
       </div>
     </MobileLayout>
   );

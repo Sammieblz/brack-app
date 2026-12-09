@@ -6,7 +6,7 @@ const scrollPositions = new Map<string, number>();
 export const useScrollPosition = (key?: string) => {
   const location = useLocation();
   const containerRef = useRef<HTMLElement | null>(null);
-  
+
   // Use provided key or default to pathname
   const storageKey = key || location.pathname;
 
@@ -29,38 +29,36 @@ export const useScrollPosition = (key?: string) => {
     // Save scroll position on unmount
     return () => {
       clearTimeout(timeoutId);
-      
-      const currentPosition = containerRef.current
-        ? containerRef.current.scrollTop
+
+      const currentPosition = container instanceof HTMLElement
+        ? container.scrollTop
         : window.scrollY || document.documentElement.scrollTop;
-      
+
       scrollPositions.set(storageKey, currentPosition);
     };
   }, [storageKey]);
 
   useEffect(() => {
     const container = containerRef.current || window;
-    
+
     const handleScroll = () => {
       const scrollTop = containerRef.current
         ? containerRef.current.scrollTop
         : window.scrollY || document.documentElement.scrollTop;
-      
+
       scrollPositions.set(storageKey, scrollTop);
     };
 
     if (containerRef.current) {
-      containerRef.current.addEventListener("scroll", handleScroll, { passive: true });
+      containerRef.current.addEventListener("scroll", handleScroll, {
+        passive: true,
+      });
     } else {
       window.addEventListener("scroll", handleScroll, { passive: true });
     }
 
     return () => {
-      if (containerRef.current) {
-        containerRef.current.removeEventListener("scroll", handleScroll);
-      } else {
-        window.removeEventListener("scroll", handleScroll);
-      }
+      container.removeEventListener("scroll",handleScroll);
     };
   }, [storageKey]);
 
@@ -68,51 +66,38 @@ export const useScrollPosition = (key?: string) => {
 };
 
 // Hook for persisting scroll position in sessionStorage (survives page refresh)
-export const usePersistentScrollPosition = (key?: string) => {
+export const usePersistentScrollPosition = (key?: string, ready = true) => {
   const location = useLocation();
   const containerRef = useRef<HTMLElement | null>(null);
   const storageKey = `scroll_${key || location.pathname}`;
-
   useEffect(() => {
-    const container = containerRef.current || window;
-    
-    // Restore from sessionStorage
-    const savedPosition = sessionStorage.getItem(storageKey);
-    if (savedPosition) {
-      const position = parseInt(savedPosition, 10);
-      const restoreScroll = () => {
-        if (containerRef.current) {
-          containerRef.current.scrollTop = position;
-        } else {
-          window.scrollTo(0, position);
-        }
-      };
-      setTimeout(restoreScroll, 0);
+    const container = containerRef.current;
+    if (!ready || !container) return;
+    let stored: string | null = null;
+    try {
+      stored = sessionStorage.getItem(storageKey);
+    } catch {
+      /* Storage is optional for navigation. */
     }
-
-    // Save scroll position
-    const handleScroll = () => {
-      const scrollTop = containerRef.current
-        ? containerRef.current.scrollTop
-        : window.scrollY || document.documentElement.scrollTop;
-      
-      sessionStorage.setItem(storageKey, scrollTop.toString());
-    };
-
-    if (containerRef.current) {
-      containerRef.current.addEventListener("scroll", handleScroll, { passive: true });
-    } else {
-      window.addEventListener("scroll", handleScroll, { passive: true });
-    }
-
-    return () => {
-      if (containerRef.current) {
-        containerRef.current.removeEventListener("scroll", handleScroll);
-      } else {
-        window.removeEventListener("scroll", handleScroll);
+    const position = stored === null ? null : Number(stored);
+    const timeout =
+      position !== null && Number.isFinite(position) && position >= 0
+        ? setTimeout(() => {
+            if (container.isConnected) container.scrollTop = position;
+          }, 0)
+        : undefined;
+    const save = () => {
+      try {
+        sessionStorage.setItem(storageKey, String(container.scrollTop));
+      } catch {
+        /* Keep scrolling without storage. */
       }
     };
-  }, [storageKey]);
-
+    container.addEventListener("scroll", save, { passive: true });
+    return () => {
+      clearTimeout(timeout);
+      container.removeEventListener("scroll", save);
+    };
+  }, [storageKey, ready]);
   return containerRef;
 };

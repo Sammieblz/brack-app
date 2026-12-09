@@ -5,6 +5,9 @@ import { request } from './state';
 export * from '../adaptive-shell/data';
 
 const noop = () => undefined;
+// Existing fixtures do not exercise History record deep links; unexpected target reads must fail explicitly.
+export const fetchProgressLogById = async () => { throw new Error('Selected progress record outside this fixture'); };
+export const fetchJournalEntryById = async () => { throw new Error('Selected journal record outside this fixture'); };
 const resolved = async () => undefined;
 const unsupported = async () => { throw new Error('Unexpected mutation outside the live-composers fixture'); };
 const stamp = '2026-09-28T12:00:00.000Z';

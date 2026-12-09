@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.reading-session.json",
+  "include": ["history-renewal.config.ts", "../e2e/history-renewal.spec.ts", "../fixtures/history/**/*.ts", "../fixtures/history/**/*.tsx", "../../apps/client/src/vite-env.d.ts"]
+}

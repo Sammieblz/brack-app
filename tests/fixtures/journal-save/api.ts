@@ -1,6 +1,7 @@
 import { copy, fixtureFailures, fixtureState, reader, uploadPhoto } from './state';
 
 export const getCurrentAuthUser = async () => reader;
+export const fetchJournalEntryById = async () => { throw new Error('Selected journal record outside save fixture'); };
 export const fetchJournalEntries = async () => {
   fixtureState.fetches += 1;
   if (fixtureFailures.refresh()) throw Object.assign(new Error('Fixture refresh unavailable'), { status: 503 });

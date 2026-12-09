@@ -73,3 +73,9 @@ Device progress is a labelled non-atomic local snapshot, with other-device/serve
 Final client/fixture types and scoped zero-warning lint passed; the final production build passed (40.379s).88 before/after captures are retained and visually inspected across normal/failure/large-text states. The manifest preserves exact source/capture/report hashes. Local AST update completed11242 nodes/24670 edges; final cluster has779 communities, Obsidian12007 notes and HTML export passed. Three existing Gradle parser warnings remain. Obsidian preserved14 pre-existing collision notes rather than overwrite them; current Goals/History source links were read back. An early cluster ran before update completion; final cluster/export were repeated sequentially. Census:39 routes,544 source modules/styles,332 presentation modules,33 screens,295 components,52 with no static source path. TrophyReveal has no production import after removing render-time celebration; keep its asset disposition in F21.
 
 Next: scoped commit/push excluding three native wrapper edits; then implement History from [checkpoint42](42-reading-history.md), followed by Writing/F14-F21/open CR. The user has authorized continuation and commits.
+
+### F13c follow-up delivered
+
+The subsequent History slice found that SDK error bodies can omit HTTP status. Its verified change preserves the response status in fetchGoals and adds a real query-boundary regression so the existing useGoals access-rejection gate receives403. This follow-up belongs to checkpoint42 and is not retrospectively counted in the original143/47 evidence.
+
+The small status follow-up is delivered with F13c/checkpoint42; the91-unit batch includes its real SDK-boundary regression. It is not added to the original143/47 Goals counts.

@@ -45,3 +45,7 @@ The intended compact Library has a title/context action, a search field, one sta
 ## F13b Goals (2026-12-08)
 
 [Checkpoint41](../41-goals.md) and [Goals evidence](f13b/README.md) preserve143 distinct new browser passes,36 existing regressions,47 units and88 actual page/sheet/form/failure captures. Production build/types/lint and local graph/vault/census are verified within scope. Native/AT/storage/server/performance/contrast acceptance and History/Writing remain separate.
+
+## F13c History (2026-12-08)
+
+[Checkpoint42](../42-reading-history.md) and [History evidence](f13c/README.md) record116 distinct new browser passes/10 intentional skips,549 existing browser regressions,91 units and60 actual-font before/after captures. Types/lint/build and local graph/vault/census passed within scope. The superseded incomplete-session manifest is retained beside the final verification manifest. CR10b owns the observed large-text navigation packing correction; Writing and wider acceptance remain separate.

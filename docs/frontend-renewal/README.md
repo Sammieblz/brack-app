@@ -2,7 +2,7 @@
 
 Date: 2026-09-27. Baseline commit: `8d3b35ecd778f30d52e40498509dc4beab056e42`.
 
-Current checkpoint: **[F13c Reading History](42-reading-history.md), source tracing before implementation.** F13b Goals is implemented/browser-verified in the commit containing [checkpoint41](41-goals.md) and [its manifest](evidence/f13b/verification.json):143 distinct new browser passes,36 existing regressions,47 units and88 retained captures. F13a Home is committed/pushed as `b4c2ba8`. Continue History, then F13d Writing, F14-F21 and remaining corrective queues without routine approval stops. Preserve three unrelated native wrapper edits and native/AT/performance/contrast release gates.
+Current checkpoint: **F13c Reading History implemented and verified within its documented scope; delivery authorized in this commit.** 116 distinct new browser cases passed (10 intentional skips), 91 unit cases and 549 existing browser regressions passed. Actual app/fixture types, zero-warning scoped lint and production build passed; 60 before/after captures were reviewed. See [checkpoint42](42-reading-history.md) and its final manifest. Next: [CR10b large-text navigation](44-native-navigation-density.md), then [F13d Writing](43-writing.md), F14-F21 and open corrective/device/AT/performance/release gates. Preserve the three unrelated native wrapper edits; continuous implementation and commit permission remains active.
 
 ## Outcome
 
@@ -65,7 +65,9 @@ The user's later instructions supersede this plan. The plan's proposed behavior 
 | [39 - F12d Import and backup](39-import-and-backup.md) | Committed `3e6ee0d`: actual Settings data task, safe fresh-preview recovery, visible partial outcomes and complete verification scope |
 | [40 - F13a Home](40-home-goals-history.md) | Reading-first composition, actual invokers, scoped confirmation/reward lifetimes and verification |
 | [41 - F13b Goals](41-goals.md) | Implemented page/sheet/editor, truthful progress and mutation/recovery ownership; full evidence |
-| [42 - F13c Reading History](42-reading-history.md) | Next child: source-backed chronological history, retained context and real record destinations |
+| [42 - F13c Reading History](42-reading-history.md) | Implemented/verified timeline, retained windows and real record destinations |
+| [43 - F13d Writing](43-writing.md) | Source-backed full/quick composer and notebook/delete child boundaries |
+| [44 - CR10b navigation density](44-native-navigation-density.md) | Next bounded correction: preserve reading space at large text |
 | [Fixture evidence](evidence/README.md) | Limited current-state visual inspection with screenshots and explicit limitations |
 
 ## User requirement traceability

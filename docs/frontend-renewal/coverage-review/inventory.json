@@ -1,12 +1,12 @@
 {
-  "baseline": "b4c2ba8fef9736142fa75f1b65d88db2c0233f02",
+  "baseline": "9021d72be620a0fb0dc2575a02e968253e99bf6d",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
-    "modules": 544,
-    "presentation": 332,
+    "modules": 548,
+    "presentation": 333,
     "screens": 33,
-    "components": 295,
+    "components": 296,
     "presentationWithoutSourcePath": 52
   },
   "commits": {
@@ -3227,6 +3227,7 @@
       "imports": [
         "apps/client/src/components/JournalEntryCard.tsx",
         "apps/client/src/components/JournalEntryDialog.tsx",
+        "apps/client/src/components/ReadingRecordTarget.tsx",
         "apps/client/src/components/empty/PremiumEmptyState.tsx",
         "apps/client/src/components/loading/LoadingRegion.tsx",
         "apps/client/src/components/ui/button.tsx",
@@ -3252,13 +3253,15 @@
         "LoadingRegion",
         "Plus",
         "PremiumEmptyState",
+        "ReadingRecordTarget",
         "Select",
         "SelectContent",
         "SelectItem",
         "SelectTrigger",
         "SelectValue",
         "Skeleton",
-        "div"
+        "div",
+        "p"
       ],
       "directTestImporters": [
         "apps/client/src/components/NestedReaderLoading.test.tsx",
@@ -3281,7 +3284,8 @@
         "apps/client/src/components/ui/badge.tsx",
         "apps/client/src/components/ui/button.tsx",
         "apps/client/src/components/ui/card.tsx",
-        "apps/client/src/hooks/useJournalEntries.ts"
+        "apps/client/src/hooks/useJournalEntries.ts",
+        "apps/client/src/lib/readingHistory.ts"
       ],
       "importedBy": [
         "apps/client/src/components/JournalEntriesList.tsx"
@@ -3385,6 +3389,7 @@
         "apps/client/src/components/JournalPromptHandler.test.tsx",
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/reading-session/main.tsx"
       ],
@@ -5836,23 +5841,19 @@
       "path": "apps/client/src/components/ProgressLogItem.tsx",
       "role": "component",
       "imports": [
-        "apps/client/src/components/ui/badge.tsx",
-        "apps/client/src/components/ui/card.tsx",
         "apps/client/src/config/iconography.ts",
-        "apps/client/src/utils/index.ts"
+        "apps/client/src/lib/readingHistory.ts"
       ],
       "importedBy": [
         "apps/client/src/screens/BookDetail.tsx"
       ],
       "jsx": [
-        "APP_ICONS.bookDetail.logProgress",
         "APP_ICONS.stats.pagesRead",
-        "APP_ICONS.stats.readingTime",
-        "Badge",
-        "Card",
+        "article",
         "div",
         "p",
-        "span"
+        "span",
+        "strong"
       ],
       "directTestImporters": [],
       "changedIn": [],
@@ -6440,6 +6441,26 @@
       "sourceReachable": true,
       "routeImportReachability": [
         "/settings"
+      ]
+    },
+    {
+      "path": "apps/client/src/components/ReadingRecordTarget.tsx",
+      "role": "component",
+      "imports": [],
+      "importedBy": [
+        "apps/client/src/components/JournalEntriesList.tsx",
+        "apps/client/src/screens/BookDetail.tsx"
+      ],
+      "jsx": [
+        "div"
+      ],
+      "directTestImporters": [
+        "apps/client/src/components/ReadingRecordTarget.test.tsx"
+      ],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/book/:id"
       ]
     },
     {
@@ -7268,6 +7289,7 @@
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
@@ -9355,7 +9377,6 @@
         "apps/client/src/components/JournalEntryCard.tsx",
         "apps/client/src/components/JournalEntryDialog.tsx",
         "apps/client/src/components/ProfileDrawer.tsx",
-        "apps/client/src/components/ProgressLogItem.tsx",
         "apps/client/src/components/ReadingHabitsSection.tsx",
         "apps/client/src/components/SwipeableBookListsCarousel.tsx",
         "apps/client/src/components/SyncReviewDialog.tsx",
@@ -9380,7 +9401,6 @@
         "apps/client/src/screens/Feed.tsx",
         "apps/client/src/screens/Onboarding.tsx",
         "apps/client/src/screens/Readers.tsx",
-        "apps/client/src/screens/ReadingHistory.tsx",
         "apps/client/src/screens/ReviewDetail.tsx",
         "apps/client/src/screens/Reviews.tsx",
         "apps/client/src/screens/UserProfile.tsx"
@@ -9572,6 +9592,7 @@
         "apps/client/src/screens/PostSignupPermissions.tsx",
         "apps/client/src/screens/Profile.tsx",
         "apps/client/src/screens/Readers.tsx",
+        "apps/client/src/screens/ReadingHistory.tsx",
         "apps/client/src/screens/ResetPassword.tsx",
         "apps/client/src/screens/ReviewDetail.tsx",
         "apps/client/src/screens/Reviews.tsx",
@@ -9664,7 +9685,6 @@
         "apps/client/src/components/BookCard.tsx",
         "apps/client/src/components/JournalEntriesList.tsx",
         "apps/client/src/components/JournalEntryCard.tsx",
-        "apps/client/src/components/ProgressLogItem.tsx",
         "apps/client/src/components/QuoteCollection.tsx",
         "apps/client/src/components/ReadingHabitsSection.tsx",
         "apps/client/src/components/ReadingStatsWidget.tsx",
@@ -9712,7 +9732,6 @@
         "apps/client/src/screens/PostSignupPermissions.tsx",
         "apps/client/src/screens/Profile.tsx",
         "apps/client/src/screens/Readers.tsx",
-        "apps/client/src/screens/ReadingHistory.tsx",
         "apps/client/src/screens/ResetPassword.tsx",
         "apps/client/src/screens/ReviewDetail.tsx",
         "apps/client/src/screens/Reviews.tsx",
@@ -11354,6 +11373,7 @@
         "tests/fixtures/acquisition-scanner/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
@@ -11586,6 +11606,7 @@
         "tests/fixtures/action-feedback/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/journal-save/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
@@ -11662,6 +11683,7 @@
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/journal-save/main.tsx",
         "tests/fixtures/library-interactions/main.tsx",
@@ -12204,6 +12226,7 @@
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
@@ -12275,6 +12298,7 @@
         "tests/fixtures/book-detail/timer.ts",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/journal-save/main.tsx",
         "tests/fixtures/library-interactions/main.tsx",
@@ -12401,6 +12425,7 @@
       "directTestImporters": [
         "apps/client/src/contexts/RewardFeedbackContext.test.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx"
       ],
       "changedIn": [],
@@ -12590,6 +12615,7 @@
       "directTestImporters": [
         "apps/client/src/contexts/TimerContext.test.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/reading-session/main.tsx"
       ],
@@ -12925,6 +12951,7 @@
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
@@ -12996,6 +13023,7 @@
         "apps/client/src/hooks/usePosts.ts",
         "apps/client/src/hooks/usePresenceHeartbeat.ts",
         "apps/client/src/hooks/useProgressLogs.ts",
+        "apps/client/src/hooks/useReadingHistory.ts",
         "apps/client/src/hooks/useReviewsFeed.ts",
         "apps/client/src/hooks/useSocialFeed.ts",
         "apps/client/src/hooks/useUserNotifications.ts",
@@ -14326,6 +14354,30 @@
       ]
     },
     {
+      "path": "apps/client/src/hooks/useReadingHistory.ts",
+      "role": "hook",
+      "imports": [
+        "apps/client/src/hooks/useAuth.ts",
+        "apps/client/src/lib/readingHistory.ts",
+        "apps/client/src/services/api/client.ts",
+        "apps/client/src/services/api/index.ts",
+        "apps/client/src/services/connectivity.ts",
+        "apps/client/src/services/readingHistory.ts"
+      ],
+      "importedBy": [
+        "apps/client/src/screens/ReadingHistory.tsx"
+      ],
+      "jsx": [],
+      "directTestImporters": [
+        "apps/client/src/hooks/useReadingHistory.test.tsx"
+      ],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/history"
+      ]
+    },
+    {
       "path": "apps/client/src/hooks/useReadingProfile.ts",
       "role": "hook",
       "imports": [
@@ -14434,8 +14486,7 @@
         "apps/client/src/hooks/useUserSearch.ts",
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/EditBook.tsx",
-        "apps/client/src/screens/ProgressTracking.tsx",
-        "apps/client/src/screens/ReadingHistory.tsx"
+        "apps/client/src/screens/ProgressTracking.tsx"
       ],
       "jsx": [],
       "directTestImporters": [
@@ -14454,7 +14505,6 @@
         "/edit-book/:id",
         "/feed",
         "/goals-management",
-        "/history",
         "/readers"
       ]
     },
@@ -14520,7 +14570,9 @@
         "apps/client/src/components/MobileLayout.tsx"
       ],
       "jsx": [],
-      "directTestImporters": [],
+      "directTestImporters": [
+        "apps/client/src/hooks/useScrollPosition.test.tsx"
+      ],
       "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [
@@ -14936,6 +14988,7 @@
         "tests/fixtures/date-picker/main.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/ionic-fit/baseline.tsx",
         "tests/fixtures/ionic-fit/main.tsx",
@@ -15797,6 +15850,29 @@
         "/book/:id",
         "/book/:id/progress",
         "/dashboard"
+      ]
+    },
+    {
+      "path": "apps/client/src/lib/readingHistory.ts",
+      "role": "support",
+      "imports": [],
+      "importedBy": [
+        "apps/client/src/components/JournalEntryCard.tsx",
+        "apps/client/src/components/ProgressLogItem.tsx",
+        "apps/client/src/hooks/useReadingHistory.ts",
+        "apps/client/src/screens/ReadingHistory.tsx",
+        "apps/client/src/services/readingHistory.ts"
+      ],
+      "jsx": [],
+      "directTestImporters": [
+        "apps/client/src/hooks/useReadingHistory.test.tsx",
+        "apps/client/src/lib/readingHistory.test.ts"
+      ],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/book/:id",
+        "/history"
       ]
     },
     {
@@ -16746,6 +16822,7 @@
         "apps/client/src/components/ProgressLogItem.tsx",
         "apps/client/src/components/ProgressLogger.tsx",
         "apps/client/src/components/QuickProgressWidget.tsx",
+        "apps/client/src/components/ReadingRecordTarget.tsx",
         "apps/client/src/components/book-detail/BookReadingHeader.tsx",
         "apps/client/src/components/empty/PremiumEmptyState.tsx",
         "apps/client/src/components/library/LibraryRemoveDialog.tsx",
@@ -16801,6 +16878,7 @@
         "ProgressLogItem",
         "ProgressLogger",
         "QuickProgressWidget",
+        "ReadingRecordTarget",
         "ReviewCard",
         "ReviewForm",
         "Skeleton",
@@ -16824,6 +16902,7 @@
       ],
       "directTestImporters": [
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
@@ -17046,6 +17125,7 @@
       "directTestImporters": [
         "apps/client/src/screens/Dashboard.goals.test.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx"
@@ -17454,6 +17534,7 @@
         "tests/fixtures/adaptive-shell/main.tsx",
         "tests/fixtures/catalog-search/main.tsx",
         "tests/fixtures/goals/main.tsx",
+        "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
@@ -17941,28 +18022,21 @@
         "apps/client/src/components/empty/PremiumEmptyState.tsx",
         "apps/client/src/components/loading/LoadingRegion.tsx",
         "apps/client/src/components/skeletons/ReadingRouteSkeletons.tsx",
-        "apps/client/src/components/ui/badge.tsx",
-        "apps/client/src/components/ui/card.tsx",
+        "apps/client/src/components/ui/button.tsx",
         "apps/client/src/components/ui/input.tsx",
         "apps/client/src/components/ui/tabs.tsx",
         "apps/client/src/hooks/useAuth.ts",
-        "apps/client/src/hooks/useRetainedReaderResource.ts",
+        "apps/client/src/hooks/useReadingHistory.ts",
         "apps/client/src/hooks/useUIEnvironment.ts",
-        "apps/client/src/services/api/index.ts"
+        "apps/client/src/lib/readingHistory.ts"
       ],
       "importedBy": [
         "apps/client/src/App.tsx"
       ],
       "jsx": [
         "AppBackButton",
-        "Badge",
         "Book",
-        "Calendar",
-        "Card",
-        "CardContent",
-        "CardHeader",
-        "CardTitle",
-        "Clock",
+        "Button",
         "Input",
         "Link",
         "LoadingError",
@@ -17971,20 +18045,35 @@
         "MobileLayout",
         "PremiumEmptyState",
         "ReadingHistorySkeleton",
+        "Refresh",
         "Search",
         "Tabs",
         "TabsContent",
         "TabsList",
         "TabsTrigger",
+        "TimelineEntry",
+        "article",
+        "details",
         "div",
         "h1",
+        "h2",
         "h3",
+        "h4",
         "img",
-        "p"
+        "label",
+        "li",
+        "ol",
+        "option",
+        "p",
+        "section",
+        "select",
+        "span",
+        "summary"
       ],
       "directTestImporters": [
         "apps/client/src/screens/navigation-recovery.test.tsx",
-        "tests/fixtures/frontend-semantics/main.tsx"
+        "tests/fixtures/frontend-semantics/main.tsx",
+        "tests/fixtures/history/main.tsx"
       ],
       "changedIn": [
         "F02/F03",
@@ -18522,7 +18611,10 @@
       ],
       "jsx": [],
       "directTestImporters": [
-        "tests/fixtures/frontend-semantics/api.ts"
+        "apps/client/src/hooks/useReadingHistory.test.tsx",
+        "apps/client/src/services/api/activity.test.ts",
+        "tests/fixtures/frontend-semantics/api.ts",
+        "tests/fixtures/history/api.ts"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -18907,6 +18999,7 @@
         "apps/client/src/hooks/usePostComments.ts",
         "apps/client/src/hooks/usePosts.ts",
         "apps/client/src/hooks/useProgressLogs.ts",
+        "apps/client/src/hooks/useReadingHistory.ts",
         "apps/client/src/hooks/useRetainedReaderResource.ts",
         "apps/client/src/hooks/useReviewsFeed.ts",
         "apps/client/src/hooks/useSocialFeed.ts",
@@ -19385,6 +19478,7 @@
         "apps/client/src/hooks/usePresenceHeartbeat.ts",
         "apps/client/src/hooks/useProgressLogs.ts",
         "apps/client/src/hooks/useProgressTracking.ts",
+        "apps/client/src/hooks/useReadingHistory.ts",
         "apps/client/src/hooks/useReadingProfile.ts",
         "apps/client/src/hooks/useRecentActivity.ts",
         "apps/client/src/hooks/useReviews.ts",
@@ -19406,7 +19500,6 @@
         "apps/client/src/screens/PostDetail.tsx",
         "apps/client/src/screens/Profile.tsx",
         "apps/client/src/screens/ProgressTracking.tsx",
-        "apps/client/src/screens/ReadingHistory.tsx",
         "apps/client/src/screens/ResetPassword.tsx",
         "apps/client/src/screens/ReviewDetail.tsx",
         "apps/client/src/screens/UserProfile.tsx",
@@ -19480,8 +19573,11 @@
       ],
       "jsx": [],
       "directTestImporters": [
+        "apps/client/src/services/api/historyTargets.test.ts",
         "apps/client/src/services/local/repositories.test.ts",
+        "apps/client/src/services/readingHistory.test.ts",
         "apps/client/src/utils/offlineOperation.journal.test.ts",
+        "tests/fixtures/history/api.ts",
         "tests/fixtures/journal-save/state.ts",
         "tests/fixtures/reading-session/api.ts"
       ],
@@ -19787,6 +19883,7 @@
       ],
       "jsx": [],
       "directTestImporters": [
+        "apps/client/src/services/api/historyTargets.test.ts",
         "apps/client/src/services/api/progress.test.ts",
         "tests/fixtures/reading-progress/api.ts"
       ],
@@ -20536,6 +20633,7 @@
         "apps/client/src/hooks/useJournalEntries.ts",
         "apps/client/src/hooks/useNetworkStatus.ts",
         "apps/client/src/hooks/useProgressLogs.ts",
+        "apps/client/src/hooks/useReadingHistory.ts",
         "apps/client/src/screens/BookDetail.tsx",
         "apps/client/src/screens/EditBook.tsx",
         "apps/client/src/screens/MyBooks.tsx",
@@ -20932,6 +21030,7 @@
         "apps/client/src/services/contentSnapshots.ts",
         "apps/client/src/services/dataPortability.ts",
         "apps/client/src/services/goalProgress.ts",
+        "apps/client/src/services/readingHistory.ts",
         "apps/client/src/services/scannerBookFlow.ts",
         "apps/client/src/services/sync/engine.ts",
         "apps/client/src/utils/offlineOperation.ts"
@@ -20943,6 +21042,7 @@
         "apps/client/src/services/api/goals.test.ts",
         "apps/client/src/services/dataPortability.test.ts",
         "apps/client/src/services/goalProgress.test.ts",
+        "apps/client/src/services/readingHistory.test.ts",
         "apps/client/src/services/sync/engine.test.ts"
       ],
       "changedIn": [],
@@ -21295,6 +21395,26 @@
       ]
     },
     {
+      "path": "apps/client/src/services/readingHistory.ts",
+      "role": "support",
+      "imports": [
+        "apps/client/src/lib/readingHistory.ts",
+        "apps/client/src/services/local/index.ts"
+      ],
+      "importedBy": [
+        "apps/client/src/hooks/useReadingHistory.ts"
+      ],
+      "jsx": [],
+      "directTestImporters": [
+        "apps/client/src/services/readingHistory.test.ts"
+      ],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/history"
+      ]
+    },
+    {
       "path": "apps/client/src/services/scannerBookFlow.ts",
       "role": "support",
       "imports": [
@@ -21547,6 +21667,7 @@
         "apps/client/src/services/sync/bookConflict.test.ts",
         "apps/client/src/services/sync/conflicts.test.ts",
         "apps/client/src/services/sync/failurePresentation.test.ts",
+        "tests/fixtures/history/api.ts",
         "tests/fixtures/library-tasks/api.ts",
         "tests/fixtures/reading-progress/api.ts",
         "tests/fixtures/reading-session/api.ts"
@@ -21852,6 +21973,7 @@
         "apps/client/src/services/local/bookIdentityRemap.test.ts",
         "apps/client/src/services/local/repositories.test.ts",
         "apps/client/src/services/onboardingDraft.test.ts",
+        "apps/client/src/services/readingHistory.test.ts",
         "apps/client/src/services/sync/conflicts.test.ts",
         "apps/client/src/services/sync/engine.test.ts",
         "apps/client/src/utils/bookIdentity.test.ts",
@@ -22179,7 +22301,6 @@
       ],
       "importedBy": [
         "apps/client/src/components/FloatingTimerWidget.tsx",
-        "apps/client/src/components/ProgressLogItem.tsx",
         "apps/client/src/screens/BookDetail.tsx",
         "apps/client/src/screens/ProgressTracking.tsx"
       ],

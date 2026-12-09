@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-Current checkpoint: **[F13c Reading History](42-reading-history.md), source tracing before implementation.** F13b Goals is implemented/browser-verified in the commit containing [checkpoint41](41-goals.md) and [its manifest](evidence/f13b/verification.json):143 distinct new browser passes,36 existing regressions,47 units and88 retained captures. F13a Home is committed/pushed as `b4c2ba8`. Continue History, then F13d Writing, F14-F21 and remaining corrective queues without routine approval stops. Preserve three unrelated native wrapper edits and native/AT/performance/contrast release gates.
+Current checkpoint: **F13c Reading History implemented and verified within its documented scope; delivery authorized in this commit.** 116 distinct new browser cases passed (10 intentional skips), 91 unit cases and 549 existing browser regressions passed. Actual app/fixture types, zero-warning scoped lint and production build passed; 60 before/after captures were reviewed. See [checkpoint42](42-reading-history.md) and its final manifest. Next: [CR10b large-text navigation](44-native-navigation-density.md), then [F13d Writing](43-writing.md), F14-F21 and open corrective/device/AT/performance/release gates. Preserve the three unrelated native wrapper edits; continuous implementation and commit permission remains active.
 
 Current reading-family dispositions supplement the historical reconciliation below:
 

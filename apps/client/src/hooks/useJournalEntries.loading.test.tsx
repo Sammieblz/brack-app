@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   read: vi.fn(),
+  selected: vi.fn(),
   local: vi.fn(),
   upsert: vi.fn(),
   online: vi.fn(),
@@ -11,9 +12,13 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/services/api", () => ({
   getCurrentAuthUser: async () => ({ id: "reader" }),
   fetchJournalEntries: mocks.read,
+  fetchJournalEntryById: mocks.selected,
 }));
 vi.mock("@/services/local", () => ({
-  journalRepo: { listRecords: mocks.local, upsertRemote: mocks.upsert },
+  journalRepo: {
+    listRecords: mocks.local,
+    upsertRemoteManyPreservingLocal: mocks.upsert,
+  },
 }));
 vi.mock("@/services/connectivity", () => ({
   isConnectivityAvailable: mocks.online,
@@ -36,13 +41,41 @@ const deferred = <T,>() => {
 };
 
 beforeEach(() => {
-  vi.clearAllMocks();
+  vi.resetAllMocks();
   mocks.online.mockReturnValue(true);
   mocks.local.mockResolvedValue([]);
+  mocks.selected.mockResolvedValue(null);
 });
 afterEach(cleanup);
 
 describe("journal local-first loading", () => {
+  it("reads an exact full entry outside the collection window and validates its reader/book", async () => {
+    const entry = {
+      id: "selected",
+      user_id: "reader",
+      book_id: "book",
+      entry_type: "note",
+      content: "Full selected words",
+      content_format: "tiptap",
+      content_json: { type: "doc" },
+      photo_url: "photo",
+      created_at: "2026-12-07T12:00:00Z",
+      updated_at: "2026-12-07T12:00:00Z",
+    };
+    mocks.read.mockResolvedValue([]);
+    mocks.selected.mockResolvedValue(entry);
+    mocks.upsert.mockImplementation(async (_owner, rows) => {
+      mocks.local.mockResolvedValue(
+        rows.map((data) => ({ data, status: "synced" }))
+      );
+    });
+    const { result } = renderHook(() =>
+      useJournalEntries("book", "reader", "selected")
+    );
+    await waitFor(() => expect(result.current.entries).toEqual([entry]));
+    expect(mocks.selected).toHaveBeenCalledWith("reader", "book", "selected");
+    expect(mocks.upsert).toHaveBeenCalledWith("reader", [entry]);
+  });
   it("shows local writing before a slow remote request and retains it on transient failure", async () => {
     const remote = deferred<unknown[]>();
     const entry = {
@@ -70,7 +103,7 @@ describe("journal local-first loading", () => {
     mocks.online.mockReturnValue(false);
     const { result, rerender } = renderHook(
       ({ bookId }) => useJournalEntries(bookId, "reader"),
-      { initialProps: { bookId: "book" } },
+      { initialProps: { bookId: "book" } }
     );
     await waitFor(() => expect(result.current.hasLoaded).toBe(true));
     expect(result.current.entries).toEqual([]);

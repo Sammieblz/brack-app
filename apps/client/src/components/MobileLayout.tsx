@@ -1,4 +1,11 @@
-import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { useLocation } from "react-router-dom";
 import { MobileBottomNav } from "./MobileBottomNav";
 import { AppSidebar } from "@/components/AppSidebar";
@@ -9,20 +16,32 @@ import { ShellNavigationProvider } from "./ShellNavigation";
 import { usePersistentScrollPosition } from "@/hooks/useScrollPosition";
 import { useUIEnvironment } from "@/hooks/useUIEnvironment";
 import { useOverlayViewport } from "@/hooks/useOverlayViewport";
-import { getShellNavigation, isShellEditingTarget } from "@/lib/shellPresentation";
+import {
+  getShellNavigation,
+  isShellEditingTarget,
+} from "@/lib/shellPresentation";
 
 interface MobileLayoutProps {
   children: ReactNode;
   showBottomNav?: boolean;
   showTopNav?: boolean;
+  scrollRestoration?: { key: string; ready: boolean };
 }
 
-export const MobileLayout = ({ children, showBottomNav = true, showTopNav = true }: MobileLayoutProps) => {
+export const MobileLayout = ({
+  children,
+  showBottomNav = true,
+  showTopNav = true,
+  scrollRestoration,
+}: MobileLayoutProps) => {
   const environment = useUIEnvironment();
   const viewport = useOverlayViewport();
   const navigation = showTopNav ? getShellNavigation(environment) : "none";
   const location = useLocation();
-  const scrollRef = usePersistentScrollPosition(location.pathname);
+  const scrollRef = usePersistentScrollPosition(
+    scrollRestoration?.key ?? location.pathname,
+    scrollRestoration?.ready ?? true
+  );
   const footerRef = useRef<HTMLDivElement>(null);
   const [footerHeight, setFooterHeight] = useState(0);
   const [editing, setEditing] = useState(false);
@@ -35,13 +54,26 @@ export const MobileLayout = ({ children, showBottomNav = true, showTopNav = true
       // Focusing an action blurs the editor during pointerdown. Restoring the
       // footer here can cover that same action before pointerup/click arrives.
       if (contacts.size > 0) return;
-      setEditing(Boolean(scrollRef.current?.contains(document.activeElement)) &&
-        isShellEditingTarget(document.activeElement));
+      setEditing(
+        Boolean(scrollRef.current?.contains(document.activeElement)) &&
+          isShellEditingTarget(document.activeElement)
+      );
     };
-    const afterFocus = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
-    const pointerDown = (event: PointerEvent) => { contacts.add(event.pointerId); };
-    const pointerEnd = (event: PointerEvent) => { contacts.delete(event.pointerId); afterFocus(); };
-    const blur = () => { contacts.clear(); afterFocus(); };
+    const afterFocus = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    const pointerDown = (event: PointerEvent) => {
+      contacts.add(event.pointerId);
+    };
+    const pointerEnd = (event: PointerEvent) => {
+      contacts.delete(event.pointerId);
+      afterFocus();
+    };
+    const blur = () => {
+      contacts.clear();
+      afterFocus();
+    };
     document.addEventListener("pointerdown", pointerDown, true);
     window.addEventListener("pointerup", pointerEnd, true);
     window.addEventListener("pointercancel", pointerEnd, true);
@@ -63,7 +95,8 @@ export const MobileLayout = ({ children, showBottomNav = true, showTopNav = true
   useLayoutEffect(() => {
     const footer = footerRef.current;
     if (!footer) return;
-    const measure = () => setFooterHeight(footer.getBoundingClientRect().height);
+    const measure = () =>
+      setFooterHeight(footer.getBoundingClientRect().height);
     measure();
     if (typeof ResizeObserver === "undefined") {
       window.addEventListener("resize", measure);
@@ -80,7 +113,12 @@ export const MobileLayout = ({ children, showBottomNav = true, showTopNav = true
     const header = owner.querySelector("header");
     const reveal = () => {
       const focused = document.activeElement;
-      if (!(focused instanceof HTMLElement) || !owner.contains(focused) || header?.contains(focused)) return;
+      if (
+        !(focused instanceof HTMLElement) ||
+        !owner.contains(focused) ||
+        header?.contains(focused)
+      )
+        return;
       // Safari can focus a tab panel between touchend and click. Revealing the
       // entire task then moves the tapped control before its click is dispatched.
       // Leave container focus to the browser; reveal its individual fields/actions.
@@ -90,8 +128,15 @@ export const MobileLayout = ({ children, showBottomNav = true, showTopNav = true
       const styles = getComputedStyle(owner);
       const topClearance = parseFloat(styles.scrollPaddingTop) || 0;
       const bottomClearance = parseFloat(styles.scrollPaddingBottom) || 0;
-      if (field.bottom > bounds.bottom - bottomClearance || field.top < bounds.top + topClearance) {
-        focused.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+      if (
+        field.bottom > bounds.bottom - bottomClearance ||
+        field.top < bounds.top + topClearance
+      ) {
+        focused.scrollIntoView({
+          block: "nearest",
+          inline: "nearest",
+          behavior: "instant",
+        });
       }
     };
     reveal();
@@ -99,16 +144,25 @@ export const MobileLayout = ({ children, showBottomNav = true, showTopNav = true
     // A pointer contact must keep its target still through activation; it also
     // lets readers intentionally scroll a focused field without snapping back.
     const pointers = new Set<number>();
-    const pointerDown = (event: PointerEvent) => { pointers.add(event.pointerId); };
-    const pointerEnd = (event: PointerEvent) => { pointers.delete(event.pointerId); };
+    const pointerDown = (event: PointerEvent) => {
+      pointers.add(event.pointerId);
+    };
+    const pointerEnd = (event: PointerEvent) => {
+      pointers.delete(event.pointerId);
+    };
     const resetPointers = () => pointers.clear();
-    const focusIn = () => { if (pointers.size === 0) reveal(); };
+    const focusIn = () => {
+      if (pointers.size === 0) reveal();
+    };
     owner.addEventListener("pointerdown", pointerDown, true);
     window.addEventListener("pointerup", pointerEnd, true);
     window.addEventListener("pointercancel", pointerEnd, true);
     window.addEventListener("blur", resetPointers);
     owner.addEventListener("focusin", focusIn);
-    const observer = header && typeof ResizeObserver !== "undefined" ? new ResizeObserver(reveal) : null;
+    const observer =
+      header && typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(reveal)
+        : null;
     if (header && observer) observer.observe(header);
     return () => {
       owner.removeEventListener("pointerdown", pointerDown, true);
@@ -118,25 +172,56 @@ export const MobileLayout = ({ children, showBottomNav = true, showTopNav = true
       owner.removeEventListener("focusin", focusIn);
       observer?.disconnect();
     };
-  }, [environment.layoutWidth, viewport.height, viewport.top, footerHeight, environment.visualScale, scrollRef]);
+  }, [
+    environment.layoutWidth,
+    viewport.height,
+    viewport.top,
+    footerHeight,
+    environment.visualScale,
+    scrollRef,
+  ]);
 
   // Preserve the complete ancestor chain and main node while changing chrome.
   // Safe bottom belongs to this footer once; main needs no guessed tab padding.
   return (
     <ShellNavigationProvider>
-      <SidebarProvider defaultOpen keyboardShortcutEnabled={navigation === "sidebar"} className="app-shell min-h-0 overflow-hidden"
-        data-shell-navigation={navigation} data-shell-editing={editing}
-        style={{ height: viewport.height || "100dvh", marginTop: viewport.top,
-          "--app-shell-bottom-height": `${footerHeight}px`,
-          "--app-shell-viewport-bottom": `${Math.max(0, environment.layoutHeight - viewport.height - viewport.top)}px`,
-        } as CSSProperties}>
+      <SidebarProvider
+        defaultOpen
+        keyboardShortcutEnabled={navigation === "sidebar"}
+        className="app-shell min-h-0 overflow-hidden"
+        data-shell-navigation={navigation}
+        data-shell-editing={editing}
+        style={
+          {
+            height: viewport.height || "100dvh",
+            marginTop: viewport.top,
+            "--app-shell-bottom-height": `${footerHeight}px`,
+            "--app-shell-viewport-bottom": `${Math.max(
+              0,
+              environment.layoutHeight - viewport.height - viewport.top
+            )}px`,
+          } as CSSProperties
+        }
+      >
         {navigation === "sidebar" && <AppSidebar />}
         <div className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-background">
-          <main ref={scrollRef} data-app-scroll-container="true" className="app-scroll-container min-w-0 flex-1">
+          <main
+            ref={scrollRef}
+            data-app-scroll-container="true"
+            className="app-scroll-container min-w-0 flex-1"
+          >
             {children}
-            <ScrollToTop containerRef={scrollRef} resetKey={location.pathname} />
+            <ScrollToTop
+              containerRef={scrollRef}
+              resetKey={location.pathname}
+            />
           </main>
-          <div ref={footerRef} data-shell-footer className="app-shell-footer" hidden={editing}>
+          <div
+            ref={footerRef}
+            data-shell-footer
+            className="app-shell-footer"
+            hidden={editing}
+          >
             <ShellUtilitiesSlot />
             {showTabs && <MobileBottomNav />}
           </div>
