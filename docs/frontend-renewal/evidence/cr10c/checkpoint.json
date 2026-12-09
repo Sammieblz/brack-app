@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-09",
+  "status": "source_plan_and_before_observations_only_no_implementation",
+  "parent": "History04ba214 plus verified CR10b stylesheet in the commit containing checkpoint44",
+  "captures": [
+    {
+      "path": "docs/frontend-renewal/evidence/cr10c/before/history-compact200-timeline.png",
+      "sha256": "87a77cbbe960609e372f6a3480379eab378ab17ab85b55d1430216f4b59a3176"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10c/before/native-landscape200-library.png",
+      "sha256": "3d57febcab8d0cea3bacc2b5929f737ac41632e0a95ccab90bd8681cafab143b"
+    }
+  ],
+  "sources": [
+    {
+      "path": "apps/client/src/hooks/useAppHeader.ts",
+      "sha256": "22c2526e9b6004849ffeda0caeeb905a9a5dce58defad7ee0465734ae16bfba7"
+    },
+    {
+      "path": "apps/client/src/components/MobileHeader.tsx",
+      "sha256": "89a0dcd85f4e6b55c6a35a77e55431f111465b2b7fc380ea58790cc67a8d85ed"
+    },
+    {
+      "path": "apps/client/src/components/NativeHeader.tsx",
+      "sha256": "069114a623c70ce6f33fa88d9b20283945a3215fd906e5b20a0b39824114682d"
+    },
+    {
+      "path": "apps/client/src/screens/ReadingHistory.tsx",
+      "sha256": "02a721fb41e36d53b92bfcd406c64b0d8c2d2b03697d34caa98dafd03631085c"
+    },
+    {
+      "path": "apps/client/src/index.css",
+      "sha256": "e533b3d8df81a1d891b39eb9b67b096cf348dedc423535af2a31cc507bb8b2de"
+    }
+  ],
+  "remaining": "Prove actual height/text-range failures, implement and verify CR10c+F13c2 completely, then Writing/main tickets",
+  "limits": "Controlled browser/service/viewport/font observations; no physical native/AT/performance acceptance"
+}

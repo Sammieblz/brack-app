@@ -1,0 +1,1801 @@
+{
+  "date": "2026-12-09",
+  "parent": "04ba214",
+  "status": "implemented_verified_within_scope_delivery_authorized",
+  "counts": {
+    "ordinary_passes": 49,
+    "expected_failures": 1,
+    "skips": 1
+  },
+  "expected_failure_cases": [
+    {
+      "title": "sequential link traversal reaches the next destination",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "failed",
+      "actualStatus": "failed"
+    }
+  ],
+  "baseline": [
+    {
+      "title": "labelled navigation preserves reading space: foldable-width200",
+      "engine": "chromium",
+      "mainHeight": 495,
+      "navHeight": 433.75,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 126,
+          "height": 119.1875
+        },
+        {
+          "label": "Library",
+          "width": 126,
+          "height": 119.1875
+        },
+        {
+          "label": "Lists",
+          "width": 126,
+          "height": 119.1875
+        },
+        {
+          "label": "Feed",
+          "width": 126,
+          "height": 119.1875
+        },
+        {
+          "label": "Readers",
+          "width": 126,
+          "height": 170.375
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: compact200",
+      "engine": "chromium",
+      "mainHeight": 517,
+      "navHeight": 382.5625,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 146,
+          "height": 119.1875
+        },
+        {
+          "label": "Library",
+          "width": 146,
+          "height": 119.1875
+        },
+        {
+          "label": "Lists",
+          "width": 146,
+          "height": 119.1875
+        },
+        {
+          "label": "Feed",
+          "width": 146,
+          "height": 119.1875
+        },
+        {
+          "label": "Readers",
+          "width": 146,
+          "height": 119.1875
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: android",
+      "engine": "chromium",
+      "mainHeight": 775,
+      "navHeight": 68.59375,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 74,
+          "height": 59.59375
+        },
+        {
+          "label": "Library",
+          "width": 74,
+          "height": 59.59375
+        },
+        {
+          "label": "Lists",
+          "width": 74,
+          "height": 59.59375
+        },
+        {
+          "label": "Feed",
+          "width": 74,
+          "height": 59.59375
+        },
+        {
+          "label": "Readers",
+          "width": 74,
+          "height": 59.59375
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: pwa200",
+      "engine": "chromium",
+      "mainHeight": 533,
+      "navHeight": 310.5625,
+      "rows": 2,
+      "links": [
+        {
+          "label": "Home",
+          "width": 119.328125,
+          "height": 119.1875
+        },
+        {
+          "label": "Library",
+          "width": 119.328125,
+          "height": 119.1875
+        },
+        {
+          "label": "Lists",
+          "width": 119.34375,
+          "height": 119.1875
+        },
+        {
+          "label": "Feed",
+          "width": 119.328125,
+          "height": 170.375
+        },
+        {
+          "label": "Readers",
+          "width": 119.328125,
+          "height": 170.375
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: tablet200",
+      "engine": "chromium",
+      "mainHeight": 976,
+      "navHeight": 136.1875,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 158.796875,
+          "height": 119.1875
+        },
+        {
+          "label": "Library",
+          "width": 158.796875,
+          "height": 119.1875
+        },
+        {
+          "label": "Lists",
+          "width": 158.796875,
+          "height": 119.1875
+        },
+        {
+          "label": "Feed",
+          "width": 158.796875,
+          "height": 119.1875
+        },
+        {
+          "label": "Readers",
+          "width": 158.8125,
+          "height": 119.1875
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: landscape200",
+      "engine": "chromium",
+      "mainHeight": 254,
+      "navHeight": 136.1875,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 160.796875,
+          "height": 119.1875
+        },
+        {
+          "label": "Library",
+          "width": 160.796875,
+          "height": 119.1875
+        },
+        {
+          "label": "Lists",
+          "width": 160.796875,
+          "height": 119.1875
+        },
+        {
+          "label": "Feed",
+          "width": 160.796875,
+          "height": 119.1875
+        },
+        {
+          "label": "Readers",
+          "width": 160.8125,
+          "height": 119.1875
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: social-off200",
+      "engine": "chromium",
+      "mainHeight": 495,
+      "navHeight": 259.375,
+      "rows": 2,
+      "links": [
+        {
+          "label": "Home",
+          "width": 146,
+          "height": 119.1875
+        },
+        {
+          "label": "Library",
+          "width": 146,
+          "height": 119.1875
+        },
+        {
+          "label": "Lists",
+          "width": 146,
+          "height": 119.1875
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: browser200",
+      "engine": "chromium",
+      "mainHeight": 900,
+      "navHeight": 0,
+      "rows": 0,
+      "links": []
+    },
+    {
+      "title": "labelled navigation preserves reading space: sidebar200",
+      "engine": "chromium",
+      "mainHeight": 900,
+      "navHeight": 0,
+      "rows": 0,
+      "links": []
+    }
+  ],
+  "final": [
+    {
+      "title": "labelled navigation preserves reading space: foldable-width200",
+      "engine": "chromium",
+      "mainHeight": 743,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 256,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: foldable-width",
+      "engine": "chromium",
+      "mainHeight": 835,
+      "navHeight": 65,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Library",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Lists",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Feed",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Readers",
+          "width": 52,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: compact200",
+      "engine": "chromium",
+      "mainHeight": 743,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 296,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: android",
+      "engine": "chromium",
+      "mainHeight": 779,
+      "navHeight": 65,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Library",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Lists",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Feed",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Readers",
+          "width": 74,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: pwa200",
+      "engine": "chromium",
+      "mainHeight": 687,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 366,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: tablet200",
+      "engine": "chromium",
+      "mainHeight": 983,
+      "navHeight": 129,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 158.796875,
+          "height": 112
+        },
+        {
+          "label": "Library",
+          "width": 158.796875,
+          "height": 112
+        },
+        {
+          "label": "Lists",
+          "width": 158.796875,
+          "height": 112
+        },
+        {
+          "label": "Feed",
+          "width": 158.796875,
+          "height": 112
+        },
+        {
+          "label": "Readers",
+          "width": 158.8125,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: medium-width200",
+      "engine": "chromium",
+      "mainHeight": 743,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 496,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: packing-boundary200",
+      "engine": "chromium",
+      "mainHeight": 771,
+      "navHeight": 129,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 100.796875,
+          "height": 112
+        },
+        {
+          "label": "Library",
+          "width": 100.796875,
+          "height": 112
+        },
+        {
+          "label": "Lists",
+          "width": 100.796875,
+          "height": 112
+        },
+        {
+          "label": "Feed",
+          "width": 100.796875,
+          "height": 112
+        },
+        {
+          "label": "Readers",
+          "width": 100.8125,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: landscape200",
+      "engine": "chromium",
+      "mainHeight": 261,
+      "navHeight": 129,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 160.796875,
+          "height": 112
+        },
+        {
+          "label": "Library",
+          "width": 160.796875,
+          "height": 112
+        },
+        {
+          "label": "Lists",
+          "width": 160.796875,
+          "height": 112
+        },
+        {
+          "label": "Feed",
+          "width": 160.796875,
+          "height": 112
+        },
+        {
+          "label": "Readers",
+          "width": 160.8125,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: social-off200",
+      "engine": "chromium",
+      "mainHeight": 495,
+      "navHeight": 109,
+      "rows": 2,
+      "links": [
+        {
+          "label": "Home",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 296,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: browser200",
+      "engine": "chromium",
+      "mainHeight": 900,
+      "navHeight": 0,
+      "rows": 0,
+      "links": []
+    },
+    {
+      "title": "labelled navigation preserves reading space: sidebar200",
+      "engine": "chromium",
+      "mainHeight": 900,
+      "navHeight": 0,
+      "rows": 0,
+      "links": []
+    },
+    {
+      "title": "labelled navigation preserves reading space: foldable-width200",
+      "engine": "webkit",
+      "mainHeight": 743,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 256,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: foldable-width",
+      "engine": "webkit",
+      "mainHeight": 835,
+      "navHeight": 65,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Library",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Lists",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Feed",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Readers",
+          "width": 52,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: compact200",
+      "engine": "webkit",
+      "mainHeight": 743,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 296,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: android",
+      "engine": "webkit",
+      "mainHeight": 779,
+      "navHeight": 65,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Library",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Lists",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Feed",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Readers",
+          "width": 74,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: pwa200",
+      "engine": "webkit",
+      "mainHeight": 687,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 366,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: tablet200",
+      "engine": "webkit",
+      "mainHeight": 983,
+      "navHeight": 129,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 158.796875,
+          "height": 112
+        },
+        {
+          "label": "Library",
+          "width": 158.796875,
+          "height": 112
+        },
+        {
+          "label": "Lists",
+          "width": 158.796875,
+          "height": 112
+        },
+        {
+          "label": "Feed",
+          "width": 158.796875,
+          "height": 112
+        },
+        {
+          "label": "Readers",
+          "width": 158.8125,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: medium-width200",
+      "engine": "webkit",
+      "mainHeight": 743,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 496,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: packing-boundary200",
+      "engine": "webkit",
+      "mainHeight": 771,
+      "navHeight": 129,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 100.796875,
+          "height": 112
+        },
+        {
+          "label": "Library",
+          "width": 100.796875,
+          "height": 112
+        },
+        {
+          "label": "Lists",
+          "width": 100.796875,
+          "height": 112
+        },
+        {
+          "label": "Feed",
+          "width": 100.796875,
+          "height": 112
+        },
+        {
+          "label": "Readers",
+          "width": 100.796875,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: landscape200",
+      "engine": "webkit",
+      "mainHeight": 261,
+      "navHeight": 129,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 160.796875,
+          "height": 112
+        },
+        {
+          "label": "Library",
+          "width": 160.796875,
+          "height": 112
+        },
+        {
+          "label": "Lists",
+          "width": 160.796875,
+          "height": 112
+        },
+        {
+          "label": "Feed",
+          "width": 160.796875,
+          "height": 112
+        },
+        {
+          "label": "Readers",
+          "width": 160.8125,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: social-off200",
+      "engine": "webkit",
+      "mainHeight": 495,
+      "navHeight": 109,
+      "rows": 2,
+      "links": [
+        {
+          "label": "Home",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 296,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: browser200",
+      "engine": "webkit",
+      "mainHeight": 900,
+      "navHeight": 0,
+      "rows": 0,
+      "links": []
+    },
+    {
+      "title": "labelled navigation preserves reading space: sidebar200",
+      "engine": "webkit",
+      "mainHeight": 900,
+      "navHeight": 0,
+      "rows": 0,
+      "links": []
+    },
+    {
+      "title": "labelled navigation preserves reading space: foldable-width200",
+      "engine": "firefox",
+      "mainHeight": 743,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 126,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 256,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: foldable-width",
+      "engine": "firefox",
+      "mainHeight": 835,
+      "navHeight": 65,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Library",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Lists",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Feed",
+          "width": 52,
+          "height": 56
+        },
+        {
+          "label": "Readers",
+          "width": 52,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: compact200",
+      "engine": "firefox",
+      "mainHeight": 743,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 296,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: android",
+      "engine": "firefox",
+      "mainHeight": 779,
+      "navHeight": 65,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Library",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Lists",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Feed",
+          "width": 74,
+          "height": 56
+        },
+        {
+          "label": "Readers",
+          "width": 74,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: pwa200",
+      "engine": "firefox",
+      "mainHeight": 687,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 181,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 366,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: tablet200",
+      "engine": "firefox",
+      "mainHeight": 983,
+      "navHeight": 129,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 158.8000030517578,
+          "height": 112
+        },
+        {
+          "label": "Library",
+          "width": 158.8000030517578,
+          "height": 112
+        },
+        {
+          "label": "Lists",
+          "width": 158.79998779296875,
+          "height": 112
+        },
+        {
+          "label": "Feed",
+          "width": 158.8000030517578,
+          "height": 112
+        },
+        {
+          "label": "Readers",
+          "width": 158.8000030517578,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: medium-width200",
+      "engine": "firefox",
+      "mainHeight": 743,
+      "navHeight": 157,
+      "rows": 3,
+      "links": [
+        {
+          "label": "Home",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Feed",
+          "width": 246,
+          "height": 44
+        },
+        {
+          "label": "Readers",
+          "width": 496,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: packing-boundary200",
+      "engine": "firefox",
+      "mainHeight": 771,
+      "navHeight": 129,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 100.80000305175781,
+          "height": 112
+        },
+        {
+          "label": "Library",
+          "width": 100.80000305175781,
+          "height": 112
+        },
+        {
+          "label": "Lists",
+          "width": 100.79998779296875,
+          "height": 112
+        },
+        {
+          "label": "Feed",
+          "width": 100.80000305175781,
+          "height": 112
+        },
+        {
+          "label": "Readers",
+          "width": 100.80000305175781,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: landscape200",
+      "engine": "firefox",
+      "mainHeight": 261,
+      "navHeight": 129,
+      "rows": 1,
+      "links": [
+        {
+          "label": "Home",
+          "width": 160.8000030517578,
+          "height": 112
+        },
+        {
+          "label": "Library",
+          "width": 160.8000030517578,
+          "height": 112
+        },
+        {
+          "label": "Lists",
+          "width": 160.79998779296875,
+          "height": 112
+        },
+        {
+          "label": "Feed",
+          "width": 160.8000030517578,
+          "height": 112
+        },
+        {
+          "label": "Readers",
+          "width": 160.8000030517578,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: social-off200",
+      "engine": "firefox",
+      "mainHeight": 495,
+      "navHeight": 109,
+      "rows": 2,
+      "links": [
+        {
+          "label": "Home",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Library",
+          "width": 146,
+          "height": 44
+        },
+        {
+          "label": "Lists",
+          "width": 296,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "title": "labelled navigation preserves reading space: browser200",
+      "engine": "firefox",
+      "mainHeight": 900,
+      "navHeight": 0,
+      "rows": 0,
+      "links": []
+    },
+    {
+      "title": "labelled navigation preserves reading space: sidebar200",
+      "engine": "firefox",
+      "mainHeight": 900,
+      "navHeight": 0,
+      "rows": 0,
+      "links": []
+    }
+  ],
+  "captures": [
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/before/chromium-sidebar200.png",
+      "sha256": "47657998393d51aeacc952f06fe76cf7d3b85dadce2f932a447fb09f0e798568"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/before/chromium-android.png",
+      "sha256": "56248f432f59d4191a4fba240e64976dadab0711c9e26bdd864b73b528d2178f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/before/chromium-landscape200.png",
+      "sha256": "2d724eb9eb6bc2ee4031fb6a6e9984666021026bb5cabc1599fac8251e7ad40f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/before/chromium-compact200.png",
+      "sha256": "66c626af66514fcee8fe3a49f300985fb9fea9294e2416bff2317bfeb155ae74"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/before/chromium-social-off200.png",
+      "sha256": "1fdbe37bcf813efe8698cc10dcbe6263a2dfd17893b8f67c671a21440ec9b22c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/before/chromium-pwa200.png",
+      "sha256": "147fc9e36aad24fbb10bcce1a3ab3ffc9168760fdbedb8aaf9389100a07c84f5"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/before/chromium-tablet200.png",
+      "sha256": "6544033e8810492799c8df040ba365156933c4ea078b91dd6735574d6bf67632"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/before/chromium-browser200.png",
+      "sha256": "7c7140a6a960f42adf92040b006aebd6be1952f715e91f2c821a7e35b5d1caa7"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/before/chromium-foldable-width200.png",
+      "sha256": "bed92d36b442d846f6b6fa5491eb6e22aec94116d1cb993015a76446ae9df283"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-sidebar200.png",
+      "sha256": "47657998393d51aeacc952f06fe76cf7d3b85dadce2f932a447fb09f0e798568"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-sidebar200.png",
+      "sha256": "c40dab5f4af53fc161c4689bd7a8073a0fb80657705c14f3ce0342dc284b50d2"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-sidebar200.png",
+      "sha256": "313e7db6cc17c26422f3436795388d50976bc0eaeaef401690e99ef65249ac75"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-android.png",
+      "sha256": "c9bf6d8c2c96d4246201cdf78eceef9352899479ee55d9923345b397a494bbb7"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-android.png",
+      "sha256": "2e088c1cf70e6038570f1ef037d84cc90503f77c9d2aab70d6d4e6c8e184380f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-android.png",
+      "sha256": "52979771876b275f35db6ed4af8f7f33f1cc422be658bc67bccf1f4e01221228"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-landscape200.png",
+      "sha256": "3d57febcab8d0cea3bacc2b5929f737ac41632e0a95ccab90bd8681cafab143b"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-landscape200.png",
+      "sha256": "7061bc27994cd320022366d139a79818c09305f7315d8ff7698ca94873f5c1bc"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-landscape200.png",
+      "sha256": "46fe70be1253547fc958d9d270a18add209bdc25ebeafb1e95444228e5e7968e"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-packing-boundary200.png",
+      "sha256": "38d8ad5683e29369767e3fdf196329f8adadec0233258739ca8960892a5b47ba"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-packing-boundary200.png",
+      "sha256": "6958813c4100d4b2ffb4108dea1c008d224bcee864f2f19fb881f9a76b4c0852"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-packing-boundary200.png",
+      "sha256": "ff3bcdf9a3968a4ecb5f4e019e54bb867f31bc495a225151f9588229dbaa9c9a"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-compact200.png",
+      "sha256": "c9d87dea2ce3b9d7f0d813774484b01cc908271e96c395bfbedb84d9546f3014"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-compact200.png",
+      "sha256": "0df6d2004e685fae661c675b9e5e68cd0a8f781581bac9d69efac50ea033fbb6"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-compact200.png",
+      "sha256": "d1cecdb1f41d73edd0dffd8fe13aa53e10bac8bae91dbcfca16aa6e72abd2879"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-medium-width200.png",
+      "sha256": "8b83ff5dc86598d281222e76ea3ed7ffc199d5bf801965bf4a1625bed772376c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-medium-width200.png",
+      "sha256": "3f8eb08ce98b5454fc40ca27403b83f59d63836da20fd6edecd9372ff3bf1649"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-medium-width200.png",
+      "sha256": "aaf05c6c59c509793f78ae4106ae09fc1e32899679298330bc02930343c4f23b"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-social-off200-destinations.png",
+      "sha256": "cf2b9e5dc7cfc72f040c1f4e5be9d04456ba9292e76f73dd53ceb14b5878cd3d"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-social-off200.png",
+      "sha256": "1fdbe37bcf813efe8698cc10dcbe6263a2dfd17893b8f67c671a21440ec9b22c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-social-off200-destinations.png",
+      "sha256": "11ed6e48d8c17b2859f319e10a5e4cc7bf1ea4a49812b4dd7ad3c9c6929575f8"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-social-off200.png",
+      "sha256": "e6d73518e7e7b78f24ba630eb11be0998afda0a4ddf20b91bc3b4425a1e4cbb3"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-social-off200-destinations.png",
+      "sha256": "68234b57ccf1e971a96dfb97237f450184a9c863e98f248416efc96d061ef624"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-social-off200.png",
+      "sha256": "b177e425b602a1d58f119c7d91a789c03436122aa8de14f2f4f4dce4ccb053a3"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-pwa200.png",
+      "sha256": "8315b8dc68f752968a5dd377fd66630ff437012bb9c6a1825f6d11c0af22d23c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-pwa200.png",
+      "sha256": "a7aef49ae60b66347ad45a2249ffa4eb1f9e0d23284e25b1b43e1d1bcdef4f42"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-pwa200.png",
+      "sha256": "a317529718d1492ad1541eece2be522e11418dcfcc0e447ecd55c44d6d98fd0f"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-tablet200.png",
+      "sha256": "deb370080a19397e4cf5fac9a9f280d0f52390ea7df5aee8e0d9aa16431eb649"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-tablet200.png",
+      "sha256": "6b7f76fb6e5c694e2fa6ebf23745ade57f8be996ea0836d7dd107f9ea3280747"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-tablet200.png",
+      "sha256": "7b73ab9abc486135ed32d172094706642b95997979458766747e3e5be2e841e0"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-foldable-width.png",
+      "sha256": "37ed544339883bcc8f1864e97ee1361c89578bbda6faebcc1805a52c79099d86"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-foldable-width.png",
+      "sha256": "e7efd2bf504d8a2dc561a5c0dcfd5ccae1747324eee9d3ba838a43d1e16ce2ee"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-foldable-width.png",
+      "sha256": "54b016721d36e9774a226c1f82ea3713a866a17dd50b781cc3cd06f14f244ddc"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-browser200.png",
+      "sha256": "8bae3e61bf9178f4f97061884ecc2a889c88004f47da4c241e0cf4858ca391ac"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-browser200.png",
+      "sha256": "fc0121bd03e6af71906daee23258f6f44ed1d5ec91635cf9c04bf7afc29a2d9c"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-browser200.png",
+      "sha256": "e3f5c9dfca03eb0a8fe57b7b55292cfbe34761dbbea5ce58e1a4aefb1b6ddbf9"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-foldable-width200.png",
+      "sha256": "ff110569e882b8c64e2752df7c59d3eb58348095f17810b5cb811c576724f315"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-foldable-width200.png",
+      "sha256": "3aeeda013f6817abd1c1052dc1b117e4aab259a3e26b0526a64b733638d02770"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-foldable-width200.png",
+      "sha256": "af22717841e5ebc8e03280b3042b93b8537804fcdee3cb9002d50f50eb2eccc3"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-fallback-200.png",
+      "sha256": "8aa3c33a516f98aa8ba77de7f3043fe9bf50221fff94f3d5ede6aab0fb2c351b"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-fallback-200.png",
+      "sha256": "063556e20fb368034755af8260ad509c36dd25491634e9619b08c4a69dd7e987"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-fallback-200.png",
+      "sha256": "45c2f818b25a4d3afeb88e086f0bb1d9bf0e4fb9cd275a71c78a3a240d842f9e"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-fallback-100.png",
+      "sha256": "2169af5da874a0bb4b937d7a0fb987a40e5f947edaaf9608759ac44914f9f42d"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/firefox-fallback-100.png",
+      "sha256": "85ae2691a2fa4b9e7b9cc8b520de0b9f41d6229e2e732de8a8b05af305d7dd82"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-fallback-100.png",
+      "sha256": "0eced17bcdf8369a4d5b39e2090dc40b7e428e4d0b1b673c2b11fa07772e7038"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/chromium-safe-inset-touch.png",
+      "sha256": "0ccb90a64d499cab7cf3ccae8598b92511a227a89c40ed39f8d8417f4cb2d886"
+    },
+    {
+      "path": "docs/frontend-renewal/evidence/cr10b/after/webkit-safe-inset-touch.png",
+      "sha256": "00ff1a65112d44f7ec0a972c5eb074922842bad2ba2857cd078281a7e6fd814b"
+    }
+  ],
+  "existing_regressions": 102,
+  "regression_breakdown": {
+    "adaptive_shell": 63,
+    "scroll_return": 21,
+    "history_compact_dark_paper": 18
+  },
+  "reports": [
+    {
+      "path": "test-results/cr10b-baseline.json",
+      "sha256": "24f0fe7938178dfe32df811b032d8f579724e8a126d4311eb49afbeaf952096e",
+      "stats": {
+        "startTime": "2026-12-09T04:48:27.543Z",
+        "duration": 26344.129,
+        "expected": 9,
+        "skipped": 1,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/cr10b-compat-delivery.json",
+      "sha256": "29c4e11fa9c49b15de4109443821650f27bd208874892c875ca652436a643db2",
+      "stats": {
+        "startTime": "2026-12-09T05:06:58.797Z",
+        "duration": 251445.598,
+        "expected": 50,
+        "skipped": 1,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/cr10b-adaptive-regressions.json",
+      "sha256": "a5749e1ab84df3a9643daa0bc16ee046d7baa61a63de4743e88b5622dd46790a",
+      "stats": {
+        "startTime": "2026-12-09T05:11:25.894Z",
+        "duration": 277750.824,
+        "expected": 63,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/cr10a-cr10b-regressions.json",
+      "sha256": "b5e00fcb65732153fbe7bc6b6833dff2f4a246e014af079b1b3535f0816050fc",
+      "stats": {
+        "startTime": "2026-12-09T05:16:07.369Z",
+        "duration": 81261.55900000001,
+        "expected": 21,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/f13c-cr10b-regressions.json",
+      "sha256": "b0df5f85eb3b8bdf07691c6c538085a1b4375ae2c29b9639ce742031071f917d",
+      "stats": {
+        "startTime": "2026-12-09T05:17:32.127Z",
+        "duration": 74020.899,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "checks": [
+    {
+      "path": "test-results/cr10b-client-types.log",
+      "sha256": "bb631d2709a19aa869af67234a0c6f41ec667f518d693e5ce3fd5815b5e020bf"
+    },
+    {
+      "path": "test-results/cr10b-fixture-types-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test-results/cr10b-lint-final-source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test-results/cr10b-build-final.log",
+      "sha256": "04c56855fd1c28761b88fbc9ba4062e82faec238e63d1a41a95759e24f22f333"
+    },
+    {
+      "path": "test-results/cr10b-census.log",
+      "sha256": "75554254de3a24f2103421ae7415f8e318d7afd2cdacaa4faaf5e5a65dfb0f18"
+    },
+    {
+      "path": "test-results/cr10b-graph-final.log",
+      "sha256": "111e006e41b48cb6dfe8c808efaae70444923e78e7cb0ce20d7d7e99b291efec"
+    },
+    {
+      "path": "test-results/cr10b-cluster-final.log",
+      "sha256": "523acd15da130e86c1448eb62a52dc609784bdbe7729b2bc7ceab8cbafeda873"
+    },
+    {
+      "path": "test-results/cr10b-obsidian-final.log",
+      "sha256": "38903728ecee68a2c68bf2af42bc54bf6586e586be67237a7ffce8e5322fab26"
+    },
+    {
+      "path": "test-results/cr10b-html-final.log",
+      "sha256": "ebd2f3459c892f8abd228f07dda83be096a664ecd9ad5434a009eb9f77c8ec45"
+    },
+    {
+      "path": "test-results/cr10b-skill-validation.log",
+      "sha256": "7fdc425b62266e629310481d9a8f34c48b2b4fc0474c452cdf892804cdf43470"
+    }
+  ],
+  "diagnostics": [
+    {
+      "path": "test-results/cr10b-final.json",
+      "sha256": "f8ca930f7140a3ee02f767b0c73fb22344cb930da35fb615ed78b93586a68e62",
+      "stats": {
+        "startTime": "2026-12-09T04:49:27.362Z",
+        "duration": 152877.742,
+        "expected": 20,
+        "skipped": 1,
+        "unexpected": 9,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/cr10b-readable-smoke.json",
+      "sha256": "568fa0aa6e780061b5197964a8ebe6897b525eb893186aa31fdf867d090f56b0",
+      "stats": {
+        "startTime": "2026-12-09T04:53:22.289Z",
+        "duration": 22758.732,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/cr10b-readable-v2.json",
+      "sha256": "4946a159b7f215a6622532e5e0a34d04d87b9c31e4782af00d0dfd0a117a3f3a",
+      "stats": {
+        "startTime": "2026-12-09T04:55:37.763Z",
+        "duration": 58941.439,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/cr10b-webkit-key-probe.json",
+      "sha256": "796cb0ffab49ad9090457d2aa385bbacda23b7dd0641140106890b7c6fdc8a6b",
+      "stats": {
+        "startTime": "2026-12-09T04:57:55.326Z",
+        "duration": 19843.296000000002,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/cr10b-webkit-tab-probe.json",
+      "sha256": "b6a7b3bdee2e26943490b13aa9349a853a096c7f577e04c5badfba49b52d69f7",
+      "stats": {
+        "startTime": "2026-12-09T04:59:16.624Z",
+        "duration": 17628.701,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/cr10b-old-css-key-probe.json",
+      "sha256": "48e86860a92a4e94ebba82cb9f6536822cd761c6270f3408b65c2a0ce9a5d52b",
+      "stats": {
+        "startTime": "2026-12-09T05:00:31.544Z",
+        "duration": 16554.214,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "path": "test-results/cr10b-delivery.json",
+      "sha256": "a52ff2988b1f8dbe84cf10164b6e76e2a551c1cef950c7b47c98b1b10c0ff717",
+      "stats": {
+        "startTime": "2026-12-09T05:01:54.782Z",
+        "duration": 246765.018,
+        "expected": 44,
+        "skipped": 1,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "apps/client/src/index.css",
+      "sha256": "e533b3d8df81a1d891b39eb9b67b096cf348dedc423535af2a31cc507bb8b2de"
+    },
+    {
+      "path": ".codex/skills/brack-frontend-delivery/SKILL.md",
+      "sha256": "eacb0d07fbe180559650f7a5658dcfb37d4bb417acef9603499dbef7b1a5f2d4"
+    },
+    {
+      "path": "tests/e2e/navigation-density.spec.ts",
+      "sha256": "fa80bc7970414803bfdfec64e97c9bd16aad51aa52c8e600023e7919fc742b4b"
+    },
+    {
+      "path": "tests/playwright/navigation-density.config.ts",
+      "sha256": "1d8aa8acb2bf03face80c74ad5269fd8e6215995c68037c4301860db208ab5e5"
+    },
+    {
+      "path": "tests/playwright/tsconfig.navigation-density.json",
+      "sha256": "8bff4fc71b19fec15aad52d89ee7111591f8ba4f48bfcb157ece0f7c84c1885f"
+    }
+  ],
+  "graph": {
+    "nodes": 11387,
+    "edges": 24993,
+    "communities": 773,
+    "obsidian_notes": 12155,
+    "preserved_collision_notes": 5,
+    "pruned_stale_notes": 56,
+    "html_community_edges": 1610
+  },
+  "census": {
+    "routes": 39,
+    "modules": 548,
+    "presentation": 333,
+    "screens": 33,
+    "components": 296,
+    "presentationWithoutSourcePath": 52
+  },
+  "visual_review": {
+    "retained_captures": 56,
+    "representative_images_reviewed": [
+      "before/chromium-compact200.png",
+      "before/chromium-landscape200.png",
+      "after/chromium-android.png",
+      "after/chromium-foldable-width.png",
+      "after/chromium-foldable-width200.png",
+      "after/chromium-tablet200.png",
+      "after/chromium-landscape200.png",
+      "after/chromium-fallback-200.png",
+      "after/webkit-compact200.png",
+      "after/firefox-social-off200-destinations.png",
+      "after/chromium-browser200.png",
+      "after/chromium-medium-width200.png",
+      "after/chromium-packing-boundary200.png",
+      "after/webkit-fallback-200.png",
+      "after/firefox-foldable-width200.png"
+    ],
+    "whole_screen_acceptance": false
+  },
+  "build": {
+    "total_seconds": 42.422,
+    "precache_entries": 125,
+    "precache_KiB": 4036.34
+  },
+  "limits": [
+    "One retained expected failure: installed Windows WebKit sequential link traversal, reproduced against committed pre-change CSS; not an ordinary pass",
+    "Firefox does not emulate the touch context used by this test",
+    "No-container branch is source-derived simulation in current engines, not actual iOS14/WebView proof",
+    "Short landscape sticky-header occupancy remains CR10c/checkpoint45; utility density and full screen acceptance remain CR10",
+    "Physical native/IME/AT/contrast/performance/legal/release gates and F13d/F14-F21 remain",
+    "Three pre-existing native wrapper edits excluded"
+  ],
+  "hash_note": "Exact working bytes before Git newline conversion; overlapping diagnostic matrices are not additive."
+}

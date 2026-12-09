@@ -2,7 +2,7 @@
 
 Date: 2026-09-27. Baseline commit: `8d3b35ecd778f30d52e40498509dc4beab056e42`.
 
-Current checkpoint: **F13c Reading History implemented and verified within its documented scope; delivery authorized in this commit.** 116 distinct new browser cases passed (10 intentional skips), 91 unit cases and 549 existing browser regressions passed. Actual app/fixture types, zero-warning scoped lint and production build passed; 60 before/after captures were reviewed. See [checkpoint42](42-reading-history.md) and its final manifest. Next: [CR10b large-text navigation](44-native-navigation-density.md), then [F13d Writing](43-writing.md), F14-F21 and open corrective/device/AT/performance/release gates. Preserve the three unrelated native wrapper edits; continuous implementation and commit permission remains active.
+Current checkpoint: **CR10b navigation implemented and verified within scope; delivery authorized in the commit containing [checkpoint44](44-native-navigation-density.md).** 49 ordinary browser passes, 1 explicit pre-existing WebKit expected failure, 1 Firefox touch skip, 102 existing regressions; types/lint/build, 56 captures and local graph/vault/census. History is committed/pushed as `04ba214`. Next: [CR10c short-window headers](45-constrained-height-headers.md), then [F13d Writing](43-writing.md) and main F14-F21/open corrective/device/AT/performance/release gates. Continuous implementation, commits and pushes to frontend-renewal are authorized. Preserve the three unrelated native wrapper edits.
 
 ## Outcome
 
@@ -67,7 +67,8 @@ The user's later instructions supersede this plan. The plan's proposed behavior 
 | [41 - F13b Goals](41-goals.md) | Implemented page/sheet/editor, truthful progress and mutation/recovery ownership; full evidence |
 | [42 - F13c Reading History](42-reading-history.md) | Implemented/verified timeline, retained windows and real record destinations |
 | [43 - F13d Writing](43-writing.md) | Source-backed full/quick composer and notebook/delete child boundaries |
-| [44 - CR10b navigation density](44-native-navigation-density.md) | Next bounded correction: preserve reading space at large text |
+| [44 - CR10b navigation density](44-native-navigation-density.md) | Verified complete words, adaptive/fallback packing and exact evidence |
+| [45 - CR10c short windows](45-constrained-height-headers.md) | Next: prove/fix excessive sticky-header occupancy without scroll feedback loops |
 | [Fixture evidence](evidence/README.md) | Limited current-state visual inspection with screenshots and explicit limitations |
 
 ## User requirement traceability

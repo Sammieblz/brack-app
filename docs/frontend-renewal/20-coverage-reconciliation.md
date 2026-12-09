@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-Current checkpoint: **F13c Reading History implemented and verified within its documented scope; delivery authorized in this commit.** 116 distinct new browser cases passed (10 intentional skips), 91 unit cases and 549 existing browser regressions passed. Actual app/fixture types, zero-warning scoped lint and production build passed; 60 before/after captures were reviewed. See [checkpoint42](42-reading-history.md) and its final manifest. Next: [CR10b large-text navigation](44-native-navigation-density.md), then [F13d Writing](43-writing.md), F14-F21 and open corrective/device/AT/performance/release gates. Preserve the three unrelated native wrapper edits; continuous implementation and commit permission remains active.
+Current checkpoint: **CR10b navigation implemented and verified within scope; delivery authorized in the commit containing [checkpoint44](44-native-navigation-density.md).** 49 ordinary browser passes, 1 explicit pre-existing WebKit expected failure, 1 Firefox touch skip, 102 existing regressions; types/lint/build, 56 captures and local graph/vault/census. History is committed/pushed as `04ba214`. Next: [CR10c short-window headers](45-constrained-height-headers.md), then [F13d Writing](43-writing.md) and main F14-F21/open corrective/device/AT/performance/release gates. Continuous implementation, commits and pushes to frontend-renewal are authorized. Preserve the three unrelated native wrapper edits.
 
 Current reading-family dispositions supplement the historical reconciliation below:
 
@@ -14,7 +14,7 @@ Current reading-family dispositions supplement the historical reconciliation bel
 
 Closeout visual observation (2026-12-06), owned by **CR10/F10 global shell acceptance**: the [320px/200% Library capture](evidence/f11c/after/library-compact200-shell.png) shows the existing fixed scroll-to-top control overlapping inline content when combined utilities/tabs consume most of the height. Horizontal wrapping was corrected and tested; unobscured global floating-control geometry remains open. This capture is not whole-screen visual acceptance.
 
-CR10a/checkpoint37 subsequently corrects the floating ScrollToTop overlap within its browser scope by moving the return action to normal flow and preserving heading focus. The original occluded captures remain historical evidence; native navigation density, individual family composition and physical native/AT acceptance remain open.
+CR10a/checkpoint37 subsequently corrects the floating ScrollToTop overlap within its browser scope by moving the return action to normal flow and preserving heading focus. The original occluded captures remain historical evidence; CR10b/checkpoint44 now repairs the observed native navigation packing/caption defect within its browser/fallback scope. Broader utility density, the short-window sticky-header blocker in checkpoint45, individual family composition and physical native/AT acceptance remain open.
 
 F12a adds actual AddBook/BookSearch continuity and a container-only MobileLayout reveal correction, with57 new/21 existing browser cases and22 units in checkpoint34. The read-only source census maps the remaining tab-panel screen families; this does not close their composition/AT acceptance. F12b now implements reader-owned manual drafts and guarded create/readback, with75 new/105 existing browser cases and71 units in checkpoint35. Scanner/OCR remains F12c; import F12d.
 
@@ -41,7 +41,7 @@ The original reconciliation changed the plan, audit artifacts and delivery instr
 
 | Artifact | Purpose |
 | --- | --- |
-| [Source census](coverage-review/01-source-census.md) | All 39 route paths, 33 screen modules and 309 presentation modules, including 272 component modules (primitives/helpers/component CSS included). Not a count of distinct rendered widgets. |
+| [Source census](coverage-review/01-source-census.md) | All 39 route paths, 33 screen modules and 333 presentation modules, including 296 component modules (primitives/helpers/component CSS included). Not a count of distinct rendered widgets. |
 | [Machine-readable census](coverage-review/inventory.json) | All 510 client runtime source modules/styles after CR03, local imports/reverse imports, JSX tags, possible route reachability, direct test imports and files touched by ticket commits. Filter it; do not paste the whole file into context. |
 | [Census generator](coverage-review/generate-inventory.mjs) | Reproducible TypeScript AST/static-import and Git evidence. No semantic/cloud extraction, no application writes. |
 | [F01–F04 consumers](coverage-review/02-correctness-consumers.md) | Live writing, navigation, feedback and outcome coverage; RC finding IDs. |

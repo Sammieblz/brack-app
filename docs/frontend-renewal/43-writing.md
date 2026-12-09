@@ -1,6 +1,6 @@
 # F13d — Writing and book journal
 
-Status: **source analysis only; no F13d application changes**. Finish and commit F13c/checkpoint42 before implementation. Continuous implementation and commit permission is active. Preserve the three unrelated native wrapper edits and actual F01 save/draft/media contracts.
+Status: **source analysis only; no F13d application changes**. History/checkpoint42 is locally committed as `04ba214`. CR10b/checkpoint44 is verified; checkpoint45 owns the subsequently observed short-window sticky-header blocker before this child. Continuous implementation, commit and explicit frontend-renewal push permission is active. Preserve the three unrelated native wrapper edits and actual F01 save/draft/media contracts.
 
 ## Verified owners
 
@@ -24,4 +24,4 @@ Use existing journal-save tests for actual TipTap/form/save/media behavior, with
 
 Verify all metadata, formatted text, entry type and attachments through failure/retry, duplicates, pending departure, newer draft/remount, account/auth replacement, nested picker/toolbar/calendar Back where applicable, and local success versus refresh failure. Phone native/browser, tablet, desktop, landscape,320px200%,tablet200%, dark and paper profiles need actual content/control bounds, focus/selection retention and reviewed captures. Browser keyboard/callbacks are not native IME/OS gesture/AT proof. F20 contrast, CR10 navigation density, physical devices and performance remain separate gates.
 
-Next exact action: deliver F13c, then collect the actual F13d1 baseline and trace editor feedback/ref/media continuations before code changes. Update this checkpoint, the journal living contract and ledger after each verified child; continue F13d2, then main F14-F21 and corrective queues without routine approval stops.
+Next exact action: after the confirmed short-window blocker in checkpoint45, collect the actual F13d1 baseline and trace editor feedback/ref/media continuations before code changes. Update this checkpoint, the journal living contract and ledger after each verified child; continue F13d2, then main F14-F21 and corrective queues without routine approval stops.

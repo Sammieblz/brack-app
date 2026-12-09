@@ -1,6 +1,8 @@
 # F13c — Reading history
 
-Status: **implemented and verified within the scope below; delivery authorized in this commit2026-12-08**. Final verification supersedes the historical usage-cap closeout. Preserve the three unrelated native wrapper edits.
+Status: **implemented, verified within scope, committed and pushed as `04ba214`**. The final resumed verification supersedes the historical interrupted closeout. Preserve the three unrelated native wrapper edits.
+
+Reopened visual follow-up: CR10b's actual History recheck exposed the secondary headline crowding Refresh at320px/200%. Earlier root/body-width checks did not validate that text column. F13c2 in [checkpoint45](45-constrained-height-headers.md) owns the composition correction; the verified data/window/record contracts below remain. Do not treat F13c as whole-screen visual acceptance.
 
 ## Baseline source findings (historical)
 

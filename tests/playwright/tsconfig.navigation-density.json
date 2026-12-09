@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.adaptive-shell.json",
+  "include": ["navigation-density.config.ts", "../e2e/navigation-density.spec.ts", "../fixtures/adaptive-shell/**/*.ts", "../fixtures/adaptive-shell/**/*.tsx", "../../apps/client/src/vite-env.d.ts"]
+}

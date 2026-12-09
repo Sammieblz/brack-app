@@ -49,3 +49,7 @@ The intended compact Library has a title/context action, a search field, one sta
 ## F13c History (2026-12-08)
 
 [Checkpoint42](../42-reading-history.md) and [History evidence](f13c/README.md) record116 distinct new browser passes/10 intentional skips,549 existing browser regressions,91 units and60 actual-font before/after captures. Types/lint/build and local graph/vault/census passed within scope. The superseded incomplete-session manifest is retained beside the final verification manifest. CR10b owns the observed large-text navigation packing correction; Writing and wider acceptance remain separate.
+
+## CR10b large-text navigation (2026-12-09)
+
+[Checkpoint44](../44-native-navigation-density.md) and [evidence](cr10b/README.md) preserve49 ordinary browser passes,1 explicit existing Windows WebKit traversal expected failure,1 Firefox touch skip,102 existing regressions and56 captures. Types/lint/build and local graph/vault/census passed within scope. The320px/200% fixture restores226px of main height with complete labels. Short-window header occupancy is separately owned by checkpoint45; physical/native/AT/whole-screen acceptance remains open.
