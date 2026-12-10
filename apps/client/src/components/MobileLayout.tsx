@@ -19,6 +19,7 @@ import { useOverlayViewport } from "@/hooks/useOverlayViewport";
 import {
   getShellNavigation,
   isShellEditingTarget,
+  APP_HEADER_LAYOUT_EVENT,
 } from "@/lib/shellPresentation";
 
 interface MobileLayoutProps {
@@ -45,11 +46,12 @@ export const MobileLayout = ({
   const footerRef = useRef<HTMLDivElement>(null);
   const [footerHeight, setFooterHeight] = useState(0);
   const [editing, setEditing] = useState(false);
+  const contactPointers = useRef(new Set<number>());
   const showTabs = navigation === "tabs" && showBottomNav;
 
   useEffect(() => {
     let frame = 0;
-    const contacts = new Set<number>();
+    const contacts = contactPointers.current;
     const update = () => {
       // Focusing an action blurs the editor during pointerdown. Restoring the
       // footer here can cover that same action before pointerup/click arrives.
@@ -83,6 +85,7 @@ export const MobileLayout = ({
     update();
     return () => {
       cancelAnimationFrame(frame);
+      contacts.clear();
       document.removeEventListener("focusin", update);
       document.removeEventListener("focusout", afterFocus);
       document.removeEventListener("pointerdown", pointerDown, true);
@@ -110,13 +113,14 @@ export const MobileLayout = ({
   useLayoutEffect(() => {
     const owner = scrollRef.current;
     if (environment.visualScale !== 1 || !owner) return;
-    const header = owner.querySelector("header");
+    let geometryFrame = 0;
     const reveal = () => {
+      if (contactPointers.current.size > 0) return;
       const focused = document.activeElement;
       if (
         !(focused instanceof HTMLElement) ||
         !owner.contains(focused) ||
-        header?.contains(focused)
+        owner.querySelector("header")?.contains(focused)
       )
         return;
       // Safari can focus a tab panel between touchend and click. Revealing the
@@ -143,34 +147,28 @@ export const MobileLayout = ({
     // Keyboard/programmatic return needs the same clearance as resizing.
     // A pointer contact must keep its target still through activation; it also
     // lets readers intentionally scroll a focused field without snapping back.
-    const pointers = new Set<number>();
-    const pointerDown = (event: PointerEvent) => {
-      pointers.add(event.pointerId);
+    const afterHeaderLayout = () => {
+      cancelAnimationFrame(geometryFrame);
+      // Read the published mode/clearance after all layout observers settle.
+      // A held pointer wins; do not snap back after intentional touch scrolling.
+      geometryFrame = requestAnimationFrame(reveal);
     };
-    const pointerEnd = (event: PointerEvent) => {
-      pointers.delete(event.pointerId);
-    };
-    const resetPointers = () => pointers.clear();
-    const focusIn = () => {
-      if (pointers.size === 0) reveal();
-    };
-    owner.addEventListener("pointerdown", pointerDown, true);
-    window.addEventListener("pointerup", pointerEnd, true);
-    window.addEventListener("pointercancel", pointerEnd, true);
-    window.addEventListener("blur", resetPointers);
-    owner.addEventListener("focusin", focusIn);
-    const observer =
-      header && typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(reveal)
+    owner.addEventListener("focusin", reveal);
+    owner.addEventListener(APP_HEADER_LAYOUT_EVENT, afterHeaderLayout);
+    // Preserve the previous resize contract for custom, unmanaged headers.
+    const firstHeader = owner.querySelector("header");
+    const legacyObserver =
+      firstHeader &&
+      !firstHeader.hasAttribute("data-app-header-flow") &&
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(afterHeaderLayout)
         : null;
-    if (header && observer) observer.observe(header);
+    if (firstHeader && legacyObserver) legacyObserver.observe(firstHeader);
     return () => {
-      owner.removeEventListener("pointerdown", pointerDown, true);
-      window.removeEventListener("pointerup", pointerEnd, true);
-      window.removeEventListener("pointercancel", pointerEnd, true);
-      window.removeEventListener("blur", resetPointers);
-      owner.removeEventListener("focusin", focusIn);
-      observer?.disconnect();
+      cancelAnimationFrame(geometryFrame);
+      owner.removeEventListener("focusin", reveal);
+      owner.removeEventListener(APP_HEADER_LAYOUT_EVENT, afterHeaderLayout);
+      legacyObserver?.disconnect();
     };
   }, [
     environment.layoutWidth,

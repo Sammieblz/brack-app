@@ -1,0 +1,909 @@
+{
+  "date": "2026-12-10",
+  "method": "Local TypeScript JSX/ancestor extraction; not runtime branch evaluation",
+  "families": [
+    "MobileHeader",
+    "NativeHeader"
+  ],
+  "screen_files": 25,
+  "jsx_calls": 46,
+  "rows": [
+    {
+      "path": "apps/client/src/screens/Achievements.tsx",
+      "sha256": "0e45b44143e6481f79749e1f2612650dc27b6676daabb25bef718c428b50b60b",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 286,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "true"
+            }
+          ],
+          "attributes": [
+            "title=\"Reader Journey\"",
+            "secondary={<JourneyTabsRail activeTab={normalizedTab} disabled={!data} />}"
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 291,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "false"
+            }
+          ],
+          "attributes": [
+            "title=\"Reader Journey\"",
+            "subtitle=\"Turn reading momentum into lasting progress\"",
+            "secondary={<JourneyTabsRail activeTab={normalizedTab} disabled={!data} />}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/AddBook.tsx",
+      "sha256": "2292007c87aa5376129a2d4a656aa8090307d6504fbb095867f46d1376b6aaa9",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 30,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compact"
+            }
+          ],
+          "attributes": [
+            "title=\"Add Book\"",
+            "back={{ label: \"Back\", ariaLabel: \"Go back\", fallbackPath: \"/my-books\" }}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/Analytics.tsx",
+      "sha256": "7d2eddee98d2a883618a0c32547e72369432786c93c66536e52b0a7128eba13e",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 71,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            }
+          ],
+          "attributes": [
+            "title=\"Analytics\""
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/BookClubDetail.tsx",
+      "sha256": "441445a4f1af4beaacc1cad382e9678f929fd0dbf0d10d82ee0c4224428412c4",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 176,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            },
+            {
+              "kind": "if",
+              "condition": "loading"
+            }
+          ],
+          "attributes": [
+            "title=\"Book Club\"",
+            "back={{ label: \"Back\", ariaLabel: \"Go back\", fallbackPath: \"/clubs\" }}"
+          ]
+        },
+        {
+          "family": "MobileHeader",
+          "line": 193,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            },
+            {
+              "kind": "if",
+              "condition": "!club || !detail"
+            }
+          ],
+          "attributes": [
+            "title=\"Book Club\"",
+            "back={{ label: \"Back\", ariaLabel: \"Go back\", fallbackPath: \"/clubs\" }}"
+          ]
+        },
+        {
+          "family": "MobileHeader",
+          "line": 209,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            }
+          ],
+          "attributes": [
+            "title={club.name}",
+            "back={{ label: \"Back\", ariaLabel: \"Go back\", fallbackPath: \"/clubs\" }}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/BookClubs.tsx",
+      "sha256": "9cb4f0d2388544348876993c53c2ff0759b17bfd6cc8404342a171f7797c5c33",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 156,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "true"
+            }
+          ],
+          "attributes": [
+            "title=\"Book Clubs\"",
+            "action={createAction}"
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 158,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "false"
+            }
+          ],
+          "attributes": [
+            "title=\"Book Clubs\"",
+            "subtitle=\"Find the right room for your next shared read\"",
+            "action={createAction}",
+            "showUtilityActions"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/BookDetail.tsx",
+      "sha256": "37b4cc022122f9ad51a41581fb12f7c469fa777452c53ffcab455462fb9b073c",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 318,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "true"
+            },
+            {
+              "kind": "if",
+              "condition": "!book"
+            }
+          ],
+          "attributes": [
+            "title=\"Book Details\"",
+            "back={{\n              label: \"Back\",\n              ariaLabel: \"Go back\",\n              fallbackPath: \"/my-books\",\n            }}"
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 327,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "false"
+            },
+            {
+              "kind": "if",
+              "condition": "!book"
+            }
+          ],
+          "attributes": [
+            "title=\"Book Details\"",
+            "subtitle=\"Reading progress, notes, reviews, and actions\"",
+            "back={{\n              label: \"Library\",\n              ariaLabel: \"Back to library\",\n              fallbackPath: \"/my-books\",\n            }}",
+            "showUtilityActions"
+          ]
+        },
+        {
+          "family": "MobileHeader",
+          "line": 391,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "true"
+            }
+          ],
+          "attributes": [
+            "title=\"Book\"",
+            "back={{\n            label: \"Back\",\n            ariaLabel: \"Go back\",\n            fallbackPath: \"/my-books\",\n          }}"
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 400,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "false"
+            }
+          ],
+          "attributes": [
+            "title=\"Book Details\"",
+            "subtitle=\"Reading progress, notes, reviews, and actions\"",
+            "back={{\n            label: \"Library\",\n            ariaLabel: \"Back to library\",\n            fallbackPath: \"/my-books\",\n          }}",
+            "showUtilityActions"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/BookListDetail.tsx",
+      "sha256": "65a3f0ce5acc12a9750fd7b5ff923615a82d8700398d68482d775bc5237e82b6",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 235,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            },
+            {
+              "kind": "if",
+              "condition": "authLoading || listsLoading || booksLoading || !list || (booksError && !booksLoaded)"
+            }
+          ],
+          "attributes": [
+            "title=\"Book List\"",
+            "className=\"library-mobile-header\"",
+            "back={{ label: \"Back\", ariaLabel: \"Go back\", fallbackPath: \"/lists\" }}"
+          ]
+        },
+        {
+          "family": "MobileHeader",
+          "line": 251,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            }
+          ],
+          "attributes": [
+            "title=\"Book List\"",
+            "className=\"library-mobile-header\"",
+            "back={{ label: \"Back\", ariaLabel: \"Go back\", fallbackPath: \"/lists\" }}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/BookLists.tsx",
+      "sha256": "7c59dfe570c149db0657d1e15d86f9534ac3e10930ee72094c8bab3d78ad2cfa",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 19,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            },
+            {
+              "kind": "if",
+              "condition": "loading"
+            }
+          ],
+          "attributes": [
+            "title=\"Book Lists\""
+          ]
+        },
+        {
+          "family": "MobileHeader",
+          "line": 31,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            }
+          ],
+          "attributes": [
+            "title=\"Book Lists\""
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/Dashboard.tsx",
+      "sha256": "219ce82eab23d444d88a3ff04d74f27c82500a4f23a15e772a34f6cbdbdd5626",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 477,
+          "conditions": [
+            {
+              "kind": "if",
+              "condition": "authLoading"
+            }
+          ],
+          "attributes": [
+            "title=\"Home\"",
+            "showNotifications={false}"
+          ]
+        },
+        {
+          "family": "MobileHeader",
+          "line": 553,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "true"
+            }
+          ],
+          "attributes": [
+            "title=\"Home\""
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 555,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "false"
+            }
+          ],
+          "attributes": [
+            "title=\"Home\"",
+            "showTimerAction={false}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/EditBook.tsx",
+      "sha256": "62326557b5f884f2a068a1a0d9b728d03aa57f5aae99f4b41b68fd6a7f6672a2",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 31,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compact"
+            }
+          ],
+          "attributes": [
+            "title=\"Edit book\"",
+            "back={{ label: \"Book\", ariaLabel: \"Back to book\", to }}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/Feed.tsx",
+      "sha256": "facde48611b14cfe992fdaa14a1794914f7f3859d95e89b1353d6e384ecfa09d",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 52,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "true"
+            }
+          ],
+          "attributes": [
+            "title=\"Activity\"",
+            "action={createAction}"
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 54,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "false"
+            }
+          ],
+          "attributes": [
+            "title=\"Activity Feed\"",
+            "subtitle=\"Posts and reading updates from your community\"",
+            "action={createAction}",
+            "showUtilityActions"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/GoalsManagement.tsx",
+      "sha256": "906d5757dd4fb8d4cfae97783991b247a3e7637f7931bd882951f9e815857fef",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 21,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            }
+          ],
+          "attributes": [
+            "title=\"Reading Goals\"",
+            "showNotifications={!loading}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/Messages.tsx",
+      "sha256": "f2809da02118dd94d7cdb8969930c0f2a92848770c0bb959debaba3d58d8dfbb",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 178,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "compactChrome",
+              "branch": "true"
+            }
+          ],
+          "attributes": [
+            "title={title}",
+            "back={back}"
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 179,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "compactChrome",
+              "branch": "false"
+            }
+          ],
+          "attributes": [
+            "title={title}",
+            "subtitle={singleThread ? undefined : \"Private conversations with readers\"}",
+            "back={back}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/MyBooks.tsx",
+      "sha256": "19b514b5f0ae5acb5b08cf69b39dc7b35fb1e42908dbc06f58fe51bdb1e33c8e",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 815,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "true"
+            }
+          ],
+          "attributes": [
+            "className=\"library-mobile-header\"",
+            "title=\"Library\"",
+            "action={\r\n              <Button asChild size=\"sm\" className=\"h-auto whitespace-normal\">\r\n                <Link to=\"/add-book\" aria-label=\"Add Book\"><APP_ICONS.library.addBook aria-hidden=\"true\" className=\"size-4 shrink-0\" />Add</Link>\r\n              </Button>\r\n            }"
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 825,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "false"
+            }
+          ],
+          "attributes": [
+            "title=\"My Library\"",
+            "subtitle=\"Manage your personal collection\"",
+            "showUtilityActions",
+            "action={\r\n              <Button asChild size=\"sm\" className=\"h-auto whitespace-normal\">\r\n                <Link to=\"/add-book\"><APP_ICONS.library.addBook aria-hidden=\"true\" className=\"size-4 shrink-0\" />Add Book</Link>\r\n              </Button>\r\n            }"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/PostDetail.tsx",
+      "sha256": "c6ae2075c08d08e375edd6d1ef884ae6898ac382002a03e5d87c1473f641418b",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 78,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "true"
+            }
+          ],
+          "attributes": [
+            "title=\"Post\"",
+            "back={{ fallbackPath: \"/feed\" }}"
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 80,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "false"
+            }
+          ],
+          "attributes": [
+            "title=\"Post\"",
+            "subtitle=\"Shared reading conversation\"",
+            "back={{ fallbackPath: \"/feed\", label: \"Feed\" }}",
+            "showUtilityActions"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/Profile.tsx",
+      "sha256": "1f67da1b17191fd7ac592f89df149225cb3f5ab1dc06e9caa6c193ae75b24731",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 187,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            },
+            {
+              "kind": "if",
+              "condition": "authLoading || !hasLoaded"
+            }
+          ],
+          "attributes": [
+            "title=\"Profile Settings\""
+          ]
+        },
+        {
+          "family": "MobileHeader",
+          "line": 205,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            }
+          ],
+          "attributes": [
+            "title=\"Profile Settings\""
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/ProgressTracking.tsx",
+      "sha256": "4896e87fdf07cb856c26eb797082d61f9fa308c7305b58bb176241427361479a",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 93,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            }
+          ],
+          "attributes": [
+            "title=\"Reading progress\"",
+            "back={back}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/Readers.tsx",
+      "sha256": "56c0398ccdd6af814bdf31af5a32542737fd188060d8c96184c2a599f7cc9727",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 142,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "true"
+            }
+          ],
+          "attributes": [
+            "title=\"Discover\"",
+            "action={createClubAction}"
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 144,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "false"
+            }
+          ],
+          "attributes": [
+            "title=\"Discover\"",
+            "subtitle=\"Find smart reader suggestions, nearby matches, and active friends\"",
+            "action={createClubAction}",
+            "showUtilityActions"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/ReadingHistory.tsx",
+      "sha256": "50bf9c59fb39b09b66af8eab965caf8acbd808831237aa87ab9a4ca1d4618ba4",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 220,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compact"
+            }
+          ],
+          "attributes": [
+            "title=\"Reading History\"",
+            "showNotifications={!authLoading}",
+            "back={{\n            label: \"Back\",\n            ariaLabel: \"Go back\",\n            fallbackPath: \"/analytics\",\n          }}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/ReviewDetail.tsx",
+      "sha256": "f3eb823b8b79d845d3344f64739949b23b7cd7da6265142032d92188dd4a4a9c",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 260,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "true"
+            }
+          ],
+          "attributes": [
+            "title=\"Review\"",
+            "back={{ fallbackPath: \"/reviews\" }}"
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 262,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "false"
+            }
+          ],
+          "attributes": [
+            "title=\"Review\"",
+            "subtitle={book?.title ? `A reader's take on ${book.title}` : \"Shared book reaction\"}",
+            "back={{ fallbackPath: \"/reviews\", label: \"Reviews\" }}",
+            "showUtilityActions"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/Reviews.tsx",
+      "sha256": "a0fc2a3c7d6045d2256a6e3e4bd4ddeeecebad63fff1ac9880ec39be17996b52",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 81,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "true"
+            }
+          ],
+          "attributes": [
+            "title=\"Reviews\"",
+            "action={action}"
+          ]
+        },
+        {
+          "family": "NativeHeader",
+          "line": 83,
+          "conditions": [
+            {
+              "kind": "conditional",
+              "condition": "isMobile",
+              "branch": "false"
+            }
+          ],
+          "attributes": [
+            "title=\"Reviews\"",
+            "subtitle=\"Book-first reactions from readers and your network\"",
+            "action={action}",
+            "showUtilityActions"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/ScanBarcode.tsx",
+      "sha256": "43f2577b5af72537a226126c13a1ef37ffb0c8b1d03084295831f658324cf3af",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 17,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            }
+          ],
+          "attributes": [
+            "title=\"Scan Barcode\"",
+            "back={{\n            label: \"Back\",\n            ariaLabel: \"Go back\",\n            fallbackPath: \"/add-book\",\n          }}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/ScanCover.tsx",
+      "sha256": "d83087dd7acff08815e02778b05e73a6d937b026d2c23e265da7559b76e9c335",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 39,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compact"
+            }
+          ],
+          "attributes": [
+            "title=\"Cover\"",
+            "back={{\n            label: \"Back\",\n            ariaLabel: \"Go back\",\n            fallbackPath: \"/add-book\",\n          }}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/Settings.tsx",
+      "sha256": "d19677fbdd14328a77534e59fedb83918e70d6fe0f8789fd42025da06378b082",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 203,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            }
+          ],
+          "attributes": [
+            "title={selectedSection?.label ?? \"Settings\"}",
+            "back={selectedSection ? { label: \"All settings\", ariaLabel: \"All settings\", onBack: () => setSection(null) } : undefined}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    },
+    {
+      "path": "apps/client/src/screens/UserProfile.tsx",
+      "sha256": "4f606a8dbdc9d60d4155c48560df4ec7b05e103af0a32a0ccbf96642038c86cd",
+      "headers": [
+        {
+          "family": "MobileHeader",
+          "line": 165,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            },
+            {
+              "kind": "if",
+              "condition": "authLoading || (loading && !profile) || (routeUserId === \"me\" && !resolvedUserId)"
+            }
+          ],
+          "attributes": [
+            "title=\"Profile\"",
+            "back={{ label: \"Back\", ariaLabel: \"Go back\", fallbackPath: profileBackPath }}"
+          ]
+        },
+        {
+          "family": "MobileHeader",
+          "line": 182,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            },
+            {
+              "kind": "if",
+              "condition": "!profile"
+            }
+          ],
+          "attributes": [
+            "title=\"Profile\"",
+            "back={{ label: \"Back\", ariaLabel: \"Go back\", fallbackPath: profileBackPath }}"
+          ]
+        },
+        {
+          "family": "MobileHeader",
+          "line": 223,
+          "conditions": [
+            {
+              "kind": "and",
+              "condition": "compactNavigation"
+            }
+          ],
+          "attributes": [
+            "title={profile.display_name || \"Profile\"}",
+            "back={{ label: \"Back\", ariaLabel: \"Go back\", fallbackPath: profileBackPath }}"
+          ]
+        }
+      ],
+      "disposition": "Inherits shared hook policy; source branches recorded here. Live behavioral coverage is limited to named actual-consumer matrices in checkpoint45; family/device/AT acceptance remains separate."
+    }
+  ]
+}

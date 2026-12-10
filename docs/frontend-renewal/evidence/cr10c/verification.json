@@ -1,0 +1,933 @@
+{
+  "date": "2026-12-10",
+  "parent": "36672e5",
+  "status": "implemented_verified_within_scope_delivery_authorized",
+  "tickets": [
+    "CR10c constrained-height shared header",
+    "F13c2 actual History composition"
+  ],
+  "counts": {
+    "newBrowserPasses": 41,
+    "newBrowserSkips": 7,
+    "existingRegressionPasses": 668,
+    "existingRegressionSkips": 10,
+    "units": 46,
+    "unitFiles": 5
+  },
+  "baseline": {
+    "distinctSuccessfulCases": 2,
+    "initial": {
+      "pass": 1,
+      "fail": 1,
+      "reason": "Wrong Button role for actual Log progress Link"
+    },
+    "correctedLinkRetry": {
+      "pass": 1
+    },
+    "sourceParent": "36672e5"
+  },
+  "suites": [
+    {
+      "name": "new-reading-space",
+      "command": "CR10C_RUN=full npx playwright test --config=tests/playwright/reading-space.config.ts --workers=1",
+      "report": "test-results/cr10c-full.json",
+      "sha256": "ac4ba2be077a28bf81b0b0e00a4fd1141f8a9bf95739951b29ca3dfe4517ef77",
+      "stats": {
+        "startTime": "2026-12-10T22:16:57.695Z",
+        "duration": 143041.715,
+        "expected": 41,
+        "skipped": 7,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "skippedCases": [
+        {
+          "title": "baseline proves sticky header leaves no useful reading aperture in short landscape",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline proves History headline paints outside its allocated column",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline proves sticky header leaves no useful reading aperture in short landscape",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline proves History headline paints outside its allocated column",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline proves sticky header leaves no useful reading aperture in short landscape",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline proves History headline paints outside its allocated column",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "a touch reader can use the formerly covered short-phone reading action",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        }
+      ],
+      "cases": [
+        {
+          "title": "baseline proves sticky header leaves no useful reading aperture in short landscape",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline proves History headline paints outside its allocated column",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "reading actions remain reachable with native-landscape",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with browser-landscape",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with phone-short",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with tablet-short",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with tablet-tall",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with phone-normal",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with sidebar-short",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "owner-only height and live text changes reveal the same focused Library draft",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: compact200",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: phone",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: tablet200",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: desktop200",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "held pointer and intentional scrolling survive owner resize without focus snapback",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a touch reader can use the formerly covered short-phone reading action",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "baseline proves sticky header leaves no useful reading aperture in short landscape",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline proves History headline paints outside its allocated column",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "reading actions remain reachable with native-landscape",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with browser-landscape",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with phone-short",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with tablet-short",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with tablet-tall",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with phone-normal",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with sidebar-short",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "owner-only height and live text changes reveal the same focused Library draft",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: compact200",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: phone",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: tablet200",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: desktop200",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "held pointer and intentional scrolling survive owner resize without focus snapback",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a touch reader can use the formerly covered short-phone reading action",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "baseline proves sticky header leaves no useful reading aperture in short landscape",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline proves History headline paints outside its allocated column",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "reading actions remain reachable with native-landscape",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with browser-landscape",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with phone-short",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with tablet-short",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with tablet-tall",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with phone-normal",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "reading actions remain reachable with sidebar-short",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "owner-only height and live text changes reveal the same focused Library draft",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: compact200",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: phone",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: tablet200",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "History prioritizes its actual timeline and keeps options usable: desktop200",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "held pointer and intentional scrolling survive owner resize without focus snapback",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a touch reader can use the formerly covered short-phone reading action",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "history",
+      "command": "F13C_RUN=cr10c-regressions-final npx playwright test --config=tests/playwright/history-renewal.config.ts --workers=1",
+      "report": "test-results/f13c-cr10c-regressions-final.json",
+      "sha256": "3af4de0f77b58da8d3c774f5b2f97a83537fab1370fa66c05534040e009513f7",
+      "stats": {
+        "startTime": "2026-12-10T22:47:34.378Z",
+        "duration": 419782,
+        "expected": 116,
+        "skipped": 10,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "skippedCases": [
+        {
+          "title": "baseline history 390",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline history 834",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline history 1280",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline history 390",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline history 834",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline history 1280",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline history 390",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline history 834",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline history 1280",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "tablet record taps and Android Back preserve source tab and editor focus",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "shell-scroll",
+      "command": "npx playwright test --config=test-results/cr10c-shell-check.config.ts --workers=1",
+      "report": "test-results/cr10c-shell-regressions.json",
+      "sha256": "78bb0cad8eb7eca840b08e90436864237a04b0a8a963a92f59f01100c1c36f4d",
+      "stats": {
+        "startTime": "2026-12-10T22:34:36.553Z",
+        "duration": 751261.664,
+        "expected": 198,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "skippedCases": []
+    },
+    {
+      "name": "adaptive-shell",
+      "command": "npx playwright test --config=test-results/cr10c-adaptive-check.config.ts --workers=1",
+      "report": "test-results/cr10c-adaptive-regressions.json",
+      "sha256": "a580b940ed9939ebe55dbf7a785a0f3555af963997380ffb925e5f903ed4af3d",
+      "stats": {
+        "startTime": "2026-12-10T22:54:38.086Z",
+        "duration": 245910.473,
+        "expected": 63,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "skippedCases": []
+    },
+    {
+      "name": "book-detail",
+      "command": "F11A_RUN=cr10c-regressions npx playwright test --config=tests/playwright/book-detail.config.ts --workers=1",
+      "report": "test-results/f11a-cr10c-regressions.json",
+      "sha256": "d4f4441bae2472332f26102dba93850ec4303ce23339aba3283c385ad928b9ed",
+      "stats": {
+        "startTime": "2026-12-10T22:58:47.226Z",
+        "duration": 205496.423,
+        "expected": 75,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "skippedCases": []
+    },
+    {
+      "name": "reading-progress",
+      "command": "F11B_RUN=cr10c-regressions npx playwright test --config=tests/playwright/reading-progress.config.ts --workers=1",
+      "report": "test-results/f11b-cr10c-regressions.json",
+      "sha256": "e5b1de8ea72ce8f2cd87903ea42d3dcaf3488547c54c0a234a1c691631f1a715",
+      "stats": {
+        "startTime": "2026-12-10T23:02:15.999Z",
+        "duration": 418369.145,
+        "expected": 132,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "skippedCases": []
+    },
+    {
+      "name": "semantics",
+      "command": "npx playwright test --config=test-results/cr10c-semantics-check.config.ts --workers=1",
+      "report": "test-results/cr10c-semantics-regressions.json",
+      "sha256": "e7aa9c7798526ce4e4dfa2ff7bb0b813eea533171627fe96baf3364c4fa146f2",
+      "stats": {
+        "startTime": "2026-12-10T23:09:18.249Z",
+        "duration": 117145.569,
+        "expected": 63,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "skippedCases": []
+    },
+    {
+      "name": "scroll-return",
+      "command": "CR10A_RUN=cr10c-regressions npx playwright test --config=tests/playwright/scroll-return.config.ts --workers=1",
+      "report": "test-results/cr10a-cr10c-regressions.json",
+      "sha256": "7632c8a10613667bfadf188294ebc58535f9854fe7dc1f037df0a192ec9f00fa",
+      "stats": {
+        "startTime": "2026-12-10T23:11:18.554Z",
+        "duration": 74794.42599999999,
+        "expected": 21,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "skippedCases": []
+    }
+  ],
+  "geometry": [
+    {
+      "title": "reading actions remain reachable with native-landscape",
+      "engine": "chromium",
+      "ownerHeight": 261,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with browser-landscape",
+      "engine": "chromium",
+      "ownerHeight": 390,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with phone-short",
+      "engine": "chromium",
+      "ownerHeight": 323,
+      "headerHeight": 281,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with tablet-short",
+      "engine": "chromium",
+      "ownerHeight": 471,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with tablet-tall",
+      "engine": "chromium",
+      "ownerHeight": 983,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "sticky",
+      "clearance": "279px"
+    },
+    {
+      "title": "reading actions remain reachable with phone-normal",
+      "engine": "chromium",
+      "ownerHeight": 779,
+      "headerHeight": 61,
+      "headerTop": 0,
+      "position": "sticky",
+      "clearance": "61px"
+    },
+    {
+      "title": "reading actions remain reachable with sidebar-short",
+      "engine": "chromium",
+      "ownerHeight": 390,
+      "headerHeight": 413.78125,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with native-landscape",
+      "engine": "webkit",
+      "ownerHeight": 261,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with browser-landscape",
+      "engine": "webkit",
+      "ownerHeight": 390,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with phone-short",
+      "engine": "webkit",
+      "ownerHeight": 323,
+      "headerHeight": 281,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with tablet-short",
+      "engine": "webkit",
+      "ownerHeight": 471,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with tablet-tall",
+      "engine": "webkit",
+      "ownerHeight": 983,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "sticky",
+      "clearance": "279px"
+    },
+    {
+      "title": "reading actions remain reachable with phone-normal",
+      "engine": "webkit",
+      "ownerHeight": 779,
+      "headerHeight": 61,
+      "headerTop": 0,
+      "position": "sticky",
+      "clearance": "61px"
+    },
+    {
+      "title": "reading actions remain reachable with sidebar-short",
+      "engine": "webkit",
+      "ownerHeight": 390,
+      "headerHeight": 413.78125,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with native-landscape",
+      "engine": "firefox",
+      "ownerHeight": 261,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with browser-landscape",
+      "engine": "firefox",
+      "ownerHeight": 390,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with phone-short",
+      "engine": "firefox",
+      "ownerHeight": 323,
+      "headerHeight": 281,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with tablet-short",
+      "engine": "firefox",
+      "ownerHeight": 471,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    },
+    {
+      "title": "reading actions remain reachable with tablet-tall",
+      "engine": "firefox",
+      "ownerHeight": 983,
+      "headerHeight": 279,
+      "headerTop": 0,
+      "position": "sticky",
+      "clearance": "279px"
+    },
+    {
+      "title": "reading actions remain reachable with phone-normal",
+      "engine": "firefox",
+      "ownerHeight": 779,
+      "headerHeight": 61,
+      "headerTop": 0,
+      "position": "sticky",
+      "clearance": "61px"
+    },
+    {
+      "title": "reading actions remain reachable with sidebar-short",
+      "engine": "firefox",
+      "ownerHeight": 390,
+      "headerHeight": 413.79998779296875,
+      "headerTop": 0,
+      "position": "relative",
+      "clearance": "0px"
+    }
+  ],
+  "source": [
+    {
+      "path": "apps/client/src/hooks/useAppHeader.ts",
+      "sha256": "541733f975f2d572ff0f664037c768a59ef1cc03fa0203fd7b5b6bfa9af077a8"
+    },
+    {
+      "path": "apps/client/src/hooks/useAppHeader.test.tsx",
+      "sha256": "a8df650babcdd3fbbe1bd4ca78422601cdcaaec13747c3ab78b2cfe8025a8cd1"
+    },
+    {
+      "path": "apps/client/src/components/MobileLayout.tsx",
+      "sha256": "cb4d1c2e4eb654d283f45ec5f9686de87d748b0c3742504ba097df724523ffb1"
+    },
+    {
+      "path": "apps/client/src/components/NativeHeader.test.tsx",
+      "sha256": "0a3dfa3b1c985597bc27a1b9d254bbc4249f590ad4da40ace64c275977724b6d"
+    },
+    {
+      "path": "apps/client/src/lib/shellPresentation.ts",
+      "sha256": "1812ac528e05f467654c9fe3a269f81cbb2295e6b34c9c6de806f8a134118b96"
+    },
+    {
+      "path": "apps/client/src/index.css",
+      "sha256": "53af7afd623ddf3a4fd3717c6ef1d528acf1578e4aca5abe1de8846fde2032f6"
+    },
+    {
+      "path": "apps/client/src/screens/ReadingHistory.tsx",
+      "sha256": "50bf9c59fb39b09b66af8eab965caf8acbd808831237aa87ab9a4ca1d4618ba4"
+    },
+    {
+      "path": "tests/e2e/reading-space.spec.ts",
+      "sha256": "08117b4ad88a75c6bd3a5c5aada6fce3e71ee3ad38b6420779e0f7ee6ca42c4e"
+    },
+    {
+      "path": "tests/e2e/history-renewal.spec.ts",
+      "sha256": "ed4b8f00d1eabf02fab393249cb13679ebe86c0618bba9c253515b76b0a437ae"
+    },
+    {
+      "path": "tests/playwright/reading-space.config.ts",
+      "sha256": "fd44e5d8b47ee67211e59cd4b446029daeeced85bc08d642d6e431b9874e320e"
+    },
+    {
+      "path": "tests/playwright/tsconfig.reading-space.json",
+      "sha256": "814da029d04b1fc6fb6594f267a241e9fabc670e43b7b5659787828776dbb370"
+    }
+  ],
+  "otherChecks": [
+    {
+      "command": "npm --workspace @brack/client run check-types",
+      "log": "test-results/cr10c-client-types.log",
+      "result": "passed"
+    },
+    {
+      "command": "npx tsc -p tests/playwright/tsconfig.reading-space.json --noEmit",
+      "log": "test-results/cr10c-fixture-types-final.log",
+      "result": "passed after final History assertion"
+    },
+    {
+      "command": "npm --workspace @brack/client test -- src/hooks/useAppHeader.test.tsx src/hooks/useScrollPosition.test.tsx src/screens/navigation-recovery.test.tsx src/components/NativeHeader.test.tsx src/lib/shellPresentation.test.ts",
+      "log": "test-results/cr10c-units-final.log",
+      "result": "46 passed / 5 files"
+    },
+    {
+      "command": "scoped ESLint --max-warnings=0",
+      "logs": [
+        "test-results/cr10c-lint.log",
+        "test-results/cr10c-history-lint-final.log"
+      ],
+      "result": "passed"
+    },
+    {
+      "command": "npm run build",
+      "log": "test-results/cr10c-build.log",
+      "result": "passed; existing Tailwind ambiguity/chunk/browser-data warnings retained"
+    },
+    {
+      "command": "node docs/frontend-renewal/coverage-review/generate-inventory.mjs",
+      "log": "test-results/cr10c-census.log",
+      "result": "548 modules/styles,333 presentation,33 screens,296 components,39 routes,52 presentation rows without static source path"
+    },
+    {
+      "command": "node test-results/validate-history-skill.cjs",
+      "log": "test-results/cr10c-skill-validation.log",
+      "result": "installed Node YAML metadata/reference validation passed; official Python validator unavailable due to missing PyYAML"
+    }
+  ],
+  "sourceConsumerAudit": "header-consumers.md",
+  "captures": "captures.json",
+  "reproduction": "reproduce.md",
+  "visualReview": {
+    "afterCapturesExported": 212,
+    "beforeComparisons": 2,
+    "afterCapturesReviewed": 16,
+    "notes": "visual-review.md",
+    "scope": "Representative phone/tablet/desktop/short-height/200%/dark/paper/selected-record/contact/focus images; not all212 manually reviewed"
+  },
+  "graph": {
+    "commands": [
+      "graphify update .",
+      "graphify cluster-only . --no-label --no-viz",
+      "graphify export obsidian",
+      "graphify export html"
+    ],
+    "result": "all exit0; local AST/no model labels/no cloud extraction",
+    "nodes": 11420,
+    "edges": 25041,
+    "communities": 778,
+    "obsidianNotes": 12186,
+    "preservedConflictingNotes": 12,
+    "prunedObsoleteNotes": 73,
+    "aggregatedHtmlCrossCommunityEdges": 1677,
+    "existingGradleParseWarnings": 3,
+    "readback": "graphify-out/obsidian/useAppHeader().md points to apps/client/src/hooks/useAppHeader.ts at L6",
+    "graphSha256": "9918c8075ceb8f6a25e0602e1d32c87c0bc87407572180c44cebe74c3c6e747a"
+  },
+  "diagnostics": [
+    "Initial33-unit run:31 pass/2 stale assertion failures; corrected46-unit set passes.",
+    "History probes assumed id0 was first; fixture id1 is one minute later. Final test uses DOM chronology.",
+    "Rejected above-fold200% probe was not plan acceptance; final test verifies normal initial access and one half-scrollport movement at enlarged text with readable controls.",
+    "Approval-service usage-limit rejection did not execute command and is resolved; no missing check counted as a pass.",
+    "Preliminary History116-pass run and two targeted dark cases overlap final suite and are not added again.",
+    "Three color probes observed an active inherited universal color transition and eventual correct foreground; final captures wait for observable text-color settlement and assert contrast against actual opaque ancestor."
+  ],
+  "limits": [
+    "Controlled Windows Chromium/WebKit/Firefox fixtures; runtime shims do not establish packaged Capacitor/PWA/Electron behavior.",
+    "25 screen source owners/46 header calls are dispositions, not25 fully runtime-certified screens.",
+    "Library reading-space route uses an explicit destination receipt; History matrix navigates actual BookDetail/selected records; separate Progress matrix checks actual capture/correction.",
+    "No physical iOS/Android/old-WebView/IME/AT/live backend/SQLite/performance/legal/release conformance claim.",
+    "Universal inherited color transitions remain F19 motion work; measured settled contrast covers this fixture sample, not every theme or screen.",
+    "F13d Writing, F14-F21 and open corrective gates remain; this batch is not whole-renewal completion."
+  ],
+  "next": "F13d1 actual full/quick writing-first composer; checkpoint43. Preserve three unrelated native wrapper edits."
+}

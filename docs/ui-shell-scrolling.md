@@ -89,6 +89,8 @@ Automated regression results and their exact invocation should be recorded with 
 
 ## Automated checks
 
+CR10c/[checkpoint45](frontend-renewal/45-constrained-height-headers.md) adds a constrained-height exception to pinned paint, while preserving the complete header box and content offsets. `useAppHeader` observes the nearest main's size as well as its own border box: above half the scrollport height, the header scrolls in flow and sticky clearance becomes zero. Ordinary sufficiently tall windows retain the existing pinned geometry assertions. Scroll position never changes header height or mode. The new reading-space matrix checks owner-only resize, stable draft/caret and focused-control clearance, held contacts, normal/short/tablet/native/browser windows and actual History record navigation. Its exact results and existing regression outcomes belong to checkpoint45's manifest; no native-device behavior is inferred.
+
 ```sh
 npm test
 npm run test:e2e:shell:check

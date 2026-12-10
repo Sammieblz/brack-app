@@ -1,11 +1,11 @@
-﻿import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import {
   Link,
   useLocation,
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
-import { Book, Search, Refresh } from "iconoir-react";
+import { Book, Search, Refresh, Xmark } from "iconoir-react";
 import { MobileLayout } from "@/components/MobileLayout";
 import { MobileHeader } from "@/components/MobileHeader";
 import { AppBackButton } from "@/components/AppBackButton";
@@ -56,7 +56,8 @@ function TimelineEntry({ item }: { item: HistoryItem }) {
   const body = (
     <>
       <div
-        className="relative h-16 w-11 shrink-0 overflow-hidden rounded bg-muted"
+        className="relative shrink-0 overflow-hidden rounded bg-muted"
+        style={{ width: 44, height: 64 }}
         aria-hidden="true"
       >
         <Book className="absolute inset-0 m-auto size-5" />
@@ -123,14 +124,16 @@ function TimelineEntry({ item }: { item: HistoryItem }) {
         <Link
           to={historyDestination(item)}
           aria-label={label}
-          className="flex min-h-11 min-w-0 gap-3 rounded-sm py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 hover:bg-muted/30"
+          className="flex min-h-11 min-w-0 rounded-sm py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 hover:bg-muted/30"
+          style={{ gap: 12 }}
         >
           {body}
         </Link>
       ) : (
         <article
           aria-label={label.replace(/^Open /, "")}
-          className="flex min-w-0 gap-3 py-5"
+          className="flex min-w-0 py-5"
+          style={{ gap: 12 }}
         >
           {body}
           <span className="sr-only">Book link unavailable</span>
@@ -140,6 +143,8 @@ function TimelineEntry({ item }: { item: HistoryItem }) {
   );
 }
 export default function ReadingHistory() {
+  const timelineHeading = useId();
+  const searchRef = useRef<HTMLInputElement>(null);
   const { user, loading: authLoading } = useAuth();
   const reader = authLoading ? undefined : user?.id;
   const navigate = useNavigate(),
@@ -238,210 +243,233 @@ export default function ReadingHistory() {
             </h1>
           </div>
         )}
-        <div className="flex min-w-0 items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="font-display text-2xl font-semibold">
-              Reading, day by day
-            </h2>
-            <p className="mt-2 hidden text-sm lg:block">
-              Your saved places and words worth keeping.
-            </p>
-          </div>
-          <Button
-            variant="outline"
-            className={`${action} min-w-11 shrink-0 px-3`}
-            aria-label="Refresh history"
-            disabled={authLoading || data.pending || !reader}
-            onClick={() => void data.refetch()}
-          >
-            <Refresh className="size-5" aria-hidden="true" />
-            <span className="sr-only lg:not-sr-only">Refresh history</span>
-          </Button>
-        </div>
-        <div className="flex min-w-0 items-center gap-2">
-          <div className="relative min-w-0 flex-1">
-            <Search
-              aria-hidden="true"
-              className="absolute left-3 top-1/2 size-4 -translate-y-1/2"
-            />
-            <Input
-              className="min-h-11 pl-10"
-              aria-label="Search reading history"
-              placeholder="Search books, words or tags"
-              value={query}
-              disabled={authLoading}
-              onChange={(event) =>
-                update({
-                  query: event.target.value,
-                  limits: { ...context.limits, [tab]: 50 },
-                })
-              }
-            />
-          </div>
-          {query && (
-            <Button
-              className={action}
-              variant="outline"
-              onClick={() =>
-                update({ query: "", limits: { ...context.limits, [tab]: 50 } })
-              }
-            >
-              Clear search
-            </Button>
-          )}
-        </div>
-        <Tabs
-          value={tab}
-          onValueChange={(next) => {
-            const value = new URLSearchParams(params);
-            if (next === "journals") value.set("tab", next);
-            else value.delete("tab");
-            setParams(value, { replace: true, state: location.state });
-          }}
-        >
-          <TabsList className="grid h-auto w-full grid-cols-2 rounded-none border-b bg-transparent p-0 shadow-none">
-            {(
-              [
-                ["logs", "Progress Logs", logs],
-                ["journals", "Journal Entries", journals],
-              ] as const
-            ).map(([value, label, state]) => (
-              <TabsTrigger
-                key={value}
-                value={value}
-                className="min-h-11 whitespace-normal rounded-none border-b-2 border-transparent bg-transparent px-2 py-3 shadow-none data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
-              >
-                {label} (
-                {authLoading || state.loading
-                  ? "…"
-                  : `${state.items.length} loaded`}
-                )
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          <TabsContent value={tab} className="mt-5 space-y-5">
-            <details className="border-b border-border pb-1">
-              <summary className="min-h-11 cursor-pointer content-center py-2">
-                Filters and sources
-                {type !== "all" ? ` · ${typeNames[type]}` : ""}
-              </summary>
-              <p className="py-3 text-sm">
-                {data.offline
-                  ? "Offline · showing available history. Entries marked Saved on this device are stored locally."
-                  : data.onlineLoaded
-                  ? "Showing entries available on this device and loaded online history."
-                  : "Reading history saved on this device; online history is checked when connected."}
-                {data.hasMore
-                  ? " More online history is available. Search and filters apply to loaded entries."
-                  : ""}
-              </p>
-              <div className="max-w-sm space-y-2 py-3">
-                <label
-                  htmlFor="history-type"
-                  className="block text-sm font-medium"
-                >
-                  Entry type
-                </label>
-                <select
-                  id="history-type"
-                  value={type}
+        <section aria-labelledby={timelineHeading} className="min-w-0">
+          <h2 id={timelineHeading} className="sr-only">
+            Reading timeline
+          </h2>
+          <div className="min-w-0 space-y-3 sm:space-y-4">
+            <div className="flex min-w-0 items-center gap-2">
+              <div className="relative min-w-0 flex-1">
+                <Search
+                  aria-hidden="true"
+                  className="absolute left-3 top-1/2 size-4 -translate-y-1/2"
+                />
+                <Input
+                  ref={searchRef}
+                  className="min-h-11 pl-10"
+                  aria-label="Search reading history"
+                  placeholder="Search books, words or tags"
+                  value={query}
+                  disabled={authLoading}
                   onChange={(event) =>
                     update({
-                      types: { ...context.types, [tab]: event.target.value },
+                      query: event.target.value,
                       limits: { ...context.limits, [tab]: 50 },
                     })
                   }
-                  className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
-                >
-                  <option value="all">All types</option>
-                  {options.map((value) => (
-                    <option key={value} value={value}>
-                      {typeNames[value]}
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
-            </details>
-            {data.offline && (
-              <p className="text-sm" role="status">
-                Offline · available history
-              </p>
-            )}
-            <LoadingRegion
-              loading={loading}
-              refreshing={data.refreshing}
-              label={
-                tab === "logs" ? "Reading progress history" : "Journal history"
-              }
+              {query && (
+                <Button
+                  className="shrink-0 p-0"
+                  style={{ minWidth: 44, minHeight: 44, width: 44, height: 44 }}
+                  variant="outline"
+                  aria-label="Clear search"
+                  onClick={() => {
+                    update({
+                      query: "",
+                      limits: { ...context.limits, [tab]: 50 },
+                    });
+                    searchRef.current?.focus();
+                  }}
+                >
+                  <Xmark className="size-5" aria-hidden="true" />
+                </Button>
+              )}
+            </div>
+            <Tabs
+              value={tab}
+              onValueChange={(next) => {
+                const value = new URLSearchParams(params);
+                if (next === "journals") value.set("tab", next);
+                else value.delete("tab");
+                setParams(value, { replace: true, state: location.state });
+              }}
             >
-              {data.error && (
-                <LoadingError
-                  message={data.error}
-                  onRetry={() => void data.refetch()}
-                />
-              )}
-              {loading ? (
-                <ReadingHistorySkeleton />
-              ) : !data.loaded && data.error ? null : shown.length === 0 ? (
-                <PremiumEmptyState
-                  asset={
-                    query || type !== "all"
-                      ? "noResults"
-                      : tab === "logs"
-                      ? "emptyProgress"
-                      : "emptyJournal"
+              <TabsList className="grid h-auto w-full grid-cols-2 rounded-none border-b bg-transparent p-0 shadow-none">
+                {(
+                  [
+                    ["logs", "Progress Logs", logs],
+                    ["journals", "Journal Entries", journals],
+                  ] as const
+                ).map(([value, label, state]) => {
+                  const count =
+                    authLoading || state.loading
+                      ? "…"
+                      : `${state.items.length} loaded`;
+                  return (
+                    <TabsTrigger
+                      key={value}
+                      value={value}
+                      aria-label={`${label} (${count})`}
+                      className="min-h-11 min-w-0 flex-col gap-0.5 whitespace-normal rounded-none border-b-2 border-transparent bg-transparent px-1 py-2 shadow-none data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
+                    >
+                      <span className="text-sm font-medium">
+                        {value === "logs" ? "Logs" : "Journal"}
+                      </span>
+                      <span className="text-xs font-normal text-muted-foreground">
+                        {count}
+                      </span>
+                    </TabsTrigger>
+                  );
+                })}
+              </TabsList>
+              <TabsContent value={tab} className="mt-3 space-y-4">
+                <details className="border-b border-border pb-1">
+                  <summary className="min-h-11 cursor-pointer content-center py-2 text-sm">
+                    Filters &amp; refresh
+                    {type !== "all" ? ` · ${typeNames[type]}` : ""}
+                  </summary>
+                  <p className="py-3 text-sm">
+                    {data.offline
+                      ? "Offline · showing available history. Entries marked Saved on this device are stored locally."
+                      : data.onlineLoaded
+                      ? "Showing entries available on this device and loaded online history."
+                      : "Reading history saved on this device; online history is checked when connected."}
+                    {data.hasMore
+                      ? " More online history is available. Search and filters apply to loaded entries."
+                      : ""}
+                  </p>
+                  <div className="max-w-sm space-y-2 py-3">
+                    <label
+                      htmlFor="history-type"
+                      className="block text-sm font-medium"
+                    >
+                      Entry type
+                    </label>
+                    <select
+                      id="history-type"
+                      value={type}
+                      onChange={(event) =>
+                        update({
+                          types: {
+                            ...context.types,
+                            [tab]: event.target.value,
+                          },
+                          limits: { ...context.limits, [tab]: 50 },
+                        })
+                      }
+                      className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+                    >
+                      <option value="all">All types</option>
+                      {options.map((value) => (
+                        <option key={value} value={value}>
+                          {typeNames[value]}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <Button
+                    variant="outline"
+                    className={`${action} max-w-full justify-start gap-2 px-3`}
+                    aria-label="Refresh history"
+                    disabled={authLoading || data.pending || !reader}
+                    onClick={() => void data.refetch()}
+                  >
+                    <Refresh className="size-5 shrink-0" aria-hidden="true" />
+                    <span className="min-w-0 text-left text-sm">
+                      Refresh history
+                    </span>
+                  </Button>
+                </details>
+                {data.offline && (
+                  <p className="text-sm" role="status">
+                    Offline · available history
+                  </p>
+                )}
+                <LoadingRegion
+                  loading={loading}
+                  refreshing={data.refreshing}
+                  label={
+                    tab === "logs"
+                      ? "Reading progress history"
+                      : "Journal history"
                   }
-                  title={
-                    query || type !== "all"
-                      ? "No matching entries in loaded history"
-                      : tab === "logs"
-                      ? "No progress logs found"
-                      : "No journal entries found"
-                  }
-                  description={
-                    query || type !== "all"
-                      ? "Try another search or filter, or load more available history."
-                      : data.offline
-                      ? "Reconnect to check entries from your other devices."
-                      : tab === "logs"
-                      ? "Log progress from a book page to build your history."
-                      : "Notes, quotes and reflections from your books will appear here."
-                  }
-                  variant="plain"
-                  size="compact"
-                />
-              ) : (
-                <div className="space-y-6">
-                  {[...groups].map(([day, group]) => (
-                    <section key={day} aria-label={group.label}>
-                      <h3 className="border-b border-border pb-3 font-display text-lg font-semibold">
-                        {group.label}
-                      </h3>
-                      <ol>
-                        {group.items.map((item) => (
-                          <TimelineEntry key={item.id} item={item} />
-                        ))}
-                      </ol>
-                    </section>
-                  ))}
-                </div>
-              )}
-            </LoadingRegion>
-            {hasMore && (
-              <Button
-                variant="outline"
-                className={`${action} w-full`}
-                disabled={data.pending}
-                onClick={() => {
-                  update({ limits: { ...context.limits, [tab]: limit + 50 } });
-                  if (filtered.length <= limit) void data.loadMore();
-                }}
-              >
-                {data.pending ? "Loading more history…" : "Load more history"}
-              </Button>
-            )}
-          </TabsContent>
-        </Tabs>
+                >
+                  {data.error && (
+                    <LoadingError
+                      message={data.error}
+                      onRetry={() => void data.refetch()}
+                    />
+                  )}
+                  {loading ? (
+                    <ReadingHistorySkeleton />
+                  ) : !data.loaded && data.error ? null : shown.length === 0 ? (
+                    <PremiumEmptyState
+                      asset={
+                        query || type !== "all"
+                          ? "noResults"
+                          : tab === "logs"
+                          ? "emptyProgress"
+                          : "emptyJournal"
+                      }
+                      title={
+                        query || type !== "all"
+                          ? "No matching entries in loaded history"
+                          : tab === "logs"
+                          ? "No progress logs found"
+                          : "No journal entries found"
+                      }
+                      description={
+                        query || type !== "all"
+                          ? "Try another search or filter, or load more available history."
+                          : data.offline
+                          ? "Reconnect to check entries from your other devices."
+                          : tab === "logs"
+                          ? "Log progress from a book page to build your history."
+                          : "Notes, quotes and reflections from your books will appear here."
+                      }
+                      variant="plain"
+                      size="compact"
+                    />
+                  ) : (
+                    <div className="space-y-6">
+                      {[...groups].map(([day, group]) => (
+                        <section key={day} aria-label={group.label}>
+                          <h3 className="border-b border-border pb-3 font-display text-lg font-semibold">
+                            {group.label}
+                          </h3>
+                          <ol>
+                            {group.items.map((item) => (
+                              <TimelineEntry key={item.id} item={item} />
+                            ))}
+                          </ol>
+                        </section>
+                      ))}
+                    </div>
+                  )}
+                </LoadingRegion>
+                {hasMore && (
+                  <Button
+                    variant="outline"
+                    className={`${action} w-full`}
+                    disabled={data.pending}
+                    onClick={() => {
+                      update({
+                        limits: { ...context.limits, [tab]: limit + 50 },
+                      });
+                      if (filtered.length <= limit) void data.loadMore();
+                    }}
+                  >
+                    {data.pending
+                      ? "Loading more history…"
+                      : "Load more history"}
+                  </Button>
+                )}
+              </TabsContent>
+            </Tabs>
+          </div>
+        </section>
       </div>
     </MobileLayout>
   );

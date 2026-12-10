@@ -833,6 +833,9 @@ All colors MUST be HSL.
     scroll-behavior: auto;
     touch-action: pan-y pinch-zoom;
   }
+  .app-scroll-container header[data-app-header-flow="scroll"] {
+    position: relative;
+  }
 
   .app-equal-panel-grid {
     align-items: stretch;

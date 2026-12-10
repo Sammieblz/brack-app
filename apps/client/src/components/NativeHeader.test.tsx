@@ -4,9 +4,15 @@ import { MemoryRouter } from "react-router-dom";
 import { NativeHeader } from "./NativeHeader";
 
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: null }) }));
-vi.mock("@/hooks/useBooks", () => ({ useBooks: () => ({ books: [], loading: false }) }));
-vi.mock("@/components/HeaderTimerWidget", () => ({ HeaderTimerWidget: () => null }));
-vi.mock("@/components/UserNotificationsPopover", () => ({ UserNotificationsPopover: () => null }));
+vi.mock("@/hooks/useBooks", () => ({
+  useBooks: () => ({ books: [], loading: false }),
+}));
+vi.mock("@/components/HeaderTimerWidget", () => ({
+  HeaderTimerWidget: () => null,
+}));
+vi.mock("@/components/UserNotificationsPopover", () => ({
+  UserNotificationsPopover: () => null,
+}));
 
 describe("NativeHeader scroll contract", () => {
   afterEach(() => {
@@ -22,7 +28,9 @@ describe("NativeHeader scroll contract", () => {
     const onAction = vi.fn();
     const listen = vi.spyOn(EventTarget.prototype, "addEventListener");
     render(
-      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <MemoryRouter
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
         <main data-app-scroll-container="true">
           <NativeHeader
             title="My Library"
@@ -33,14 +41,16 @@ describe("NativeHeader scroll contract", () => {
           />
           <section id="library-scroll">Books</section>
         </main>
-      </MemoryRouter>,
+      </MemoryRouter>
     );
     const owner = screen.getByRole("main");
     const header = screen.getByRole("banner");
     const title = screen.getByRole("heading", { level: 1, name: "My Library" });
     const subtitle = screen.getByText("Manage your personal collection");
     const back = screen.getByRole("button", { name: "Library" });
-    const secondary = screen.getByRole("navigation", { name: "Library sections" });
+    const secondary = screen.getByRole("navigation", {
+      name: "Library sections",
+    });
     const initial = header.outerHTML;
 
     for (const scrollTop of [49, 51, 80, 51, 49, 0]) {
@@ -54,12 +64,21 @@ describe("NativeHeader scroll contract", () => {
         expect(header).toContainElement(element);
       }
     }
-    const headerSubscriptions = listen.mock.calls.filter(([type], index) =>
-      type === "scroll" && [owner, header, window].some((target) => target === listen.mock.contexts[index]),
+    const headerSubscriptions = listen.mock.calls.filter(
+      ([type], index) =>
+        type === "scroll" &&
+        [owner, header, window].some(
+          (target) => target === listen.mock.contexts[index]
+        )
     );
     expect(headerSubscriptions).toEqual([]);
     // The shell owns header geometry, not the shared button's hover styling.
-    for (const element of [header, title, subtitle, ...header.querySelectorAll(".app-page-header")]) {
+    for (const element of [
+      header,
+      title,
+      subtitle,
+      ...header.querySelectorAll(".app-page-header"),
+    ]) {
       expect(element).not.toHaveClass("transition-all");
     }
     fireEvent.click(back);
@@ -70,16 +89,31 @@ describe("NativeHeader scroll contract", () => {
 
   it("connects the complete header, including secondary controls, to its owner's measured height", () => {
     const observe = vi.spyOn(ResizeObserver.prototype, "observe");
-    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-      return new DOMRect(0, 0, 800, this.tagName === "HEADER" ? 189 : 40);
-    });
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+      function (this: HTMLElement) {
+        return new DOMRect(0, 0, 800, this.tagName === "HEADER" ? 189 : 40);
+      }
+    );
     render(
       <main data-app-scroll-container="true">
-        <NativeHeader title="Reader Journey" secondary={<nav aria-label="Journey sections">Overview</nav>} />
-      </main>,
+        <NativeHeader
+          title="Reader Journey"
+          secondary={<nav aria-label="Journey sections">Overview</nav>}
+        />
+      </main>
     );
-    expect(screen.getByRole("banner")).toContainElement(screen.getByRole("navigation"));
-    expect(observe).toHaveBeenCalledExactlyOnceWith(screen.getByRole("banner"), { box: "border-box" });
-    expect(screen.getByRole("main").style.getPropertyValue("--app-header-height")).toBe("189px");
+    expect(screen.getByRole("banner")).toContainElement(
+      screen.getByRole("navigation")
+    );
+    expect(observe).toHaveBeenNthCalledWith(1, screen.getByRole("banner"), {
+      box: "border-box",
+    });
+    expect(observe).toHaveBeenNthCalledWith(2, screen.getByRole("main"), {
+      box: "border-box",
+    });
+    expect(observe).toHaveBeenCalledTimes(2);
+    expect(
+      screen.getByRole("main").style.getPropertyValue("--app-header-height")
+    ).toBe("189px");
   });
 });

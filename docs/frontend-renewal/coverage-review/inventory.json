@@ -1,5 +1,5 @@
 {
-  "baseline": "04ba21463f195b63931c647e69be2ba3e8710600",
+  "baseline": "36672e514970bce159bd0d089d295fa7991dbceb",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
@@ -12891,7 +12891,9 @@
     {
       "path": "apps/client/src/hooks/useAppHeader.ts",
       "role": "hook",
-      "imports": [],
+      "imports": [
+        "apps/client/src/lib/shellPresentation.ts"
+      ],
       "importedBy": [
         "apps/client/src/components/MobileHeader.tsx",
         "apps/client/src/components/NativeHeader.tsx"
@@ -15972,10 +15974,12 @@
       "role": "support",
       "imports": [],
       "importedBy": [
-        "apps/client/src/components/MobileLayout.tsx"
+        "apps/client/src/components/MobileLayout.tsx",
+        "apps/client/src/hooks/useAppHeader.ts"
       ],
       "jsx": [],
       "directTestImporters": [
+        "apps/client/src/hooks/useAppHeader.test.tsx",
         "apps/client/src/lib/shellPresentation.test.ts"
       ],
       "changedIn": [
@@ -18052,6 +18056,7 @@
         "TabsList",
         "TabsTrigger",
         "TimelineEntry",
+        "Xmark",
         "article",
         "details",
         "div",

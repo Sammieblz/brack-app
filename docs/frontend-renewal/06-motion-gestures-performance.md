@@ -34,6 +34,8 @@ Preserve existing tests for loaders, rewards, streaks, and library actions. Exis
 
 ## 2. Motion contract
 
+F19 follow-up observed during [checkpoint45](45-constrained-height-headers.md): index.css applies a universal color transition. In the actual dark History fixture, a newly mounted LoadingRegion ancestor briefly reported an active black-to-theme-foreground transition while its parent was already light; descendants inherited black. Three probes observed eventual correct foreground. Final History captures wait for observable descendant color and check settled text contrast. This is transient behavior, not a permanently black rule or whole-theme contrast acceptance. Profile theme/async-mount transitions in F19 and replace universal inherited foreground animation with deliberate local ownership if supported by those traces. Preserve immediate readable text and reduced-motion behavior; do not add screenshot-only production overrides.
+
 Every animation must state its purpose: input feedback, orientation, continuity, or a rare celebration. The theme system, BRACK mark, current typography, and icon library remain the source of identity. Motion should make a reading task feel certain and calm.
 
 | Event | Proposed presentation | Initial timing budget | Interrupt/reduced-motion behavior |

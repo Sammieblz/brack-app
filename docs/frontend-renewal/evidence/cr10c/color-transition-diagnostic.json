@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-10",
+  "classification": "fixture-observed transient; not permanent dark-theme rule",
+  "probeOutcome": {
+    "startTime": "2026-12-10T22:41:13.522Z",
+    "duration": 12875.827,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "ancestry": [
+    {
+      "tag": "A",
+      "class": "flex min-h-11 min-w-0 rounded-sm py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 hover:bg-muted/30",
+      "color": "rgb(0, 0, 0)",
+      "animations": []
+    },
+    {
+      "tag": "LI",
+      "class": "border-b border-border last:border-0",
+      "color": "rgb(0, 0, 0)",
+      "animations": []
+    },
+    {
+      "tag": "OL",
+      "class": "",
+      "color": "rgb(0, 0, 0)",
+      "animations": []
+    },
+    {
+      "tag": "SECTION",
+      "class": "",
+      "color": "rgb(0, 0, 0)",
+      "animations": []
+    },
+    {
+      "tag": "DIV",
+      "class": "space-y-6",
+      "color": "rgb(0, 0, 0)",
+      "animations": []
+    },
+    {
+      "tag": "DIV",
+      "class": "",
+      "color": "rgb(0, 0, 0)",
+      "animations": [
+        {
+          "time": 0,
+          "play": "running",
+          "effect": [
+            {
+              "offset": 0,
+              "easing": "linear",
+              "composite": "auto",
+              "color": "rgb(0, 0, 0)",
+              "computedOffset": 0
+            },
+            {
+              "offset": 1,
+              "easing": "linear",
+              "composite": "auto",
+              "color": "rgb(255, 252, 245)",
+              "computedOffset": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "DIV",
+      "class": "relative min-w-0",
+      "color": "rgb(255, 252, 245)",
+      "animations": []
+    },
+    {
+      "tag": "DIV",
+      "class": "ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 mt-3 space-y-4",
+      "color": "rgb(255, 252, 245)",
+      "animations": []
+    },
+    {
+      "tag": "DIV",
+      "class": "",
+      "color": "rgb(255, 252, 245)",
+      "animations": []
+    },
+    {
+      "tag": "DIV",
+      "class": "min-w-0 space-y-3 sm:space-y-4",
+      "color": "rgb(255, 252, 245)",
+      "animations": []
+    },
+    {
+      "tag": "SECTION",
+      "class": "min-w-0",
+      "color": "rgb(255, 252, 245)",
+      "animations": []
+    },
+    {
+      "tag": "DIV",
+      "class": "app-page mx-auto w-full max-w-4xl space-y-4 sm:space-y-6",
+      "color": "rgb(255, 252, 245)",
+      "animations": []
+    },
+    {
+      "tag": "MAIN",
+      "class": "app-scroll-container min-w-0 flex-1",
+      "color": "rgb(255, 252, 245)",
+      "animations": []
+    },
+    {
+      "tag": "DIV",
+      "class": "relative flex min-h-0 min-w-0 flex-1 flex-col bg-background",
+      "color": "rgb(255, 252, 245)",
+      "animations": []
+    },
+    {
+      "tag": "DIV",
+      "class": "group/sidebar-wrapper flex w-full has-[[data-variant=inset]]:bg-sidebar app-shell min-h-0 overflow-hidden",
+      "color": "rgb(255, 252, 245)",
+      "animations": []
+    },
+    {
+      "tag": "DIV",
+      "class": "",
+      "color": "rgb(255, 252, 245)",
+      "animations": []
+    },
+    {
+      "tag": "BODY",
+      "class": "",
+      "color": "rgb(255, 252, 245)",
+      "animations": []
+    },
+    {
+      "tag": "HTML",
+      "class": "dark brack-theme-standard",
+      "color": "rgb(0, 0, 0)",
+      "animations": []
+    }
+  ],
+  "observedMatchingRules": [
+    "a { color: inherit; text-decoration: inherit; }",
+    "body { background-color: hsl(var(--background)); color: hsl(var(--foreground)); font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 16px; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; line-height: 1.6; letter-spacing: -0.01em; }"
+  ],
+  "conclusion": "A newly mounted LoadingRegion ancestor has a running color transition at time0 from black to the theme foreground; eventual foreground poll passes. No global production color override was added. Final screenshots/assertions wait for descendant color settlement. Universal transition remains F19."
+}

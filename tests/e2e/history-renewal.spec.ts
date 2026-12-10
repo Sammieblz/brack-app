@@ -9,8 +9,10 @@ test.beforeEach(({ page }) => {
 test.afterEach(({ page }) => expect(errors.get(page)).toEqual([]));
 async function open(page: Page, query = "", width = 390, height = 900) {
   await start(page, query, width, height);
+  // Readiness uses the real pending gate; action discoverability/clearance is
+  // checked after opening its options disclosure below.
   await expect(
-    page.getByRole("button", { name: "Refresh history", exact: true })
+    page.locator('button[aria-label="Refresh history"]')
   ).toBeEnabled();
 }
 async function start(page: Page, query = "", width = 390, height = 900) {
@@ -23,7 +25,7 @@ async function start(page: Page, query = "", width = 390, height = 900) {
     "true"
   );
   await expect(
-    page.getByRole("heading", { name: "Reading, day by day", exact: true })
+    page.getByRole("heading", { name: "Reading History", exact: true })
   ).toBeVisible();
 }
 const logLink = (page: Page) =>
@@ -101,7 +103,7 @@ test("pending online reads show available local records and never an initial emp
     page.getByText("No progress logs found", { exact: true })
   ).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: "Refresh history", exact: true })
+    page.locator('button[aria-label="Refresh history"]')
   ).toBeDisabled();
   await page.getByRole("tab", { name: /Journal Entries/ }).click();
   await expect(
@@ -267,7 +269,7 @@ test.describe("touch", () => {
     await expect(page.locator("[data-history-record=selected]")).toBeFocused();
     await page.evaluate(() => window.home!.back());
     await expect(
-      page.getByRole("heading", { name: "Reading, day by day", exact: true })
+      page.getByRole("heading", { name: "Reading History", exact: true })
     ).toBeVisible();
     await page.getByRole("tab", { name: /Journal Entries/ }).tap();
     await page
@@ -361,6 +363,7 @@ test("access rejection hides local words and errors never expose SDK details", a
     page.getByText("Internal policy details", { exact: false })
   ).toHaveCount(0);
   await page.evaluate(() => window.historyFixture.setConnected(false));
+  await page.locator("summary").filter({ hasText: "Filters" }).click();
   await page
     .getByRole("button", { name: "Refresh history", exact: true })
     .click();
@@ -385,6 +388,7 @@ test("failed device history remains unknown and retry can establish a known offl
   await page.evaluate(() =>
     window.historyFixture.configure("localLogs", "resolve")
   );
+  await page.locator("summary").filter({ hasText: "Filters" }).click();
   await page
     .getByRole("button", { name: "Refresh history", exact: true })
     .click();
@@ -516,6 +520,60 @@ async function usable(action: import("@playwright/test").Locator) {
   expect(rect.height).toBeGreaterThanOrEqual(43.999);
   expect(rect.clear).toBe(true);
 }
+async function readableTimeline(page: Page) {
+  // Font readiness is not theme readiness. The existing universal color
+  // transition can start on a newly mounted ancestor on the next frame.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      )
+  );
+  const colors = () =>
+    page
+      .locator("ol")
+      .first()
+      .evaluate((list) => {
+        const expected = getComputedStyle(document.body).color;
+        const nodes = [...list.querySelectorAll<HTMLElement>("h4,p,span")];
+        const rgb = (color: string) =>
+          color
+            .match(/[\d.]+/g)!
+            .slice(0, 3)
+            .map(Number);
+        const luminance = (color: string) =>
+          rgb(color)
+            .map((v) => {
+              const s = v / 255;
+              return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+            })
+            .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const rows = nodes.map((node) => {
+          const color = getComputedStyle(node).color;
+          let ancestor: HTMLElement | null = node;
+          let background = "rgba(0, 0, 0, 0)";
+          while (ancestor) {
+            background = getComputedStyle(ancestor).backgroundColor;
+            if (!background.startsWith("rgba") || !background.endsWith(", 0)"))
+              break;
+            ancestor = ancestor.parentElement;
+          }
+          const a = luminance(color),
+            b = luminance(background);
+          return {
+            color,
+            contrast: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05),
+          };
+        });
+        return {
+          settled:
+            rows.length > 0 && rows.every((row) => row.color === expected),
+          rows,
+        };
+      });
+  await expect.poll(async () => (await colors()).settled).toBe(true);
+  expect((await colors()).rows.every((row) => row.contrast >= 4.5)).toBe(true);
+}
 for (const tab of ["logs", "journals"])
   for (const profile of profiles)
     test(`composition ${tab} ${profile.name}`, async ({ page }, info) => {
@@ -526,6 +584,7 @@ for (const tab of ["logs", "journals"])
         profile.height
       );
       await fonts(page);
+      await readableTimeline(page);
       await expect(page.locator("[data-shell-navigation]")).toHaveAttribute(
         "data-shell-navigation",
         profile.width >= 1024
@@ -543,12 +602,12 @@ for (const tab of ["logs", "journals"])
         body: await page.screenshot(),
         contentType: "image/png",
       });
-      await usable(
-        page.getByRole("button", { name: "Refresh history", exact: true })
-      );
       const summary = page.locator("summary").filter({ hasText: "Filters" });
       await usable(summary);
       await summary.click();
+      await usable(
+        page.getByRole("button", { name: "Refresh history", exact: true })
+      );
       const type = page.getByRole("combobox", { name: "Entry type" });
       await usable(type);
       await info.attach("filters", {

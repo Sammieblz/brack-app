@@ -1,0 +1,1486 @@
+[
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-phone-native-timeline.png",
+    "sha256": "c1ee53166b359a0d111704ac33258c10cb354a97854b63655ba0f235ae001a8a"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-phone-native-filters.png",
+    "sha256": "6910498c3d6fe8958fbcde77fb1937eb2085c418cd1d305691d936fedc2b6318"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-phone-native-record.png",
+    "sha256": "5eb7f13bb671c1e8e28423caf6618de883ca8984fc6bb44ac475e73e433919b8"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-phone-browser-timeline.png",
+    "sha256": "bbc8f84e05eba621a90aca9bdaa40ba2276a2a7e63160282a4f05fc2d546fbb9"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-phone-browser-filters.png",
+    "sha256": "4a6eaaae736fb9bc6e398e51279e514495e500cba0705fb3a914d5252aff741c"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-phone-browser-record.png",
+    "sha256": "66d51d892996bd36cbd773ec063d5c1742679c7a8291abcbda23602c6a293a20"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-tablet-timeline.png",
+    "sha256": "4c7bb0340e854ef9ecb91dea15defe069a2a473e6bcdb34621ca36b1ac0e5b1a"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-tablet-filters.png",
+    "sha256": "adbc8477dd82cd6e7466bad60a4d4a70104fa898d34f090c8003caab06a5c9c2"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-tablet-record.png",
+    "sha256": "2ced1addde65cb7f05839b8992893f39de5f2bb9e2b0b8a322951a0d95201b5a"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-desktop-timeline.png",
+    "sha256": "38d0b7ac5ea7e50625f7304690314d6b8c77ea26e86a6dec0f3d0b3e6e96c34d"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-desktop-filters.png",
+    "sha256": "c2b837dbf4390e3441d21842077d330a949abc79e7f9417b1731497b859a1f98"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-desktop-record.png",
+    "sha256": "bccc486a5b24b764168b6230012834f341952e187db2f7d8059c1cd26ae59178"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-compact200-timeline.png",
+    "sha256": "b4e1ad4aaffc0d1bb6281072d82f3451487152c405455a2347ac8e22ab04e77f"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-compact200-filters.png",
+    "sha256": "c3dbc90b8c6fbf0d3cd0dccda0d433587044b9d098d521cb87784fc24568747c"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-compact200-record.png",
+    "sha256": "569e433be64804a7546e0562d3c285f99ccca9c6ec8dcb6d906950a461f102a2"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-tablet200-timeline.png",
+    "sha256": "e149dc50e24b0dc601f99eed03305e80bc8f6a81054c9e3bc0cf8da2c1f120cc"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-tablet200-filters.png",
+    "sha256": "d1d9f59dfdc6c04b8cb7d4439352b2b2a0fbc8f31b02ab3775c9e364575c5cc4"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-tablet200-record.png",
+    "sha256": "059130dedb63304e4ac1ea483237ef4fcff4ac01278fa4481498f90a7976067a"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-landscape-timeline.png",
+    "sha256": "b7c58f571a3c6e4948c67e2de5bec6bb554437ed9e0b78cb795c7a3bd11bf564"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-landscape-filters.png",
+    "sha256": "c861205c32320eb67ec25e37164870dda566290aeeac61c6e150aa1ce9d18b00"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-landscape-record.png",
+    "sha256": "a5443a093a1773dca3e3700b26b65c443eb173b6c82b8510e83e804b09e42524"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-dark-timeline.png",
+    "sha256": "7f98b28bd74397c3cc7b7234b443480ef739aaad06592a4614dc47e6974207f2"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-dark-filters.png",
+    "sha256": "5da974485d1337cb71e2f18d538681275e911de63762b7a43f996f745e36ebd5"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-dark-record.png",
+    "sha256": "d889dd1d56b0990bcb259c521d8382458b8c131e6e57e18dcdd34fcb0bd0ea64"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-paper-timeline.png",
+    "sha256": "65a1252828908f2f81e854c5e38a6d5609e226638d6a1acef641eb9ed1813bdd"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-paper-filters.png",
+    "sha256": "72e8f9de374334ad6d71ef575e165d54b92d9705cc3b5882b1c5ce41e40af1ea"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition logs paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-logs-paper-record.png",
+    "sha256": "91d83dc07f122b9c7dbe80225bfb48ac1bf305289f7487c3e5eb9c602c3585b8"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-phone-native-timeline.png",
+    "sha256": "18ab8bac44130d3e1e738c66348c972aed6947c767ee3f64dec2fe320527ada7"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-phone-native-filters.png",
+    "sha256": "59ed9c6a94778ca93c09aaed6c6c97821c99239e311bbf892b7f85d1f98cfc8e"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-phone-native-record.png",
+    "sha256": "5d18651b3ae7eb572dd59f7e7762bc07743805daf18d716ca9721842bfd0b56b"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-phone-browser-timeline.png",
+    "sha256": "be94e8a740178984a90b1c5d67175cbb840c1ca7829561d4809a99feb3e2b208"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-phone-browser-filters.png",
+    "sha256": "7ee3a42eab1bf07f76f5826a58c562b566a58453536d38a95ae789abc616e639"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-phone-browser-record.png",
+    "sha256": "56057a035cc0146dbaf6d8b1f3a400e2a21718491fba6b92182bcef1b08f77f7"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-tablet-timeline.png",
+    "sha256": "a9e299e971e32d851f63595e72b95519bc8936937e290a7e57e4a0786186db76"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-tablet-filters.png",
+    "sha256": "ac153c9c5b30e8a56be2a34e3aadff397320c1fced7f30491cdbffa031a0e82e"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-tablet-record.png",
+    "sha256": "6ffdeaff6bbd0f9aaf0866a48110bc38361369bdf93abceba2f3faddf6f25980"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-desktop-timeline.png",
+    "sha256": "630f89a3b23d49a3a4480ae29705a1fb0ab736ba2e18c3594c25774595ec8813"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-desktop-filters.png",
+    "sha256": "917f3326bedfafc69b9365e3d5f1c8350f301f8891edb7eac7d64af1f38ec4ba"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-desktop-record.png",
+    "sha256": "a7b1d5c7751fc800392609239b74174143a80424068637fa51b083c497f5fa59"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-compact200-timeline.png",
+    "sha256": "c8d799bff599d1fd33c5706961c2022588de6fd0dc4d767f077315377d2cf1cb"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-compact200-filters.png",
+    "sha256": "c3dbc90b8c6fbf0d3cd0dccda0d433587044b9d098d521cb87784fc24568747c"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-compact200-record.png",
+    "sha256": "4f1ce1f6161ace234e007128219fed75aa37db68efb585d656511dd06b46a68e"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-tablet200-timeline.png",
+    "sha256": "23e47cb6f88b3222c99b04257277d534243f76c0b749093ce235e4d3b899894d"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-tablet200-filters.png",
+    "sha256": "8753a7b71ac9d43a22d48d1033e57b19bcce068c96d00811143280a1bfbccfc4"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-tablet200-record.png",
+    "sha256": "17d8c13560a6c1e0138714df629fd8a962205f907deb45b0edcf57369cc717a4"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-landscape-timeline.png",
+    "sha256": "4e493f2d4b9bee59ecd6bc831f11e4d89aed3f4adf2963776fc7d0d0ff96ec55"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-landscape-filters.png",
+    "sha256": "9c2cc84070245382cbd44282cc201febce8c2d7515ec597741f727eccd72ace9"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-landscape-record.png",
+    "sha256": "6303269b5d57de89e281fd8004abb312d05072693e1224d2b5ad79a704b1b8e9"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-dark-timeline.png",
+    "sha256": "e3a6c1d14085f8fea00f5c90295b149ee732d03f01b79ebc03bc38f71231da5d"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-dark-filters.png",
+    "sha256": "1582e6515e0a112ca5a65e4debfee0e50c52f101841b817a40c77011c7d4db4a"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-dark-record.png",
+    "sha256": "133d4dd2c3e9f5a1d5a598559ce1c20b24fbfb7a13a47bd14bd26e23dfc7922d"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-paper-timeline.png",
+    "sha256": "5152980d92a493da1ea82b636111ac36a4b79124b682de15c901b28b5bae1d2d"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-paper-filters.png",
+    "sha256": "2f2ab0c339f9ae5cc96e87e3ad5a560ff9fcc92b017caecf5252b6991d047e2d"
+  },
+  {
+    "family": "history",
+    "project": "chromium",
+    "test": "composition journals paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/history-composition-journals-paper-record.png",
+    "sha256": "0e5b8c9322928b86fbb3e62105587af9fa0cd9f1f173c95cb948a51b7d9807a4"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-phone-native-timeline.png",
+    "sha256": "e2a206dda26ab317db515d60d915ee156aada59f7dbe6c703b38fbc0952e93ce"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-phone-native-filters.png",
+    "sha256": "bc96dc4ded886645c391be95efe13b6329e5b8a59cf4c2a0b18c0499ad6f3d23"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-phone-native-record.png",
+    "sha256": "60f720e5dee782d11ab9bfa5432ca6b6a668c9295722ee2a456e0dd5e855628d"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-phone-browser-timeline.png",
+    "sha256": "e42ded6554511af85978d1797430ab69470d604decbb565a0e2cc2ec800208c6"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-phone-browser-filters.png",
+    "sha256": "b0e4508dd49a32d65f223c42f16c347f7981b315183eb72fd832751424ccb8e7"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-phone-browser-record.png",
+    "sha256": "2edd971301a3a964f476abbf91aa08f85f5c7fb60cc820385d43134e428c192a"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-tablet-timeline.png",
+    "sha256": "cf37799aba94f8bc70eedd8c2cea847e42b668166ba014528cbeca083994e7c5"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-tablet-filters.png",
+    "sha256": "f3a8a638731df0134ff5a19d98745f13461b88cc77784eb9bc7404659d1bc8e5"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-tablet-record.png",
+    "sha256": "ee2d33f463b6dcf5c4bea99f97611a80d8dd21a37b3b88399c7baa680c1c764d"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-desktop-timeline.png",
+    "sha256": "a22b1117e89b2deaf0019edc71d7a2736bcbdd3d8adb4d298d0de32c0c10ed14"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-desktop-filters.png",
+    "sha256": "fc0b347f51e1a1ce83225cbbd1b31828ce611700656d096fbcfcf308de9e8342"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-desktop-record.png",
+    "sha256": "1fde20fb649939b29d01cb3bd5fbcc41e1e45e9b02411bbec3304e83c1dcb686"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-compact200-timeline.png",
+    "sha256": "fbfbde1ef3f2367493adf4df00c3acb16cb21c66a4cc7b805b6b091c7bef101c"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-compact200-filters.png",
+    "sha256": "9dcb72a41b32a636ebe8a709793dd4c1ad370fc583368184fc6de6b0b8709586"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-compact200-record.png",
+    "sha256": "708db9922fb9288787d3003ad394c8d590f4725dc55b1a5d707c0b349049c868"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-tablet200-timeline.png",
+    "sha256": "5e4180ae73271f0baf17d55685dc343994124b2f91a20d9e6712b2379bab185f"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-tablet200-filters.png",
+    "sha256": "cb168c416497ad905054cae768ae55a5cb22d0b81488c4aebf687eccebfa5aa0"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-tablet200-record.png",
+    "sha256": "e6842119ea40adbf5f5721003d38eaabb4f67f8eca78fd56527921959854007a"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-landscape-timeline.png",
+    "sha256": "f56f6e0944e3c9c550a190fb7c70930814bfaf5d03bed027ddbfe9d8750bd22e"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-landscape-filters.png",
+    "sha256": "d9ad1664887556cbae0277c9e688f0b8aeab60fc2b339b52fd66e90b7cefa622"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-landscape-record.png",
+    "sha256": "0ff075d1da3d811efff1b6dbfbf486edd3ef953ee8349f158a2053613cb0f36d"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-dark-timeline.png",
+    "sha256": "02b58d324847a4abe57b9548c1f7587fd00a37850936a0d936b2a3ae96cf5b42"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-dark-filters.png",
+    "sha256": "ac026e568e83a592f719e88bec8c8e1201487158bbd9e40798ecf00852177f83"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-dark-record.png",
+    "sha256": "4e3feb96bc0c9a7653264b3c66ed77dd97ba6243dda0b70ea5cd7c5f401590df"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-paper-timeline.png",
+    "sha256": "4563f30f5997270711cc4c0d440fb51ac24a8cedfde400439f3c8f17b1634a5f"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-paper-filters.png",
+    "sha256": "14ca857b7dcf48d0a92cad2dfc052621d0c264bbd256b2330f34278119fddf76"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition logs paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-logs-paper-record.png",
+    "sha256": "a26cdd05ab68b8cd64f44aa6fa3a54483ebfbcd5ec6bed3f4a2f068248efddcf"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-phone-native-timeline.png",
+    "sha256": "aa16c40925becec5655e1563aaab32d5f18bec8eabf6fb8efdbb17dd031ca196"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-phone-native-filters.png",
+    "sha256": "1920d0431b5f78fb23de5f9cfc28c44d00850f19c726f57ba9b8ef71e0b749ea"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-phone-native-record.png",
+    "sha256": "66aed1fbe5c0bcd51f59de28f12dfede5c3cf14648a521e401ebf5989f052743"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-phone-browser-timeline.png",
+    "sha256": "26405f81ac77ab395dbc5c6d97a55a3dd9847fa566df6d4389a814627debf3fe"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-phone-browser-filters.png",
+    "sha256": "e7c6a29f0fa465f9655d5929dc1c056cb8e43a52c07f8aae7f1a3c0abf031fa2"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-phone-browser-record.png",
+    "sha256": "1846db03f34413e270757efa10e720f2a0efe3f15c08d00b70bb7d3a5ccddf9a"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-tablet-timeline.png",
+    "sha256": "c233240d18b6fac34f6f6b23f392fbd188bbda330dcf84302bbc29af3f8ed8bb"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-tablet-filters.png",
+    "sha256": "c9059e808817f4ae0fa8cd4b6f52660abf0d4cf4075e067f71cd4d9fcf7affb2"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-tablet-record.png",
+    "sha256": "362f28e9a19ffb62b45f32e8156a902be9694298c12ebcfdce7b11363721999c"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-desktop-timeline.png",
+    "sha256": "29de55ecb61f537063a7740e23cada4299a70aef759b4b1b1cca27fd1ad0c444"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-desktop-filters.png",
+    "sha256": "4425567621f6d7b4918ab4e0560655a3477deccb7e293cf3346c65c8206c6c99"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-desktop-record.png",
+    "sha256": "37871d41e874804ec17a3503caab56b80e6f76dd82a71ddda922f3f73c97bc80"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-compact200-timeline.png",
+    "sha256": "057c9e9c649a81eb309effd70a55f05fb760e3a19ef9740c360c90c8f1512cb7"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-compact200-filters.png",
+    "sha256": "9dcb72a41b32a636ebe8a709793dd4c1ad370fc583368184fc6de6b0b8709586"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-compact200-record.png",
+    "sha256": "17cedb84fdbcaee2b289946ba7329d1c45536c20e9c54acc23680623106ca518"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-tablet200-timeline.png",
+    "sha256": "985fb360661186b6435784198dd57acef56df156eba9f9ee86be0b14640f69c0"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-tablet200-filters.png",
+    "sha256": "30c60319385a02727f508bca834e8d30736f0a465e4369170455b558e588815d"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-tablet200-record.png",
+    "sha256": "646bcfaa336001ac3bf512776630468afcbf3b2c02450420a088e1aeffb54f45"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-landscape-timeline.png",
+    "sha256": "ae33884f55b026cee60fc67d2ac57fc2d4dc846adb70ba51506b9e14e8df3125"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-landscape-filters.png",
+    "sha256": "8a9f01a0aa7a14f4f176d7d44970b6c4682e89da55105b04eb61c35f4b74bc2e"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-landscape-record.png",
+    "sha256": "6f1806b1c6d6fe339385ca6e4924b7f0116ae5dfc97293300f2daf20fe1cdf58"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-dark-timeline.png",
+    "sha256": "44e5459bf5fc01101cb26d558c3539d04ad421bbd898f5f4c217cda7475dcb90"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-dark-filters.png",
+    "sha256": "9176047ee3e4d82a8f6cb2d3d14d39e71297d3c4fdf2139dff9f4dba343afd16"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-dark-record.png",
+    "sha256": "b375dce9643131a01d51f0a6d75ccfa2f7ff227ce3aadf13f2b7c9470712be38"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-paper-timeline.png",
+    "sha256": "2a627078da5267ea33b4fbe7c4ddb15714adc784deade96d2d343711729f9121"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-paper-filters.png",
+    "sha256": "f023435deebad473a858e49805c1eeee506deaf2ea2f52f8c3ac6c951952527e"
+  },
+  {
+    "family": "history",
+    "project": "webkit",
+    "test": "composition journals paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/history-composition-journals-paper-record.png",
+    "sha256": "29b9fc8870f6a3da83219624f56df6f6ae2b1ea4ebda0d953614f503bd7b159d"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-phone-native-timeline.png",
+    "sha256": "d5b4befc239740436ea9275703dc377bbf9a5f55fc83ee8e1ecf768a7560407e"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-phone-native-filters.png",
+    "sha256": "1599fdd1ce652f345b758873c87150e43156f93f741471b571f31a3af52d0bcc"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-phone-native-record.png",
+    "sha256": "ac55b7604cf8f3cde192556377311decce144c6118c63f301b6f1734831bf355"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-phone-browser-timeline.png",
+    "sha256": "ffc7fe419d3fb0eff13c24035da41ed14dbece87f32865154a182c0a5ef881c2"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-phone-browser-filters.png",
+    "sha256": "5bb15b08a8b1fa57c056e16a0e5a92e2774eb6a5fa7e4fdb94245774f7416fb9"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-phone-browser-record.png",
+    "sha256": "d803603c937c81e04eaae99c486ffc499179f30d764dd57b6293f64e7775bf8e"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-tablet-timeline.png",
+    "sha256": "a5d002ec9113ad4a1489b91c3c0cb4194b3c59da1a05301bd85cd7530108ff91"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-tablet-filters.png",
+    "sha256": "d06666718106e67b23021a26cf4ce7183277b9a131a6a648b6f5928cff5e2131"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-tablet-record.png",
+    "sha256": "1395ebc6391d6e324013d2147f3ab863de9ddba3c5013bc6a7a88770d6fc3509"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-desktop-timeline.png",
+    "sha256": "60c1809d868a5e5b8fa8ab5ada9d11fdfbf52f7fd6396e01d71e1deb2745d117"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-desktop-filters.png",
+    "sha256": "e60fda0d8821e463276c34ea3f8d9c9cca449f7c9b7ae847762453ae9eb3214b"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-desktop-record.png",
+    "sha256": "dc42a47d5ea8576a5ca5788b6196026f076db59eddb57fb4ed5eb8a25771d742"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-compact200-timeline.png",
+    "sha256": "b4c04d16e39d9a8190b2a6bcc608c3fb1e3ae5784759f907896f7f8276d283ff"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-compact200-filters.png",
+    "sha256": "da15dc5fe946a622f9c777145430ab5ee1bc036573fb715df3bbe05cdcfbf373"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-compact200-record.png",
+    "sha256": "ecf61b062b687a65095ffd5f82f1469c8cf390c8f60e6715f0f8ea11bbaf301c"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-tablet200-timeline.png",
+    "sha256": "1021648f290bdafd0213e28b12d02e836a394e4f3988a937152bd11720356af6"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-tablet200-filters.png",
+    "sha256": "01cb04d9c89d309d09424cbc9e13f2ae09d02128bb70ebdf6c5648206ae24250"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-tablet200-record.png",
+    "sha256": "ffe914f779aa40d420814879dbcfc73a95ff43714ca72eb45fab32168e3a4b80"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-landscape-timeline.png",
+    "sha256": "f17b64b9faa05239f77580449ce27a7a6f77101aa3d44a7db37132645a9f0cb8"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-landscape-filters.png",
+    "sha256": "5461465f9fbd39f5e89ba00171e7e4ec2d2e9e3917eb2c137107593bd3303002"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-landscape-record.png",
+    "sha256": "b356644ccf891b37f10790fb5427ccec6ed2a2a255a9793fb4dc439794f39059"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-dark-timeline.png",
+    "sha256": "cfa0855cd20bac1a9896cb363c3c377b1ee867e9f447b71574b702f4331b0e44"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-dark-filters.png",
+    "sha256": "834af2f09e9d466b8849c0e52171573f9ac8f4f92c0853b182b1c559254a6909"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-dark-record.png",
+    "sha256": "a2ac6adcc0f8a92a1e18ae7f9d91a40f13f1c1f4bfffbe6253275317dd0162aa"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-paper-timeline.png",
+    "sha256": "3174241cd6873f4dc5b5a0b85af53330f075beeec6da62b80263957e4d180430"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-paper-filters.png",
+    "sha256": "3a0a9a1df996ae1f58e8eeba477d0e9b93b8362b4ef84acf43355ae0609cd580"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition logs paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-logs-paper-record.png",
+    "sha256": "6c85349500b30a42ad58e6ea969ffbe6581839f2d0c2af367f1abea3ee209236"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-phone-native-timeline.png",
+    "sha256": "f2c8c78785c239d3efcc979f85ba1d157bb4bd093f128488b9e8c2595c60f827"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-phone-native-filters.png",
+    "sha256": "d1e5ff10d5f59994825d21840ec5b34a78a0d796a55823ce86a207814f307529"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals phone-native",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-phone-native-record.png",
+    "sha256": "48a763aefff5287c26f35c10e7619ef088ff054a3b89cdbafb4f78680e88599a"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-phone-browser-timeline.png",
+    "sha256": "6a65b16d763d915698a4b8bfc85727933104561692131c068c87ca1f10ca3df8"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-phone-browser-filters.png",
+    "sha256": "3df32ad64a19e7b60da24fd406693b437a0db8c08e817dca9a47aea6298f2b4b"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals phone-browser",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-phone-browser-record.png",
+    "sha256": "ae20ff5db79ba44e4943bd07fcc9dc4d42d123ecb399db1719338cef8b7f5d59"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-tablet-timeline.png",
+    "sha256": "c4251d2f44a98ceb259e2b03b0002819fb8cbb16962d3d44091c2d297cfbc199"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-tablet-filters.png",
+    "sha256": "9ff1cde53f3b75f17d9e34a58715aae1f2ea36e5a7c5d905aaa1bf41f4eba5e9"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals tablet",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-tablet-record.png",
+    "sha256": "3e0553032bb9322b63078b462a3015880ba67312ef667eb6f22607b590b039c1"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-desktop-timeline.png",
+    "sha256": "cf3f648717324a19a5e8b55d53a1ff021a1f9e0435fe1f5d49dbccd32958c153"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-desktop-filters.png",
+    "sha256": "f1bec8ac46990f2477caa2dbca94cd047db682632714dd79ae104c31fb08d438"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals desktop",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-desktop-record.png",
+    "sha256": "bc6baedbe731cb9052b85c2f9613b2f3142ee9085c96069762c1e3e1c7e814ba"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-compact200-timeline.png",
+    "sha256": "4dd10d304082341ad4a1a533d1af5f29b27ff510da4c5225ce9eb9ec22db6503"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-compact200-filters.png",
+    "sha256": "da15dc5fe946a622f9c777145430ab5ee1bc036573fb715df3bbe05cdcfbf373"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals compact200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-compact200-record.png",
+    "sha256": "750519d019b5c03ecd2351be3f85dc393da08ead3c6a2ee097744e26e131c97a"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-tablet200-timeline.png",
+    "sha256": "d0bb8581e6fc2d634e384fa20631f646f09392b8b1e23a887d650e7d515b1689"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-tablet200-filters.png",
+    "sha256": "1a852ba3ff40439383c41468f79c488f8eaf8c7bc8411dbf50d36f2f115a6c3d"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals tablet200",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-tablet200-record.png",
+    "sha256": "0b09d379246b20272c31a5a6093666793fa720418e0f97a992891774102e955e"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-landscape-timeline.png",
+    "sha256": "978ce88dd266ee3267ba24df1f47c6c1d7704b1b9ba43d515601f054043b2e4a"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-landscape-filters.png",
+    "sha256": "749201b75319a6e18c55210dc88f575a9361fe7deb6dbd58fff9364fbdad0f02"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals landscape",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-landscape-record.png",
+    "sha256": "1a3e7ea11a16d8a9da765383c365c8eae4fba7b5b4b53f7349cf1c7d4908e90e"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-dark-timeline.png",
+    "sha256": "d8fa30d19d1a3131bb33299fd6a2a894a41db2c709b59c71e7a73dc92ed299dc"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-dark-filters.png",
+    "sha256": "fe08f30f96f2529c0fa6b3bdd22e75ccfd18d8b0a3f788f94fcba8ff74eb5dbb"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals dark",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-dark-record.png",
+    "sha256": "c93c9716797f7bef39408e87e31b80c130ebf96cd7942dc840fd71241f3555ce"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-paper-timeline.png",
+    "sha256": "eac00ba4210e21256437185a8a84ae7f1f644efd6807a774b51480f35fed7c32"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-paper-filters.png",
+    "sha256": "61ce721b7289ada168ef72b1c7ab1ab540537d1813a1d224f705f6d66c1c2d24"
+  },
+  {
+    "family": "history",
+    "project": "firefox",
+    "test": "composition journals paper",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/history-composition-journals-paper-record.png",
+    "sha256": "912c7b837a445991c5a2f89ac9e7ce93fe0b28361ce19688a2619a4ee2fcb7d7"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-a-touch-read-acefc--short-phone-reading-action-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-touch-phone-reading-action.png",
+    "sha256": "c29338f79d9a03a7182ec0c9e40ba0fc8f597ddcc88a102bb8be352c75b48adb"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-a-touch-read-acefc--short-phone-reading-action-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-touch-phone-reading-action.png",
+    "sha256": "a80e8219b4a72e33d1f27da450d0627b406db2d81084c4cf715451bf45ade92e"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-History-prio-bc2af-ps-options-usable-tablet200-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-history-tablet200-options.png",
+    "sha256": "e572380067073e9a4df8cdcd1e1fc03d016f9c0964d66374b29cd18e200c56fd"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-History-prio-bc2af-ps-options-usable-tablet200-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-history-tablet200-timeline.png",
+    "sha256": "784933d33e254b4ca28bd6c65bcba4d01371a73e9cd8a7ad1c611a17fe0169a3"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-History-prio-bc2af-ps-options-usable-tablet200-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-history-tablet200-options.png",
+    "sha256": "abd7433d787f4171af56d594827a3f282cd496294733023da8bf6ff877ebbf76"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-History-prio-bc2af-ps-options-usable-tablet200-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-history-tablet200-timeline.png",
+    "sha256": "6b43722d580d3cce766a9bcf8e06fb5d3786503760acfd8cf840b5037ef65860"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-History-prio-bc2af-ps-options-usable-tablet200-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-history-tablet200-options.png",
+    "sha256": "cc180c0c2bc574a488965e5b2ef3b8e2d63d376e18df65cfb325e8e60aab7e61"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-History-prio-bc2af-ps-options-usable-tablet200-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-history-tablet200-timeline.png",
+    "sha256": "0c1c931b0dc0743901567ddd609cad65763ad5479ba533fec0fcc559f52d0565"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-History-prio-cb13b--keeps-options-usable-phone-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-history-phone-options.png",
+    "sha256": "a2216a9d939dccf7d0db7a8840201d788acf8c0acaa76e30a5e90a0069d48c59"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-History-prio-cb13b--keeps-options-usable-phone-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-history-phone-timeline.png",
+    "sha256": "e0d243b286c0fd5bd3f0474e0b6cb7673a80186ee6a9810e080a0e75d3cb5dfc"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-History-prio-cb13b--keeps-options-usable-phone-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-history-phone-options.png",
+    "sha256": "a7164cc8fc18af38891cf1eeece73ea0069a70ba6f92bc68af755ba0d1340606"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-History-prio-cb13b--keeps-options-usable-phone-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-history-phone-timeline.png",
+    "sha256": "806a1971a5a16257a310c5ab59e8806898290593c85046e4a88db43245800792"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-History-prio-cb13b--keeps-options-usable-phone-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-history-phone-options.png",
+    "sha256": "a7aeae3723e82a6efaa9d3d1ad5ff45de7af8c3281a03a13ae3602113a3d0c52"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-History-prio-cb13b--keeps-options-usable-phone-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-history-phone-timeline.png",
+    "sha256": "703c148a3f6c89d5573f435f08fc1738d11027f55cf60a665991f0c84a2597fe"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-History-prio-d276b-s-options-usable-compact200-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-history-compact200-options.png",
+    "sha256": "25f695395228d3821d522ee82556331a73a582935d86ece1a027d0acf7866bbe"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-History-prio-d276b-s-options-usable-compact200-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-history-compact200-timeline.png",
+    "sha256": "5870ad0f398686881831d63e53ae3a30278685523031ac3712205845d35bcdd4"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-History-prio-d276b-s-options-usable-compact200-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-history-compact200-options.png",
+    "sha256": "846abfa2841b08fce87f5b23aa1508791a319fd767b23432d2681c69d509bb3a"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-History-prio-d276b-s-options-usable-compact200-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-history-compact200-timeline.png",
+    "sha256": "7520a83d1f869be619f9f143edf4d742b57a00028dedb222515fd8e40dcc9c56"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-History-prio-d276b-s-options-usable-compact200-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-history-compact200-options.png",
+    "sha256": "dab85d14812d148f69e81b87ef2f0402c9e18fef2eaa7150b3e08efe7194bd58"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-History-prio-d276b-s-options-usable-compact200-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-history-compact200-timeline.png",
+    "sha256": "0b86b941248f700febef20a3d512ac15ec361638cf331d4cc3f76de9df69b58d"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-History-prio-d475c-s-options-usable-desktop200-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-history-desktop200-options.png",
+    "sha256": "ca6b0bf2958df21bf6b8269232da8c268bbd1f5960e65ab6cde93684ad658d51"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-History-prio-d475c-s-options-usable-desktop200-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-history-desktop200-timeline.png",
+    "sha256": "1351b1450ce88210aeedd6f7d56e25a25006f1879200041aff357fb03b7d6e1f"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-History-prio-d475c-s-options-usable-desktop200-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-history-desktop200-options.png",
+    "sha256": "534a77b4341b05f92492c5248ea174a0fcd38e6466e199b2ece125fe5cd54809"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-History-prio-d475c-s-options-usable-desktop200-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-history-desktop200-timeline.png",
+    "sha256": "6b991a550d144e166761f569e51736d2e2c2e027830236b5a6f0f5d1fd4f475c"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-History-prio-d475c-s-options-usable-desktop200-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-history-desktop200-options.png",
+    "sha256": "0bd5f1bca9d8c9bf0a53a59f48c0c42ee626b991956d09db6ec00efd01c4a75c"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-History-prio-d475c-s-options-usable-desktop200-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-history-desktop200-timeline.png",
+    "sha256": "d2af54fa564c8039b1048567c9d70a9cb4ff24655c5466af257a96fdd9e9355f"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-owner-only-h-e0df6--same-focused-Library-draft-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-focused-draft-after-text-and-height.png",
+    "sha256": "976feeba4f4ecab810e4bb0433f63ef1b870d5ddca91e1ded3074290ac8f58a6"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-owner-only-h-e0df6--same-focused-Library-draft-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-focused-draft-after-text-and-height.png",
+    "sha256": "797a75afdae0e513b90b8eafaeb8eba88c0da63909794fb6911de446d026303a"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-owner-only-h-e0df6--same-focused-Library-draft-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-focused-draft-after-text-and-height.png",
+    "sha256": "c3638a849c3c27630152b514c1a80d6a800f1f0e661b6ddc21ef7c1127a87b97"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-reading-acti-17f6a--reachable-with-phone-short-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-phone-short-reading-action.png",
+    "sha256": "a19e614539d73ab8350fbefbff6e52ca67b1b4026391430f7fd1c478a0fed86f"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-reading-acti-17f6a--reachable-with-phone-short-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-phone-short-reading-action.png",
+    "sha256": "9efd962b6101393bb6dd406d7f64148cce9b168f8d12067b5afa6548756947c4"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-reading-acti-17f6a--reachable-with-phone-short-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-phone-short-reading-action.png",
+    "sha256": "cf78a3594f344a4675f6fc59cee0b0b214a625320d442f5f82d613dbc5ec6f59"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-reading-acti-2d0f9-hable-with-native-landscape-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-native-landscape-reading-action.png",
+    "sha256": "0930ae6b19e388a67162cef9ba3301a13cacf4f7d6a3c0fb6a8cbd81a7be31fc"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-reading-acti-2d0f9-hable-with-native-landscape-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-native-landscape-reading-action.png",
+    "sha256": "f065c89220c8844d21d67750fb5324edc3d6f53239def4af036851d77a786a28"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-reading-acti-2d0f9-hable-with-native-landscape-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-native-landscape-reading-action.png",
+    "sha256": "d32ea4ba415778dc5289fa4f28c32a08f9bb187b1af894c5d7b976a546113274"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-reading-acti-300aa-eachable-with-sidebar-short-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-sidebar-short-reading-action.png",
+    "sha256": "759a76f1ae5265ea7aff626deb8f03cc03d4020f23495438a2fea67ad75f0153"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-reading-acti-300aa-eachable-with-sidebar-short-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-sidebar-short-reading-action.png",
+    "sha256": "1cd3ebc0e545daaee1fd9ce311e08c5637bf39399889bb11830f30a879e07d0c"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-reading-acti-300aa-eachable-with-sidebar-short-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-sidebar-short-reading-action.png",
+    "sha256": "041eaa08434fbc54897f33cc3a4272d0f876fb96d8f29567c3b8173a78c35ef6"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-reading-acti-6ea8c-reachable-with-tablet-short-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-tablet-short-reading-action.png",
+    "sha256": "2884dae4e841830f4405bd77c74b645dd936d4bb15829934908248321ec462eb"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-reading-acti-6ea8c-reachable-with-tablet-short-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-tablet-short-reading-action.png",
+    "sha256": "4a55bcd2e3e87ffa99df3f1a24baee5f43d77eaaddf57c40c02b9a5539fdc4ba"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-reading-acti-6ea8c-reachable-with-tablet-short-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-tablet-short-reading-action.png",
+    "sha256": "6ae363f81b44c7beb5e73bcd910eaf6734de642300293c0344d11f56b7fa47f9"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-reading-acti-cb026--reachable-with-tablet-tall-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-tablet-tall-reading-action.png",
+    "sha256": "0477e5387b6d534971e4458b5ec382760cda5ab7225ac1ad9466bd80151c5a5c"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-reading-acti-cb026--reachable-with-tablet-tall-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-tablet-tall-reading-action.png",
+    "sha256": "591ba02170a2a20fea9f6f897cff5acd1f20f9237dbc37f4fdad271f46e7122f"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-reading-acti-cb026--reachable-with-tablet-tall-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-tablet-tall-reading-action.png",
+    "sha256": "a5274e3e802e804621784a51a86ef543fee74f3b61ef645a1f1dd7484383b83e"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-reading-acti-d0000-reachable-with-phone-normal-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-phone-normal-reading-action.png",
+    "sha256": "4e940b5312a91d3eb9120153129003350a26c52cd98159f9c1ed3b411a5bd33e"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-reading-acti-d0000-reachable-with-phone-normal-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-phone-normal-reading-action.png",
+    "sha256": "84ee25764ba309c936f0d7245a0b3f49ff7c2552d6e66110b4d2ea15ac1c118e"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-reading-acti-d0000-reachable-with-phone-normal-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-phone-normal-reading-action.png",
+    "sha256": "383f6eb4f38a96420455cbd609d60de99f0760f77bee270a23d137ae5a611187"
+  },
+  {
+    "family": "reading-space",
+    "project": "chromium",
+    "test": "reading-space-reading-acti-d8708-able-with-browser-landscape-chromium",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/chromium/reading-space-browser-landscape-reading-action.png",
+    "sha256": "5d30754286b1cfc44b90526b880804f3d59ef666138facba59de82cdfdc450c7"
+  },
+  {
+    "family": "reading-space",
+    "project": "firefox",
+    "test": "reading-space-reading-acti-d8708-able-with-browser-landscape-firefox",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/firefox/reading-space-browser-landscape-reading-action.png",
+    "sha256": "092c2cc5b7ad48f01632c75be2d111d8902d341b3592c9a03b504344a39fdb1a"
+  },
+  {
+    "family": "reading-space",
+    "project": "webkit",
+    "test": "reading-space-reading-acti-d8708-able-with-browser-landscape-webkit",
+    "path": "docs/frontend-renewal/evidence/cr10c/after/webkit/reading-space-browser-landscape-reading-action.png",
+    "sha256": "afb0c496c90ea50d54ebcbd31005f8737cbca826aba506b494e8191fb37e0552"
+  }
+]

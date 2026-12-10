@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.history-renewal.json",
+  "include": [
+    "reading-space.config.ts",
+    "../e2e/reading-space.spec.ts",
+    "../e2e/history-renewal.spec.ts",
+    "../fixtures/history/**/*.ts",
+    "../fixtures/history/**/*.tsx",
+    "../fixtures/adaptive-shell/**/*.ts",
+    "../fixtures/adaptive-shell/**/*.tsx",
+    "../../apps/client/src/vite-env.d.ts"
+  ]
+}
