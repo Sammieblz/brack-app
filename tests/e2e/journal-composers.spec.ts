@@ -585,6 +585,7 @@ test("actual BookDetail edit retries the same record and returns to its edit inv
   await writing(dialog).fill("Original thought");
   await save(dialog).click();
   await expect(dialog).toHaveCount(0);
+  await page.locator("summary").filter({ hasText: "Entry actions" }).click();
   const edit = page.getByRole("button", {
     name: "Edit journal entry",
     exact: true,

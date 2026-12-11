@@ -2,7 +2,7 @@
 
 Date: 2026-09-27. Baseline commit: `8d3b35ecd778f30d52e40498509dc4beab056e42`.
 
-Current checkpoint: **[F13d1 journal composers](46-journal-composers.md), implemented and browser-verified within scope; delivery in the commit containing checkpoint46.** Final coverage is100 distinct new browser passes (six formatting cases refreshed after the last scoped CSS change),56 intentional skips,249 existing browser regressions and73 units. Actual app/fixture types, production build and scoped lint passed; one pre-existing TimerContext Fast Refresh warning remains recorded. [Evidence manifest](evidence/f13d1/verification.json) owns report hashes, reviewed captures, diagnostics and limits. Parent CR10c/F13c2 is committed/pushed as8387615. **Next: F13d2 book notebook/list and deletion**, then main F14-F21 and open corrective/native/AT/performance/release gates. Continuous implementation, commit and explicit frontend-renewal push authorization persist; preserve the three unrelated native wrapper edits. This is not whole-renewal completion.
+Current checkpoint: **[F13d2 notebook/list and guarded deletion](47-book-notebook.md), implemented and browser-verified within scope; delivery in the commit containing47.** Final evidence is71 new plus195 existing distinct browser passes (266 total),88 intentional skips,70 units/7 files, actual client and four fixture type targets, clean scoped lint and production build. The save suite includes57 unchanged passes plus three wording-only corrected cases; original diagnostics are retained. [Manifest](evidence/f13d2/verification.json) owns exact hashes/counts/limits; Graphify/Obsidian/census are refreshed. Parent F13d1 is committed/pushed as43b4588. **Next: [F14 social source preparation](48-social-source-preparation.md)**, then remaining main F14-F21 and open corrective/native/AT/performance/release gates. Continuous implementation/commit/push authorization persists; preserve the three unrelated native wrapper edits. This is not whole-renewal completion.
 
 ## Outcome
 
@@ -68,7 +68,10 @@ The user's later instructions supersede this plan. The plan's proposed behavior 
 | [42 - F13c Reading History](42-reading-history.md) | Implemented/verified timeline, retained windows and real record destinations |
 | [43 - F13d Writing](43-writing.md) | Source-backed full/quick composer and notebook/delete child boundaries |
 | [44 - CR10b navigation density](44-native-navigation-density.md) | Verified complete words, adaptive/fallback packing and exact evidence |
-| [45 - CR10c short windows](45-constrained-height-headers.md) | Next: prove/fix excessive sticky-header occupancy without scroll feedback loops |
+| [45 - CR10c short windows](45-constrained-height-headers.md) | Committed header occupancy and History hierarchy correction; bounded evidence |
+| [46 - F13d1 journal composers](46-journal-composers.md) | Committed full/quick writing-first composers and actual-entry verification |
+| [47 - F13d2 book notebook](47-book-notebook.md) | Verified notebook/list reconstruction and guarded deletion outcomes |
+| [48 - F14 source preparation](48-social-source-preparation.md) | Next main family; verified entry map and required consumer trace, no application edits yet |
 | [Fixture evidence](evidence/README.md) | Limited current-state visual inspection with screenshots and explicit limitations |
 
 ## User requirement traceability

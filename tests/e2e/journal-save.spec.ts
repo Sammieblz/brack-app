@@ -422,7 +422,7 @@ test("a committed entry stays successful when book status and refresh both fail"
   await expect(
     page
       .getByRole("region", { name: "Book journal" })
-      .getByText(/could not be refreshed.*saved writing is safe/i)
+      .getByText(/couldn't refresh this notebook.*showing available entries/i)
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: draftTitle, exact: true })
@@ -454,6 +454,11 @@ test("editing failure and discard retain the saved attachment and original recor
     exact: true,
   });
   await expect(title).toBeVisible();
+  await page
+    .getByRole("region", { name: "Book journal" })
+    .locator("summary")
+    .filter({ hasText: "Entry actions" })
+    .click();
   await page
     .getByRole("region", { name: "Book journal" })
     .getByRole("button", { name: "Edit journal entry", exact: true })
@@ -491,6 +496,11 @@ test("a successful edit updates the existing entry and explicitly clears a remov
     exact: true,
   });
   await expect(title).toBeVisible();
+  await page
+    .getByRole("region", { name: "Book journal" })
+    .locator("summary")
+    .filter({ hasText: "Entry actions" })
+    .click();
   await page
     .getByRole("region", { name: "Book journal" })
     .getByRole("button", { name: "Edit journal entry", exact: true })

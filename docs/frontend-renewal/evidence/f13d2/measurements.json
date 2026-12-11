@@ -1,0 +1,2431 @@
+[
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "chromium",
+    "name": "reading-aperture",
+    "data": {
+      "firstLineBottom": 763.296875,
+      "footerTop": 779
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "chromium",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 197,
+          "scroll": 197,
+          "left": 16,
+          "right": 213.34375
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 197,
+          "scroll": 197,
+          "left": 16,
+          "right": 213.34375
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "chromium",
+    "name": "reading-aperture",
+    "data": {
+      "firstLineBottom": 763.296875,
+      "footerTop": 844
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "chromium",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 197,
+          "scroll": 197,
+          "left": 16,
+          "right": 213.34375
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 197,
+          "scroll": 197,
+          "left": 16,
+          "right": 213.34375
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions tablet",
+    "engine": "chromium",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 723,
+          "scroll": 723,
+          "left": 48,
+          "right": 771
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 510,
+          "scroll": 510,
+          "left": 48,
+          "right": 557.96875
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 723,
+          "scroll": 723,
+          "left": 48,
+          "right": 771
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 577,
+          "scroll": 577,
+          "left": 48,
+          "right": 625.34375
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 723,
+          "scroll": 723,
+          "left": 48,
+          "right": 771
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 723,
+          "scroll": 723,
+          "left": 48,
+          "right": 771
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 577,
+          "scroll": 577,
+          "left": 48,
+          "right": 625.34375
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions desktop",
+    "engine": "chromium",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 513,
+          "scroll": 513,
+          "left": 704,
+          "right": 1217
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 300,
+          "scroll": 300,
+          "left": 704,
+          "right": 1003.96875
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 513,
+          "scroll": 513,
+          "left": 704,
+          "right": 1217
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 513,
+          "scroll": 513,
+          "left": 704,
+          "right": 1217
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 367,
+          "scroll": 367,
+          "left": 704,
+          "right": 1071.34375
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 513,
+          "scroll": 513,
+          "left": 704,
+          "right": 1217
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 513,
+          "scroll": 513,
+          "left": 704,
+          "right": 1217
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 367,
+          "scroll": 367,
+          "left": 704,
+          "right": 1071.34375
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 513,
+          "scroll": 513,
+          "left": 704,
+          "right": 1217
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions compact200",
+    "engine": "chromium",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "6px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 241,
+          "scroll": 241,
+          "left": 32,
+          "right": 273
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 241,
+          "scroll": 241,
+          "left": 32,
+          "right": 273
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 241,
+          "scroll": 241,
+          "left": 32,
+          "right": 273
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 241,
+          "scroll": 241,
+          "left": 32,
+          "right": 273
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 241,
+          "scroll": 241,
+          "left": 32,
+          "right": 273
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 241,
+          "scroll": 241,
+          "left": 32,
+          "right": 273
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 241,
+          "scroll": 241,
+          "left": 32,
+          "right": 273
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 241,
+          "scroll": 241,
+          "left": 32,
+          "right": 273
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 241,
+          "scroll": 241,
+          "left": 32,
+          "right": 273
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions tablet200",
+    "engine": "chromium",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "6px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 627,
+          "scroll": 627,
+          "left": 96,
+          "right": 723
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 627,
+          "scroll": 627,
+          "left": 96,
+          "right": 723
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 627,
+          "scroll": 627,
+          "left": 96,
+          "right": 723
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 627,
+          "scroll": 627,
+          "left": 96,
+          "right": 723
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 627,
+          "scroll": 627,
+          "left": 96,
+          "right": 723
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 627,
+          "scroll": 627,
+          "left": 96,
+          "right": 723
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 627,
+          "scroll": 627,
+          "left": 96,
+          "right": 723
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 627,
+          "scroll": 627,
+          "left": 96,
+          "right": 723
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 627,
+          "scroll": 627,
+          "left": 96,
+          "right": 723
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions landscape",
+    "engine": "chromium",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 733,
+          "scroll": 733,
+          "left": 48,
+          "right": 781
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 520,
+          "scroll": 520,
+          "left": 48,
+          "right": 567.96875
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 733,
+          "scroll": 733,
+          "left": 48,
+          "right": 781
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 587,
+          "scroll": 587,
+          "left": 48,
+          "right": 635.34375
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 733,
+          "scroll": 733,
+          "left": 48,
+          "right": 781
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 733,
+          "scroll": 733,
+          "left": 48,
+          "right": 781
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 587,
+          "scroll": 587,
+          "left": 48,
+          "right": 635.34375
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "chromium",
+    "name": "reading-aperture",
+    "data": {
+      "firstLineBottom": 763.296875,
+      "footerTop": 779
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "chromium",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 197,
+          "scroll": 197,
+          "left": 16,
+          "right": 213.34375
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 197,
+          "scroll": 197,
+          "left": 16,
+          "right": 213.34375
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 343,
+          "scroll": 343,
+          "left": 16,
+          "right": 359
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions paper",
+    "engine": "chromium",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 723,
+          "scroll": 723,
+          "left": 48,
+          "right": 771
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 510,
+          "scroll": 510,
+          "left": 48,
+          "right": 557.96875
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 723,
+          "scroll": 723,
+          "left": 48,
+          "right": 771
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 577,
+          "scroll": 577,
+          "left": 48,
+          "right": 625.34375
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 723,
+          "scroll": 723,
+          "left": 48,
+          "right": 771
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 723,
+          "scroll": 723,
+          "left": 48,
+          "right": 771
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 577,
+          "scroll": 577,
+          "left": 48,
+          "right": 625.34375
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        }
+      ]
+    }
+  },
+  {
+    "test": "touch notebook actions review and confirmed deletion remain operable",
+    "engine": "chromium",
+    "name": "touch-events",
+    "data": [
+      {
+        "event": "pointerdown",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "touchstart",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "pointerup",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "touchend",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "focusin",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "click",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "focusin",
+        "target": "BUTTON",
+        "text": "Keep entry",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      }
+    ]
+  },
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "webkit",
+    "name": "reading-aperture",
+    "data": {
+      "firstLineBottom": 763.296875,
+      "footerTop": 779
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "webkit",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 212,
+          "scroll": 212,
+          "left": 16,
+          "right": 227.5
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 212,
+          "scroll": 212,
+          "left": 16,
+          "right": 227.5
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "webkit",
+    "name": "reading-aperture",
+    "data": {
+      "firstLineBottom": 763.296875,
+      "footerTop": 844
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "webkit",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 212,
+          "scroll": 212,
+          "left": 16,
+          "right": 227.5
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 212,
+          "scroll": 212,
+          "left": 16,
+          "right": 227.5
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions tablet",
+    "engine": "webkit",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 525,
+          "scroll": 525,
+          "left": 48,
+          "right": 572.96875
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 592,
+          "scroll": 592,
+          "left": 48,
+          "right": 639.5
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 592,
+          "scroll": 592,
+          "left": 48,
+          "right": 639.5
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions desktop",
+    "engine": "webkit",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 315,
+          "scroll": 315,
+          "left": 704,
+          "right": 1018.96875
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 382,
+          "scroll": 382,
+          "left": 704,
+          "right": 1085.5
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 382,
+          "scroll": 382,
+          "left": 704,
+          "right": 1085.5
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions compact200",
+    "engine": "webkit",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "6px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions tablet200",
+    "engine": "webkit",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "6px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions landscape",
+    "engine": "webkit",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 748,
+          "scroll": 748,
+          "left": 48,
+          "right": 796
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 535,
+          "scroll": 535,
+          "left": 48,
+          "right": 582.96875
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 748,
+          "scroll": 748,
+          "left": 48,
+          "right": 796
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 602,
+          "scroll": 602,
+          "left": 48,
+          "right": 649.5
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 748,
+          "scroll": 748,
+          "left": 48,
+          "right": 796
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 748,
+          "scroll": 748,
+          "left": 48,
+          "right": 796
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 602,
+          "scroll": 602,
+          "left": 48,
+          "right": 649.5
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "webkit",
+    "name": "reading-aperture",
+    "data": {
+      "firstLineBottom": 763.296875,
+      "footerTop": 779
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "webkit",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 212,
+          "scroll": 212,
+          "left": 16,
+          "right": 227.5
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 212,
+          "scroll": 212,
+          "left": 16,
+          "right": 227.5
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions paper",
+    "engine": "webkit",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 525,
+          "scroll": 525,
+          "left": 48,
+          "right": 572.96875
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 592,
+          "scroll": 592,
+          "left": 48,
+          "right": 639.5
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 592,
+          "scroll": 592,
+          "left": 48,
+          "right": 639.5
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 671,
+          "scroll": 671,
+          "left": 48,
+          "right": 719.3125
+        }
+      ]
+    }
+  },
+  {
+    "test": "touch notebook actions review and confirmed deletion remain operable",
+    "engine": "webkit",
+    "name": "touch-events",
+    "data": [
+      {
+        "event": "pointerdown",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "touchstart",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "pointerup",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "touchend",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "focusin",
+        "target": "DIV",
+        "text": "Notebook3 entriesAdd EntrySearch & filterSearch entriesEntry typeAll entriesNote",
+        "focus": "tabpanel",
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "click",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": "tabpanel",
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "focusin",
+        "target": "BUTTON",
+        "text": "Delete",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      },
+      {
+        "event": "focusin",
+        "target": "BUTTON",
+        "text": "Keep entry",
+        "focus": null,
+        "button": {
+          "x": 105.671875,
+          "y": 715.09375,
+          "width": 99.359375,
+          "height": 44,
+          "top": 715.09375,
+          "right": 205.03125,
+          "bottom": 759.09375,
+          "left": 105.671875
+        },
+        "scroll": 0
+      }
+    ]
+  },
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "firefox",
+    "name": "reading-aperture",
+    "data": {
+      "firstLineBottom": 763.4000244140625,
+      "footerTop": 779
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "firefox",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 215,
+          "scroll": 215,
+          "left": 16,
+          "right": 231.28334045410156
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 215,
+          "scroll": 215,
+          "left": 16,
+          "right": 231.28334045410156
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "firefox",
+    "name": "reading-aperture",
+    "data": {
+      "firstLineBottom": 763.4000244140625,
+      "footerTop": 844
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "firefox",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 215,
+          "scroll": 215,
+          "left": 16,
+          "right": 231.28334045410156
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 215,
+          "scroll": 215,
+          "left": 16,
+          "right": 231.28334045410156
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions tablet",
+    "engine": "firefox",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 525,
+          "scroll": 525,
+          "left": 48,
+          "right": 573.0166625976562
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 672,
+          "scroll": 672,
+          "left": 48,
+          "right": 719.6666870117188
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 595,
+          "scroll": 595,
+          "left": 48,
+          "right": 643.2833251953125
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 595,
+          "scroll": 595,
+          "left": 48,
+          "right": 643.2833251953125
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 672,
+          "scroll": 672,
+          "left": 48,
+          "right": 719.6666870117188
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions desktop",
+    "engine": "firefox",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 315,
+          "scroll": 315,
+          "left": 704,
+          "right": 1019.0166625976562
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 385,
+          "scroll": 385,
+          "left": 704,
+          "right": 1089.2833251953125
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 385,
+          "scroll": 385,
+          "left": 704,
+          "right": 1089.2833251953125
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 528,
+          "scroll": 528,
+          "left": 704,
+          "right": 1232
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions compact200",
+    "engine": "firefox",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "6px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 256,
+          "scroll": 256,
+          "left": 32,
+          "right": 288
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions tablet200",
+    "engine": "firefox",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "6px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 642,
+          "scroll": 642,
+          "left": 96,
+          "right": 738
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions landscape",
+    "engine": "firefox",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 748,
+          "scroll": 748,
+          "left": 48,
+          "right": 796
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 535,
+          "scroll": 535,
+          "left": 48,
+          "right": 583.0166625976562
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 672,
+          "scroll": 672,
+          "left": 48,
+          "right": 719.6666870117188
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 748,
+          "scroll": 748,
+          "left": 48,
+          "right": 796
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 605,
+          "scroll": 605,
+          "left": 48,
+          "right": 653.2833251953125
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 748,
+          "scroll": 748,
+          "left": 48,
+          "right": 796
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 748,
+          "scroll": 748,
+          "left": 48,
+          "right": 796
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 605,
+          "scroll": 605,
+          "left": 48,
+          "right": 653.2833251953125
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 672,
+          "scroll": 672,
+          "left": 48,
+          "right": 719.6666870117188
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "firefox",
+    "name": "reading-aperture",
+    "data": {
+      "firstLineBottom": 763.4000244140625,
+      "footerTop": 779
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "firefox",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 215,
+          "scroll": 215,
+          "left": 16,
+          "right": 231.28334045410156
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 215,
+          "scroll": 215,
+          "left": 16,
+          "right": 231.28334045410156
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 358,
+          "scroll": 358,
+          "left": 16,
+          "right": 374
+        }
+      ]
+    }
+  },
+  {
+    "test": "notebook reading and reachable actions paper",
+    "engine": "firefox",
+    "name": "content-geometry",
+    "data": {
+      "appearance": {
+        "link": "underline",
+        "bullet": "disc",
+        "quoteBorder": "3px"
+      },
+      "bounds": [
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 525,
+          "scroll": 525,
+          "left": 48,
+          "right": 573.0166625976562
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 672,
+          "scroll": 672,
+          "left": 48,
+          "right": 719.6666870117188
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 595,
+          "scroll": 595,
+          "left": 48,
+          "right": 643.2833251953125
+        },
+        {
+          "tag": "prose prose-sm max-w-none dark:prose-invert notebook-writing",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry",
+          "width": 738,
+          "scroll": 738,
+          "left": 48,
+          "right": 786
+        },
+        {
+          "tag": "notebook-entry-context",
+          "width": 595,
+          "scroll": 595,
+          "left": 48,
+          "right": 643.2833251953125
+        },
+        {
+          "tag": "whitespace-pre-wrap break-words font-serif leading-relaxed notebook-writing",
+          "width": 672,
+          "scroll": 672,
+          "left": 48,
+          "right": 719.6666870117188
+        }
+      ]
+    }
+  }
+]

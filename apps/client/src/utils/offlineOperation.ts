@@ -7,6 +7,7 @@ import { booksRepo, createLocalId, journalRepo } from "@/services/local";
 import { toast } from "sonner";
 import type { Book } from "@/types";
 import type { JournalEntry } from "@/services/api/journal";
+import type { LocalRecord } from "@/services/sync/types";
 import { readingCoreSync } from "@/services/sync/engine";
 import { isConnectivityAvailable } from "@/services/connectivity";
 import { findExistingLibraryBook } from "@/utils/bookIdentity";
@@ -266,6 +267,62 @@ const syncJournalAfterCommit = (userId: string) => {
   }
 };
 
+export interface JournalDeleteOptions {
+  expectedUserId: string;
+  bookId: string;
+  expectedUpdatedAt: string;
+  isCurrent: () => boolean;
+}
+export interface JournalDeleteResult {
+  entryId: string;
+  deletedLocally: true;
+}
+const journalDeletions = new Map<string, Promise<JournalDeleteResult>>();
+async function persistJournalDeletion(
+  entryId: string,
+  options: JournalDeleteOptions
+): Promise<JournalDeleteResult> {
+  const assertCurrent = () => {
+    if (!options.expectedUserId || !options.isCurrent())
+      throw Error("This deletion review is no longer current. Reopen the entry.");
+  };
+  const readCanonical = async () => {
+    const records = await journalRepo.listRecords(options.expectedUserId, { includeDeleted: true });
+    const record = records.find(row => row.id === entryId);
+    if (!record || record.user_id !== options.expectedUserId ||
+        record.data.id !== entryId || record.data.user_id !== options.expectedUserId ||
+        record.data.book_id !== options.bookId)
+      throw Error("This journal entry is unavailable for this reader and book. Close this review and refresh.");
+    return record;
+  };
+  const isDeleted = (record: LocalRecord<JournalEntry>) =>
+    record.status === "deleted" || Boolean(record.deleted_at || record.data.deleted_at);
+  const confirmed: JournalDeleteResult = { entryId, deletedLocally: true };
+  assertCurrent();
+  const user = await getCurrentAuthUser();
+  assertCurrent();
+  if (user?.id !== options.expectedUserId) throw Error("Reader changed. Reopen this notebook.");
+  const record = await readCanonical();
+  assertCurrent();
+  if (!isDeleted(record)) {
+    if (record.data.updated_at !== options.expectedUpdatedAt)
+      throw Error("This entry changed. Close this review and refresh before deleting it.");
+    const currentUser = await getCurrentAuthUser();
+    assertCurrent();
+    if (currentUser?.id !== options.expectedUserId) throw Error("Reader changed. Reopen this notebook.");
+    try {
+      await journalRepo.softDeleteLocal(options.expectedUserId, record.data);
+    } catch (error) {
+      // A response can fail after a local commit. A matching canonical tombstone
+      // confirms it; otherwise preserve the failure and let retry reread first.
+      try { if (!isDeleted(await readCanonical())) throw error; }
+      catch { throw error; }
+    }
+  }
+  syncJournalAfterCommit(options.expectedUserId);
+  return confirmed;
+}
+
 /**
  * Journal operations with durable local repository + outbox support.
  */
@@ -304,14 +361,15 @@ export const journalOperations = {
     syncJournalAfterCommit(user.id);
   },
 
-  async delete(entryId: string) {
-    const user = await getCurrentAuthUser();
-    if (!user) throw new Error("Not authenticated");
-
-    const existing = await journalRepo.get(entryId);
-    if (!existing) throw new Error("This journal entry is not available locally yet");
-    await journalRepo.softDeleteLocal(user.id, existing);
-    syncInBackground(user.id);
-    if (!isConnectivityAvailable()) toast.info("Journal deletion saved offline.");
+  delete(entryId: string, options: JournalDeleteOptions): Promise<JournalDeleteResult> {
+    const key = JSON.stringify([options.expectedUserId, options.bookId, entryId, options.expectedUpdatedAt]);
+    const existing = journalDeletions.get(key);
+    if (existing) return existing;
+    const operation = persistJournalDeletion(entryId, options);
+    journalDeletions.set(key, operation);
+    void operation.finally(() => {
+      if (journalDeletions.get(key) === operation) journalDeletions.delete(key);
+    }).catch(() => undefined);
+    return operation;
   },
 };

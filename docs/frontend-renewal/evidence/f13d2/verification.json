@@ -1,0 +1,3405 @@
+{
+  "dateStarted": "2026-12-10",
+  "dateVerified": "2026-12-11",
+  "timezone": "America/New_York",
+  "parent": "43b4588",
+  "status": "implemented_browser_verified_within_scope_delivery_authorized",
+  "ticket": "F13d2 book notebook and guarded deletion",
+  "next": "F14 source preparation/checkpoint48, then remaining F14-F21 and open corrective/device/AT/performance/release gates",
+  "counts": {
+    "newDistinctBrowserPasses": 71,
+    "existingDistinctBrowserPasses": 195,
+    "totalDistinctBrowserPasses": 266,
+    "newBrowserSkips": 31,
+    "existingBrowserSkips": 57,
+    "units": 70,
+    "unitFiles": 7
+  },
+  "accounting": "Final71 new +195 existing =266 distinct browser passes. Media60 =57 original passes +3 wording-only corrected cases; retries are overlapping cases. Earlier68/full64/focused/interrupted composer runs are diagnostics, not extra passes.",
+  "suites": [
+    {
+      "name": "new-notebook",
+      "report": "test-results/f13d2-complete.json",
+      "sha256": "94bf22111e66d28c0bb6bfacc4b3a73885079104fbb8171d005113161916c887",
+      "command": "$env:F13D2_RUN='complete'; npx playwright test --config=tests/playwright/book-notebook.config.ts --workers=1",
+      "stats": {
+        "startTime": "2026-12-11T04:45:17.822Z",
+        "duration": 273568.96099999995,
+        "expected": 71,
+        "skipped": 31,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "baseline notebook phone-native",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook phone-browser",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook tablet",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook desktop",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook compact200",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook tablet200",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook landscape",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook dark",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook paper",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline delete commits without a review",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "notebook reading and reachable actions phone-native",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions phone-browser",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions tablet",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions desktop",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions compact200",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions tablet200",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions landscape",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions dark",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions paper",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "search type and no-results recovery preserve the input and filtered task through reflow",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion review cancel Escape pending duplicate failure retry and adjacent focus",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "confirmed deletion stays confirmed when the follow-up read fails",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion recognizes commit-reject without a second write",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion recognizes existing-tombstone without a second write",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion refuses a changed version at the real adapter",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion refuses a changed reader at the real adapter",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion refuses a changed book at the real adapter",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "pending canonical read cannot delete after account replacement",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "pending canonical read cannot delete after route replacement",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "true empty initial error retained refresh error and failed photo stay distinct",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "actual notebook create and edit preserve the same writing task and return focus",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deleting the final visible entry returns focus to Add Entry",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "touch notebook actions review and confirmed deletion remain operable",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "selected notebook deletion preserves adjacent focus without a stale missing-record hint",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "baseline notebook phone-native",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook phone-browser",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook tablet",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook desktop",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook compact200",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook tablet200",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook landscape",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook dark",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook paper",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline delete commits without a review",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "notebook reading and reachable actions phone-native",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions phone-browser",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions tablet",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions desktop",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions compact200",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions tablet200",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions landscape",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions dark",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions paper",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "search type and no-results recovery preserve the input and filtered task through reflow",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion review cancel Escape pending duplicate failure retry and adjacent focus",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "confirmed deletion stays confirmed when the follow-up read fails",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion recognizes commit-reject without a second write",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion recognizes existing-tombstone without a second write",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion refuses a changed version at the real adapter",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion refuses a changed reader at the real adapter",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion refuses a changed book at the real adapter",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "pending canonical read cannot delete after account replacement",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "pending canonical read cannot delete after route replacement",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "true empty initial error retained refresh error and failed photo stay distinct",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "actual notebook create and edit preserve the same writing task and return focus",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deleting the final visible entry returns focus to Add Entry",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "touch notebook actions review and confirmed deletion remain operable",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "selected notebook deletion preserves adjacent focus without a stale missing-record hint",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "baseline notebook phone-native",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook phone-browser",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook tablet",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook desktop",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook compact200",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook tablet200",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook landscape",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook dark",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline notebook paper",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline delete commits without a review",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "notebook reading and reachable actions phone-native",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions phone-browser",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions tablet",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions desktop",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions compact200",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions tablet200",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions landscape",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions dark",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "notebook reading and reachable actions paper",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "search type and no-results recovery preserve the input and filtered task through reflow",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion review cancel Escape pending duplicate failure retry and adjacent focus",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "confirmed deletion stays confirmed when the follow-up read fails",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion recognizes commit-reject without a second write",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion recognizes existing-tombstone without a second write",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion refuses a changed version at the real adapter",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion refuses a changed reader at the real adapter",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deletion refuses a changed book at the real adapter",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "pending canonical read cannot delete after account replacement",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "pending canonical read cannot delete after route replacement",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "true empty initial error retained refresh error and failed photo stay distinct",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "actual notebook create and edit preserve the same writing task and return focus",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "deleting the final visible entry returns focus to Add Entry",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "touch notebook actions review and confirmed deletion remain operable",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "selected notebook deletion preserves adjacent focus without a stale missing-record hint",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        }
+      ]
+    },
+    {
+      "name": "existing-composers",
+      "report": "test-results/f13d1-f13d2-final-regressions.json",
+      "sha256": "46becaeae7045a1680ae132881fd1a7697f2c156431ffc86ac44157276aafb21",
+      "command": "$env:F13D1_RUN='f13d2-final-regressions'; npx playwright test --config=tests/playwright/journal-composers.config.ts --workers=1",
+      "stats": {
+        "startTime": "2026-12-11T04:49:54.677Z",
+        "duration": 410945.48,
+        "expected": 100,
+        "skipped": 56,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "touch full chooses a full-word type and writes below the first line",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "touch quick chooses a full-word type and writes below the first line",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls full compact200 retain readable words and clear actions",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls full tablet200 retain readable words and clear actions",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls full desktop retain readable words and clear actions",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls quick compact200 retain readable words and clear actions",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls quick tablet200 retain readable words and clear actions",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls quick desktop retain readable words and clear actions",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full long writing keeps its caret and task through available-height shrink",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick long writing keeps its caret and task through available-height shrink",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full phone-native",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full phone-browser",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full tablet",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full desktop",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full compact200",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full tablet200",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full landscape",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full dark",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full paper",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick phone-native",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick phone-browser",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick tablet",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick desktop",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick compact200",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick tablet200",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick landscape",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick dark",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick paper",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full native type semantics and formatting preserve writing and editor identity",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full reveals invalid optional page and retains the draft through pending failure retry",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick native type semantics and formatting preserve writing and editor identity",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick reveals invalid optional page and retains the draft through pending failure retry",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "actual BookDetail edit retries the same record and returns to its edit invoker",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "accepted timer prompt owns confirmed feedback and queues without replacing writing",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "baseline full phone-native",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full phone-browser",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full tablet",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full desktop",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full compact200",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full tablet200",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full landscape",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full dark",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full paper",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick phone-native",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick phone-browser",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick tablet",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick desktop",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick compact200",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick tablet200",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick landscape",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick dark",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick paper",
+          "engine": "chromium",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "touch full chooses a full-word type and writes below the first line",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "touch quick chooses a full-word type and writes below the first line",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls full compact200 retain readable words and clear actions",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls full tablet200 retain readable words and clear actions",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls full desktop retain readable words and clear actions",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls quick compact200 retain readable words and clear actions",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls quick tablet200 retain readable words and clear actions",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls quick desktop retain readable words and clear actions",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full long writing keeps its caret and task through available-height shrink",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick long writing keeps its caret and task through available-height shrink",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full phone-native",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full phone-browser",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full tablet",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full desktop",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full compact200",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full tablet200",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full landscape",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full dark",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full paper",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick phone-native",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick phone-browser",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick tablet",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick desktop",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick compact200",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick tablet200",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick landscape",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick dark",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick paper",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full native type semantics and formatting preserve writing and editor identity",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full reveals invalid optional page and retains the draft through pending failure retry",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick native type semantics and formatting preserve writing and editor identity",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick reveals invalid optional page and retains the draft through pending failure retry",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "actual BookDetail edit retries the same record and returns to its edit invoker",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "accepted timer prompt owns confirmed feedback and queues without replacing writing",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "baseline full phone-native",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full phone-browser",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full tablet",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full desktop",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full compact200",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full tablet200",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full landscape",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full dark",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full paper",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick phone-native",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick phone-browser",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick tablet",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick desktop",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick compact200",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick tablet200",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick landscape",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick dark",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick paper",
+          "engine": "webkit",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "touch full chooses a full-word type and writes below the first line",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "touch quick chooses a full-word type and writes below the first line",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "optional controls full compact200 retain readable words and clear actions",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls full tablet200 retain readable words and clear actions",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls full desktop retain readable words and clear actions",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls quick compact200 retain readable words and clear actions",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls quick tablet200 retain readable words and clear actions",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "optional controls quick desktop retain readable words and clear actions",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full long writing keeps its caret and task through available-height shrink",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick long writing keeps its caret and task through available-height shrink",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full phone-native",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full phone-browser",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full tablet",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full desktop",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full compact200",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full tablet200",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full landscape",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full dark",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first full paper",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick phone-native",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick phone-browser",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick tablet",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick desktop",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick compact200",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick tablet200",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick landscape",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick dark",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "writing-first quick paper",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full native type semantics and formatting preserve writing and editor identity",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full reveals invalid optional page and retains the draft through pending failure retry",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick native type semantics and formatting preserve writing and editor identity",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick reveals invalid optional page and retains the draft through pending failure retry",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "actual BookDetail edit retries the same record and returns to its edit invoker",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "accepted timer prompt owns confirmed feedback and queues without replacing writing",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "baseline full phone-native",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full phone-browser",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full tablet",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full desktop",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full compact200",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full tablet200",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full landscape",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full dark",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline full paper",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick phone-native",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick phone-browser",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick tablet",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick desktop",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick compact200",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick tablet200",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick landscape",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick dark",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        },
+        {
+          "title": "baseline quick paper",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "existing-save-media-initial",
+      "report": "test-results/f13d2-journal-save.json",
+      "sha256": "881123e31104199bbfb60203e97a47283fe5586d76841d763d199911d9c0714a",
+      "command": "Isolated journal-save.config wrapper; whole suite; see README.md",
+      "stats": {
+        "startTime": "2026-12-11T04:56:48.659Z",
+        "duration": 195549.217,
+        "expected": 57,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "full: resizing an open task retains the actual field, selection and draft",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: opening an empty editor and cancelling does not prompt to discard",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: offline local commit closes immediately with truthful local-save feedback",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: cancellation keeps the draft until explicit discard and restores focus",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: delayed failed upload locks dismissal and preserves writing and the previous photo",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: resizing an open task retains the actual field, selection and draft",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: opening an empty editor and cancelling does not prompt to discard",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: offline local commit closes immediately with truthful local-save feedback",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: cancellation keeps the draft until explicit discard and restores focus",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: delayed failed upload locks dismissal and preserves writing and the previous photo",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a committed entry stays successful when book status and refresh both fail",
+          "engine": "chromium",
+          "status": "unexpected",
+          "expectedStatus": "passed",
+          "actualStatus": "failed"
+        },
+        {
+          "title": "the full editor returns focus to its pointer-invoked Add Entry control",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "editing failure and discard retain the saved attachment and original record",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a successful edit updates the existing entry and explicitly clears a removed photo",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending full-editor save survives route-like remount and reject without a second write",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending full-editor save survives route-like remount and commit without a second write",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending quick-editor save survives route-like remount and reject without a second write",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending quick-editor save survives route-like remount and commit without a second write",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: resizing an open task retains the actual field, selection and draft",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: opening an empty editor and cancelling does not prompt to discard",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: offline local commit closes immediately with truthful local-save feedback",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: cancellation keeps the draft until explicit discard and restores focus",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: delayed failed upload locks dismissal and preserves writing and the previous photo",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: resizing an open task retains the actual field, selection and draft",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: opening an empty editor and cancelling does not prompt to discard",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: offline local commit closes immediately with truthful local-save feedback",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: cancellation keeps the draft until explicit discard and restores focus",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: delayed failed upload locks dismissal and preserves writing and the previous photo",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a committed entry stays successful when book status and refresh both fail",
+          "engine": "webkit",
+          "status": "unexpected",
+          "expectedStatus": "passed",
+          "actualStatus": "failed"
+        },
+        {
+          "title": "the full editor returns focus to its pointer-invoked Add Entry control",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "editing failure and discard retain the saved attachment and original record",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a successful edit updates the existing entry and explicitly clears a removed photo",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending full-editor save survives route-like remount and reject without a second write",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending full-editor save survives route-like remount and commit without a second write",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending quick-editor save survives route-like remount and reject without a second write",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending quick-editor save survives route-like remount and commit without a second write",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: resizing an open task retains the actual field, selection and draft",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: opening an empty editor and cancelling does not prompt to discard",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: offline local commit closes immediately with truthful local-save feedback",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: cancellation keeps the draft until explicit discard and restores focus",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "full: delayed failed upload locks dismissal and preserves writing and the previous photo",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: resizing an open task retains the actual field, selection and draft",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: opening an empty editor and cancelling does not prompt to discard",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: offline local commit closes immediately with truthful local-save feedback",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: cancellation keeps the draft until explicit discard and restores focus",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "quick: delayed failed upload locks dismissal and preserves writing and the previous photo",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a committed entry stays successful when book status and refresh both fail",
+          "engine": "firefox",
+          "status": "unexpected",
+          "expectedStatus": "passed",
+          "actualStatus": "failed"
+        },
+        {
+          "title": "the full editor returns focus to its pointer-invoked Add Entry control",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "editing failure and discard retain the saved attachment and original record",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a successful edit updates the existing entry and explicitly clears a removed photo",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending full-editor save survives route-like remount and reject without a second write",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending full-editor save survives route-like remount and commit without a second write",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending quick-editor save survives route-like remount and reject without a second write",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a pending quick-editor save survives route-like remount and commit without a second write",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        }
+      ]
+    },
+    {
+      "name": "existing-save-media-copy-retry",
+      "report": "test-results/f13d2-journal-save-copy-retry.json",
+      "sha256": "27c510b76b041f10537ebb48d0d9451e7cf7fcb71ae103050fa93f4d843e0d80",
+      "command": "Isolated journal-save.config wrapper with a new output; --grep \"a committed entry stays successful\"; see README.md",
+      "stats": {
+        "startTime": "2026-12-11T05:01:29.364Z",
+        "duration": 24061.891,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "a committed entry stays successful when book status and refresh both fail",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a committed entry stays successful when book status and refresh both fail",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "a committed entry stays successful when book status and refresh both fail",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        }
+      ]
+    },
+    {
+      "name": "existing-history",
+      "report": "test-results/f13c-f13d2-final-regressions.json",
+      "sha256": "97b7bb50fb48d43c285b2bc571c8a7fd982d2f71def5a16cc41cfc45cf797ca8",
+      "command": "$env:F13C_RUN='f13d2-final-regressions'; npx playwright test --config=tests/playwright/history-renewal.config.ts --grep 'smoke journal links|composition journals|direct journal|tablet record taps' --workers=1",
+      "stats": {
+        "startTime": "2026-12-11T05:01:56.423Z",
+        "duration": 142394.838,
+        "expected": 35,
+        "skipped": 1,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "smoke journal links select the real full entry and its existing editor",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "direct journal selected record loads beyond the collection and survives reload",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals phone-native",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals phone-browser",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals tablet",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals desktop",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals compact200",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals tablet200",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals landscape",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals dark",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals paper",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "smoke journal links select the real full entry and its existing editor",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "direct journal selected record loads beyond the collection and survives reload",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals phone-native",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals phone-browser",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals tablet",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals desktop",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals compact200",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals tablet200",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals landscape",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals dark",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals paper",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "smoke journal links select the real full entry and its existing editor",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "direct journal selected record loads beyond the collection and survives reload",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals phone-native",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals phone-browser",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals tablet",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals desktop",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals compact200",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals tablet200",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals landscape",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals dark",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "composition journals paper",
+          "engine": "firefox",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "tablet record taps and Android Back preserve source tab and editor focus",
+          "engine": "chromium",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "tablet record taps and Android Back preserve source tab and editor focus",
+          "engine": "webkit",
+          "status": "expected",
+          "expectedStatus": "passed",
+          "actualStatus": "passed"
+        },
+        {
+          "title": "tablet record taps and Android Back preserve source tab and editor focus",
+          "engine": "firefox",
+          "status": "skipped",
+          "expectedStatus": "skipped",
+          "actualStatus": "skipped"
+        }
+      ]
+    }
+  ],
+  "finalMediaCases": [
+    {
+      "title": "full: resizing an open task retains the actual field, selection and draft",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: opening an empty editor and cancelling does not prompt to discard",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: offline local commit closes immediately with truthful local-save feedback",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: cancellation keeps the draft until explicit discard and restores focus",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: delayed failed upload locks dismissal and preserves writing and the previous photo",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: resizing an open task retains the actual field, selection and draft",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: opening an empty editor and cancelling does not prompt to discard",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: offline local commit closes immediately with truthful local-save feedback",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: cancellation keeps the draft until explicit discard and restores focus",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: delayed failed upload locks dismissal and preserves writing and the previous photo",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a committed entry stays successful when book status and refresh both fail",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save-copy-retry.json"
+    },
+    {
+      "title": "the full editor returns focus to its pointer-invoked Add Entry control",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "editing failure and discard retain the saved attachment and original record",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a successful edit updates the existing entry and explicitly clears a removed photo",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending full-editor save survives route-like remount and reject without a second write",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending full-editor save survives route-like remount and commit without a second write",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending quick-editor save survives route-like remount and reject without a second write",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending quick-editor save survives route-like remount and commit without a second write",
+      "engine": "chromium",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: resizing an open task retains the actual field, selection and draft",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: opening an empty editor and cancelling does not prompt to discard",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: offline local commit closes immediately with truthful local-save feedback",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: cancellation keeps the draft until explicit discard and restores focus",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: delayed failed upload locks dismissal and preserves writing and the previous photo",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: resizing an open task retains the actual field, selection and draft",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: opening an empty editor and cancelling does not prompt to discard",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: offline local commit closes immediately with truthful local-save feedback",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: cancellation keeps the draft until explicit discard and restores focus",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: delayed failed upload locks dismissal and preserves writing and the previous photo",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a committed entry stays successful when book status and refresh both fail",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save-copy-retry.json"
+    },
+    {
+      "title": "the full editor returns focus to its pointer-invoked Add Entry control",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "editing failure and discard retain the saved attachment and original record",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a successful edit updates the existing entry and explicitly clears a removed photo",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending full-editor save survives route-like remount and reject without a second write",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending full-editor save survives route-like remount and commit without a second write",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending quick-editor save survives route-like remount and reject without a second write",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending quick-editor save survives route-like remount and commit without a second write",
+      "engine": "webkit",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: resizing an open task retains the actual field, selection and draft",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: opening an empty editor and cancelling does not prompt to discard",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: offline local commit closes immediately with truthful local-save feedback",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: cancellation keeps the draft until explicit discard and restores focus",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "full: delayed failed upload locks dismissal and preserves writing and the previous photo",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: resizing an open task retains the actual field, selection and draft",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: opening an empty editor and cancelling does not prompt to discard",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: rejected save preserves formatted writing, metadata and attachment; retry commits once",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: offline local commit closes immediately with truthful local-save feedback",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: cancellation keeps the draft until explicit discard and restores focus",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "quick: delayed failed upload locks dismissal and preserves writing and the previous photo",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a committed entry stays successful when book status and refresh both fail",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save-copy-retry.json"
+    },
+    {
+      "title": "the full editor returns focus to its pointer-invoked Add Entry control",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "editing failure and discard retain the saved attachment and original record",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a successful edit updates the existing entry and explicitly clears a removed photo",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending full-editor save survives route-like remount and reject without a second write",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending full-editor save survives route-like remount and commit without a second write",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending quick-editor save survives route-like remount and reject without a second write",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    },
+    {
+      "title": "a pending quick-editor save survives route-like remount and commit without a second write",
+      "engine": "firefox",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "report": "test-results/f13d2-journal-save.json"
+    }
+  ],
+  "checks": {
+    "types": "Actual client app/node and four affected fixture targets passed",
+    "lint": "Zero warnings/errors in scoped changed source/tests; final one-line save assertion separately checked",
+    "units": {
+      "passed": 70,
+      "files": [
+        "src/utils/offlineOperation.journal.test.ts",
+        "src/hooks/useJournalEntries.mutations.test.tsx",
+        "src/hooks/useJournalEntries.loading.test.tsx",
+        "src/components/NestedReaderLoading.test.tsx",
+        "src/hooks/useJournalEditor.test.tsx",
+        "src/components/rich-text/RichTextEditor.test.tsx",
+        "src/components/JournalPromptHandler.test.tsx"
+      ],
+      "command": "npm run test --workspace=@brack/client -- followed by these seven client-relative files"
+    },
+    "build": "Production build passed after final production source refinement; afterward only a test wording literal changed",
+    "skills": "Installed Node YAML parser validates relevant entrypoint metadata and changed journal reference links; official Python validator unavailable because PyYAML is missing",
+    "logs": [
+      {
+        "path": "test-results/f13d2-app-types-complete.log",
+        "sha256": "bb631d2709a19aa869af67234a0c6f41ec667f518d693e5ce3fd5815b5e020bf"
+      },
+      {
+        "path": "test-results/f13d2-types-book-notebook.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "test-results/f13d2-types-journal-save.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "test-results/f13d2-types-history-renewal.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "test-results/f13d2-types-journal-composers.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "test-results/f13d2-lint-complete.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "test-results/f13d2-save-copy-lint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "test-results/f13d2-save-copy-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "test-results/f13d2-units-complete.log",
+        "sha256": "6b1f8376da489a35d606ff69050db52f256fc78f92074a9528236fcb5d491cba"
+      },
+      {
+        "path": "test-results/f13d2-build-complete.log",
+        "sha256": "518326f9082cba699c3f2e6273494f5f84558b10685c52e407c3ad6f791a24f3"
+      },
+      {
+        "path": "test-results/f13d2-skills-final.log",
+        "sha256": "d435524899d2a4f12521277b7d1b8984bb5eda37875d6ef1198a7431f458e8fe"
+      },
+      {
+        "path": "test-results/f13d2-census.log",
+        "sha256": "42daf17d498b07d896d0a08b9ba23ea9be1dcce660b40bb0d78c9baf57613cc7"
+      },
+      {
+        "path": "test-results/f13d2-graph-update.log",
+        "sha256": "f2d5d70a056d1d0714264e6cda226da7f50f716dc814740cc5866de3e7f4bc76"
+      },
+      {
+        "path": "test-results/f13d2-graph-cluster.log",
+        "sha256": "3dc8ec80f04a2ecb7b9fc85b264e2ba14ce6904a0356c153c0065ec17be414e5"
+      },
+      {
+        "path": "test-results/f13d2-graph-obsidian.log",
+        "sha256": "8859aa83155dc25b5d42d9e959a5ca8b1df4301e050dbf4ed9476cdb7fa8cbbf"
+      },
+      {
+        "path": "test-results/f13d2-graph-html.log",
+        "sha256": "5d27763267f8b6817217e42f569f0c03d47cfc1412121a0202417fd7d2da3da2"
+      },
+      {
+        "path": "test-results/f13d2-graph-final-copy-update.log",
+        "sha256": "8c717e7c9b24bd39d90fc89ab1eb7b1537b084afabceb3a2a18723754e766b6a"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "apps/client/src/components/JournalEntriesList.tsx",
+      "sha256": "f756687ff16b6910eeaa4165860139cc9f8878ecbb01509f47e0e4f0622f6e31",
+      "sha256LF": "f756687ff16b6910eeaa4165860139cc9f8878ecbb01509f47e0e4f0622f6e31"
+    },
+    {
+      "path": "apps/client/src/components/JournalEntryCard.tsx",
+      "sha256": "f6936f91bbb3200d77b626510979d635a02bdc438d558536e95a66a1feb4bd45",
+      "sha256LF": "f6936f91bbb3200d77b626510979d635a02bdc438d558536e95a66a1feb4bd45"
+    },
+    {
+      "path": "apps/client/src/components/journal/JournalDeleteDialog.tsx",
+      "sha256": "67640fb152c0ad43f1396e606c2a3b965c4d36481d01c2794059f37dc2d6f1e9",
+      "sha256LF": "67640fb152c0ad43f1396e606c2a3b965c4d36481d01c2794059f37dc2d6f1e9"
+    },
+    {
+      "path": "apps/client/src/components/journal/journal-notebook.css",
+      "sha256": "27739b6741674bfe2ea076ccfd180b010a7402a4452481901782d522a65d6467",
+      "sha256LF": "27739b6741674bfe2ea076ccfd180b010a7402a4452481901782d522a65d6467"
+    },
+    {
+      "path": "apps/client/src/hooks/useJournalEntries.ts",
+      "sha256": "31e903c88a2c6ddff493403a38f0c0bb68c389a4fb97f9b6b72bbfeac1f78c65",
+      "sha256LF": "31e903c88a2c6ddff493403a38f0c0bb68c389a4fb97f9b6b72bbfeac1f78c65"
+    },
+    {
+      "path": "apps/client/src/hooks/useJournalEntries.mutations.test.tsx",
+      "sha256": "458633a68db747400246bdfe5f30d73aac1eec9012a4f085761639577fd27349",
+      "sha256LF": "458633a68db747400246bdfe5f30d73aac1eec9012a4f085761639577fd27349"
+    },
+    {
+      "path": "apps/client/src/utils/offlineOperation.ts",
+      "sha256": "0c91f759211471785a3808dd4c1823101d55d978816f8d4a92c8dfd117187dd8",
+      "sha256LF": "bcfeb73484b216f3eb994abf61d4f93724a02eb605805459fd4db7435df304f1"
+    },
+    {
+      "path": "apps/client/src/utils/offlineOperation.journal.test.ts",
+      "sha256": "6f37c0e3cf68175e54c6afc38aba884ddef8f661e739d69011991afb156b10a9",
+      "sha256LF": "6f37c0e3cf68175e54c6afc38aba884ddef8f661e739d69011991afb156b10a9"
+    },
+    {
+      "path": "tests/e2e/book-notebook.spec.ts",
+      "sha256": "2d7edd7c4f43f1d1594fc3d1f211a4a925373eb3284a389ab41259d13ec153f8",
+      "sha256LF": "2d7edd7c4f43f1d1594fc3d1f211a4a925373eb3284a389ab41259d13ec153f8"
+    },
+    {
+      "path": "tests/e2e/journal-composers.spec.ts",
+      "sha256": "98b082c8ca9c4b93716cf3d5efc1153fcd5ec43e0cc71cb3677ce5d0249ee052",
+      "sha256LF": "98b082c8ca9c4b93716cf3d5efc1153fcd5ec43e0cc71cb3677ce5d0249ee052"
+    },
+    {
+      "path": "tests/e2e/journal-save.spec.ts",
+      "sha256": "834856697de4df73c823e2ce5a6ba3d2388b68aba314263edb3904735d50c0e0",
+      "sha256LF": "834856697de4df73c823e2ce5a6ba3d2388b68aba314263edb3904735d50c0e0"
+    },
+    {
+      "path": "tests/e2e/history-renewal.spec.ts",
+      "sha256": "214402aa252ac3e6658d4dfd606eeebb6cfb4187e0abb6d3bef61d11913d5c5c",
+      "sha256LF": "214402aa252ac3e6658d4dfd606eeebb6cfb4187e0abb6d3bef61d11913d5c5c"
+    },
+    {
+      "path": "tests/fixtures/notebook/api.ts",
+      "sha256": "18a3506fcbbab01aa97deae99bdb4632dbc3b6c7d2039e7546a93dbe4d63395b",
+      "sha256LF": "18a3506fcbbab01aa97deae99bdb4632dbc3b6c7d2039e7546a93dbe4d63395b"
+    },
+    {
+      "path": "tests/fixtures/notebook/index.html",
+      "sha256": "1dc8e46da3cae2c04b7f33c6f06aaf5259a4db31b77f81a22f54f6f75404abcb",
+      "sha256LF": "1dc8e46da3cae2c04b7f33c6f06aaf5259a4db31b77f81a22f54f6f75404abcb"
+    },
+    {
+      "path": "tests/fixtures/notebook/main.tsx",
+      "sha256": "a69f175a133067dc0627fd75298f98bb895501a0b03a7fcd8d64f59a3e6f9d4b",
+      "sha256LF": "a69f175a133067dc0627fd75298f98bb895501a0b03a7fcd8d64f59a3e6f9d4b"
+    },
+    {
+      "path": "tests/fixtures/notebook/vite.config.ts",
+      "sha256": "35dd73249c7d1e52eaef8af2a419e3d2422be44a54d08bcdd5b4ba4514b81eab",
+      "sha256LF": "35dd73249c7d1e52eaef8af2a419e3d2422be44a54d08bcdd5b4ba4514b81eab"
+    },
+    {
+      "path": "tests/playwright/book-notebook.config.ts",
+      "sha256": "c245694ba9d24d2ab03374bde9e3f80f74f1d9aeaa53e258fc46746e067e7ed8",
+      "sha256LF": "c245694ba9d24d2ab03374bde9e3f80f74f1d9aeaa53e258fc46746e067e7ed8"
+    },
+    {
+      "path": "tests/playwright/tsconfig.book-notebook.json",
+      "sha256": "c880d14456c59a2b1d783db83e6818f2606e64113bb4b3681a59320a5c893d9b",
+      "sha256LF": "c880d14456c59a2b1d783db83e6818f2606e64113bb4b3681a59320a5c893d9b"
+    },
+    {
+      "path": ".codex/skills/brack-frontend-ux/references/feature-patterns.md",
+      "sha256": "5d39aaeb6814f20d7864a9a860c0570fce536bc313d87419247cba544d5ae543",
+      "sha256LF": "66ac45731a7f04260e43350be7af4698bec8765404df23555a6837b8b494ed84"
+    }
+  ],
+  "evidence": {
+    "beforeCaptures": 9,
+    "finalCaptures": 57,
+    "measurements": 38,
+    "manualReviewedDistinctBaseline": 2,
+    "manualReviewedDistinctFinal": 12,
+    "manualReviewedIntermediateHeading": 1,
+    "captureIndex": "captures.json",
+    "measurementIndex": "measurements.json",
+    "touchBeforeFix": "touch-before-fix.json",
+    "intermediateHeading": {
+      "path": "docs/frontend-renewal/evidence/f13d2/diagnostics/initial-heading-phone.png",
+      "sha256": "b8d435a843df9e7b33dd93a2aa90efc1986ffe0d259105f3092607db97319ab3"
+    }
+  },
+  "diagnostics": [
+    {
+      "report": "test-results/f13d2-full.json",
+      "sha256": "e9a1178ba87e3e0426b335ab1963f9221e4d1d6ea897a5370d045955781dcb4a",
+      "stats": {
+        "startTime": "2026-12-11T04:25:48.088Z",
+        "duration": 283475.76399999997,
+        "expected": 64,
+        "skipped": 31,
+        "unexpected": 4,
+        "flaky": 0
+      }
+    },
+    {
+      "report": "test-results/f13d2-touch-diagnostic.json",
+      "sha256": "d4a6332f137bc4329560037a649942999c02ac493ca85eb654a2adb4905c1cc2",
+      "stats": {
+        "startTime": "2026-12-11T04:31:48.422Z",
+        "duration": 16140.426,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "report": "test-results/f13d2-selected-before.json",
+      "sha256": "d4b76cd89553f37072d62fdbcc8dc36e79bec6e58faa1c8853157095d1afa4b4",
+      "stats": {
+        "startTime": "2026-12-11T04:41:06.651Z",
+        "duration": 15053.028999999999,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "report": "test-results/f13d2-smoke.json",
+      "sha256": "a8a5b99b256e927971002c7341bf0c2afa99f2f0c031401f7fda9da2ad42d493",
+      "stats": {
+        "startTime": "2026-12-11T04:23:15.612Z",
+        "duration": 23999.462,
+        "expected": 3,
+        "skipped": 1,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "report": "test-results/f13d2-refinement-smoke.json",
+      "sha256": "06a55a8bea594e2affeb0ef60594881b407594a2fd2b6b13b9cd7289d37f6d0a",
+      "stats": {
+        "startTime": "2026-12-11T04:42:48.619Z",
+        "duration": 12582.962,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    }
+  ],
+  "resolvedFindings": [
+    "Source baseline immediate deletion now requires an adaptive reviewed snapshot and pending/error/retry outcome.",
+    "WebKit touchend focused a permanent article and moved Delete y718 to535 before click; temporary focus restoration fixed the same actual tap.",
+    "Three account tests incorrectly deferred the new reader load; isolated setup retains the old pending-read/no-delete assertion.",
+    "Selected-record deletion left a stale missing hint; only confirmed removed IDs suppress it without route/hook reset.",
+    "Initial heading/caption/count composition used too much phone space; final loaded-font tests measure the first writing line against the actual footer.",
+    "One committed-save test retained old error copy; all three engine retries retain stored-record/single-write/cleared-draft assertions.",
+    "Fixture prefer-const and initial literal encoding errors were fixed rather than suppressed."
+  ],
+  "localKnowledge": {
+    "nodes": 11524,
+    "edges": 25203,
+    "communities": 805,
+    "obsidianNotes": 12320,
+    "htmlCommunityEdges": 1691,
+    "preservedPreExistingFilenameCollisions": 9,
+    "prunedGeneratedNotes": 84,
+    "parseWarnings": "Three existing Gradle syntax/partial-extraction warnings",
+    "readback": "graphify-out/obsidian/JournalDeleteDialog().md points to apps/client/src/components/journal/JournalDeleteDialog.tsx L15",
+    "finalCopyUpdate": "No code-graph topology changes detected; outputs left untouched after final test literal adjustment",
+    "census": {
+      "routes": 39,
+      "modules": 553,
+      "presentation": 338,
+      "screens": 33,
+      "components": 301,
+      "presentationWithoutSourcePath": 52
+    },
+    "scope": "Existing local AST graph/export only; no semantic/API extraction, live database introspection, watchers or hooks enabled"
+  },
+  "limits": [
+    "Controlled service/repository/runtime boundaries and emulated touch; no physical iOS/Android/old-WebView/IME validation.",
+    "No VoiceOver/TalkBack, native storage/live sync, cross-window atomic compare-and-delete, performance-budget, full-theme contrast, legal or release certification.",
+    "Source/readback guards cannot cancel a storage write already handed to its driver; no attachment garbage collection or undo added.",
+    "F13d1/2 browser children do not close whole F13/native/AT/release acceptance or the open corrective queue.",
+    "F14 preparation is source-only; no social family completion claim."
+  ],
+  "excludedUnrelatedEdits": [
+    "android/app/capacitor.build.gradle",
+    "android/capacitor.settings.gradle",
+    "ios/App/Podfile"
+  ],
+  "consumerDispositions": [
+    {
+      "owner": "BookDetail -> JournalEntriesList -> JournalEntryCard / full editor / deletion review",
+      "evidence": "Changed;71 new plus actual existing editor/save/History entry cases"
+    },
+    {
+      "owner": "JournalPromptHandler -> QuickJournalEntryDialog -> useJournalEntries",
+      "evidence": "Presentation unchanged in47; read-hook tombstone filtering inherited and actual quick composer/save regressions passed"
+    },
+    {
+      "owner": "ReadingHistory -> useReadingHistory -> readLocalHistory",
+      "evidence": "Source-rechecked unchanged includeDeleted/tombstone/cache-restoration contract from42;35 current live History entry/composition/Back passes, not native delete durability certification"
+    },
+    {
+      "owner": "Local journal repository/driver/outbox and sync engine",
+      "evidence": "Driver/schema/payload semantics unchanged; real frontend adapter tested over controlled records; physical persistence/live sync remain gated"
+    }
+  ]
+}

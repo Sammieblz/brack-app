@@ -77,6 +77,7 @@ test("smoke journal links select the real full entry and its existing editor", a
   const target = page.locator("[data-history-record=selected]");
   await expect(target).toContainText("What we carry through winter");
   await expect(target).toBeFocused();
+  await target.locator("summary").filter({ hasText: "Entry actions" }).click();
   await target.getByRole("button", { name: /Edit/ }).click();
   const composer = page.getByRole("dialog", {
     name: "Edit Journal Entry",
@@ -297,6 +298,11 @@ test.describe("touch", () => {
     const edit = page
       .locator("[data-history-record=selected]")
       .getByRole("button", { name: "Edit journal entry", exact: true });
+    await page
+      .locator("[data-history-record=selected]")
+      .locator("summary")
+      .filter({ hasText: "Entry actions" })
+      .tap();
     await usable(edit);
     await edit.tap();
     await expect(
@@ -662,6 +668,10 @@ for (const tab of ["logs", "journals"])
                   .width
             )
         ).toBeGreaterThan(0.65);
+        await target
+          .locator("summary")
+          .filter({ hasText: "Entry actions" })
+          .click();
         await usable(
           target.getByRole("button", {
             name: "Edit journal entry",

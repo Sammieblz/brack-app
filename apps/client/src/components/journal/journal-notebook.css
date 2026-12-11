@@ -1,0 +1,234 @@
+.book-notebook {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.notebook-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+.notebook-heading > div {
+  flex: 1 1 8rem;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.notebook-heading h2 {
+  font-family: var(--font-display, "Playfair Display", serif);
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+.notebook-count {
+  font-size: 0.875rem;
+  margin: 0;
+}
+.book-notebook button {
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+}
+.book-notebook button svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.book-notebook summary {
+  min-height: 44px;
+  padding-block: 0.65rem;
+  cursor: pointer;
+}
+.book-notebook summary:focus-visible,
+.book-notebook select:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+.notebook-tools {
+  border-block: 1px solid hsl(var(--border));
+  margin-block-end: 1rem;
+}
+.notebook-tool-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block: 0.5rem 1rem;
+}
+.notebook-tool-fields > div {
+  min-width: 0;
+  flex: 1 1 14rem;
+}
+.notebook-tool-fields label {
+  display: block;
+  margin-block-end: 0.35rem;
+}
+.notebook-tool-fields input,
+.notebook-tool-fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  height: auto;
+  padding: 0.65rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font: inherit;
+}
+.notebook-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+}
+.notebook-entry {
+  padding-block: 1.25rem 1.5rem;
+  border-block-end: 1px solid hsl(var(--border));
+  min-width: 0;
+  overflow-wrap: anywhere;
+  scroll-margin-block: 1rem;
+}
+.notebook-entry:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+.notebook-entry-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+}
+.notebook-entry-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  min-width: 0;
+  flex: 1 1 12rem;
+  font-size: 0.875rem;
+}
+.notebook-entry-context > span,
+.notebook-entry-context > time {
+  font-size: inherit;
+}
+.notebook-entry-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.notebook-entry-kind svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.notebook-entry-actions {
+  min-width: 0;
+  max-width: 100%;
+}
+.notebook-entry-actions summary {
+  padding-inline: 0.25rem;
+}
+.notebook-entry-actions > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.notebook-entry-title {
+  font-family: "Merriweather", serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-block: 0.75rem;
+}
+.notebook-writing {
+  color: hsl(var(--foreground));
+  font-family: "Merriweather", serif;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.notebook-writing :where(p, ul, ol, blockquote, pre) {
+  margin-block: 0.75em;
+}
+.notebook-writing a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.notebook-writing ul {
+  list-style-type: disc;
+  padding-inline-start: 1.5em;
+}
+.notebook-writing ol {
+  list-style-type: decimal;
+  padding-inline-start: 1.5em;
+}
+.notebook-writing blockquote {
+  border-inline-start: 0.2em solid currentColor;
+  padding-inline-start: 0.75em;
+}
+.notebook-writing :where(h1, h2, h3) {
+  font-family: "Merriweather", serif;
+  font-size: 1.125em;
+  font-weight: 700;
+  margin-block: 0.75em;
+}
+.notebook-writing pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.notebook-photo {
+  margin-block: 1rem;
+}
+.notebook-photo img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 24rem;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+.notebook-photo figcaption {
+  padding: 0.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+}
+.notebook-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin-block-start: 1rem;
+  font-size: 0.875rem;
+}
+.notebook-tags li {
+  overflow-wrap: anywhere;
+}
+.notebook-empty {
+  padding-block: 2rem;
+}
+.notebook-empty h3 {
+  font-family: "Merriweather", serif;
+  font-size: 1.125rem;
+}
+.notebook-empty p {
+  margin-block: 0.75rem 1.25rem;
+}
+.notebook-loading-entry {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-block-end: 1px solid hsl(var(--border));
+}
+.notebook-notice {
+  margin-block: 1rem;
+}
+.notebook-delete-preview {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding-block: 1rem;
+}

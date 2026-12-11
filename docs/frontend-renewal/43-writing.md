@@ -1,6 +1,6 @@
 # F13d — Writing and book journal
 
-Status: **F13d1 composers implemented/browser-verified in [checkpoint46](46-journal-composers.md); F13d2 notebook/deletion remains unimplemented and is next**. Final evidence:100 distinct new browser passes,249 existing regressions,73 units, types/lint/build and reviewed captures, with the recorded existing lint warning and device/AT limits. Delivery belongs to the commit containing46; parent8387615 is committed/pushed. Continuous implementation, commit and explicit frontend-renewal push permission persist. Preserve the three unrelated native wrapper edits and F01 save/draft/media contracts.
+Status: **F13d1 committed/pushed as43b4588; F13d2 implemented/browser-verified within scope in [checkpoint47](47-book-notebook.md), delivered in the commit containing47**. Both frontend children have bounded actual-entry evidence; physical native/IME/AT/storage/performance/full-theme contrast/legal/release acceptance remain open. Continue to [F14 preparation48](48-social-source-preparation.md), preserving the journal save/draft/media/deletion contracts. Commit/push permission persists; exclude the three unrelated native wrapper edits.
 
 ## Verified owners
 
@@ -24,7 +24,7 @@ Use existing journal-save tests for actual TipTap/form/save/media behavior, with
 
 Verify all metadata, formatted text, entry type and attachments through failure/retry, duplicates, pending departure, newer draft/remount, account/auth replacement, nested picker/toolbar/calendar Back where applicable, and local success versus refresh failure. Phone native/browser, tablet, desktop, landscape,320px200%,tablet200%, dark and paper profiles need actual content/control bounds, focus/selection retention and reviewed captures. Browser keyboard/callbacks are not native IME/OS gesture/AT proof. F20 contrast, CR10 navigation density, physical devices and performance remain separate gates.
 
-Next exact action: after the confirmed short-window blocker in checkpoint45, collect the actual F13d1 baseline and trace editor feedback/ref/media continuations before code changes. Update this checkpoint, the journal living contract and ledger after each verified child; continue F13d2, then main F14-F21 and corrective queues without routine approval stops.
+Next exact action: resolve the delivery commit containing47 from git log, then continue48/F14 and the remaining main/corrective gates. F13d1 preparation below is historical; do not restart its completed child.
 
 ## F13d1 source preparation while checkpoint45 regressions run
 

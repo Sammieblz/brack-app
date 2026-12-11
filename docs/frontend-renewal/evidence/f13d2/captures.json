@@ -1,0 +1,344 @@
+[
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-phone-native-notebook.png",
+    "sha256": "2e2e93517f983f1322d9c69d87dc34530b19df88a85c5fa4cd106d35622a9f07"
+  },
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-phone-native-passage.png",
+    "sha256": "0ca618b2c9b8b787291773bda3c22ed694c0448d2b26cccb6f39e4da7c08a3f1"
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-phone-browser-notebook.png",
+    "sha256": "5f9b83a209c65e0d42b945bdc02299048e07962a4003aa4532995daa70c04da3"
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-phone-browser-passage.png",
+    "sha256": "4ac7bb18a58e1750a294519b9917b445324674d8947d0a525805edd13381d032"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-tablet-notebook.png",
+    "sha256": "8343818fe2e96f4b18c44fda8a76f4c1719fd51b8784316375fc31b966a9047e"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-tablet-passage.png",
+    "sha256": "98b2d11cbff8cf7829c783d6dc9d2cd17b2d8fcce123c7b0a19b1c1b714dd9cb"
+  },
+  {
+    "test": "notebook reading and reachable actions desktop",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-desktop-notebook.png",
+    "sha256": "9415514900b007f28df6fb044b809da4ddff041e5599322c2eea47054b1ece03"
+  },
+  {
+    "test": "notebook reading and reachable actions desktop",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-desktop-passage.png",
+    "sha256": "e194315c96058c96401abd4a4e860338eeb4531ebf15550bf88385d94e043379"
+  },
+  {
+    "test": "notebook reading and reachable actions compact200",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-compact200-notebook.png",
+    "sha256": "d766acaf4cba95544257e3f121f8c539a37d8c3ecbc0f499f4c7db5f5355f3cc"
+  },
+  {
+    "test": "notebook reading and reachable actions compact200",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-compact200-passage.png",
+    "sha256": "9708058d58abff29ffa75d2923cef0100d93a6cacf51d6b32ae7409d5ef22dc9"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet200",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-tablet200-notebook.png",
+    "sha256": "b574e4d98ef78a1030016050dccf5cd1d47dcb213c182156e2c51e81586e18de"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet200",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-tablet200-passage.png",
+    "sha256": "70dc56e446179a97f92fc0e9a5ee0abcbaa6732b4cf24442e882abb4b691512a"
+  },
+  {
+    "test": "notebook reading and reachable actions landscape",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-landscape-notebook.png",
+    "sha256": "4a42841f88ef3f5268119186db340441037a8f08464c3ff1c235155d37389d8f"
+  },
+  {
+    "test": "notebook reading and reachable actions landscape",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-landscape-passage.png",
+    "sha256": "675dfa148ef6f469e862075411adc6a81b9057354650da567fb7db67f8c67a5e"
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-dark-notebook.png",
+    "sha256": "48f3502687115370c1397fa632a03879d2272dfb0bb3b8cec6879340396446fb"
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-dark-passage.png",
+    "sha256": "e1acc215e948e9ee3f6647e120afe83bbd9624c9535b55068680f5571eda93ba"
+  },
+  {
+    "test": "notebook reading and reachable actions paper",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-paper-notebook.png",
+    "sha256": "8b1f65355bcd9aa4a78ff31306862b58337a1bbe168ac8ade2003b2adebf6f9c"
+  },
+  {
+    "test": "notebook reading and reachable actions paper",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/notebook-reading-and-reachable-actions-paper-passage.png",
+    "sha256": "948b285d9b5c9b29476767a4db6b9b09d2c578aff808c32dccd42e099c32958a"
+  },
+  {
+    "test": "deletion review cancel Escape pending duplicate failure retry and adjacent focus",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/chromium/deletion-review-cancel-Escape-pending-duplicate-failure-retry-and-adjacent-focus-rejected-review.png",
+    "sha256": "7a5ccf1a917abf587c453fca3c6736e30e9bf3cf648758b78eff4ef02486ab67"
+  },
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-phone-native-notebook.png",
+    "sha256": "4f1238de077a62d4ec8d5f8c19ad8fb6beb2664659870ce27f5b5cbb3a9b1743"
+  },
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-phone-native-passage.png",
+    "sha256": "dd140be358494872af6b0516d61d840e0418d40bc17beb16d206291d11d1d14f"
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-phone-browser-notebook.png",
+    "sha256": "d7f9d7d39cd5698890be7f1932df18b2186a7672ad9ff3825322e08c00a1c330"
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-phone-browser-passage.png",
+    "sha256": "7aa4bfa0802438c6665a09381ac05add83bf00e8bddaae30daa93764d3d1545b"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-tablet-notebook.png",
+    "sha256": "a0c78d32d42bbcb5bda881485bfe906a97c302d7b548e1c1d460df4899e02c23"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-tablet-passage.png",
+    "sha256": "125ea74ed1a6785cc62a0c4532df720bc961fd32b41f7eb553e4ac17edb0fb72"
+  },
+  {
+    "test": "notebook reading and reachable actions desktop",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-desktop-notebook.png",
+    "sha256": "f2d2893f8ac182c5040a120c4d019b564feaf9daf5127a7ef4c0541c02176ba5"
+  },
+  {
+    "test": "notebook reading and reachable actions desktop",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-desktop-passage.png",
+    "sha256": "a2887d3661f8f56e7e23117ff9b73beea55a313ebc8fce0b18f0e4743beccf65"
+  },
+  {
+    "test": "notebook reading and reachable actions compact200",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-compact200-notebook.png",
+    "sha256": "8477ccac4830e3736f20b7ab3de45de5dadf4a24007f5c5f9b0c6e74d88271ea"
+  },
+  {
+    "test": "notebook reading and reachable actions compact200",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-compact200-passage.png",
+    "sha256": "5f3624526bf053e8d134091de8a282de526747126c11ced4b3a8db2d9759070f"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet200",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-tablet200-notebook.png",
+    "sha256": "91aca250bdf0e8329dabed998baa230fe909f1e387552e5f9bc04353e9f1b8f4"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet200",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-tablet200-passage.png",
+    "sha256": "c7de501fd3b52614e16db79fd9529d6c9ecc60a14f91fae169631cac1871f887"
+  },
+  {
+    "test": "notebook reading and reachable actions landscape",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-landscape-notebook.png",
+    "sha256": "8de988e2bb623437c16d6d8aa198e6efc89f7e830f99341a18e4456c52f96bf3"
+  },
+  {
+    "test": "notebook reading and reachable actions landscape",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-landscape-passage.png",
+    "sha256": "ea90174b8a40a1a2a25c88b7ee951a51bf0d64b472cb13524346cb9a9b636dcb"
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-dark-notebook.png",
+    "sha256": "c03778e6be8ee06598f4febdfcf42069741793285beaea4502718066a900783c"
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-dark-passage.png",
+    "sha256": "e3c39fcf657d24130ee91d5d274bf25f0757a2dc4b663a3ba9edf81f8cbeef64"
+  },
+  {
+    "test": "notebook reading and reachable actions paper",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-paper-notebook.png",
+    "sha256": "7097ca1f5b2b9437d6c322585b2203f807ab4dff8f2dcb38d5af879a8f1f4113"
+  },
+  {
+    "test": "notebook reading and reachable actions paper",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/notebook-reading-and-reachable-actions-paper-passage.png",
+    "sha256": "d2646e54f400f38dd457b9e6b4f0f488f1a8955c4544726ac62fb3310fce0704"
+  },
+  {
+    "test": "deletion review cancel Escape pending duplicate failure retry and adjacent focus",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/webkit/deletion-review-cancel-Escape-pending-duplicate-failure-retry-and-adjacent-focus-rejected-review.png",
+    "sha256": "c09243253d3854d055840627b11cfb4981a86988ec928968f925576c6a6ae993"
+  },
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-phone-native-notebook.png",
+    "sha256": "cf9775245bd9dad06ed366533e7caca85c66c4d2f91e71475118959122b25ba3"
+  },
+  {
+    "test": "notebook reading and reachable actions phone-native",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-phone-native-passage.png",
+    "sha256": "313b613ec8186f452dc81433ca22aa108af6ca84ce4e95327b4f2340af54977e"
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-phone-browser-notebook.png",
+    "sha256": "d610686d3151a75076c2ab8c8e358f28c6190a595afe969e1c6a011bcad9527b"
+  },
+  {
+    "test": "notebook reading and reachable actions phone-browser",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-phone-browser-passage.png",
+    "sha256": "1dce7b6682eeb2b5679068b224ecb663e161fc068e7b698a82e8a880a28e63e4"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-tablet-notebook.png",
+    "sha256": "85dc40c7220d8b0ef7e349591caeda6fc70aa670d7c4d796aa8927f5f6742797"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-tablet-passage.png",
+    "sha256": "7381880763d0b0ea7594eb5968e9c8b2a3bab2301ce8444426b3823b4be936bb"
+  },
+  {
+    "test": "notebook reading and reachable actions desktop",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-desktop-notebook.png",
+    "sha256": "5823c5dd0553aa3b2c6bc775e47ba1d248da29d5b0a4e22ab43bf576b4bf4a71"
+  },
+  {
+    "test": "notebook reading and reachable actions desktop",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-desktop-passage.png",
+    "sha256": "d0530099803ad434d56fed8bd71f73b7538c81372f21b282723c65b8dd56c27f"
+  },
+  {
+    "test": "notebook reading and reachable actions compact200",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-compact200-notebook.png",
+    "sha256": "3e5072c446ff728bf4ded99d00235e2d72657c9b3c3fc2c90aa6f97bcf59c9e9"
+  },
+  {
+    "test": "notebook reading and reachable actions compact200",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-compact200-passage.png",
+    "sha256": "c23c1df6dcf83090962dde4363f4278d3301e5b3488ac0a72a24ba847dee484d"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet200",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-tablet200-notebook.png",
+    "sha256": "b5686caea762688503bc0d6c07f6db934738db80cf1de7e1912c37a36b501265"
+  },
+  {
+    "test": "notebook reading and reachable actions tablet200",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-tablet200-passage.png",
+    "sha256": "fa0e2c1826edd263ca9caf343ebdad26c76af49fd1bdfae1f02a1102ac6ba468"
+  },
+  {
+    "test": "notebook reading and reachable actions landscape",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-landscape-notebook.png",
+    "sha256": "87e134f46ee50253708a4d6ed5c83c4e7538da9b338b2e62f08e67207a96394d"
+  },
+  {
+    "test": "notebook reading and reachable actions landscape",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-landscape-passage.png",
+    "sha256": "703a88d3ab82f4f0b41bc44db45483d61bf3a8ab5b787a423c56edf23ff5d041"
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-dark-notebook.png",
+    "sha256": "e884b67371c7829e90825ae64bd9a8f539e14d64a3519a60e3a51aa81357b580"
+  },
+  {
+    "test": "notebook reading and reachable actions dark",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-dark-passage.png",
+    "sha256": "05d79e193eba650485ac0e09e9746462bfbc3263db3f97ede9146eeb5a5b5400"
+  },
+  {
+    "test": "notebook reading and reachable actions paper",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-paper-notebook.png",
+    "sha256": "d222739bc60ef6d8f6baf8568faebe6ce4656d16b8d65b5dd8aba972353a15d3"
+  },
+  {
+    "test": "notebook reading and reachable actions paper",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/notebook-reading-and-reachable-actions-paper-passage.png",
+    "sha256": "16aaf57fc636a37f9438bccd54b30f7ef4e9702b8233ba3f209cb6b174baf32b"
+  },
+  {
+    "test": "deletion review cancel Escape pending duplicate failure retry and adjacent focus",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d2/after/firefox/deletion-review-cancel-Escape-pending-duplicate-failure-retry-and-adjacent-focus-rejected-review.png",
+    "sha256": "b54896186ae638f095dc7604b25e5ba8a4ccda47c861ab365b36c702e26f0a27"
+  }
+]

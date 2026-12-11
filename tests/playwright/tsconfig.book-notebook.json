@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.journal-composers.json",
+  "include": [
+    "book-notebook.config.ts",
+    "../e2e/book-notebook.spec.ts",
+    "../fixtures/notebook/**/*.ts",
+    "../fixtures/notebook/**/*.tsx",
+    "../fixtures/writing/**/*.ts",
+    "../fixtures/writing/**/*.tsx",
+    "../fixtures/reading-session/**/*.ts",
+    "../fixtures/reading-session/**/*.tsx",
+    "../../apps/client/src/vite-env.d.ts"
+  ]
+}

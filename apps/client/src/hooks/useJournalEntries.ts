@@ -1,8 +1,10 @@
 import { useCallback, useState, useEffect, useRef } from "react";
 import { getCurrentAuthUser } from "@/services/api";
-import { useToast } from "@/hooks/use-toast";
 import { updateBookStatusIfNeeded } from "@/utils/bookStatus";
-import { journalOperations } from "@/utils/offlineOperation";
+import {
+  journalOperations,
+  type JournalDeleteResult,
+} from "@/utils/offlineOperation";
 import {
   fetchJournalEntries,
   fetchJournalEntryById,
@@ -36,7 +38,7 @@ export const useJournalEntries = (
     pending: boolean;
     error: string | null;
   }>({ identity, entries: [], hasLoaded: false, pending: true, error: null });
-  const { toast } = useToast();
+  const mounted = useRef(true);
 
   const fetchEntries = useCallback(
     async (localOnly = false) => {
@@ -70,7 +72,13 @@ export const useJournalEntries = (
         }
         const localEntries = user
           ? (await journalRepo.listRecords(user.id, { includeDeleted: false }))
-              .filter((record) => record.data.book_id === bookId)
+              .filter(
+                (record) =>
+                  record.data.book_id === bookId &&
+                  record.status !== "deleted" &&
+                  !record.deleted_at &&
+                  !record.data.deleted_at
+              )
               .map((record) => record.data)
           : [];
 
@@ -219,29 +227,52 @@ export const useJournalEntries = (
     return { entryId: id, savedLocally: true };
   };
 
-  const deleteEntry = async (id: string) => {
-    try {
-      await journalOperations.delete(id);
-
-      toast({
-        title: "Success",
-        description: "Journal entry deleted",
-      });
-
-      await fetchEntries();
-    } catch (error) {
-      console.error("Error deleting journal entry:", error);
-      toast({
-        title: "Error",
-        description: "Failed to delete journal entry",
-        variant: "destructive",
-      });
+  const deleteEntry = async (
+    entry: JournalEntry,
+    taskIsCurrent: () => boolean = () => true
+  ): Promise<JournalDeleteResult> => {
+    const isCurrent = () =>
+      mounted.current &&
+      currentIdentity.current === identity &&
+      taskIsCurrent();
+    if (
+      !isCurrent() ||
+      entry.book_id !== bookId ||
+      (userId && entry.user_id !== userId)
+    )
+      throw Error(
+        "This deletion review is no longer current. Reopen the entry."
+      );
+    const result = await journalOperations.delete(entry.id, {
+      expectedUserId: userId ?? entry.user_id,
+      bookId,
+      expectedUpdatedAt: entry.updated_at,
+      isCurrent,
+    });
+    if (isCurrent()) {
+      // Invalidate a pre-delete read before publishing the confirmed removal.
+      requestId.current += 1;
+      setState((previous) =>
+        previous.identity === identity
+          ? {
+              ...previous,
+              entries: previous.entries.filter((row) => row.id !== entry.id),
+              pending: false,
+              hasLoaded: true,
+              error: null,
+            }
+          : previous
+      );
+      void fetchEntries(true);
     }
+    return result;
   };
 
   useEffect(() => {
+    mounted.current = true;
     void fetchEntries();
     return () => {
+      mounted.current = false;
       requestId.current += 1;
     };
   }, [fetchEntries]);

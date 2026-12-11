@@ -1,0 +1,58 @@
+{
+  "parent": "43b4588",
+  "stats": {
+    "startTime": "2026-12-11T04:15:04.166Z",
+    "duration": 28940.944,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "captures": [
+    {
+      "test": "baseline notebook phone-native",
+      "path": "docs/frontend-renewal/evidence/f13d2/before/baseline-notebook-phone-native.png",
+      "sha256": "8561ecfc3b14dacd58dffdfeba498631bc86f82614809db0ea10a5f2a5849b6f"
+    },
+    {
+      "test": "baseline notebook phone-browser",
+      "path": "docs/frontend-renewal/evidence/f13d2/before/baseline-notebook-phone-browser.png",
+      "sha256": "d43eb758eabbe204840c0a1c48d7ad7c836022f7c61a8c6ae972271175757d06"
+    },
+    {
+      "test": "baseline notebook tablet",
+      "path": "docs/frontend-renewal/evidence/f13d2/before/baseline-notebook-tablet.png",
+      "sha256": "1ec87f02986113b065c3cebb2663b04d16c89b44b4682319a389a139deb39150"
+    },
+    {
+      "test": "baseline notebook desktop",
+      "path": "docs/frontend-renewal/evidence/f13d2/before/baseline-notebook-desktop.png",
+      "sha256": "80edfebd36ddbb84ae3e94755269f5bc8e1862c1bb7b819ed32bd760884d20b7"
+    },
+    {
+      "test": "baseline notebook compact200",
+      "path": "docs/frontend-renewal/evidence/f13d2/before/baseline-notebook-compact200.png",
+      "sha256": "5beac6c2c359e095673c814db71e65af6f84536fb8072d3c4702e50a4140c80f"
+    },
+    {
+      "test": "baseline notebook tablet200",
+      "path": "docs/frontend-renewal/evidence/f13d2/before/baseline-notebook-tablet200.png",
+      "sha256": "105cd1010db7770056588f355a94554f834889a3a25946b6070e255ca770fa19"
+    },
+    {
+      "test": "baseline notebook landscape",
+      "path": "docs/frontend-renewal/evidence/f13d2/before/baseline-notebook-landscape.png",
+      "sha256": "82e559e58d34fefee2d8adeebdc0da3c0c23ac1c41679496cec1b24b83364699"
+    },
+    {
+      "test": "baseline notebook dark",
+      "path": "docs/frontend-renewal/evidence/f13d2/before/baseline-notebook-dark.png",
+      "sha256": "cd67338ea8331bf8d7871b86701af0bbd7a60fb751ecb65554c74efe7aa667bd"
+    },
+    {
+      "test": "baseline notebook paper",
+      "path": "docs/frontend-renewal/evidence/f13d2/before/baseline-notebook-paper.png",
+      "sha256": "77fefabffc51b9d95c741d151e5f10e3bc2a03e097ad4586a6446651c50d4a12"
+    }
+  ]
+}

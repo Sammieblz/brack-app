@@ -64,13 +64,13 @@ const { logs, loading, refetchLogs } = useProgressLogs(bookId);
 
 ```typescript
 const { entries, loading, addEntry, updateEntry, deleteEntry, refetchEntries } = 
-  useJournalEntries(bookId);
+  useJournalEntries(bookId, user?.id);
 ```
 
 **Methods**:
 - `addEntry(entry)` - Create new entry
 - `updateEntry(id, updates)` - Update existing
-- `deleteEntry(id)` - Delete entry
+- `deleteEntry(entry, taskIsCurrent?)` - Delete the reviewed record snapshot; resolves `{ entryId, deletedLocally: true }` only after confirmed local removal, rejects an unconfirmed failure. Reader/book/version/tombstone checks protect the precommit boundary; refresh failure is separate. The UI owns confirmation, pending/error/retry feedback and adjacent focus. See [the journal contract](ui-journal-editing.md).
 - `refetchEntries()` - Refresh list
 
 ### useReviews
