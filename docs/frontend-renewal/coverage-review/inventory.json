@@ -1,12 +1,12 @@
 {
-  "baseline": "36672e514970bce159bd0d089d295fa7991dbceb",
+  "baseline": "8387615855c75fd27c1f482f71cc441aff796457",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
-    "modules": 548,
-    "presentation": 333,
+    "modules": 551,
+    "presentation": 336,
     "screens": 33,
-    "components": 296,
+    "components": 299,
     "presentationWithoutSourcePath": 52
   },
   "commits": {
@@ -3196,6 +3196,65 @@
       ]
     },
     {
+      "path": "apps/client/src/components/journal/journal-composer.css",
+      "role": "component",
+      "imports": [],
+      "importedBy": [
+        "apps/client/src/components/journal/JournalComposerFields.tsx"
+      ],
+      "jsx": [],
+      "directTestImporters": [],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/book/:id"
+      ]
+    },
+    {
+      "path": "apps/client/src/components/journal/JournalComposerFields.tsx",
+      "role": "component",
+      "imports": [
+        "apps/client/src/components/journal/journal-composer.css",
+        "apps/client/src/components/rich-text/RichTextEditor.tsx",
+        "apps/client/src/components/ui/button.tsx",
+        "apps/client/src/components/ui/input.tsx",
+        "apps/client/src/components/ui/label.tsx"
+      ],
+      "importedBy": [
+        "apps/client/src/components/JournalEntryDialog.tsx",
+        "apps/client/src/components/QuickJournalEntryDialog.tsx"
+      ],
+      "jsx": [
+        "Button",
+        "Camera",
+        "Input",
+        "Label",
+        "MediaImage",
+        "RichTextEditor",
+        "Xmark",
+        "button",
+        "details",
+        "div",
+        "fieldset",
+        "figure",
+        "img",
+        "input",
+        "label",
+        "legend",
+        "li",
+        "p",
+        "span",
+        "summary",
+        "ul"
+      ],
+      "directTestImporters": [],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/book/:id"
+      ]
+    },
+    {
       "path": "apps/client/src/components/journal/JournalEditorFeedback.tsx",
       "role": "component",
       "imports": [
@@ -3318,48 +3377,27 @@
       "path": "apps/client/src/components/JournalEntryDialog.tsx",
       "role": "component",
       "imports": [
+        "apps/client/src/components/journal/JournalComposerFields.tsx",
         "apps/client/src/components/journal/JournalEditorFeedback.tsx",
-        "apps/client/src/components/rich-text/RichTextEditor.tsx",
         "apps/client/src/components/ui/adaptive-dialog.tsx",
-        "apps/client/src/components/ui/badge.tsx",
         "apps/client/src/components/ui/button.tsx",
         "apps/client/src/components/ui/dialog.tsx",
-        "apps/client/src/components/ui/input.tsx",
-        "apps/client/src/components/ui/label.tsx",
-        "apps/client/src/components/ui/select.tsx",
         "apps/client/src/hooks/useJournalEditor.ts"
       ],
       "importedBy": [
         "apps/client/src/components/JournalEntriesList.tsx"
       ],
       "jsx": [
-        "Badge",
         "Button",
-        "Camera",
         "Dialog",
         "DialogContent",
         "DialogDescription",
         "DialogFooter",
         "DialogHeader",
         "DialogTitle",
-        "Input",
+        "JournalComposerFields",
         "JournalEditorFeedback",
-        "Label",
-        "MediaImage",
-        "RichTextEditor",
-        "Select",
-        "SelectContent",
-        "SelectItem",
-        "SelectTrigger",
-        "SelectValue",
-        "Xmark",
-        "button",
-        "div",
-        "fieldset",
-        "form",
-        "img",
-        "legend",
-        "p"
+        "form"
       ],
       "directTestImporters": [],
       "changedIn": [
@@ -5910,13 +5948,11 @@
       "path": "apps/client/src/components/QuickJournalEntryDialog.tsx",
       "role": "component",
       "imports": [
+        "apps/client/src/components/journal/JournalComposerFields.tsx",
         "apps/client/src/components/journal/JournalEditorFeedback.tsx",
-        "apps/client/src/components/rich-text/RichTextEditor.tsx",
         "apps/client/src/components/ui/adaptive-dialog.tsx",
         "apps/client/src/components/ui/button.tsx",
         "apps/client/src/components/ui/dialog.tsx",
-        "apps/client/src/components/ui/input.tsx",
-        "apps/client/src/components/ui/label.tsx",
         "apps/client/src/hooks/useAuth.ts",
         "apps/client/src/hooks/useJournalEditor.ts",
         "apps/client/src/hooks/useJournalEntries.ts"
@@ -5927,24 +5963,14 @@
       "jsx": [
         "AdaptiveDialogFooter",
         "Button",
-        "Camera",
         "Dialog",
         "DialogContent",
         "DialogDescription",
         "DialogHeader",
         "DialogTitle",
-        "Icon",
-        "Input",
+        "JournalComposerFields",
         "JournalEditorFeedback",
-        "Label",
-        "MediaImage",
-        "RichTextEditor",
-        "Xmark",
-        "div",
-        "fieldset",
         "form",
-        "img",
-        "legend",
         "p",
         "span"
       ],
@@ -6564,17 +6590,35 @@
       "routeImportReachability": []
     },
     {
+      "path": "apps/client/src/components/rich-text/rich-text-editor.css",
+      "role": "component",
+      "imports": [],
+      "importedBy": [
+        "apps/client/src/components/rich-text/RichTextEditor.tsx"
+      ],
+      "jsx": [],
+      "directTestImporters": [],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/book/:id",
+        "/clubs/:clubId",
+        "/feed",
+        "/reviews"
+      ]
+    },
+    {
       "path": "apps/client/src/components/rich-text/RichTextEditor.tsx",
       "role": "component",
       "imports": [
         "apps/client/src/components/rich-text/RichTextToolbar.tsx",
+        "apps/client/src/components/rich-text/rich-text-editor.css",
         "apps/client/src/lib/richText.ts",
         "apps/client/src/lib/utils.ts"
       ],
       "importedBy": [
-        "apps/client/src/components/JournalEntryDialog.tsx",
-        "apps/client/src/components/QuickJournalEntryDialog.tsx",
         "apps/client/src/components/clubs/DiscussionThread.tsx",
+        "apps/client/src/components/journal/JournalComposerFields.tsx",
         "apps/client/src/components/social/CreatePostDialog.tsx",
         "apps/client/src/components/social/ReviewForm.tsx",
         "apps/client/src/screens/BookClubDetail.tsx"
@@ -6582,9 +6626,11 @@
       "jsx": [
         "EditorContent",
         "RichTextToolbar",
+        "details",
         "div",
         "fieldset",
-        "legend"
+        "legend",
+        "summary"
       ],
       "directTestImporters": [
         "apps/client/src/components/rich-text/RichTextEditor.test.tsx",
@@ -9375,7 +9421,6 @@
         "apps/client/src/components/BookCard.tsx",
         "apps/client/src/components/DailyFocusCard.tsx",
         "apps/client/src/components/JournalEntryCard.tsx",
-        "apps/client/src/components/JournalEntryDialog.tsx",
         "apps/client/src/components/ProfileDrawer.tsx",
         "apps/client/src/components/ReadingHabitsSection.tsx",
         "apps/client/src/components/SwipeableBookListsCarousel.tsx",
@@ -9537,6 +9582,7 @@
         "apps/client/src/components/dashboard/DashboardStreakCard.tsx",
         "apps/client/src/components/empty/EmptyBooks.tsx",
         "apps/client/src/components/goals/GoalEditor.tsx",
+        "apps/client/src/components/journal/JournalComposerFields.tsx",
         "apps/client/src/components/journal/JournalEditorFeedback.tsx",
         "apps/client/src/components/journey/JourneyFreshnessNotice.tsx",
         "apps/client/src/components/journey/JourneyLeague.tsx",
@@ -10384,15 +10430,14 @@
       "importedBy": [
         "apps/client/src/components/BookListManager.tsx",
         "apps/client/src/components/JournalEntriesList.tsx",
-        "apps/client/src/components/JournalEntryDialog.tsx",
         "apps/client/src/components/NativeHeader.tsx",
-        "apps/client/src/components/QuickJournalEntryDialog.tsx",
         "apps/client/src/components/QuoteCollection.tsx",
         "apps/client/src/components/ReadingHabitsSection.tsx",
         "apps/client/src/components/TagManager.tsx",
         "apps/client/src/components/clubs/ClubChatThread.tsx",
         "apps/client/src/components/clubs/CreateClubDialog.tsx",
         "apps/client/src/components/goals/GoalEditor.tsx",
+        "apps/client/src/components/journal/JournalComposerFields.tsx",
         "apps/client/src/components/messaging/ConversationsList.tsx",
         "apps/client/src/components/messaging/MessageThread.tsx",
         "apps/client/src/components/mobile/MobileDatePicker.tsx",
@@ -10473,11 +10518,10 @@
       ],
       "importedBy": [
         "apps/client/src/components/BookListManager.tsx",
-        "apps/client/src/components/JournalEntryDialog.tsx",
-        "apps/client/src/components/QuickJournalEntryDialog.tsx",
         "apps/client/src/components/ReadingHabitsSection.tsx",
         "apps/client/src/components/clubs/CreateClubDialog.tsx",
         "apps/client/src/components/goals/GoalEditor.tsx",
+        "apps/client/src/components/journal/JournalComposerFields.tsx",
         "apps/client/src/components/mobile/MobileDatePicker.tsx",
         "apps/client/src/components/mobile/MobileFloatingInput.tsx",
         "apps/client/src/components/mobile/MobileFloatingTextarea.tsx",
@@ -10973,7 +11017,6 @@
       ],
       "importedBy": [
         "apps/client/src/components/JournalEntriesList.tsx",
-        "apps/client/src/components/JournalEntryDialog.tsx",
         "apps/client/src/components/ReadingHabitsSection.tsx",
         "apps/client/src/components/mobile/MobileSelect.tsx",
         "apps/client/src/components/settings/PrivacySettings.tsx",
@@ -19584,7 +19627,8 @@
         "apps/client/src/utils/offlineOperation.journal.test.ts",
         "tests/fixtures/history/api.ts",
         "tests/fixtures/journal-save/state.ts",
-        "tests/fixtures/reading-session/api.ts"
+        "tests/fixtures/reading-session/api.ts",
+        "tests/fixtures/writing/api.ts"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -21675,7 +21719,8 @@
         "tests/fixtures/history/api.ts",
         "tests/fixtures/library-tasks/api.ts",
         "tests/fixtures/reading-progress/api.ts",
-        "tests/fixtures/reading-session/api.ts"
+        "tests/fixtures/reading-session/api.ts",
+        "tests/fixtures/writing/api.ts"
       ],
       "changedIn": [],
       "sourceReachable": false,

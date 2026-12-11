@@ -1,0 +1,84 @@
+.journal-rich-text-editor {
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+}
+.journal-rich-text-editor > details {
+  border-block-end: 1px solid hsl(var(--border));
+}
+.journal-rich-text-editor > details > summary {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.journal-rich-text-editor > details > summary:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -3px;
+}
+.journal-rich-text-editor .journal-formatting-toolbar {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.journal-rich-text-editor > .journal-editor-page {
+  border: 0;
+  border-radius: 0;
+}
+.journal-rich-text-editor .ProseMirror {
+  min-height: min(12rem, calc(var(--overlay-height, 100vh) * 0.4));
+  padding-block: 0.25rem;
+}
+.journal-rich-text-editor .ProseMirror a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.journal-rich-text-editor .ProseMirror ul,
+.journal-rich-text-editor .ProseMirror ol {
+  padding-inline-start: 1.5em;
+}
+.journal-rich-text-editor .ProseMirror ul {
+  list-style-type: disc;
+}
+.journal-rich-text-editor .ProseMirror ol {
+  list-style-type: decimal;
+}
+.journal-rich-text-editor .ProseMirror blockquote {
+  border-inline-start: 0.2em solid currentColor;
+  padding-inline-start: 0.75em;
+}
+.journal-rich-text-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+}
+.journal-rich-text-editor > [id$="-count"] {
+  padding: 0.25rem 0.75rem 0.5rem;
+  margin: 0;
+}
+.journal-formatting-popover {
+  width: min(20rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+.journal-formatting-popover .journal-link-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.journal-link-fields input {
+  min-width: 0;
+  flex: 1 1 10rem;
+}
+.journal-link-fields button {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+}
+@supports (height: 100dvh) {
+  .journal-formatting-popover {
+    max-height: calc(100dvh - 2rem);
+  }
+}

@@ -19,12 +19,21 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 interface RichTextToolbarProps {
   editor: Editor | null;
+  presentation?: "default" | "journal";
 }
 
 type ToolbarIcon = ComponentType<{ className?: string }>;
@@ -32,7 +41,8 @@ type ToolbarIcon = ComponentType<{ className?: string }>;
 const toolbarButtonClass = (active?: boolean) =>
   cn(
     "h-8 w-8 rounded-md p-0",
-    active && "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+    active &&
+      "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
   );
 
 const ToolbarButton = ({
@@ -62,14 +72,19 @@ const ToolbarButton = ({
         onMouseDown={(event) => event.preventDefault()}
         onClick={onClick}
       >
-        <span aria-hidden="true"><Icon className="h-4 w-4" /></span>
+        <span aria-hidden="true">
+          <Icon className="h-4 w-4" />
+        </span>
       </Button>
     </TooltipTrigger>
     <TooltipContent>{label}</TooltipContent>
   </Tooltip>
 );
 
-export const RichTextToolbar = ({ editor }: RichTextToolbarProps) => {
+export const RichTextToolbar = ({
+  editor,
+  presentation = "default",
+}: RichTextToolbarProps) => {
   const linkId = useId();
   const [linkOpen, setLinkOpen] = useState(false);
   const [linkUrl, setLinkUrl] = useState("");
@@ -94,7 +109,9 @@ export const RichTextToolbar = ({ editor }: RichTextToolbarProps) => {
 
   useEffect(() => {
     if (!editor || !linkOpen) return;
-    setLinkUrl((editor.getAttributes("link").href as string | undefined) || "https://");
+    setLinkUrl(
+      (editor.getAttributes("link").href as string | undefined) || "https://"
+    );
   }, [editor, linkOpen]);
 
   if (!editor || !state) return null;
@@ -106,12 +123,22 @@ export const RichTextToolbar = ({ editor }: RichTextToolbarProps) => {
       setLinkOpen(false);
       return;
     }
-    editor.chain().focus().extendMarkRange("link").setLink({ href: trimmedUrl }).run();
+    editor
+      .chain()
+      .focus()
+      .extendMarkRange("link")
+      .setLink({ href: trimmedUrl })
+      .run();
     setLinkOpen(false);
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-1 rounded-t-md border border-border bg-muted/30 p-2">
+    <div
+      className={cn(
+        "flex flex-wrap items-center gap-1 rounded-t-md border border-border bg-muted/30 p-2",
+        presentation === "journal" && "journal-formatting-toolbar"
+      )}
+    >
       <ToolbarButton
         label="Bold"
         icon={Bold}
@@ -185,10 +212,24 @@ export const RichTextToolbar = ({ editor }: RichTextToolbarProps) => {
           </TooltipTrigger>
           <TooltipContent>Add link</TooltipContent>
         </Tooltip>
-        <PopoverContent align="start" className="w-80 p-3">
+        <PopoverContent
+          align="start"
+          className={cn(
+            "w-80 p-3",
+            presentation === "journal" && "journal-formatting-popover"
+          )}
+        >
           <div className="space-y-2">
-            <Label htmlFor={linkId} className="font-sans text-sm font-medium">Link URL</Label>
-            <div className="flex gap-2">
+            <Label htmlFor={linkId} className="font-sans text-sm font-medium">
+              Link URL
+            </Label>
+            <div
+              className={
+                presentation === "journal"
+                  ? "journal-link-fields"
+                  : "flex gap-2"
+              }
+            >
               <Input
                 id={linkId}
                 value={linkUrl}
@@ -212,7 +253,12 @@ export const RichTextToolbar = ({ editor }: RichTextToolbarProps) => {
                 size="sm"
                 className="gap-2 text-destructive hover:text-destructive"
                 onClick={() => {
-                  editor.chain().focus().extendMarkRange("link").unsetLink().run();
+                  editor
+                    .chain()
+                    .focus()
+                    .extendMarkRange("link")
+                    .unsetLink()
+                    .run();
                   setLinkOpen(false);
                 }}
               >

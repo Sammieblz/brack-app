@@ -1,0 +1,1410 @@
+{
+  "parent": "8387615",
+  "date": "2026-12-10",
+  "fixture": "Existing actual reading-session fixture before F13d1 edits; create supported, update/delete intentionally unsupported",
+  "stats": {
+    "startTime": "2026-12-10T23:17:08.483Z",
+    "duration": 54716.515,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "captures": [
+    {
+      "test": "baseline full phone-native",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-full-phone-native.png",
+      "sha256": "9214b3f8b4555d3eea01db8f26b53393426523e072048be3e9be0c5eda537318",
+      "geometry": {
+        "dialog": {
+          "top": 8,
+          "height": 836,
+          "width": 390
+        },
+        "content": {
+          "top": 474.078125,
+          "height": 25.59375,
+          "width": 322,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": ":r1b:-type",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline full phone-browser",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-full-phone-browser.png",
+      "sha256": "9214b3f8b4555d3eea01db8f26b53393426523e072048be3e9be0c5eda537318",
+      "geometry": {
+        "dialog": {
+          "top": 8,
+          "height": 836,
+          "width": 390
+        },
+        "content": {
+          "top": 474.078125,
+          "height": 25.59375,
+          "width": 322,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": ":r1b:-type",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline full tablet",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-full-tablet.png",
+      "sha256": "21299911993b856051a98831d67eedb020901140c05a1a9019c7f6d7b755eece",
+      "geometry": {
+        "dialog": {
+          "top": 71.8671875,
+          "height": 968.265625,
+          "width": 704
+        },
+        "content": {
+          "top": 468.9453125,
+          "height": 25.59375,
+          "width": 636,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": ":r1b:-type",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline full desktop",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-full-desktop.png",
+      "sha256": "a168216eb934639646ae2c5b777493622b3c72728532394ba701aebe137eb750",
+      "geometry": {
+        "dialog": {
+          "top": 16,
+          "height": 868,
+          "width": 704
+        },
+        "content": {
+          "top": 413.078125,
+          "height": 25.59375,
+          "width": 636,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": ":r2j:-type",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline full compact200",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-full-compact200.png",
+      "sha256": "17e7cdd497f21bb176ccab9be51d639dc1b98ded3664f311d37dc42252ca4688",
+      "geometry": {
+        "dialog": {
+          "top": 16,
+          "height": 884,
+          "width": 320
+        },
+        "content": {
+          "top": 1492.34375,
+          "height": 51.1875,
+          "width": 188,
+          "visibleHeight": 0
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": ":r1b:-type",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": "Bold",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Italic",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Underline",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Strikethrough",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Inline code",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Heading",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Bulleted list",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Numbered list",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Quote",
+            "width": 64,
+            "height": 64
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline full tablet200",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-full-tablet200.png",
+      "sha256": "6e370998518e75c992a8c62e99f23e90093e58cf20fe6a5211e2771cdecf79b9",
+      "geometry": {
+        "dialog": {
+          "top": 32,
+          "height": 1048,
+          "width": 770
+        },
+        "content": {
+          "top": 913.15625,
+          "height": 51.1875,
+          "width": 638,
+          "visibleHeight": 51.1875
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": ":r1b:-type",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": "Bold",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Italic",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Underline",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Strikethrough",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Inline code",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Heading",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Bulleted list",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Numbered list",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Quote",
+            "width": 64,
+            "height": 64
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline full landscape",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-full-landscape.png",
+      "sha256": "1514bfa991e5324e213fed417bc4a71b1d01cbb1e6b2a20d4037f66c333a176c",
+      "geometry": {
+        "dialog": {
+          "top": 16,
+          "height": 358,
+          "width": 704
+        },
+        "content": {
+          "top": 413.078125,
+          "height": 25.59375,
+          "width": 636,
+          "visibleHeight": 0
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": ":r1b:-type",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline full dark",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-full-dark.png",
+      "sha256": "ba7e336e6935411556573bc3d75db501b34c5d3de829d954a3ee3388bd548558",
+      "geometry": {
+        "dialog": {
+          "top": 8,
+          "height": 836,
+          "width": 390
+        },
+        "content": {
+          "top": 474.078125,
+          "height": 25.59375,
+          "width": 322,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": ":r1b:-type",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline full paper",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-full-paper.png",
+      "sha256": "7e978fbdaecc0e38bd8c13aa2dc62da6a0adc9623e657db413a697879eee0530",
+      "geometry": {
+        "dialog": {
+          "top": 71.8671875,
+          "height": 968.265625,
+          "width": 704
+        },
+        "content": {
+          "top": 468.9453125,
+          "height": 25.59375,
+          "width": 636,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": ":r1b:-type",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline quick phone-native",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-quick-phone-native.png",
+      "sha256": "1f2d12d4fb5dd59170ec51b3af02b45e49f3e7d2a9f637456dbf93a9c8150f1e",
+      "geometry": {
+        "dialog": {
+          "top": 8,
+          "height": 836,
+          "width": 390
+        },
+        "content": {
+          "top": 501.484375,
+          "height": 25.59375,
+          "width": 322,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": null,
+            "width": 110.65625,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 110.671875,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 110.65625,
+            "height": 72
+          },
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline quick phone-browser",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-quick-phone-browser.png",
+      "sha256": "1f2d12d4fb5dd59170ec51b3af02b45e49f3e7d2a9f637456dbf93a9c8150f1e",
+      "geometry": {
+        "dialog": {
+          "top": 8,
+          "height": 836,
+          "width": 390
+        },
+        "content": {
+          "top": 501.484375,
+          "height": 25.59375,
+          "width": 322,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": null,
+            "width": 110.65625,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 110.671875,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 110.65625,
+            "height": 72
+          },
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline quick tablet",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-quick-tablet.png",
+      "sha256": "f98607632001b2d38b46bdab7742d3caba64517810e520ca2991a596022d4b9b",
+      "geometry": {
+        "dialog": {
+          "top": 108.9609375,
+          "height": 894.078125,
+          "width": 576
+        },
+        "content": {
+          "top": 581.4453125,
+          "height": 25.59375,
+          "width": 508,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": null,
+            "width": 172.65625,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 172.671875,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 172.671875,
+            "height": 72
+          },
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline quick desktop",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-quick-desktop.png",
+      "sha256": "82cbc9c5b2dbe092de4718f4f5a7f9692b38b6bae8ba018f18ca5ea2968b76dc",
+      "geometry": {
+        "dialog": {
+          "top": 16,
+          "height": 868,
+          "width": 576
+        },
+        "content": {
+          "top": 488.484375,
+          "height": 25.59375,
+          "width": 508,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": null,
+            "width": 172.65625,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 172.671875,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 172.671875,
+            "height": 72
+          },
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline quick compact200",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-quick-compact200.png",
+      "sha256": "e5a36c4410ab9ced44665f3aa0a905ad7603f02d002fe25a5adea7a4ca948790",
+      "geometry": {
+        "dialog": {
+          "top": 16,
+          "height": 884,
+          "width": 320
+        },
+        "content": {
+          "top": 1587.15625,
+          "height": 51.1875,
+          "width": 188,
+          "visibleHeight": 0
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": null,
+            "width": 68.65625,
+            "height": 142
+          },
+          {
+            "name": null,
+            "width": 68.671875,
+            "height": 142
+          },
+          {
+            "name": null,
+            "width": 68.65625,
+            "height": 142
+          },
+          {
+            "name": "Bold",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Italic",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Underline",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Strikethrough",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Inline code",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Heading",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Bulleted list",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Numbered list",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Quote",
+            "width": 64,
+            "height": 64
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline quick tablet200",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-quick-tablet200.png",
+      "sha256": "f514da79407957be17cd10a76dba548914aa4badd73371e89a5c5865145b596d",
+      "geometry": {
+        "dialog": {
+          "top": 32,
+          "height": 1048,
+          "width": 770
+        },
+        "content": {
+          "top": 1049.96875,
+          "height": 51.1875,
+          "width": 638,
+          "visibleHeight": 30.03125
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": null,
+            "width": 218.65625,
+            "height": 142
+          },
+          {
+            "name": null,
+            "width": 218.671875,
+            "height": 142
+          },
+          {
+            "name": null,
+            "width": 218.671875,
+            "height": 142
+          },
+          {
+            "name": "Bold",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Italic",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Underline",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Strikethrough",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Inline code",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Heading",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Bulleted list",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Numbered list",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "name": "Quote",
+            "width": 64,
+            "height": 64
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline quick landscape",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-quick-landscape.png",
+      "sha256": "80b4e2c4ff5fef8767ff412fcfb59bf6956c4c7d81b2131ab91912eb9b9911eb",
+      "geometry": {
+        "dialog": {
+          "top": 16,
+          "height": 358,
+          "width": 576
+        },
+        "content": {
+          "top": 488.484375,
+          "height": 25.59375,
+          "width": 508,
+          "visibleHeight": 0
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": null,
+            "width": 172.65625,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 172.671875,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 172.671875,
+            "height": 72
+          },
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline quick dark",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-quick-dark.png",
+      "sha256": "bc2307bd4d33ab807ea42731cdaffa93187c0d43fab9c47f30d412c965473523",
+      "geometry": {
+        "dialog": {
+          "top": 8,
+          "height": 836,
+          "width": 390
+        },
+        "content": {
+          "top": 501.484375,
+          "height": 25.59375,
+          "width": 322,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": null,
+            "width": 110.65625,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 110.671875,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 110.65625,
+            "height": 72
+          },
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    },
+    {
+      "test": "baseline quick paper",
+      "path": "docs/frontend-renewal/evidence/f13d1/before/baseline-quick-paper.png",
+      "sha256": "c01b97f4b086fe1f4da9e6b0fe36011e86943184c5a76470ff9e374ed721f4b3",
+      "geometry": {
+        "dialog": {
+          "top": 108.9609375,
+          "height": 894.078125,
+          "width": 576
+        },
+        "content": {
+          "top": 581.4453125,
+          "height": 25.59375,
+          "width": 508,
+          "visibleHeight": 25.59375
+        },
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": null
+        },
+        "formatting": [
+          {
+            "name": null,
+            "width": 172.65625,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 172.671875,
+            "height": 72
+          },
+          {
+            "name": null,
+            "width": 172.671875,
+            "height": 72
+          },
+          {
+            "name": "Bold",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Italic",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Underline",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Strikethrough",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Inline code",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Heading",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Bulleted list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Numbered list",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "name": "Quote",
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    }
+  ]
+}

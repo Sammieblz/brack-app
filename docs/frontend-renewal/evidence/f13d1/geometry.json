@@ -1,0 +1,716 @@
+[
+  {
+    "test": "full long writing keeps its caret and task through available-height shrink",
+    "engine": "chromium",
+    "name": "caret-after-shrink",
+    "caret": {
+      "x": 181.9375,
+      "y": 455.578125,
+      "width": 0,
+      "height": 39,
+      "top": 455.578125,
+      "right": 181.9375,
+      "bottom": 494.578125,
+      "left": 181.9375
+    },
+    "editor": {
+      "x": 98,
+      "y": -377.421875,
+      "width": 638,
+      "height": 886.1875,
+      "top": -377.421875,
+      "right": 736,
+      "bottom": 508.765625,
+      "left": 98
+    },
+    "dialog": {
+      "x": 32,
+      "y": 32,
+      "width": 770,
+      "height": 496,
+      "top": 32,
+      "right": 802,
+      "bottom": 528,
+      "left": 32
+    },
+    "scrollTop": 943,
+    "focusOffset": 671,
+    "selectedText": ""
+  },
+  {
+    "test": "quick long writing keeps its caret and task through available-height shrink",
+    "engine": "chromium",
+    "name": "caret-after-shrink",
+    "caret": {
+      "x": 181.9375,
+      "y": 456.171875,
+      "width": 0,
+      "height": 39,
+      "top": 456.171875,
+      "right": 181.9375,
+      "bottom": 495.171875,
+      "left": 181.9375
+    },
+    "editor": {
+      "x": 98,
+      "y": -376.828125,
+      "width": 638,
+      "height": 886.1875,
+      "top": -376.828125,
+      "right": 736,
+      "bottom": 509.359375,
+      "left": 98
+    },
+    "dialog": {
+      "x": 32,
+      "y": 32,
+      "width": 770,
+      "height": 496,
+      "top": 32,
+      "right": 802,
+      "bottom": 528,
+      "left": 32
+    },
+    "scrollTop": 1056,
+    "focusOffset": 671,
+    "selectedText": ""
+  },
+  {
+    "test": "writing-first full phone-native",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full phone-browser",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full tablet",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 636,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full desktop",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 636,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full compact200",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 51.2,
+    "height": 360,
+    "width": 188,
+    "visibleHeight": 360
+  },
+  {
+    "test": "writing-first full tablet200",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 51.2,
+    "height": 384,
+    "width": 638,
+    "visibleHeight": 384
+  },
+  {
+    "test": "writing-first full landscape",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 156,
+    "width": 636,
+    "visibleHeight": 156
+  },
+  {
+    "test": "writing-first full dark",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full paper",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 636,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick phone-native",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick phone-browser",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick tablet",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 508,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick desktop",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 508,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick compact200",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 51.2,
+    "height": 360,
+    "width": 188,
+    "visibleHeight": 360
+  },
+  {
+    "test": "writing-first quick tablet200",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 51.2,
+    "height": 384,
+    "width": 638,
+    "visibleHeight": 384
+  },
+  {
+    "test": "writing-first quick landscape",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 156,
+    "width": 508,
+    "visibleHeight": 156
+  },
+  {
+    "test": "writing-first quick dark",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick paper",
+    "engine": "chromium",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 508,
+    "visibleHeight": 192
+  },
+  {
+    "test": "full long writing keeps its caret and task through available-height shrink",
+    "engine": "webkit",
+    "name": "caret-after-shrink",
+    "caret": {
+      "x": 181,
+      "y": 456.671875,
+      "width": 0,
+      "height": 39,
+      "top": 456.671875,
+      "right": 181,
+      "bottom": 495.671875,
+      "left": 181
+    },
+    "editor": {
+      "x": 98,
+      "y": -376.421875,
+      "width": 638,
+      "height": 886.1875,
+      "top": -376.421875,
+      "right": 736,
+      "bottom": 509.765625,
+      "left": 98
+    },
+    "dialog": {
+      "x": 32,
+      "y": 32,
+      "width": 770,
+      "height": 496,
+      "top": 32,
+      "right": 802,
+      "bottom": 528,
+      "left": 32
+    },
+    "scrollTop": 942,
+    "focusOffset": 671,
+    "selectedText": ""
+  },
+  {
+    "test": "quick long writing keeps its caret and task through available-height shrink",
+    "engine": "webkit",
+    "name": "caret-after-shrink",
+    "caret": {
+      "x": 181,
+      "y": 456.265625,
+      "width": 0,
+      "height": 39,
+      "top": 456.265625,
+      "right": 181,
+      "bottom": 495.265625,
+      "left": 181
+    },
+    "editor": {
+      "x": 98,
+      "y": -376.828125,
+      "width": 638,
+      "height": 886.1875,
+      "top": -376.828125,
+      "right": 736,
+      "bottom": 509.359375,
+      "left": 98
+    },
+    "dialog": {
+      "x": 32,
+      "y": 32,
+      "width": 770,
+      "height": 496,
+      "top": 32,
+      "right": 802,
+      "bottom": 528,
+      "left": 32
+    },
+    "scrollTop": 1056,
+    "focusOffset": 671,
+    "selectedText": ""
+  },
+  {
+    "test": "writing-first full phone-native",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full phone-browser",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full tablet",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 636,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full desktop",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 636,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full compact200",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 51.200001,
+    "height": 360,
+    "width": 188,
+    "visibleHeight": 360
+  },
+  {
+    "test": "writing-first full tablet200",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 51.200001,
+    "height": 384,
+    "width": 638,
+    "visibleHeight": 384
+  },
+  {
+    "test": "writing-first full landscape",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 156,
+    "width": 636,
+    "visibleHeight": 156
+  },
+  {
+    "test": "writing-first full dark",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full paper",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 636,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick phone-native",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick phone-browser",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick tablet",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 508,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick desktop",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 508,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick compact200",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 51.200001,
+    "height": 360,
+    "width": 188,
+    "visibleHeight": 360
+  },
+  {
+    "test": "writing-first quick tablet200",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 51.200001,
+    "height": 384,
+    "width": 638,
+    "visibleHeight": 384
+  },
+  {
+    "test": "writing-first quick landscape",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 156,
+    "width": 508,
+    "visibleHeight": 156
+  },
+  {
+    "test": "writing-first quick dark",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick paper",
+    "engine": "webkit",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 508,
+    "visibleHeight": 192
+  },
+  {
+    "test": "full long writing keeps its caret and task through available-height shrink",
+    "engine": "firefox",
+    "name": "caret-after-shrink",
+    "caret": {
+      "x": 181.9166717529297,
+      "y": 456.3999938964844,
+      "width": 0,
+      "height": 39,
+      "top": 456.3999938964844,
+      "right": 181.9166717529297,
+      "bottom": 495.3999938964844,
+      "left": 181.9166717529297
+    },
+    "editor": {
+      "x": 98,
+      "y": -376.8999938964844,
+      "width": 638,
+      "height": 886.4000244140625,
+      "top": -376.8999938964844,
+      "right": 736,
+      "bottom": 509.5000305175781,
+      "left": 98
+    },
+    "dialog": {
+      "x": 32,
+      "y": 32,
+      "width": 770,
+      "height": 496,
+      "top": 32,
+      "right": 802,
+      "bottom": 528,
+      "left": 32
+    },
+    "scrollTop": 944,
+    "focusOffset": 671,
+    "selectedText": ""
+  },
+  {
+    "test": "quick long writing keeps its caret and task through available-height shrink",
+    "engine": "firefox",
+    "name": "caret-after-shrink",
+    "caret": {
+      "x": 181.9166717529297,
+      "y": 456,
+      "width": 0,
+      "height": 39,
+      "top": 456,
+      "right": 181.9166717529297,
+      "bottom": 495,
+      "left": 181.9166717529297
+    },
+    "editor": {
+      "x": 98,
+      "y": -377.29998779296875,
+      "width": 638,
+      "height": 886.4000244140625,
+      "top": -377.29998779296875,
+      "right": 736,
+      "bottom": 509.10003662109375,
+      "left": 98
+    },
+    "dialog": {
+      "x": 32,
+      "y": 32,
+      "width": 770,
+      "height": 496,
+      "top": 32,
+      "right": 802,
+      "bottom": 528,
+      "left": 32
+    },
+    "scrollTop": 1058,
+    "focusOffset": 671,
+    "selectedText": ""
+  },
+  {
+    "test": "writing-first full phone-native",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full phone-browser",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full tablet",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 636,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full desktop",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 636,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full compact200",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 51.2,
+    "height": 360,
+    "width": 188,
+    "visibleHeight": 360
+  },
+  {
+    "test": "writing-first full tablet200",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 51.2,
+    "height": 384,
+    "width": 638,
+    "visibleHeight": 384
+  },
+  {
+    "test": "writing-first full landscape",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 156,
+    "width": 636,
+    "visibleHeight": 156
+  },
+  {
+    "test": "writing-first full dark",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first full paper",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 636,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick phone-native",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick phone-browser",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick tablet",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 508,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick desktop",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 508,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick compact200",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 51.2,
+    "height": 360,
+    "width": 188,
+    "visibleHeight": 360
+  },
+  {
+    "test": "writing-first quick tablet200",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 51.2,
+    "height": 384,
+    "width": 638,
+    "visibleHeight": 384
+  },
+  {
+    "test": "writing-first quick landscape",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 156,
+    "width": 508,
+    "visibleHeight": 156
+  },
+  {
+    "test": "writing-first quick dark",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 322,
+    "visibleHeight": 192
+  },
+  {
+    "test": "writing-first quick paper",
+    "engine": "firefox",
+    "name": "writing-geometry",
+    "lineHeight": 25.6,
+    "height": 192,
+    "width": 508,
+    "visibleHeight": 192
+  }
+]

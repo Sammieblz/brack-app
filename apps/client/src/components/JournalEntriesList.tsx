@@ -24,11 +24,13 @@ import { Input } from "@/components/ui/input";
 
 interface JournalEntriesListProps {
   bookId: string;
+  bookTitle?: string;
   targetEntryId?: string | null;
 }
 
 export const JournalEntriesList = ({
   bookId,
+  bookTitle,
   targetEntryId,
 }: JournalEntriesListProps) => {
   const { user } = useAuth();
@@ -221,6 +223,7 @@ export const JournalEntriesList = ({
         onSave={handleSave}
         editEntry={editingEntry}
         bookId={bookId}
+        bookTitle={bookTitle}
       />
     </div>
   );

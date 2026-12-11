@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.reading-session.json",
+  "include": [
+    "journal-composers.config.ts",
+    "../e2e/journal-composers.spec.ts",
+    "../fixtures/writing/**/*.ts",
+    "../fixtures/writing/**/*.tsx",
+    "../fixtures/reading-session/**/*.ts",
+    "../fixtures/reading-session/**/*.tsx",
+    "../../apps/client/src/vite-env.d.ts"
+  ]
+}

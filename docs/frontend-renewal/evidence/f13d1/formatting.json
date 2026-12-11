@@ -1,0 +1,62 @@
+[
+  {
+    "test": "full native type semantics and formatting preserve writing and editor identity",
+    "engine": "chromium",
+    "linkDecoration": "underline",
+    "bulletMarker": "disc",
+    "numberedMarker": "decimal",
+    "quoteBorderWidth": "6px",
+    "quoteBorderStyle": "solid",
+    "quotePadding": "24px"
+  },
+  {
+    "test": "quick native type semantics and formatting preserve writing and editor identity",
+    "engine": "chromium",
+    "linkDecoration": "underline",
+    "bulletMarker": "disc",
+    "numberedMarker": "decimal",
+    "quoteBorderWidth": "6px",
+    "quoteBorderStyle": "solid",
+    "quotePadding": "24px"
+  },
+  {
+    "test": "full native type semantics and formatting preserve writing and editor identity",
+    "engine": "webkit",
+    "linkDecoration": "underline",
+    "bulletMarker": "disc",
+    "numberedMarker": "decimal",
+    "quoteBorderWidth": "6px",
+    "quoteBorderStyle": "solid",
+    "quotePadding": "24px"
+  },
+  {
+    "test": "quick native type semantics and formatting preserve writing and editor identity",
+    "engine": "webkit",
+    "linkDecoration": "underline",
+    "bulletMarker": "disc",
+    "numberedMarker": "decimal",
+    "quoteBorderWidth": "6px",
+    "quoteBorderStyle": "solid",
+    "quotePadding": "24px"
+  },
+  {
+    "test": "full native type semantics and formatting preserve writing and editor identity",
+    "engine": "firefox",
+    "linkDecoration": "underline",
+    "bulletMarker": "disc",
+    "numberedMarker": "decimal",
+    "quoteBorderWidth": "6px",
+    "quoteBorderStyle": "solid",
+    "quotePadding": "24px"
+  },
+  {
+    "test": "quick native type semantics and formatting preserve writing and editor identity",
+    "engine": "firefox",
+    "linkDecoration": "underline",
+    "bulletMarker": "disc",
+    "numberedMarker": "decimal",
+    "quoteBorderWidth": "6px",
+    "quoteBorderStyle": "solid",
+    "quotePadding": "24px"
+  }
+]

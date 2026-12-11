@@ -184,7 +184,7 @@ Do not imply a streak is synced if the local event is still pending.
 
 ## 11.8 Journal, notes, and quotes
 
-For implemented save/draft behavior, read [the journal editing contract](../../../../docs/ui-journal-editing.md) and the [active renewal checkpoint](../../../../docs/frontend-renewal/13-implementation-tracker.md). Confirm local commit before success; keep upload/refresh failure separate. Preserve unsynced records atomically during hydration. Process-memory draft retention is not reload or process-death recovery. Do not delete replaced assets before a sync-aware reference policy exists.
+For journal work, read [the living editing contract](../../../../docs/ui-journal-editing.md) and [Writing scope/current child](../../../../docs/frontend-renewal/43-writing.md). Confirm local commit before success; keep upload/refresh failure separate. Preserve unsynced records during hydration. Process-memory drafts do not survive reload/process death, and replaced media needs a sync-aware cleanup policy. Measure the actual editable area and caret, not its outer box; keep disclosure children mounted and reveal invalid metadata before focus. Inspect rendered targets rather than inferring size from utility names. Confirm link/list/quote appearance in computed styles; prose utility names do not prove the typography plugin is installed. Trace both BookDetail and Timer Finish/prompt entries. A new live region is not a substitute for the opening dialog description; keep later queued-status updates in one mounted node. The contract and checkpoint46 record source/default-editor boundaries and exact evidence.
 
 Writing is content-first.
 

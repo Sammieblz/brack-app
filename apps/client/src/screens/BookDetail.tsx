@@ -906,6 +906,7 @@ const BookDetailContent = () => {
                     <div className="py-3 sm:p-6">
                       <JournalEntriesList
                         bookId={book.id}
+                        bookTitle={book.title}
                         targetEntryId={
                           requestedTab === "journal" ? requestedRecord : null
                         }

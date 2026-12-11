@@ -1,0 +1,692 @@
+[
+  {
+    "test": "optional controls full compact200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-full-compact200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "f7ad02451ddc9b9eee4e889dc137cfc44a4bbe1733ea16009d8205bc40c73319"
+  },
+  {
+    "test": "optional controls full compact200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-full-compact200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "e1a6e893fc732f0c8e277a12847433442a898260f1aa84220dbf8e8518288052"
+  },
+  {
+    "test": "optional controls full compact200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-full-compact200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "ef1389fbb79e04928ef8d26ed25835b6581009ca1347037ff619512f0d7da124"
+  },
+  {
+    "test": "optional controls full tablet200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-full-tablet200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "8f47352123a455481620ac093b6dab20fe15bb15655ca9a910a1011dd8d173ed"
+  },
+  {
+    "test": "optional controls full tablet200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-full-tablet200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "677807335fc45dd12eb010c9880ee44bd9de4f23211404ae5675f05091eab0ae"
+  },
+  {
+    "test": "optional controls full tablet200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-full-tablet200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "677807335fc45dd12eb010c9880ee44bd9de4f23211404ae5675f05091eab0ae"
+  },
+  {
+    "test": "optional controls full desktop retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-full-desktop-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "ad73c10500d35c3187fbd5831881db4347820186c14a6d426756eb29bc7eee8e"
+  },
+  {
+    "test": "optional controls full desktop retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-full-desktop-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "f01bbfb29d343aa937768b0625625e8df699a4930b7baa658b0986e291d5f01b"
+  },
+  {
+    "test": "optional controls full desktop retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-full-desktop-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "e5b8497167055ef038a5bf1a46d2ab8df607c4d450993ad78216ef923185b229"
+  },
+  {
+    "test": "optional controls quick compact200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-quick-compact200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "428fab90d2f983e78a87eb9507ee638763c549c87039e613ec012e36addcddee"
+  },
+  {
+    "test": "optional controls quick compact200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-quick-compact200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "32cb4b9b25e40fb028bf19fe174f68d2a655e90456234838080880a2b7707c82"
+  },
+  {
+    "test": "optional controls quick compact200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-quick-compact200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "d5f62b3b7bfd852eed11337979ef51a630eb8d1a019dca03deaeab6d4e4ec5fa"
+  },
+  {
+    "test": "optional controls quick tablet200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-quick-tablet200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "d50b22179a41a0df22733714b5c618a54b0df4c02fbf52cf663490849d3b047a"
+  },
+  {
+    "test": "optional controls quick tablet200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-quick-tablet200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "12bc60fa7a57a60a750489900c1f78480e29c82396b9b90a4d973131000356f9"
+  },
+  {
+    "test": "optional controls quick tablet200 retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-quick-tablet200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "ebc2509b6c05516133644df941ebb56d1e7d01081a2f4282d38da5f6c28d1e1d"
+  },
+  {
+    "test": "optional controls quick desktop retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-quick-desktop-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "986f1c80f4651254d0f732a6073871e3de2f9ba8a804e925545cea3ef999b74a"
+  },
+  {
+    "test": "optional controls quick desktop retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-quick-desktop-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "11deb0b7d3b5564c12763fe01993e399894989e91f3e272749bfd7508e31d26f"
+  },
+  {
+    "test": "optional controls quick desktop retain readable words and clear actions",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/optional-controls-quick-desktop-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "c30dfa170c8b19b15cddd1b48876004a320f2d2a1a1e444cb43650f7260e12bf"
+  },
+  {
+    "test": "writing-first full phone-native",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-full-phone-native-writer.png",
+    "sha256": "ca382671b7c486e14beb453e7eceaa51bfde8915c70fac7680030b126d7be175"
+  },
+  {
+    "test": "writing-first full phone-browser",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-full-phone-browser-writer.png",
+    "sha256": "ca382671b7c486e14beb453e7eceaa51bfde8915c70fac7680030b126d7be175"
+  },
+  {
+    "test": "writing-first full tablet",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-full-tablet-writer.png",
+    "sha256": "174674164ba01875e877796f3f7ae469eccd30c9200fb65f820311d15fdf4ccd"
+  },
+  {
+    "test": "writing-first full desktop",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-full-desktop-writer.png",
+    "sha256": "cbff257849a595fe22dfd37aad9de8aef2a66a0ae8476e77c7890d1959db8a4a"
+  },
+  {
+    "test": "writing-first full compact200",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-full-compact200-writer.png",
+    "sha256": "69d9a6b5463a2e76d7d46f808c2b10b11d147d24a028d8c849dcf7bd37081127"
+  },
+  {
+    "test": "writing-first full tablet200",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-full-tablet200-writer.png",
+    "sha256": "7e484d9ab853e8214ea8eab234b6e51a7054faf0d48a8739a8dbf8d746f74866"
+  },
+  {
+    "test": "writing-first full landscape",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-full-landscape-writer.png",
+    "sha256": "21de829955bd5dd3af821223bba5a93a62ac6c9f5634114eb7729530cfdf388f"
+  },
+  {
+    "test": "writing-first full dark",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-full-dark-writer.png",
+    "sha256": "4a4774875d106118b840024130d4b6f3e85eaf9f884579b833f2cc1ebbf85507"
+  },
+  {
+    "test": "writing-first full paper",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-full-paper-writer.png",
+    "sha256": "b4d963028bf05b50635da6282fe6298793617c316c98254de6d18f8b56505b78"
+  },
+  {
+    "test": "writing-first quick phone-native",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-quick-phone-native-writer.png",
+    "sha256": "4a6fa1330244ac5013c6e9a1664806a6fdc2b3ba0b871cee5e6569ee9a5cdca3"
+  },
+  {
+    "test": "writing-first quick phone-browser",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-quick-phone-browser-writer.png",
+    "sha256": "09fb72be8065560034b19744e899a35c3ea02b917de1b574adbb8b613cfa004f"
+  },
+  {
+    "test": "writing-first quick tablet",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-quick-tablet-writer.png",
+    "sha256": "4c47505693447726e86d8574ae4f08418bf36957e3e003c9564a99743aa32293"
+  },
+  {
+    "test": "writing-first quick desktop",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-quick-desktop-writer.png",
+    "sha256": "2c38cbe8e2505e04b9a68ab7de4027931c647b229e6e1b9e086d5cfc2d051dec"
+  },
+  {
+    "test": "writing-first quick compact200",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-quick-compact200-writer.png",
+    "sha256": "69d9a6b5463a2e76d7d46f808c2b10b11d147d24a028d8c849dcf7bd37081127"
+  },
+  {
+    "test": "writing-first quick tablet200",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-quick-tablet200-writer.png",
+    "sha256": "ed40ad49da67bc3d057b49687d98167ef6b9e99619b73642f7e9e8ea48fca6a7"
+  },
+  {
+    "test": "writing-first quick landscape",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-quick-landscape-writer.png",
+    "sha256": "39befe5b43a56b6ffc81fd830feabacf15989ce149008bd088238d2798a59365"
+  },
+  {
+    "test": "writing-first quick dark",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-quick-dark-writer.png",
+    "sha256": "4fee22600471cd1e34da472da58b51056ad04642e3b5e08923dae248bd4d80a2"
+  },
+  {
+    "test": "writing-first quick paper",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/writing-first-quick-paper-writer.png",
+    "sha256": "c8dc2ae0e84e4216781bf9482d20add050063661508ad0a9d312715f07085049"
+  },
+  {
+    "test": "full native type semantics and formatting preserve writing and editor identity",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/full-native-type-semantics-and-formatting-preserve-writing-and-editor-identity-formatted-writer.png",
+    "sha256": "1af90e9b8e46d3e8591bd492e57c8d3e21367949d1d093b58fce0b69ca23ecae",
+    "report": "test-results/f13d1-formatting-final.json"
+  },
+  {
+    "test": "quick native type semantics and formatting preserve writing and editor identity",
+    "engine": "chromium",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/chromium/quick-native-type-semantics-and-formatting-preserve-writing-and-editor-identity-formatted-writer.png",
+    "sha256": "20c2607e8cd6e881e5009793daa69a25594666020f651cc741dc81183e3539c2",
+    "report": "test-results/f13d1-formatting-final.json"
+  },
+  {
+    "test": "optional controls full compact200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-full-compact200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "5b5a1be791ef660a2c0bb1bd518ef71c293512164c543fb511e4664a896dcf4c"
+  },
+  {
+    "test": "optional controls full compact200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-full-compact200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "16f8820e9fc34797454757e4cec96edee4b738cb44099930647ef63d152fbe78"
+  },
+  {
+    "test": "optional controls full compact200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-full-compact200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "c22932d555e90668d9b4600bec846a95ed2d2196f0c551218268867e854a20de"
+  },
+  {
+    "test": "optional controls full tablet200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-full-tablet200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "3025bf0fda3f2a4f1f1cb7e4ecf691571c7e9edd1b8c05582cc9d84a06c20034"
+  },
+  {
+    "test": "optional controls full tablet200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-full-tablet200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "c154052e71e26ccfc79b1875a502dcd7ab030daa6f70a444ebe7c33f670eca89"
+  },
+  {
+    "test": "optional controls full tablet200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-full-tablet200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "09f08e7553fffacf582699cb193158d1062cef595ed23c72abfd129cc23a7d64"
+  },
+  {
+    "test": "optional controls full desktop retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-full-desktop-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "614fc279822576b594de02c1600ebd4503e6c45bf8fab78b96e5a2ee4c49cd22"
+  },
+  {
+    "test": "optional controls full desktop retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-full-desktop-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "dd1a67ac69e69e90a23792a6d0d2e8ac1d361e896ee7337f340026798cda25ef"
+  },
+  {
+    "test": "optional controls full desktop retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-full-desktop-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "4066cdc35e4ca89d894acbbcaf84f2ea9e9643f8490a28f94fdff4b0448cf91a"
+  },
+  {
+    "test": "optional controls quick compact200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-quick-compact200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "01cb8e0e6f96e120d61e776ab80170194a1d1179d82e5214338c00aca3f10c4b"
+  },
+  {
+    "test": "optional controls quick compact200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-quick-compact200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "c23c6e5a6c17a8dd43c4c17c3e15924c97eabcd7f08bd168731742c690685a5f"
+  },
+  {
+    "test": "optional controls quick compact200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-quick-compact200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "a29cb912603919a0306979f286c1361d17d3b60bc43121919fd39df4e79f57e2"
+  },
+  {
+    "test": "optional controls quick tablet200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-quick-tablet200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "a3a3588c00845b033390f71369439eb6deaed083899069e29e5e9f104927d2dc"
+  },
+  {
+    "test": "optional controls quick tablet200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-quick-tablet200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "fed2d432569e06616457280e06baed6db423220baabba2d0493b6cb59a9ca151"
+  },
+  {
+    "test": "optional controls quick tablet200 retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-quick-tablet200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "fed2d432569e06616457280e06baed6db423220baabba2d0493b6cb59a9ca151"
+  },
+  {
+    "test": "optional controls quick desktop retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-quick-desktop-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "6e4fb21d2a9c4636e8afe85ba4629f6afbfd16cea4758989f7ed040497f5300d"
+  },
+  {
+    "test": "optional controls quick desktop retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-quick-desktop-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "78f7869550efed0e3097ea67374eeb59c0fa696485e62efea8d26d930bddfd4f"
+  },
+  {
+    "test": "optional controls quick desktop retain readable words and clear actions",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/optional-controls-quick-desktop-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "0082f87610da96692b31859ce410e9065a298f9d243ecbcc3f36ff54f911cee1"
+  },
+  {
+    "test": "writing-first full phone-native",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-full-phone-native-writer.png",
+    "sha256": "eb7d9e22207b1967efc39f9aed0d6dc5650467233e7b13e125afc26ded51fc42"
+  },
+  {
+    "test": "writing-first full phone-browser",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-full-phone-browser-writer.png",
+    "sha256": "eb7d9e22207b1967efc39f9aed0d6dc5650467233e7b13e125afc26ded51fc42"
+  },
+  {
+    "test": "writing-first full tablet",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-full-tablet-writer.png",
+    "sha256": "8e7b4ed4e8e2a00e99f3e07fd2122fa780845853d76db8855bbe92e68de269ef"
+  },
+  {
+    "test": "writing-first full desktop",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-full-desktop-writer.png",
+    "sha256": "f76e604de01b348af960cbf5f588a719ec4bda850b9c127f489ff6ef1340c47a"
+  },
+  {
+    "test": "writing-first full compact200",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-full-compact200-writer.png",
+    "sha256": "42f2cb627fd5ca49b55cc729abe2216bd8ff8633924ad28f91f56a68913b30bf"
+  },
+  {
+    "test": "writing-first full tablet200",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-full-tablet200-writer.png",
+    "sha256": "b33e6e1cb0e8d36da1d54526b76c09156d87bff560b6a96ddcba999fe6b7476a"
+  },
+  {
+    "test": "writing-first full landscape",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-full-landscape-writer.png",
+    "sha256": "596d64ceea92da05b19a8e2defad16c9c1ff8d0afe467fd8deb409c371ed3584"
+  },
+  {
+    "test": "writing-first full dark",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-full-dark-writer.png",
+    "sha256": "9b21a2033e8987a44e855dc60044cec56c997962245289df5515447f27f11808"
+  },
+  {
+    "test": "writing-first full paper",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-full-paper-writer.png",
+    "sha256": "b8ef723174a3e9293fb41500bd1e72c98204b0a6585e4d2ab7e18ad0acad4a91"
+  },
+  {
+    "test": "writing-first quick phone-native",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-quick-phone-native-writer.png",
+    "sha256": "b7c5c4da5c4aa970128d4170b2fed3e72080cc82657263981da9f9a2caeb33d9"
+  },
+  {
+    "test": "writing-first quick phone-browser",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-quick-phone-browser-writer.png",
+    "sha256": "b7c5c4da5c4aa970128d4170b2fed3e72080cc82657263981da9f9a2caeb33d9"
+  },
+  {
+    "test": "writing-first quick tablet",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-quick-tablet-writer.png",
+    "sha256": "0ae58ceab7599d95c5d98a880fbff2f461dd08960d5771b2863b28c1623b70e7"
+  },
+  {
+    "test": "writing-first quick desktop",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-quick-desktop-writer.png",
+    "sha256": "a4c6d070569d5689be19fdc6d1a938bf97c5606901cfaec7f714617c14f6c4d1"
+  },
+  {
+    "test": "writing-first quick compact200",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-quick-compact200-writer.png",
+    "sha256": "42f2cb627fd5ca49b55cc729abe2216bd8ff8633924ad28f91f56a68913b30bf"
+  },
+  {
+    "test": "writing-first quick tablet200",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-quick-tablet200-writer.png",
+    "sha256": "3e7e06385a7675d63796580bb2426b60ad2bc6036a4e07e4fa65077bdd85bd53"
+  },
+  {
+    "test": "writing-first quick landscape",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-quick-landscape-writer.png",
+    "sha256": "2bb71ee766f7d83ca8a7cb57593dee3274516a552755beb12a768352c846b58a"
+  },
+  {
+    "test": "writing-first quick dark",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-quick-dark-writer.png",
+    "sha256": "ee40021d833dddac8aaa74b48118ad60f5bef04323767b8a795e0e16af306fb1"
+  },
+  {
+    "test": "writing-first quick paper",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/writing-first-quick-paper-writer.png",
+    "sha256": "3500073b264969781c96e3bf2781a4ff2909dd3672e663a2e2558d2f8f836e51"
+  },
+  {
+    "test": "full native type semantics and formatting preserve writing and editor identity",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/full-native-type-semantics-and-formatting-preserve-writing-and-editor-identity-formatted-writer.png",
+    "sha256": "2b1073e37fed9b992245e6cf48495e78f167e7bae589e39600697ee26a252b4a",
+    "report": "test-results/f13d1-formatting-final.json"
+  },
+  {
+    "test": "quick native type semantics and formatting preserve writing and editor identity",
+    "engine": "webkit",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/webkit/quick-native-type-semantics-and-formatting-preserve-writing-and-editor-identity-formatted-writer.png",
+    "sha256": "9dd7c2366c0be1b511cd787389977eb6b347809484d684b584da0664885de4a1",
+    "report": "test-results/f13d1-formatting-final.json"
+  },
+  {
+    "test": "optional controls full compact200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-full-compact200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "bbc3b42170865b65ff329ad66be19224a9d348f809f10dda41912da1e2744141"
+  },
+  {
+    "test": "optional controls full compact200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-full-compact200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "300a69591de78722a05deee437711dd25fbb6cdf50666db5278e11b33c015a7f"
+  },
+  {
+    "test": "optional controls full compact200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-full-compact200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "11a798d19c3a9b12d95b627c6e6c11f57f5a3b30218c6b179736d738bd57bf7a"
+  },
+  {
+    "test": "optional controls full tablet200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-full-tablet200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "080f166d6d1ea22f6c135629203258dba10fd8e8f53b6d6d164fcf481967a8c0"
+  },
+  {
+    "test": "optional controls full tablet200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-full-tablet200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "2377e27b237e84894251dd7c5a1a7d64e8cfc00946190ee042787c378b15e033"
+  },
+  {
+    "test": "optional controls full tablet200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-full-tablet200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "8700d4efab251b7809cd71af8403e4c7f51ab0644d38f62bb42c50f9ef518c85"
+  },
+  {
+    "test": "optional controls full desktop retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-full-desktop-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "1cd2ee2a2215da0c80c34dba3f7af35b56fcc694c5db23039f25cf216a04e719"
+  },
+  {
+    "test": "optional controls full desktop retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-full-desktop-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "99e14cd8f4e72dd70b76a0f40154a46c8aa2ff70d5a05ab02cd4c292dad34c88"
+  },
+  {
+    "test": "optional controls full desktop retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-full-desktop-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "8dec2b988fc39f073955ec38fe81aa81d37faab61eabddf6a537a52ecf5099a9"
+  },
+  {
+    "test": "optional controls quick compact200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-quick-compact200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "5ce6ff1e971aeee1f7f50a30a82aff3bafcedac26ca33dd1b3c1fb3d5f36c431"
+  },
+  {
+    "test": "optional controls quick compact200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-quick-compact200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "a4b5de2a68852461c2398f6c8dcb67136bda0fb85255a6134e8fa0e98bf9d9a7"
+  },
+  {
+    "test": "optional controls quick compact200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-quick-compact200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "eff5d710f7b546adddc88bd1ecfef5a2d02b3a76ca130f8cb1cc72ee8a174c36"
+  },
+  {
+    "test": "optional controls quick tablet200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-quick-tablet200-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "f283f45782141a47b70bf38baa485dd3fa1c4b209b3a6378060cdfb2dd8bd730"
+  },
+  {
+    "test": "optional controls quick tablet200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-quick-tablet200-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "7276d714cd0029bca27c13171e648a21cb7df3ed3f7c25513fc759a2533a4dfe"
+  },
+  {
+    "test": "optional controls quick tablet200 retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-quick-tablet200-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "7276d714cd0029bca27c13171e648a21cb7df3ed3f7c25513fc759a2533a4dfe"
+  },
+  {
+    "test": "optional controls quick desktop retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-quick-desktop-retain-readable-words-and-clear-actions-type-choices.png",
+    "sha256": "90d57e6ed17f1fb2d30451984cdd870821ebee3102b66eb75cca31c3b3ec5f9f"
+  },
+  {
+    "test": "optional controls quick desktop retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-quick-desktop-retain-readable-words-and-clear-actions-optional-fields.png",
+    "sha256": "6b3bef2deca6a1bafb3eccf9cbf894083fde6d2caea6e161cd7d07744aee1a85"
+  },
+  {
+    "test": "optional controls quick desktop retain readable words and clear actions",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/optional-controls-quick-desktop-retain-readable-words-and-clear-actions-optional-actions.png",
+    "sha256": "5eb86709d16c3e98ef7a8cb08190317b06a995eda1af0607865fbaeb59373ebe"
+  },
+  {
+    "test": "writing-first full phone-native",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-full-phone-native-writer.png",
+    "sha256": "a95ab6e1a48653a7caad5f5710df8447eff170e28c2e5ccb7d6b112d4a063e89"
+  },
+  {
+    "test": "writing-first full phone-browser",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-full-phone-browser-writer.png",
+    "sha256": "a95ab6e1a48653a7caad5f5710df8447eff170e28c2e5ccb7d6b112d4a063e89"
+  },
+  {
+    "test": "writing-first full tablet",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-full-tablet-writer.png",
+    "sha256": "2e820d7f60344b017759eb6fe9c8f004574f6625814b5ef0089ecd42b2029380"
+  },
+  {
+    "test": "writing-first full desktop",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-full-desktop-writer.png",
+    "sha256": "242607dc150e77f73a67fd079dfbfbbd5074f7e4b3cba7c570adbd50229d0dc4"
+  },
+  {
+    "test": "writing-first full compact200",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-full-compact200-writer.png",
+    "sha256": "7148517a6ac0a0967c70187af546628678708d6e3c542e5792534c41347e6751"
+  },
+  {
+    "test": "writing-first full tablet200",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-full-tablet200-writer.png",
+    "sha256": "e328eb680b159a3374fcb9bb7c9372447259dbc4bb2ec992b42d9540fac42f9c"
+  },
+  {
+    "test": "writing-first full landscape",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-full-landscape-writer.png",
+    "sha256": "e63fe545774d5684e77531c8739c89de18e2bfa8ab93c362d59b25d44d9925fc"
+  },
+  {
+    "test": "writing-first full dark",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-full-dark-writer.png",
+    "sha256": "672c9a9771b47982c185ae1dc7441fee0771349bb339b9748a9142c8f27fc290"
+  },
+  {
+    "test": "writing-first full paper",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-full-paper-writer.png",
+    "sha256": "95504ec2c23a3cbb70887304f115147b27eedbd39e767fc71dff7360e66b3970"
+  },
+  {
+    "test": "writing-first quick phone-native",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-quick-phone-native-writer.png",
+    "sha256": "f408c3e3756784c37b28650546fbaf495fc1860703bfbb0d2eb31713840ff827"
+  },
+  {
+    "test": "writing-first quick phone-browser",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-quick-phone-browser-writer.png",
+    "sha256": "f408c3e3756784c37b28650546fbaf495fc1860703bfbb0d2eb31713840ff827"
+  },
+  {
+    "test": "writing-first quick tablet",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-quick-tablet-writer.png",
+    "sha256": "fc915052a9e112eb818c472ad9483480dab0b3f2453ba2d60ef18d2ef84cdd7c"
+  },
+  {
+    "test": "writing-first quick desktop",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-quick-desktop-writer.png",
+    "sha256": "c3306d0e7957277ed3a906e95ac6b5a9d724507a767ce1bfa1600add2a3f9189"
+  },
+  {
+    "test": "writing-first quick compact200",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-quick-compact200-writer.png",
+    "sha256": "12ab745e10ea01e1f8b24dcf3e7920394590f0f21b3d3a40e5fff5ef3a898be3"
+  },
+  {
+    "test": "writing-first quick tablet200",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-quick-tablet200-writer.png",
+    "sha256": "7ea1c14ac1e2e9a92e5369687c0a447f962425d7bc77d6ac450b66666766a4c6"
+  },
+  {
+    "test": "writing-first quick landscape",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-quick-landscape-writer.png",
+    "sha256": "1bd3b556c8ad43a347a7e290d1abbeca4942919db296b46bac1ae7fca3abf83d"
+  },
+  {
+    "test": "writing-first quick dark",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-quick-dark-writer.png",
+    "sha256": "d5db1f19f1791235ba41e8475cb936109e2a836ee965746caadc8422d64f9f5e"
+  },
+  {
+    "test": "writing-first quick paper",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/writing-first-quick-paper-writer.png",
+    "sha256": "8952f05f78da16e81f2a3fbe334ad309d43857be652afaac7337e28428f00f13"
+  },
+  {
+    "test": "full native type semantics and formatting preserve writing and editor identity",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/full-native-type-semantics-and-formatting-preserve-writing-and-editor-identity-formatted-writer.png",
+    "sha256": "b09ca998f21445609067cf3436e16bc5856eab445a7ca8fbb21c81488db9c3ae",
+    "report": "test-results/f13d1-formatting-final.json"
+  },
+  {
+    "test": "quick native type semantics and formatting preserve writing and editor identity",
+    "engine": "firefox",
+    "path": "docs/frontend-renewal/evidence/f13d1/after/firefox/quick-native-type-semantics-and-formatting-preserve-writing-and-editor-identity-formatted-writer.png",
+    "sha256": "2d5aba608bbb02c7964d3d10e5e4f98a2ae14f4c2345c55c37f9d070b59d5400",
+    "report": "test-results/f13d1-formatting-final.json"
+  }
+]

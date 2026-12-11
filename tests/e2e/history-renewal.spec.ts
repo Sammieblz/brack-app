@@ -78,7 +78,26 @@ test("smoke journal links select the real full entry and its existing editor", a
   await expect(target).toContainText("What we carry through winter");
   await expect(target).toBeFocused();
   await target.getByRole("button", { name: /Edit/ }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  const composer = page.getByRole("dialog", {
+    name: "Edit Journal Entry",
+    exact: true,
+  });
+  await expect(composer).toBeVisible();
+  const writing = composer.locator('[role="textbox"][aria-multiline="true"]');
+  await expect(writing).toBeFocused();
+  await expect(writing).toContainText(
+    "The story becomes a conversation about trust"
+  );
+  await composer
+    .locator("summary")
+    .filter({ hasText: "Details & photo" })
+    .click();
+  await expect(
+    composer.getByLabel("Title (Optional)", { exact: true })
+  ).toHaveValue("What we carry through winter");
+  await expect(
+    composer.getByLabel("Page Reference (Optional)", { exact: true })
+  ).toHaveValue("43");
 });
 test("smoke independent collection failure retains device logs and readable journals", async ({
   page,

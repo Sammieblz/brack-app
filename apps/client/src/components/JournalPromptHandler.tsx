@@ -19,21 +19,35 @@ export const JournalPromptHandler = () => {
   const nextPromptId = useRef(0);
 
   useEffect(() => {
-    setQueue((previous) => previous.userId === userId ? previous : { userId, prompts: [] });
+    setQueue((previous) =>
+      previous.userId === userId ? previous : { userId, prompts: [] }
+    );
     const handleJournalPrompt = (event: CustomEvent<JournalPrompt>) => {
       if (!userId || event.detail.userId !== userId) return;
+      // Accept presentation ownership so the timer's fallback toast cannot
+      // cover the new writer. Queued prompts keep the current draft intact.
+      event.preventDefault();
       // A second completed reading session must not replace an open draft.
       const prompt = { ...event.detail, promptId: nextPromptId.current++ };
       setQueue((previous) => ({
         userId,
-        prompts: [...(previous.userId === userId ? previous.prompts : []), prompt],
+        prompts: [
+          ...(previous.userId === userId ? previous.prompts : []),
+          prompt,
+        ],
       }));
     };
 
-    window.addEventListener('showJournalPrompt', handleJournalPrompt as EventListener);
+    window.addEventListener(
+      "showJournalPrompt",
+      handleJournalPrompt as EventListener
+    );
 
     return () => {
-      window.removeEventListener('showJournalPrompt', handleJournalPrompt as EventListener);
+      window.removeEventListener(
+        "showJournalPrompt",
+        handleJournalPrompt as EventListener
+      );
     };
   }, [userId]);
 
@@ -45,13 +59,18 @@ export const JournalPromptHandler = () => {
       key={sessionData.promptId}
       open
       onOpenChange={(open) => {
-        if (!open) setQueue((previous) => previous.userId === userId && previous.prompts[0]?.promptId === sessionData.promptId
-          ? { ...previous, prompts: previous.prompts.slice(1) }
-          : previous);
+        if (!open)
+          setQueue((previous) =>
+            previous.userId === userId &&
+            previous.prompts[0]?.promptId === sessionData.promptId
+              ? { ...previous, prompts: previous.prompts.slice(1) }
+              : previous
+          );
       }}
       bookId={sessionData.bookId}
       bookTitle={sessionData.bookTitle || "Unknown Book"}
       readingTimeMinutes={sessionData.durationMinutes}
+      queuedPromptCount={Math.max(0, queue.prompts.length - 1)}
     />
   );
 };

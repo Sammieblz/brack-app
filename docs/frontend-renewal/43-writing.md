@@ -1,6 +1,6 @@
 # F13d — Writing and book journal
 
-Status: **source analysis only; no F13d application changes**. History/checkpoint42 is committed/pushed as `04ba214`; CR10b is `36672e5`. CR10c/F13c2/checkpoint45 has completed all final checks (709 ordinary browser passes/17 intentional skips,46 units, types/lint/build, reviewed evidence and graph/vault/census); delivery is the commit containing its manifest. F13d1 is now next: collect actual full/quick baselines, then complete the composers and their real entries. Continuous implementation, commit and explicit frontend-renewal push permission is active. Preserve the three unrelated native wrapper edits and actual F01 save/draft/media contracts.
+Status: **F13d1 composers implemented/browser-verified in [checkpoint46](46-journal-composers.md); F13d2 notebook/deletion remains unimplemented and is next**. Final evidence:100 distinct new browser passes,249 existing regressions,73 units, types/lint/build and reviewed captures, with the recorded existing lint warning and device/AT limits. Delivery belongs to the commit containing46; parent8387615 is committed/pushed. Continuous implementation, commit and explicit frontend-renewal push permission persist. Preserve the three unrelated native wrapper edits and F01 save/draft/media contracts.
 
 ## Verified owners
 
