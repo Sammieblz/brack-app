@@ -16,6 +16,7 @@ import { APP_ICONS } from "@/config/iconography";
 import { cn } from "@/lib/utils";
 import { sanitizeText } from "@/utils/sanitize";
 import { toast } from "sonner";
+import { PostReportDialog } from "./PostReportDialog";
 
 interface PostCardProps {
   post: Post;
@@ -58,7 +59,11 @@ export const PostCard = ({ post, onLike, onDelete, onBlocked, compact, active = 
   const [actionsOpen, setActionsOpen] = useState(false);
   const actionsTriggerRef = useRef<HTMLButtonElement>(null);
   const [shareCount, setShareCount] = useState(post.share_count || 0);
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
+  const reportScope = useRef({ reader: user?.id, postId: post.id, authLoading });
+  if (reportScope.current.reader !== user?.id || reportScope.current.postId !== post.id || reportScope.current.authLoading !== authLoading)
+    reportScope.current = { reader: user?.id, postId: post.id, authLoading };
+  const [reportOwner, setReportOwner] = useState<typeof reportScope.current | null>(null);
   const isOwner = user?.id === post.user_id;
   const postType = post.post_type || "text";
   const visibility = post.visibility || "public";
@@ -133,7 +138,7 @@ export const PostCard = ({ post, onLike, onDelete, onBlocked, compact, active = 
             label: "Report",
             icon: <AppIcon icon={APP_ICONS.common.warning} variant="inline" size="md" />,
             variant: "destructive" as const,
-            onClick: () => toast.success("Post reported. Thank you for keeping Brack safe."),
+            onClick: () => { if (!authLoading) setReportOwner(reportScope.current); },
           },
           {
             label: "Block Reader",
@@ -179,7 +184,7 @@ export const PostCard = ({ post, onLike, onDelete, onBlocked, compact, active = 
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-9 w-9"
+                className="h-11 w-11"
                 aria-label="Post options"
                 ref={actionsTriggerRef}
                 aria-haspopup="dialog"
@@ -270,6 +275,8 @@ export const PostCard = ({ post, onLike, onDelete, onBlocked, compact, active = 
         description="Choose an action"
         actions={actions}
       />
+      {reportOwner === reportScope.current && !authLoading && <PostReportDialog
+        post={post} onClose={() => setReportOwner(null)} returnFocusRef={actionsTriggerRef} />}
     </>
   );
 };

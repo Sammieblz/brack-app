@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.social-feed.json",
+  "include": [
+    "post-conversations.config.ts",
+    "../e2e/post-conversations.spec.ts",
+    "../fixtures/post-conversations/**/*.ts",
+    "../fixtures/post-conversations/**/*.tsx",
+    "../../apps/client/src/vite-env.d.ts"
+  ]
+}

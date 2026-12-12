@@ -1,0 +1,787 @@
+{
+  "report": "test-results/f14b-report-reviewed.json",
+  "captures": [
+    {
+      "name": "chromium-Feed-truthful-review-and-reachable-actions-phone-native.png",
+      "test": "Feed truthful review and reachable actions phone-native",
+      "engine": "chromium",
+      "sha256": "f2038cc8653685a9939566f1940f846a4a098deedf749c3c48513a2906fb6007"
+    },
+    {
+      "name": "chromium-Feed-truthful-review-and-reachable-actions-phone-browser.png",
+      "test": "Feed truthful review and reachable actions phone-browser",
+      "engine": "chromium",
+      "sha256": "f2038cc8653685a9939566f1940f846a4a098deedf749c3c48513a2906fb6007"
+    },
+    {
+      "name": "chromium-Feed-truthful-review-and-reachable-actions-tablet.png",
+      "test": "Feed truthful review and reachable actions tablet",
+      "engine": "chromium",
+      "sha256": "2753cf4675d5f8c243ba8fdfb417841b1489d3f4372b84fd1aaf965e5cf4cffb"
+    },
+    {
+      "name": "chromium-Feed-truthful-review-and-reachable-actions-compact200.png",
+      "test": "Feed truthful review and reachable actions compact200",
+      "engine": "chromium",
+      "sha256": "3a72ee41474ed0ffa3236ec49e8cbbd960c66fc8e29de369a272ce90862857db"
+    },
+    {
+      "name": "chromium-Feed-truthful-review-and-reachable-actions-tablet200.png",
+      "test": "Feed truthful review and reachable actions tablet200",
+      "engine": "chromium",
+      "sha256": "9362e384a9b76780c73ff4ac6d714d83a2ccc3429fd53629d4a1a12458f88ed2"
+    },
+    {
+      "name": "chromium-Feed-truthful-review-and-reachable-actions-landscape.png",
+      "test": "Feed truthful review and reachable actions landscape",
+      "engine": "chromium",
+      "sha256": "5bbb95b16553fc971d4b62442bef74458605a6529f449983797ffa48d9787d4e"
+    },
+    {
+      "name": "chromium-Feed-truthful-review-and-reachable-actions-dark.png",
+      "test": "Feed truthful review and reachable actions dark",
+      "engine": "chromium",
+      "sha256": "b656a00eac6d5c3aa4c491efd0f2e7b5f74b098ca9db2c1aa62a3cbc16dbe457"
+    },
+    {
+      "name": "chromium-Feed-truthful-review-and-reachable-actions-paper.png",
+      "test": "Feed truthful review and reachable actions paper",
+      "engine": "chromium",
+      "sha256": "9c467d73aa71bdd0c0db647dac2378f627b3fee23551a6bf8b45cfaa64b1aafb"
+    },
+    {
+      "name": "chromium-PostDetail-truthful-review-and-reachable-actions-phone-native.png",
+      "test": "PostDetail truthful review and reachable actions phone-native",
+      "engine": "chromium",
+      "sha256": "76aaaa4e1afc2f11fa5ef9c781f5d90ea70c7fce53db6f42f8a21a8614cf9c39"
+    },
+    {
+      "name": "chromium-PostDetail-truthful-review-and-reachable-actions-phone-browser.png",
+      "test": "PostDetail truthful review and reachable actions phone-browser",
+      "engine": "chromium",
+      "sha256": "76aaaa4e1afc2f11fa5ef9c781f5d90ea70c7fce53db6f42f8a21a8614cf9c39"
+    },
+    {
+      "name": "chromium-PostDetail-truthful-review-and-reachable-actions-tablet.png",
+      "test": "PostDetail truthful review and reachable actions tablet",
+      "engine": "chromium",
+      "sha256": "be42c5b97f5edeb4373bfa34381e8669b081a9cb71bf7b2d884a218abfd3d3aa"
+    },
+    {
+      "name": "chromium-PostDetail-truthful-review-and-reachable-actions-compact200.png",
+      "test": "PostDetail truthful review and reachable actions compact200",
+      "engine": "chromium",
+      "sha256": "3a72ee41474ed0ffa3236ec49e8cbbd960c66fc8e29de369a272ce90862857db"
+    },
+    {
+      "name": "chromium-PostDetail-truthful-review-and-reachable-actions-tablet200.png",
+      "test": "PostDetail truthful review and reachable actions tablet200",
+      "engine": "chromium",
+      "sha256": "6884bfa02064bcdf1fdbbe38699906df1ee71ad19da137cbb493e199a66d557d"
+    },
+    {
+      "name": "chromium-PostDetail-truthful-review-and-reachable-actions-landscape.png",
+      "test": "PostDetail truthful review and reachable actions landscape",
+      "engine": "chromium",
+      "sha256": "fb7279fca9595a92472be16a24fe4110d3f1612a5f8a1cbfc233450071fb4ce6"
+    },
+    {
+      "name": "chromium-UserProfile-truthful-review-and-reachable-actions-phone-native.png",
+      "test": "UserProfile truthful review and reachable actions phone-native",
+      "engine": "chromium",
+      "sha256": "71779e71c66420dee2fcde103028ab1016d79f06d54a086caafd81520370dc64"
+    },
+    {
+      "name": "chromium-UserProfile-truthful-review-and-reachable-actions-phone-browser.png",
+      "test": "UserProfile truthful review and reachable actions phone-browser",
+      "engine": "chromium",
+      "sha256": "1e94bf83ae7151e4c1eaa1212c0d2b060dfd9681663a13d9d5818d9a26098549"
+    },
+    {
+      "name": "chromium-UserProfile-truthful-review-and-reachable-actions-tablet.png",
+      "test": "UserProfile truthful review and reachable actions tablet",
+      "engine": "chromium",
+      "sha256": "f729187982ae697d19854d8ec26e6edcfa5550c6e1f19b5d884088cbb8573548"
+    },
+    {
+      "name": "chromium-UserProfile-truthful-review-and-reachable-actions-compact200.png",
+      "test": "UserProfile truthful review and reachable actions compact200",
+      "engine": "chromium",
+      "sha256": "3a72ee41474ed0ffa3236ec49e8cbbd960c66fc8e29de369a272ce90862857db"
+    },
+    {
+      "name": "chromium-UserProfile-truthful-review-and-reachable-actions-tablet200.png",
+      "test": "UserProfile truthful review and reachable actions tablet200",
+      "engine": "chromium",
+      "sha256": "147877e7e862cc5f710e419d67f629b4337c364dc6bcc8217a6a9a32788326fb"
+    },
+    {
+      "name": "chromium-UserProfile-truthful-review-and-reachable-actions-landscape.png",
+      "test": "UserProfile truthful review and reachable actions landscape",
+      "engine": "chromium",
+      "sha256": "6184240428f2936ba1bf274200e5454fac3c7f9151d39d05cacfa35346a0eaa5"
+    },
+    {
+      "name": "webkit-Feed-truthful-review-and-reachable-actions-phone-native.png",
+      "test": "Feed truthful review and reachable actions phone-native",
+      "engine": "webkit",
+      "sha256": "109adadf2fad4ae5d17a80dd137f59cae2f0a5355a8ecee44fc7b8a4e8aca94d"
+    },
+    {
+      "name": "webkit-Feed-truthful-review-and-reachable-actions-phone-browser.png",
+      "test": "Feed truthful review and reachable actions phone-browser",
+      "engine": "webkit",
+      "sha256": "03c4c080aa2f80283bff7b871260d297f5d2394d54955d8dc301a15937d1d151"
+    },
+    {
+      "name": "webkit-Feed-truthful-review-and-reachable-actions-tablet.png",
+      "test": "Feed truthful review and reachable actions tablet",
+      "engine": "webkit",
+      "sha256": "aa95fa09a6341e2283e90707445b2a72bf7688e81113ec50784b60eabc250229"
+    },
+    {
+      "name": "webkit-Feed-truthful-review-and-reachable-actions-compact200.png",
+      "test": "Feed truthful review and reachable actions compact200",
+      "engine": "webkit",
+      "sha256": "3f635171e626047700b53918826d59b5a8d782444f6996c3080143944d2baf0e"
+    },
+    {
+      "name": "webkit-Feed-truthful-review-and-reachable-actions-tablet200.png",
+      "test": "Feed truthful review and reachable actions tablet200",
+      "engine": "webkit",
+      "sha256": "aa50f2d9e98f10874ed71a3671e19a32739faa82c79a447852f0bc316a3b75ba"
+    },
+    {
+      "name": "webkit-Feed-truthful-review-and-reachable-actions-landscape.png",
+      "test": "Feed truthful review and reachable actions landscape",
+      "engine": "webkit",
+      "sha256": "4dff54872e232812b0d735f5560b40d9ba2c73a5ac6fcebffe3f926d6697a3bc"
+    },
+    {
+      "name": "webkit-Feed-truthful-review-and-reachable-actions-dark.png",
+      "test": "Feed truthful review and reachable actions dark",
+      "engine": "webkit",
+      "sha256": "0be0e2ad6d68ecaf63bf2ac42b83ca359bd5a59dd5777150f811a7cc414d56db"
+    },
+    {
+      "name": "webkit-Feed-truthful-review-and-reachable-actions-paper.png",
+      "test": "Feed truthful review and reachable actions paper",
+      "engine": "webkit",
+      "sha256": "73c058a0ead75748170719512403138d64caa376aa00e2417266ceafa7f696d6"
+    },
+    {
+      "name": "webkit-PostDetail-truthful-review-and-reachable-actions-phone-native.png",
+      "test": "PostDetail truthful review and reachable actions phone-native",
+      "engine": "webkit",
+      "sha256": "5ff8612f13b52ec1a6f867eae08aa883587a3e81e34f8cfad5dec7728e50282b"
+    },
+    {
+      "name": "webkit-PostDetail-truthful-review-and-reachable-actions-phone-browser.png",
+      "test": "PostDetail truthful review and reachable actions phone-browser",
+      "engine": "webkit",
+      "sha256": "418578fcaca77c0d303095a1f03f42e3986c1024f553347e7370ff0db284728b"
+    },
+    {
+      "name": "webkit-PostDetail-truthful-review-and-reachable-actions-tablet.png",
+      "test": "PostDetail truthful review and reachable actions tablet",
+      "engine": "webkit",
+      "sha256": "d9f6d83567828f8bca0a569427fff8aa668e88b5ca71a4127c8e2e5f7037d1af"
+    },
+    {
+      "name": "webkit-PostDetail-truthful-review-and-reachable-actions-compact200.png",
+      "test": "PostDetail truthful review and reachable actions compact200",
+      "engine": "webkit",
+      "sha256": "3f635171e626047700b53918826d59b5a8d782444f6996c3080143944d2baf0e"
+    },
+    {
+      "name": "webkit-PostDetail-truthful-review-and-reachable-actions-tablet200.png",
+      "test": "PostDetail truthful review and reachable actions tablet200",
+      "engine": "webkit",
+      "sha256": "858541dbd53290fa01716d59567b9991fb9025bc2438645918e8c5a24dcd750f"
+    },
+    {
+      "name": "webkit-PostDetail-truthful-review-and-reachable-actions-landscape.png",
+      "test": "PostDetail truthful review and reachable actions landscape",
+      "engine": "webkit",
+      "sha256": "0faa388bfb4bbd1f8972e3bb3545807bd5636938e12972a9efece3d5f77109c0"
+    },
+    {
+      "name": "webkit-UserProfile-truthful-review-and-reachable-actions-phone-native.png",
+      "test": "UserProfile truthful review and reachable actions phone-native",
+      "engine": "webkit",
+      "sha256": "4bee25656a59be823a6b49126c6719d47b7631ce02f4be82d5399eb5e9ab0dd8"
+    },
+    {
+      "name": "webkit-UserProfile-truthful-review-and-reachable-actions-phone-browser.png",
+      "test": "UserProfile truthful review and reachable actions phone-browser",
+      "engine": "webkit",
+      "sha256": "84e60109002a6595d03500952fcf582822212f247b56cb7d9a29ef181232b7b5"
+    },
+    {
+      "name": "webkit-UserProfile-truthful-review-and-reachable-actions-tablet.png",
+      "test": "UserProfile truthful review and reachable actions tablet",
+      "engine": "webkit",
+      "sha256": "b7fb2e7bc16807929bcdaf6f926a53cf106b6902637b00a63ddae3924d6b03b1"
+    },
+    {
+      "name": "webkit-UserProfile-truthful-review-and-reachable-actions-compact200.png",
+      "test": "UserProfile truthful review and reachable actions compact200",
+      "engine": "webkit",
+      "sha256": "3f635171e626047700b53918826d59b5a8d782444f6996c3080143944d2baf0e"
+    },
+    {
+      "name": "webkit-UserProfile-truthful-review-and-reachable-actions-tablet200.png",
+      "test": "UserProfile truthful review and reachable actions tablet200",
+      "engine": "webkit",
+      "sha256": "584accb88861920d33b10391292d9bd2ef1cc00df927227c668b042a7e2504a3"
+    },
+    {
+      "name": "webkit-UserProfile-truthful-review-and-reachable-actions-landscape.png",
+      "test": "UserProfile truthful review and reachable actions landscape",
+      "engine": "webkit",
+      "sha256": "ce98117d742b65d326b4eb8166d13f86b291b25ac37fa2e240379756eea04158"
+    },
+    {
+      "name": "firefox-Feed-truthful-review-and-reachable-actions-phone-native.png",
+      "test": "Feed truthful review and reachable actions phone-native",
+      "engine": "firefox",
+      "sha256": "13b3860032b9daeac4b530d3839cd029042c040557aa4567130a43bea32071cd"
+    },
+    {
+      "name": "firefox-Feed-truthful-review-and-reachable-actions-phone-browser.png",
+      "test": "Feed truthful review and reachable actions phone-browser",
+      "engine": "firefox",
+      "sha256": "13b3860032b9daeac4b530d3839cd029042c040557aa4567130a43bea32071cd"
+    },
+    {
+      "name": "firefox-Feed-truthful-review-and-reachable-actions-tablet.png",
+      "test": "Feed truthful review and reachable actions tablet",
+      "engine": "firefox",
+      "sha256": "d20db2573a777195edbdcd9a7b8f2ed6c661a8dea3c793f439e23aaab5b31643"
+    },
+    {
+      "name": "firefox-Feed-truthful-review-and-reachable-actions-compact200.png",
+      "test": "Feed truthful review and reachable actions compact200",
+      "engine": "firefox",
+      "sha256": "04601d8376594df9b353793a69c43859fef5438f6528b0b92c8b60871d9a4b39"
+    },
+    {
+      "name": "firefox-Feed-truthful-review-and-reachable-actions-tablet200.png",
+      "test": "Feed truthful review and reachable actions tablet200",
+      "engine": "firefox",
+      "sha256": "32fa29a19133c0d5f6fd87856dd58a8a003b9eed424abce60a36f298fbf6a79c"
+    },
+    {
+      "name": "firefox-Feed-truthful-review-and-reachable-actions-landscape.png",
+      "test": "Feed truthful review and reachable actions landscape",
+      "engine": "firefox",
+      "sha256": "19cf3c0d4a5947049672121d6efb60fe2f4353a280a59dcda599f1b9c445fcec"
+    },
+    {
+      "name": "firefox-Feed-truthful-review-and-reachable-actions-dark.png",
+      "test": "Feed truthful review and reachable actions dark",
+      "engine": "firefox",
+      "sha256": "23eb9e0df44bfca4a81fc0980b37987dc3541695b83e02072df0ae116a818653"
+    },
+    {
+      "name": "firefox-Feed-truthful-review-and-reachable-actions-paper.png",
+      "test": "Feed truthful review and reachable actions paper",
+      "engine": "firefox",
+      "sha256": "7faf8c3764c8e2a3ca37a8254451ab2316895a0dfa8aacb533af446f8da3cdc2"
+    },
+    {
+      "name": "firefox-PostDetail-truthful-review-and-reachable-actions-phone-native.png",
+      "test": "PostDetail truthful review and reachable actions phone-native",
+      "engine": "firefox",
+      "sha256": "c681f5813eb703bfc3c214b43f39fa97cdb2d9e19510e174e35948d303046994"
+    },
+    {
+      "name": "firefox-PostDetail-truthful-review-and-reachable-actions-phone-browser.png",
+      "test": "PostDetail truthful review and reachable actions phone-browser",
+      "engine": "firefox",
+      "sha256": "c681f5813eb703bfc3c214b43f39fa97cdb2d9e19510e174e35948d303046994"
+    },
+    {
+      "name": "firefox-PostDetail-truthful-review-and-reachable-actions-tablet.png",
+      "test": "PostDetail truthful review and reachable actions tablet",
+      "engine": "firefox",
+      "sha256": "dca546ba15a03f21b4dbab65abad4b94fe4401c967c699ef2ccc77ba18d3d794"
+    },
+    {
+      "name": "firefox-PostDetail-truthful-review-and-reachable-actions-compact200.png",
+      "test": "PostDetail truthful review and reachable actions compact200",
+      "engine": "firefox",
+      "sha256": "04601d8376594df9b353793a69c43859fef5438f6528b0b92c8b60871d9a4b39"
+    },
+    {
+      "name": "firefox-PostDetail-truthful-review-and-reachable-actions-tablet200.png",
+      "test": "PostDetail truthful review and reachable actions tablet200",
+      "engine": "firefox",
+      "sha256": "702e23792cdf67359b5b81432ef18c0b2a9d8135a8b9bc867303dfe72a97953d"
+    },
+    {
+      "name": "firefox-PostDetail-truthful-review-and-reachable-actions-landscape.png",
+      "test": "PostDetail truthful review and reachable actions landscape",
+      "engine": "firefox",
+      "sha256": "9572b36be0cab99c6f2e09a379d82353a12235c3debe5cdf17e4099c3593521d"
+    },
+    {
+      "name": "firefox-UserProfile-truthful-review-and-reachable-actions-phone-native.png",
+      "test": "UserProfile truthful review and reachable actions phone-native",
+      "engine": "firefox",
+      "sha256": "d9dfb3e55a0d20925608613e27465701ce7805d087d32193287b4b78cafade09"
+    },
+    {
+      "name": "firefox-UserProfile-truthful-review-and-reachable-actions-phone-browser.png",
+      "test": "UserProfile truthful review and reachable actions phone-browser",
+      "engine": "firefox",
+      "sha256": "d2050caeff7323f6505320a9e6dc8489c3c40f4d502ad54ee2860febe57e32ef"
+    },
+    {
+      "name": "firefox-UserProfile-truthful-review-and-reachable-actions-tablet.png",
+      "test": "UserProfile truthful review and reachable actions tablet",
+      "engine": "firefox",
+      "sha256": "664886366a71f42f41b048a77c81499e9a3878df9cad66d9f866a23204a00355"
+    },
+    {
+      "name": "firefox-UserProfile-truthful-review-and-reachable-actions-compact200.png",
+      "test": "UserProfile truthful review and reachable actions compact200",
+      "engine": "firefox",
+      "sha256": "04601d8376594df9b353793a69c43859fef5438f6528b0b92c8b60871d9a4b39"
+    },
+    {
+      "name": "firefox-UserProfile-truthful-review-and-reachable-actions-tablet200.png",
+      "test": "UserProfile truthful review and reachable actions tablet200",
+      "engine": "firefox",
+      "sha256": "b5bb3bfb918bc0b28228e5187307540e8beeec1186753a93efd9abd34648c23c"
+    },
+    {
+      "name": "firefox-UserProfile-truthful-review-and-reachable-actions-landscape.png",
+      "test": "UserProfile truthful review and reachable actions landscape",
+      "engine": "firefox",
+      "sha256": "3bc1c0d2b3f62f1e8aa69479f4e5dac597de3533489ff109fb7800fa97e4c20c"
+    }
+  ],
+  "contrast": [
+    {
+      "test": "Feed truthful review and reachable actions phone-native",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions phone-browser",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions tablet",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions compact200",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions tablet200",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions landscape",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions dark",
+      "engine": "chromium",
+      "foreground": "rgb(255, 252, 245)",
+      "background": "rgb(46, 37, 31)",
+      "ratio": 14.632977465153278
+    },
+    {
+      "test": "Feed truthful review and reachable actions paper",
+      "engine": "chromium",
+      "foreground": "rgb(50, 38, 26)",
+      "background": "rgb(243, 237, 221)",
+      "ratio": 12.585033899477681
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions phone-native",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions phone-browser",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions tablet",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions compact200",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions tablet200",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions landscape",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions phone-native",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions phone-browser",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions tablet",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions compact200",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions tablet200",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions landscape",
+      "engine": "chromium",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions phone-native",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions phone-browser",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions tablet",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions compact200",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions tablet200",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions landscape",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions dark",
+      "engine": "webkit",
+      "foreground": "rgb(255, 252, 245)",
+      "background": "rgb(46, 37, 31)",
+      "ratio": 14.632977465153278
+    },
+    {
+      "test": "Feed truthful review and reachable actions paper",
+      "engine": "webkit",
+      "foreground": "rgb(50, 38, 26)",
+      "background": "rgb(243, 237, 221)",
+      "ratio": 12.585033899477681
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions phone-native",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions phone-browser",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions tablet",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions compact200",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions tablet200",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions landscape",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions phone-native",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions phone-browser",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions tablet",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions compact200",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions tablet200",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions landscape",
+      "engine": "webkit",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions phone-native",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions phone-browser",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions tablet",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions compact200",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions tablet200",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions landscape",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "Feed truthful review and reachable actions dark",
+      "engine": "firefox",
+      "foreground": "rgb(255, 252, 245)",
+      "background": "rgb(46, 37, 31)",
+      "ratio": 14.632977465153278
+    },
+    {
+      "test": "Feed truthful review and reachable actions paper",
+      "engine": "firefox",
+      "foreground": "rgb(50, 38, 26)",
+      "background": "rgb(243, 237, 221)",
+      "ratio": 12.585033899477681
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions phone-native",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions phone-browser",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions tablet",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions compact200",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions tablet200",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "PostDetail truthful review and reachable actions landscape",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions phone-native",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions phone-browser",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions tablet",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions compact200",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions tablet200",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    },
+    {
+      "test": "UserProfile truthful review and reachable actions landscape",
+      "engine": "firefox",
+      "foreground": "rgb(40, 38, 36)",
+      "background": "rgb(247, 246, 243)",
+      "ratio": 13.949848727647868
+    }
+  ]
+}

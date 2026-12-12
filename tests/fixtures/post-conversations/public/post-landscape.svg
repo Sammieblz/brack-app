@@ -1,0 +1,24 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1200"
+  height="800"
+  viewBox="0 0 1200 800"
+><rect width="1200" height="800" fill="#efe1c8" /><rect
+    x="100"
+    y="100"
+    width="1000"
+    height="600"
+    rx="12"
+    fill="#fffaf0"
+  /><path d="M600 130v540" stroke="#c4a77d" stroke-width="4" /><path
+    d="M160 220h340m-340 65h300m-300 65h340m-340 65h260m430-195h340m-340 65h290m-290 65h340m-340 65h250"
+    stroke="#614532"
+    stroke-width="14"
+    stroke-linecap="round"
+  /><path d="M870 95v155l45-30 45 30V95" fill="#f47729" /><text
+    x="160"
+    y="590"
+    font-family="serif"
+    font-size="42"
+    fill="#614532"
+  >A quiet chapter</text></svg>

@@ -1,6 +1,6 @@
 # F14b - Shared post conversations
 
-Status: **next child; source preparation only, no F14b application edits**. F14a/checkpoint [49](49-feed-and-activity.md) reconstructs Feed/Activity and retains read windows; it does not reconstruct shared posts, profiles or reviews. Verify its final commit through Git before treating an uncommitted worktree as a new baseline. Continue under the user's commit/push authorization. Preserve the three unrelated native wrapper edits.
+Status: **active family; F14b1 concern handoff is verified in [51](51-post-report-handoff.md); [F14b2/52](52-post-card-reconstruction.md) owns the next reconstruction**. F14a/checkpoint [49](49-feed-and-activity.md), commit `8beb87344c1cfacca9cafdb3e4a8ec64d9c4689f`, is committed/pushed. It reconstructs Feed/Activity and retains read windows; it does not reconstruct shared posts, profiles or reviews. Continue under the user's commit/push authorization. Preserve the three unrelated native wrapper edits.
 
 ## Actual owners and source findings
 

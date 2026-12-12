@@ -1,0 +1,2723 @@
+{
+  "ticket": "F14b1",
+  "date": "2026-12-12",
+  "timezone": "America/New_York",
+  "parent": "8beb87344c1cfacca9cafdb3e4a8ec64d9c4689f",
+  "status": "implemented and browser-verified within scope; delivery authorized",
+  "scope": "Truthful concern handoff and its 44px entry across Feed/PostDetail/UserProfile; broader post reconstruction/reactions/removal/share/media remain F14b.",
+  "browser": {
+    "final": {
+      "file": "test-results/f14b-report-reviewed.json",
+      "sha256": "cae2a29f21be9f75b82e0d297562f8311368d635fa3e21ad42ad7341a04c7118",
+      "stats": {
+        "startTime": "2026-12-12T09:06:37.539Z",
+        "duration": 255545.093,
+        "expected": 90,
+        "skipped": 90,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "Feed phone-native",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed phone-browser",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed tablet",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed desktop",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed compact200",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed tablet200",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed landscape",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed dark",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed paper",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail phone-native",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail phone-browser",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail tablet",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail desktop",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail compact200",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail tablet200",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail landscape",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail dark",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail paper",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile phone-native",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile phone-browser",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile tablet",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile desktop",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile compact200",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile tablet200",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile landscape",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile dark",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile paper",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "profile shows Like for an already liked post and its action makes no request",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Report claims success without a submission",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "own deletion starts immediately and can be invoked twice while pending",
+          "engine": "chromium",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed phone-native",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed phone-browser",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed tablet",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed desktop",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed compact200",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed tablet200",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed landscape",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed dark",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed paper",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail phone-native",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail phone-browser",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail tablet",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail desktop",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail compact200",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail tablet200",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail landscape",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail dark",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail paper",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile phone-native",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile phone-browser",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile tablet",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile desktop",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile compact200",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile tablet200",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile landscape",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile dark",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile paper",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "profile shows Like for an already liked post and its action makes no request",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Report claims success without a submission",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "own deletion starts immediately and can be invoked twice while pending",
+          "engine": "webkit",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed phone-native",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed phone-browser",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed tablet",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed desktop",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed compact200",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed tablet200",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed landscape",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed dark",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed paper",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail phone-native",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail phone-browser",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail tablet",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail desktop",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail compact200",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail tablet200",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail landscape",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail dark",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail paper",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile phone-native",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile phone-browser",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile tablet",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile desktop",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile compact200",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile tablet200",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile landscape",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile dark",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile paper",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "profile shows Like for an already liked post and its action makes no request",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Report claims success without a submission",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "own deletion starts immediately and can be invoked twice while pending",
+          "engine": "firefox",
+          "expected": "skipped",
+          "outcomes": [
+            {
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions phone-native",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions phone-browser",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions tablet",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions compact200",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions tablet200",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions landscape",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions dark",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions paper",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions phone-native",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions phone-browser",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions tablet",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions compact200",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions tablet200",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions landscape",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions phone-native",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions phone-browser",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions tablet",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions compact200",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions tablet200",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions landscape",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed copy failure and single pending copy preserve the same task through resize",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail copy failure and single pending copy preserve the same task through resize",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile copy failure and single pending copy preserve the same task through resize",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "browser support handoff opens separately without submitting or losing the current task",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "native support handoff uses the existing external opener and leaves the app task available",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Escape and app Back close only the report task and return focus",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "reader changes invalidate the open review and suppress obsolete copy outcomes",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions phone-native",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions phone-browser",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions tablet",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions compact200",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions tablet200",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions landscape",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions dark",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions paper",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions phone-native",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions phone-browser",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions tablet",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions compact200",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions tablet200",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions landscape",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions phone-native",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions phone-browser",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions tablet",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions compact200",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions tablet200",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions landscape",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed copy failure and single pending copy preserve the same task through resize",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail copy failure and single pending copy preserve the same task through resize",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile copy failure and single pending copy preserve the same task through resize",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "browser support handoff opens separately without submitting or losing the current task",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "native support handoff uses the existing external opener and leaves the app task available",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Escape and app Back close only the report task and return focus",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "reader changes invalidate the open review and suppress obsolete copy outcomes",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions phone-native",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions phone-browser",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions tablet",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions compact200",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions tablet200",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions landscape",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions dark",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed truthful review and reachable actions paper",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions phone-native",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions phone-browser",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions tablet",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions compact200",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions tablet200",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail truthful review and reachable actions landscape",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions phone-native",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions phone-browser",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions tablet",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions compact200",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions tablet200",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile truthful review and reachable actions landscape",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed copy failure and single pending copy preserve the same task through resize",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail copy failure and single pending copy preserve the same task through resize",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile copy failure and single pending copy preserve the same task through resize",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "browser support handoff opens separately without submitting or losing the current task",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "native support handoff uses the existing external opener and leaves the app task available",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Escape and app Back close only the report task and return focus",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "reader changes invalidate the open review and suppress obsolete copy outcomes",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed opens and closes the concern task by touch",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail opens and closes the concern task by touch",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile opens and closes the concern task by touch",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed opens and closes the concern task by touch",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail opens and closes the concern task by touch",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile opens and closes the concern task by touch",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Feed opens and closes the concern task by touch",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostDetail opens and closes the concern task by touch",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "UserProfile opens and closes the concern task by touch",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "newDistinct": 90,
+    "historicalSkips": 90,
+    "regressions": [
+      {
+        "file": "test-results/f14b-report-responsive.json",
+        "sha256": "85a26e432fd2a91d2d78723ce9439f69a8c08e8626d0ea44d71d00294a889e31",
+        "stats": {
+          "startTime": "2026-12-12T08:59:26.109Z",
+          "duration": 128733.755,
+          "expected": 24,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "Feed post: same task, draft, selection and files survive all responsive headers",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: dirty dismissal keeps the real task, discard resets and refocuses replacement header",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: upload and write failures preserve draft, block duplicates/dismissal and retry once",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: account abandonment cannot publish after an old upload completes",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: route abandonment cannot publish after an old upload completes",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: nested select and link tasks own Back/Escape across a header replacement",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at large-text",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at short-height",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: same task, draft, selection and files survive all responsive headers",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: dirty dismissal keeps the real task, discard resets and refocuses replacement header",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: upload and write failures preserve draft, block duplicates/dismissal and retry once",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: account abandonment cannot publish after an old upload completes",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: route abandonment cannot publish after an old upload completes",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: nested select and link tasks own Back/Escape across a header replacement",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at large-text",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at short-height",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: same task, draft, selection and files survive all responsive headers",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: dirty dismissal keeps the real task, discard resets and refocuses replacement header",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: upload and write failures preserve draft, block duplicates/dismissal and retry once",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: account abandonment cannot publish after an old upload completes",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: route abandonment cannot publish after an old upload completes",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: nested select and link tasks own Back/Escape across a header replacement",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at large-text",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at short-height",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "test-results/f14b-report-comments.json",
+        "sha256": "2b67bc140087e794d75e5d95f284c5c9f7af0c3eec07950994b0cea6c80424cf",
+        "stats": {
+          "startTime": "2026-12-12T09:01:37.272Z",
+          "duration": 89714.809,
+          "expected": 30,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "Feed: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "test-results/f14b-report-destinations.json",
+        "sha256": "dda760fb3d74c2d5bf28d7e6ba36a4797b13274990b64ce73ef81cc7a870d8d1",
+        "stats": {
+          "startTime": "2026-12-12T09:03:09.358Z",
+          "duration": 62798.084,
+          "expected": 15,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "social-disabled routes retain the production FeatureGate",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /feed",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /posts/post-reading",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /users/reader-one?tab=posts",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "post club attachment arrives at the actual club",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "social-disabled routes retain the production FeatureGate",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /feed",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /posts/post-reading",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /users/reader-one?tab=posts",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "post club attachment arrives at the actual club",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "social-disabled routes retain the production FeatureGate",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /feed",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /posts/post-reading",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /users/reader-one?tab=posts",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "post club attachment arrives at the actual club",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "regressionDistinct": 69,
+    "retryAccounting": "The final reviewed run has 90 ordinary passes/90 historical skips. Earlier 84/90-case passing runs and the accepted 30-case baseline are separate source stages, not additional implementation passes. The second Chromium run has 23 passes/2 failures: trace-proven ERR_NETWORK_CHANGED modules and an iOS fixture incorrectly emitting Android-only Back. Original logs/traces remain; initial interrupted run had an ambiguous header/footer Close locator."
+  },
+  "checks": {
+    "units": 31,
+    "unitFiles": 3,
+    "logs": [
+      {
+        "file": "test-results/f14b-report-delivery-client-types.log",
+        "sha256": "bb631d2709a19aa869af67234a0c6f41ec667f518d693e5ce3fd5815b5e020bf"
+      },
+      {
+        "file": "test-results/f14b-report-reviewed-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "test-results/f14b-report-reviewed-lint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "test-results/f14b-report-units.log",
+        "sha256": "b301b0c8dbadf32ebbc375c2321ba827c050f53b0a61728fa4959620c1286664"
+      },
+      {
+        "file": "test-results/f14b-report-delivery-build.log",
+        "sha256": "5e6a35b7f16514a38aeefa1e3ce2a370184c59ff1b9b33301a6361c023624ae7"
+      },
+      {
+        "file": "test-results/f14b-report-skill-validation.log",
+        "sha256": "57a4918640bd8169a76371ae33f8f03ba539f8b503e74a8124462ce2f25c6846"
+      },
+      {
+        "file": "test-results/f14b-report-delivery-census.log",
+        "sha256": "84bfebd27705874a17235aafa3a5b3bfe04c02a17d75d3674d08f8b941d7c4c8"
+      },
+      {
+        "file": "test-results/f14b-report-delivery-graph-update.log",
+        "sha256": "d1693b5ccf83c475a3dcbefd6b1df0c918a3a235bd66a4fe009c418d52c04298"
+      },
+      {
+        "file": "test-results/f14b-report-delivery-graph-cluster.log",
+        "sha256": "f0048b29f35d8f4a1dc9b5393dd60ac3fca5d049db4cbefd940fe7c61b93f913"
+      },
+      {
+        "file": "test-results/f14b-report-delivery-graph-obsidian.log",
+        "sha256": "1eccbecccee4dfcf939b2eda9269d1ee448be218ebbdd011abb59716ddd2c5bb"
+      },
+      {
+        "file": "test-results/f14b-report-delivery-graph-html.log",
+        "sha256": "a895a9a10aca5a990c5b015b3579c78f0abe90c00fa2d33aad801009fe9ec597"
+      }
+    ],
+    "skillValidation": "Installed Node YAML metadata and local-link checks; official Python validator unavailable because PyYAML is missing.",
+    "warnings": "Existing browser-data, Tailwind ambiguity and bundle-size warnings remain; no dependency installation, native sync or live support/social writes."
+  },
+  "visual": {
+    "baselineCaptures": 28,
+    "finalCaptures": 60,
+    "contrastMeasurements": 60,
+    "minimumMeasuredSupportActionContrast": 12.585033899477681,
+    "reviewed": [
+      "chromium-Feed-truthful-review-and-reachable-actions-phone-native.png",
+      "chromium-PostDetail-truthful-review-and-reachable-actions-compact200.png",
+      "webkit-Feed-truthful-review-and-reachable-actions-dark.png",
+      "webkit-Feed-truthful-review-and-reachable-actions-paper.png",
+      "firefox-UserProfile-truthful-review-and-reachable-actions-tablet200.png",
+      "chromium-Feed-truthful-review-and-reachable-actions-landscape.png"
+    ],
+    "diagnostic": "report/diagnostic-long-label-compact200.png is an intermediate source stage showing a fragmented verbose action label; it is not a final capture.",
+    "limits": "Default/dark/paper support-action foreground/background measurements and fixture visuals do not establish all-theme, native-device, AT or legal conformance. Scrolled enlarged/short-height captures can show the footer while the title is above the viewport."
+  },
+  "census": {
+    "routes": 39,
+    "modules": 557,
+    "presentation": 341,
+    "screens": 33,
+    "components": 304,
+    "presentationWithoutSourcePath": 52
+  },
+  "graph": {
+    "nodes": 11658,
+    "edges": 25500,
+    "communities": 804,
+    "sha256": "3c02801adb600fae56e26e9c2e6d36c6ab8455b1f1fa440797914986bb11ef48",
+    "obsidianNotes": 12462,
+    "htmlCommunityEdges": 2043,
+    "limits": "AST-only local update, native exit0; latest update reported no topology change after visual/copy recovery corrections. No model labeling, semantic/cloud extraction, live introspection, hooks or watcher. Three existing Gradle syntax warnings remain. Final export reports no pruning/collision warning; earlier intermediate export reported 78 pruned notes and 7 preserved filename collisions."
+  },
+  "source": [
+    {
+      "file": ".codex/skills/brack-frontend-delivery/SKILL.md",
+      "sha256": "ee3902ca5df0ec40cd328f43b5344b4bb5034372171c4cd0ce2af1dbc50f2874",
+      "lfNormalizedSha256": "8b61488685b5c8547d8ad967e555ce7fa930aee9369dd6534c7f4d170906b267"
+    },
+    {
+      "file": "apps/client/src/components/social/PostCard.tsx",
+      "sha256": "b990d22b2d5998854c1c02fbd762882af1474287f0d2afd2735f7db870efde94",
+      "lfNormalizedSha256": "c959bb6a15afee6a2dc0fe3d97df04e9acce0d56f0e06f2dbc058322e73a2024"
+    },
+    {
+      "file": "apps/client/src/components/social/PostReportDialog.tsx",
+      "sha256": "e47fd2be3318bca0939f23a4a4ee974654b1079faa65e39291c92da3cc3a2b4d",
+      "lfNormalizedSha256": "e47fd2be3318bca0939f23a4a4ee974654b1079faa65e39291c92da3cc3a2b4d"
+    },
+    {
+      "file": "apps/client/src/components/social/post-report.css",
+      "sha256": "fcbe9ccd73129e20b9221d4ec81e4e532ccba9aab0dfc231d690866130dc1d5e",
+      "lfNormalizedSha256": "fcbe9ccd73129e20b9221d4ec81e4e532ccba9aab0dfc231d690866130dc1d5e"
+    },
+    {
+      "file": "tests/e2e/post-conversations.spec.ts",
+      "sha256": "6aba564b69970c19f24d70b3807b0be5333e0cff477e855792678f22f251e1e1",
+      "lfNormalizedSha256": "6aba564b69970c19f24d70b3807b0be5333e0cff477e855792678f22f251e1e1"
+    },
+    {
+      "file": "tests/fixtures/post-conversations/api.ts",
+      "sha256": "799cf680456e2929715155c83d2c907726d3e9f85f0fd11e6ede98683f29ba6f",
+      "lfNormalizedSha256": "799cf680456e2929715155c83d2c907726d3e9f85f0fd11e6ede98683f29ba6f"
+    },
+    {
+      "file": "tests/fixtures/post-conversations/index.html",
+      "sha256": "1dc8e46da3cae2c04b7f33c6f06aaf5259a4db31b77f81a22f54f6f75404abcb",
+      "lfNormalizedSha256": "1dc8e46da3cae2c04b7f33c6f06aaf5259a4db31b77f81a22f54f6f75404abcb"
+    },
+    {
+      "file": "tests/fixtures/post-conversations/main.tsx",
+      "sha256": "48d461394cea1d4e7ac7c0a9dabe688d9e04bba469d039ba389b05a39a48cd13",
+      "lfNormalizedSha256": "48d461394cea1d4e7ac7c0a9dabe688d9e04bba469d039ba389b05a39a48cd13"
+    },
+    {
+      "file": "tests/fixtures/post-conversations/native.ts",
+      "sha256": "ed160bcb30943f8e9bfbcfe038334341d9770a9a3678f1e0f0fd91748fdc57df",
+      "lfNormalizedSha256": "ed160bcb30943f8e9bfbcfe038334341d9770a9a3678f1e0f0fd91748fdc57df"
+    },
+    {
+      "file": "tests/fixtures/post-conversations/vite.config.ts",
+      "sha256": "3ea3d1e08fded0104de0f64fb5a1159f1f31a889c2b71f5875e55f8a7dfc21c9",
+      "lfNormalizedSha256": "3ea3d1e08fded0104de0f64fb5a1159f1f31a889c2b71f5875e55f8a7dfc21c9"
+    },
+    {
+      "file": "tests/fixtures/post-conversations/public/post-landscape.svg",
+      "sha256": "d09d39b9d33f375a882f42fd222f7d2eed1f65b05cd1a83eda3d20e1f685ae7f",
+      "lfNormalizedSha256": "d09d39b9d33f375a882f42fd222f7d2eed1f65b05cd1a83eda3d20e1f685ae7f"
+    },
+    {
+      "file": "tests/playwright/post-conversations.config.ts",
+      "sha256": "6e54b24eae3b80b3652cf6627ee4f5a417ea9b5c76bc2f54d5b95b71020efe86",
+      "lfNormalizedSha256": "6e54b24eae3b80b3652cf6627ee4f5a417ea9b5c76bc2f54d5b95b71020efe86"
+    },
+    {
+      "file": "tests/playwright/tsconfig.post-conversations.json",
+      "sha256": "4a08c02131bac4af5f121edde4f4f9a1277632f7aab6a148e17fcd44cb296b35",
+      "lfNormalizedSha256": "4a08c02131bac4af5f121edde4f4f9a1277632f7aab6a148e17fcd44cb296b35"
+    }
+  ],
+  "limits": [
+    "Opening/copying does not submit a report. Support submission remains an existing separate reader action.",
+    "Support/catalog routes in this fixture are handoff receipts; actual Feed/PostDetail/UserProfile owners, overlays and navigation remain real.",
+    "Copy may finish after closure; obsolete local feedback is ignored. No transport abort or native clipboard guarantee is claimed.",
+    "Native external opening uses a controlled AppLauncher. The established in-app fallback and general comment route-departure protection retain their separate scope.",
+    "Full PostCard reconstruction, profile reaction no-op, unconfirmed deletion, share/block/media and PostDetail reader ownership remain open in F14b.",
+    "Remaining F14 families,F15-F21 and corrective/native/AT/IME/performance/contrast/legal/release gates remain open.",
+    "Three unrelated native wrapper edits are excluded from the commit."
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-Current checkpoint: **[F14a Feed and activity](49-feed-and-activity.md), implemented/browser-verified within scope; delivery authorized.**63 distinct new plus69 existing browser passes,51 units,types/lint/build,18 before/60 after captures and local graph/Obsidian/census evidence are recorded in49 and its manifest. New-page and stale repository-mock failures remain documented with passing corrected reruns; retries are not extra cases. Next is [F14b shared post conversations](50-post-conversations.md), source preparation only. Preserve Feed read/task ownership and the three unrelated native wrapper edits. Remaining F14 families,F15-F21 and corrective/native/AT/performance/contrast/legal/release gates are open. Continuous implementation/commit/push permission persists; no routine approval stop.
+Current checkpoint: **[F14b1 concern handoff](51-post-report-handoff.md), implemented/browser-verified within scope; delivery authorized.**90 distinct new plus69 existing browser passes,31 units,types/lint/build,28 baseline/60 final captures and local graph/Obsidian/census evidence are recorded in51. F14a is committed/pushed as8beb873. Next is [F14b2 post card reconstruction](52-post-card-reconstruction.md); profile reactions, removal/share/block/media and broader post/profile work are not complete. Preserve the three unrelated native wrapper edits. Remaining F14 families,F15-F21 and corrective/native/AT/performance/contrast/legal/release gates stay open; continuous implementation/commit/push permission persists.
 
 Current reading-family dispositions supplement the historical reconciliation below:
 

@@ -1,0 +1,30 @@
+.post-report-actions > button,
+.post-report-actions > button:hover,
+.post-report-actions > button:active {
+  min-height: 44px;
+  box-shadow: none;
+  transform: none;
+  transition: none;
+}
+.post-report-support {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.post-report-support:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}

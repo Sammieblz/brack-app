@@ -22,6 +22,8 @@ F07 supersedes the original positive-index recovery heuristic with the [app Back
 
 F14a adds the live FeedItem chain and reader-owned Feed tab/window/scroll return; see [Feed ownership](ui-social-feed.md). Its own-copy versus catalog intent is separate from shared PostCard's remaining attachment work. A same-reader in-memory return window is not reload-persistent navigation or an alternate access policy.
 
+F14b1 replaces PostCard's false Report confirmation with the [concern handoff](ui-post-conversations.md). Opening/copying is not submission. SupportPageLink owns separate web/native opening and its existing fallback; current post identity, reader scope and exact menu-focus return stay with the actual PostCard task. Other post mutations and the profile reaction no-op remain separately tracked in50.
+
 CR06b adds explicit signed-out recovery to both Lists aliases and Reading Goals. Keep auth-loading ahead of reader-owned content, including when an old user value remains during resolution. The prompt offers Sign in and public Home; it does not redirect automatically or replace backend access checks. Medium/expanded Library header destinations are native links with visible labels; the phone Analytics icon has an accessible name and title. Club loading, ready and unavailable branches each expose one contextual Back control, with `/clubs` as the coordinator fallback.
 
 The bounded Lists/Goals sign-in return contract is documented in [authentication](authentication.md#reader-screen-return-intent). The CR06b fixture mounts these actual screens; it does not close F10/F13/F14 composition, native Back or global focus-restoration acceptance.

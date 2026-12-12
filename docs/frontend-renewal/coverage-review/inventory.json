@@ -1,12 +1,12 @@
 {
-  "baseline": "454d93c527e4bf58228d60e7c0db84cc9206f1be",
+  "baseline": "8beb87344c1cfacca9cafdb3e4a8ec64d9c4689f",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
-    "modules": 555,
-    "presentation": 339,
+    "modules": 557,
+    "presentation": 341,
     "screens": 33,
-    "components": 302,
+    "components": 304,
     "presentationWithoutSourcePath": 52
   },
   "commits": {
@@ -2783,6 +2783,7 @@
       "directTestImporters": [
         "apps/client/src/screens/navigation-recovery.test.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/social-destinations/main.tsx",
         "tests/fixtures/social-feed/main.tsx"
       ],
@@ -7388,6 +7389,7 @@
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
         "tests/fixtures/responsive-composers/main.tsx",
@@ -8181,12 +8183,30 @@
       ]
     },
     {
+      "path": "apps/client/src/components/social/post-report.css",
+      "role": "component",
+      "imports": [],
+      "importedBy": [
+        "apps/client/src/components/social/PostReportDialog.tsx"
+      ],
+      "jsx": [],
+      "directTestImporters": [],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/feed",
+        "/posts/:postId",
+        "/users/:userId"
+      ]
+    },
+    {
       "path": "apps/client/src/components/social/PostCard.tsx",
       "role": "component",
       "imports": [
         "apps/client/src/components/animations/HeartLike.tsx",
         "apps/client/src/components/rich-text/RichTextRenderer.tsx",
         "apps/client/src/components/social/CommentThread.tsx",
+        "apps/client/src/components/social/PostReportDialog.tsx",
         "apps/client/src/components/ui/action-sheet.tsx",
         "apps/client/src/components/ui/app-icon.tsx",
         "apps/client/src/components/ui/avatar.tsx",
@@ -8218,6 +8238,7 @@
         "Link",
         "PostAttachment",
         "PostMediaGrid",
+        "PostReportDialog",
         "RichTextRenderer",
         "article",
         "div",
@@ -8235,6 +8256,47 @@
       "changedIn": [
         "F08"
       ],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/feed",
+        "/posts/:postId",
+        "/users/:userId"
+      ]
+    },
+    {
+      "path": "apps/client/src/components/social/PostReportDialog.tsx",
+      "role": "component",
+      "imports": [
+        "apps/client/src/components/SupportPageLink.tsx",
+        "apps/client/src/components/social/post-report.css",
+        "apps/client/src/components/ui/adaptive-dialog.tsx",
+        "apps/client/src/components/ui/button.tsx",
+        "apps/client/src/components/ui/dialog.tsx",
+        "apps/client/src/components/ui/input.tsx",
+        "apps/client/src/components/ui/label.tsx",
+        "apps/client/src/services/platform.ts"
+      ],
+      "importedBy": [
+        "apps/client/src/components/social/PostCard.tsx"
+      ],
+      "jsx": [
+        "AdaptiveDialogBody",
+        "AdaptiveDialogContent",
+        "AdaptiveDialogDescription",
+        "AdaptiveDialogFooter",
+        "AdaptiveDialogHeader",
+        "AdaptiveDialogTitle",
+        "Button",
+        "Dialog",
+        "Input",
+        "Label",
+        "SupportPageLink",
+        "div",
+        "p",
+        "span"
+      ],
+      "directTestImporters": [],
+      "changedIn": [],
       "sourceReachable": true,
       "routeImportReachability": [
         "/feed",
@@ -8578,6 +8640,7 @@
       ],
       "importedBy": [
         "apps/client/src/components/settings/PrivacySettings.tsx",
+        "apps/client/src/components/social/PostReportDialog.tsx",
         "apps/client/src/screens/Index.tsx",
         "apps/client/src/screens/Settings.tsx"
       ],
@@ -8591,7 +8654,10 @@
       "sourceReachable": true,
       "routeImportReachability": [
         "/",
-        "/settings"
+        "/feed",
+        "/posts/:postId",
+        "/settings",
+        "/users/:userId"
       ]
     },
     {
@@ -9144,6 +9210,7 @@
         "apps/client/src/components/reading-session/ReadingSessionTasks.tsx",
         "apps/client/src/components/reading-session/TimerRecoveryDialog.tsx",
         "apps/client/src/components/social/CreatePostDialog.tsx",
+        "apps/client/src/components/social/PostReportDialog.tsx",
         "apps/client/src/components/ui/action-sheet.tsx",
         "apps/client/src/components/ui/date-picker.tsx",
         "apps/client/src/components/ui/mobile-dialog.tsx"
@@ -9665,6 +9732,7 @@
         "apps/client/src/components/social/CreatePostDialog.tsx",
         "apps/client/src/components/social/FollowButton.tsx",
         "apps/client/src/components/social/PostCard.tsx",
+        "apps/client/src/components/social/PostReportDialog.tsx",
         "apps/client/src/components/social/ReviewCard.tsx",
         "apps/client/src/components/social/ReviewComments.tsx",
         "apps/client/src/components/social/ReviewForm.tsx",
@@ -10238,6 +10306,7 @@
         "apps/client/src/components/reading-session/ReadingSessionTasks.tsx",
         "apps/client/src/components/reading-session/TimerRecoveryDialog.tsx",
         "apps/client/src/components/social/CreatePostDialog.tsx",
+        "apps/client/src/components/social/PostReportDialog.tsx",
         "apps/client/src/components/social/ReviewForm.tsx",
         "apps/client/src/components/ui/action-sheet.tsx",
         "apps/client/src/components/ui/adaptive-dialog.tsx",
@@ -10505,6 +10574,7 @@
         "apps/client/src/components/settings/ProfileSettings.tsx",
         "apps/client/src/components/settings/SupportContact.tsx",
         "apps/client/src/components/social/CreatePostDialog.tsx",
+        "apps/client/src/components/social/PostReportDialog.tsx",
         "apps/client/src/components/social/ReviewForm.tsx",
         "apps/client/src/components/ui/sidebar.tsx",
         "apps/client/src/screens/Auth.tsx",
@@ -10593,6 +10663,7 @@
         "apps/client/src/components/skeletons/SettingsSkeleton.tsx",
         "apps/client/src/components/social/CommentThread.tsx",
         "apps/client/src/components/social/CreatePostDialog.tsx",
+        "apps/client/src/components/social/PostReportDialog.tsx",
         "apps/client/src/components/ui/date-picker.tsx",
         "apps/client/src/components/ui/form.tsx",
         "apps/client/src/components/ui/time-picker.tsx",
@@ -11472,6 +11543,7 @@
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
         "tests/fixtures/responsive-composers/main.tsx",
@@ -11786,6 +11858,7 @@
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/loading/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
         "tests/fixtures/responsive-composers/main.tsx",
@@ -12326,6 +12399,7 @@
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
         "tests/fixtures/responsive-composers/main.tsx",
@@ -12401,6 +12475,7 @@
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
         "tests/fixtures/responsive-composers/main.tsx",
@@ -13054,6 +13129,7 @@
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
         "tests/fixtures/responsive-composers/main.tsx",
@@ -15116,6 +15192,7 @@
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/loading/main.tsx",
         "tests/fixtures/messages-layout/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
         "tests/fixtures/responsive-composers/main.tsx",
@@ -17025,6 +17102,7 @@
         "tests/fixtures/history/main.tsx",
         "tests/fixtures/home/main.tsx",
         "tests/fixtures/library-tasks/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
         "tests/fixtures/social-destinations/main.tsx",
@@ -17390,6 +17468,7 @@
       "directTestImporters": [
         "apps/client/src/screens/social-loading.test.tsx",
         "tests/fixtures/live-composers/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/responsive-composers/main.tsx",
         "tests/fixtures/social-destinations/main.tsx",
         "tests/fixtures/social-feed/main.tsx"
@@ -17841,6 +17920,7 @@
       ],
       "directTestImporters": [
         "tests/fixtures/live-composers/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/social-destinations/main.tsx",
         "tests/fixtures/social-feed/main.tsx"
       ],
@@ -18317,6 +18397,7 @@
       ],
       "directTestImporters": [
         "apps/client/src/components/ReaderSubmissionLoading.test.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/social-destinations/main.tsx",
         "tests/fixtures/social-feed/main.tsx"
       ],
@@ -18707,6 +18788,7 @@
         "apps/client/src/screens/navigation-recovery.test.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
+        "tests/fixtures/post-conversations/main.tsx",
         "tests/fixtures/social-destinations/main.tsx",
         "tests/fixtures/social-feed/main.tsx"
       ],
@@ -20300,6 +20382,7 @@
       "directTestImporters": [
         "apps/client/src/services/api/uploadMediaNormalization.test.ts",
         "tests/fixtures/live-composers/api.ts",
+        "tests/fixtures/post-conversations/api.ts",
         "tests/fixtures/responsive-composers/api.ts",
         "tests/fixtures/social-destinations/api.ts",
         "tests/fixtures/social-feed/api.ts"
@@ -21367,6 +21450,7 @@
         "apps/client/src/components/SupportPageLink.tsx",
         "apps/client/src/components/auth/AuthTurnstile.tsx",
         "apps/client/src/components/settings/SupportContact.tsx",
+        "apps/client/src/components/social/PostReportDialog.tsx",
         "apps/client/src/lib/platform.ts",
         "apps/client/src/main.tsx",
         "apps/client/src/screens/Auth.tsx",

@@ -1,0 +1,360 @@
+{
+  "parent": "8beb87344c1cfacca9cafdb3e4a8ec64d9c4689f",
+  "report": "test-results/f14b-baseline-projection.json",
+  "stats": {
+    "startTime": "2026-12-12T08:34:59.412Z",
+    "duration": 40836.609000000004,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "captures": [
+    {
+      "name": "chromium-Feed-phone-native-before.png",
+      "title": "Feed phone-native",
+      "sha256": "a86ee7c2908cfb14d2c61b58d234157c9fa0295576d3b010371e861691e7c5db"
+    },
+    {
+      "name": "chromium-Feed-phone-browser-before.png",
+      "title": "Feed phone-browser",
+      "sha256": "5708712aa14cb2bf9720fca7ba4aa2662623abfe8cc6c3b99e727399a094d5d4"
+    },
+    {
+      "name": "chromium-Feed-tablet-before.png",
+      "title": "Feed tablet",
+      "sha256": "3d89afc0600e764d85e0818935bb29370977a8edd7304a9a5b53a1f99ecb6f8c"
+    },
+    {
+      "name": "chromium-Feed-desktop-before.png",
+      "title": "Feed desktop",
+      "sha256": "fac7bac49fb5b09ae74b8eda346e8421033a9fe91db99a22aacfd7b2cbce6430"
+    },
+    {
+      "name": "chromium-Feed-compact200-before.png",
+      "title": "Feed compact200",
+      "sha256": "3edb10e0bf966b7c8c4362e6b89b54dd8064d0ce870daac2a289a39144b5e7ca"
+    },
+    {
+      "name": "chromium-Feed-tablet200-before.png",
+      "title": "Feed tablet200",
+      "sha256": "08db790690199f38d8a6d1391cc3c195cf063749ff457d247270c88d6375cb02"
+    },
+    {
+      "name": "chromium-Feed-landscape-before.png",
+      "title": "Feed landscape",
+      "sha256": "0c0b041e58517ff2b4d9686752cb5a482dbc8146e566d4b675d371272175b9fa"
+    },
+    {
+      "name": "chromium-Feed-dark-before.png",
+      "title": "Feed dark",
+      "sha256": "33415eb1995719e68e379bc53ede3db96c3fc02612b048e466fd613d84a79da3"
+    },
+    {
+      "name": "chromium-Feed-paper-before.png",
+      "title": "Feed paper",
+      "sha256": "560ad6806898713d3beb825257ecf5dbb867e7366f0a59522531891dd1020031"
+    },
+    {
+      "name": "chromium-PostDetail-phone-native-before.png",
+      "title": "PostDetail phone-native",
+      "sha256": "3447e0dcdef6f336b74eed68610a697573c2fc66ddb98db444b895f781dc01bd"
+    },
+    {
+      "name": "chromium-PostDetail-phone-browser-before.png",
+      "title": "PostDetail phone-browser",
+      "sha256": "353ce2b295459e936fface4351eb5f734dad6d8514041933e7422760858b8c2c"
+    },
+    {
+      "name": "chromium-PostDetail-tablet-before.png",
+      "title": "PostDetail tablet",
+      "sha256": "acd2d5c59550c3e76e31480564057d757a1d32ca740fe3a56980d04883ad3c68"
+    },
+    {
+      "name": "chromium-PostDetail-desktop-before.png",
+      "title": "PostDetail desktop",
+      "sha256": "81977762fcc3ccd09e6dee664cf419c212a4b32ef035002698774899cffc8a35"
+    },
+    {
+      "name": "chromium-PostDetail-compact200-before.png",
+      "title": "PostDetail compact200",
+      "sha256": "4b64ec080c737fd46634778d4d336750b006a91414839a00dc1ef18d5bbd6610"
+    },
+    {
+      "name": "chromium-PostDetail-tablet200-before.png",
+      "title": "PostDetail tablet200",
+      "sha256": "5a7f808492da575a24411d81c7d7c320b46c21b5a83bce501af2a11d75832211"
+    },
+    {
+      "name": "chromium-PostDetail-landscape-before.png",
+      "title": "PostDetail landscape",
+      "sha256": "1134cab50655264e4a69fd3d7c13cd4dee847d3b4668c10d62b5005afe0fd4e4"
+    },
+    {
+      "name": "chromium-PostDetail-dark-before.png",
+      "title": "PostDetail dark",
+      "sha256": "59f54da5ff85d700b08964bdd8044a53e4bd929d5504e40cce9ead257f8b4527"
+    },
+    {
+      "name": "chromium-PostDetail-paper-before.png",
+      "title": "PostDetail paper",
+      "sha256": "4e9786d3f9acec871343b2adfa771efd7d6b2b5fcf67d29e60db162b58d7b560"
+    },
+    {
+      "name": "chromium-UserProfile-phone-native-before.png",
+      "title": "UserProfile phone-native",
+      "sha256": "1df682a791a5ace8bf5074669ab8bc8c642d49a6ca55a840233724b93b704534"
+    },
+    {
+      "name": "chromium-UserProfile-phone-browser-before.png",
+      "title": "UserProfile phone-browser",
+      "sha256": "78ab6cb07b11f7b515b68572aaac2cb1fa9829fb20e8735b2a1b97b25148324d"
+    },
+    {
+      "name": "chromium-UserProfile-tablet-before.png",
+      "title": "UserProfile tablet",
+      "sha256": "20530da5228e77cd2cb123bd45bdaec7551af97c04ecc6fd63b1c524ae3f134c"
+    },
+    {
+      "name": "chromium-UserProfile-desktop-before.png",
+      "title": "UserProfile desktop",
+      "sha256": "eb40e2b4ec7bb9258ce247d8f04f4e934496a88d4953a17ce13841939d3fcf99"
+    },
+    {
+      "name": "chromium-UserProfile-compact200-before.png",
+      "title": "UserProfile compact200",
+      "sha256": "e1f0d575734e95b7d917325c1bbf76bc3744eba1a594f099c92d4356bab5c721"
+    },
+    {
+      "name": "chromium-UserProfile-tablet200-before.png",
+      "title": "UserProfile tablet200",
+      "sha256": "6a35779e73409602f3f88b6e8767f41fd47af7e5bfa393afbc81980f2c95d44d"
+    },
+    {
+      "name": "chromium-UserProfile-landscape-before.png",
+      "title": "UserProfile landscape",
+      "sha256": "6cf47660313c752bc4b412ec7912919397a5843ac6ae8e07e5f2dd14102fead3"
+    },
+    {
+      "name": "chromium-UserProfile-dark-before.png",
+      "title": "UserProfile dark",
+      "sha256": "14b0e5639fe04330e78c8fa170d0a378d91e034c1d9dc0cbfdb2b0c9461e8826"
+    },
+    {
+      "name": "chromium-UserProfile-paper-before.png",
+      "title": "UserProfile paper",
+      "sha256": "3166d06116eec5fa979a405b62e497e0c202f2a29b5eb2baad6af3b277573a87"
+    },
+    {
+      "name": "chromium-Report-claims-success-without-a-submission-false-report-feedback.png",
+      "title": "Report claims success without a submission",
+      "sha256": "5981bd7c84effafb38687c3310f5aa21be369f0b05fedee130ce1206533fab61"
+    }
+  ],
+  "observations": [
+    {
+      "title": "profile shows Like for an already liked post and its action makes no request",
+      "name": "profile-no-op",
+      "value": {
+        "calls": [
+          {
+            "operation": "profile",
+            "reader": "shell-reader",
+            "id": "reader-one"
+          },
+          {
+            "operation": "profile",
+            "reader": "shell-reader",
+            "id": "reader-one"
+          }
+        ],
+        "pending": [],
+        "posts": [
+          {
+            "id": "post-reading",
+            "user_id": "reader-one",
+            "user": {
+              "id": "reader-one",
+              "display_name": "Taylor Lane",
+              "avatar_url": null
+            },
+            "title": "A passage to return to",
+            "content": "I kept thinking about this chapter on my walk home. What makes a scene stay with you?",
+            "post_type": "book",
+            "book_id": "friend-copy",
+            "book": {
+              "id": "friend-copy",
+              "title": "A Room of One's Own",
+              "author": "Virginia Woolf",
+              "cover_url": "/brack-favicon/favicon-96x96.png"
+            },
+            "visibility": "public",
+            "likes_count": 4,
+            "user_has_liked": true,
+            "comments_count": 1,
+            "share_count": 2,
+            "created_at": "2026-12-12T12:00:00Z",
+            "updated_at": "2026-12-12T12:00:00Z",
+            "share_url": "https://brack-app.com/posts/post-reading",
+            "media": [
+              {
+                "id": "media-landscape",
+                "storage_path": "reader-one/landscape.svg",
+                "signed_url": "/public/post-landscape.svg",
+                "media_type": "image",
+                "mime_type": "image/svg+xml",
+                "size_bytes": 800,
+                "width": 1200,
+                "height": 800
+              }
+            ]
+          },
+          {
+            "id": "post-club",
+            "user_id": "reader-one",
+            "user": {
+              "id": "reader-one",
+              "display_name": "Taylor Lane",
+              "avatar_url": null
+            },
+            "title": "Read together",
+            "content": "What would you like to read with the Chapter Circle next?",
+            "post_type": "club",
+            "club_id": "club-one",
+            "club": {
+              "id": "club-one",
+              "name": "The Chapter Circle",
+              "description": "A reading group"
+            },
+            "visibility": "followers",
+            "likes_count": 0,
+            "user_has_liked": false,
+            "comments_count": 0,
+            "share_count": 0,
+            "created_at": "2026-12-12T12:00:00Z",
+            "updated_at": "2026-12-12T12:00:00Z",
+            "media": []
+          }
+        ],
+        "liked": [
+          {
+            "reader": "shell-reader",
+            "ids": [
+              "post-reading"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "own deletion starts immediately and can be invoked twice while pending",
+      "name": "unguarded-delete",
+      "value": {
+        "calls": [
+          {
+            "operation": "feed",
+            "reader": "shell-reader"
+          },
+          {
+            "operation": "feed",
+            "reader": "shell-reader"
+          },
+          {
+            "operation": "feed",
+            "reader": "reader-one"
+          },
+          {
+            "operation": "delete",
+            "reader": "reader-one",
+            "id": "post-reading"
+          },
+          {
+            "operation": "delete",
+            "reader": "reader-one",
+            "id": "post-reading"
+          }
+        ],
+        "pending": [
+          "delete",
+          "delete"
+        ],
+        "posts": [
+          {
+            "id": "post-reading",
+            "user_id": "reader-one",
+            "user": {
+              "id": "reader-one",
+              "display_name": "Taylor Lane",
+              "avatar_url": null
+            },
+            "title": "A passage to return to",
+            "content": "I kept thinking about this chapter on my walk home. What makes a scene stay with you?",
+            "post_type": "book",
+            "book_id": "friend-copy",
+            "book": {
+              "id": "friend-copy",
+              "title": "A Room of One's Own",
+              "author": "Virginia Woolf",
+              "cover_url": "/brack-favicon/favicon-96x96.png"
+            },
+            "visibility": "public",
+            "likes_count": 4,
+            "user_has_liked": true,
+            "comments_count": 1,
+            "share_count": 2,
+            "created_at": "2026-12-12T12:00:00Z",
+            "updated_at": "2026-12-12T12:00:00Z",
+            "share_url": "https://brack-app.com/posts/post-reading",
+            "media": [
+              {
+                "id": "media-landscape",
+                "storage_path": "reader-one/landscape.svg",
+                "signed_url": "/public/post-landscape.svg",
+                "media_type": "image",
+                "mime_type": "image/svg+xml",
+                "size_bytes": 800,
+                "width": 1200,
+                "height": 800
+              }
+            ]
+          },
+          {
+            "id": "post-club",
+            "user_id": "reader-one",
+            "user": {
+              "id": "reader-one",
+              "display_name": "Taylor Lane",
+              "avatar_url": null
+            },
+            "title": "Read together",
+            "content": "What would you like to read with the Chapter Circle next?",
+            "post_type": "club",
+            "club_id": "club-one",
+            "club": {
+              "id": "club-one",
+              "name": "The Chapter Circle",
+              "description": "A reading group"
+            },
+            "visibility": "followers",
+            "likes_count": 0,
+            "user_has_liked": false,
+            "comments_count": 0,
+            "share_count": 0,
+            "created_at": "2026-12-12T12:00:00Z",
+            "updated_at": "2026-12-12T12:00:00Z",
+            "media": []
+          }
+        ],
+        "liked": [
+          {
+            "reader": "shell-reader",
+            "ids": [
+              "post-reading"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "limits": "Chromium controlled actual-owner observations; no F14b implementation, real writes, native device or AT validation. Profile projection matches profiles.ts; the interrupted initial enriched projection run is not the accepted baseline."
+}
