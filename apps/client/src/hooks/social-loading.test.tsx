@@ -1,5 +1,7 @@
+import { createElement, type ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 vi.mock("@/services/api/client", () => ({ getApiErrorStatus: (error: { status?: number }) => error?.status ?? null }));
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook as renderHookBase, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { toast } from "sonner";
 
@@ -41,6 +43,12 @@ import { useMessages } from "./useMessages";
 import { useUserProfile } from "./useUserProfile";
 import { useSocialFeed } from "./useSocialFeed";
 
+// Real, isolated QueryClient for the feed read-window owners.
+const renderHook: typeof renderHookBase = (callback, options) => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return renderHookBase(callback, { ...options, wrapper: ({ children }: { children: ReactNode }) =>
+    createElement(QueryClientProvider, { client }, children) });
+};
 function deferred<T>() {
   let resolve!: (value: T) => void;
   let reject!: (error: unknown) => void;
@@ -64,7 +72,7 @@ describe("social request lifecycles", () => {
     await waitFor(() => expect(result.current.hasLoaded).toBe(true));
     const pending = deferred<typeof feedResponse>();
     mocks.getPostsFeed.mockReturnValueOnce(pending.promise);
-    let refresh!: Promise<void>;
+    let refresh!: Promise<boolean>;
     act(() => { refresh = result.current.refetchPosts(); });
     expect(result.current.loading).toBe(true);
     expect(result.current.hasLoaded).toBe(true);

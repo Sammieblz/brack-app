@@ -1,28 +1,51 @@
 import { useRef, useState } from "react";
-import { ActivityFeed } from "@/components/social/ActivityFeed";
-import { CreatePostDialog, CreatePostDialogTrigger } from "@/components/social/CreatePostDialog";
+import { ActivityFeedContent } from "@/components/social/ActivityFeed";
+import {
+  CreatePostDialog,
+  CreatePostDialogTrigger,
+} from "@/components/social/CreatePostDialog";
 import { MobileHeader } from "@/components/MobileHeader";
 import { MobileLayout } from "@/components/MobileLayout";
 import { NativeHeader } from "@/components/NativeHeader";
 import { PostCard } from "@/components/social/PostCard";
 import { PostCardSkeleton } from "@/components/skeletons/PostCardSkeleton";
 import { PullToRefresh } from "@/components/PullToRefresh";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { PremiumEmptyState } from "@/components/empty/PremiumEmptyState";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { usePosts } from "@/hooks/usePosts";
 import { useSocialFeed } from "@/hooks/useSocialFeed";
-import { LoadingError, LoadingRegion } from "@/components/loading/LoadingRegion";
+import { useAuth } from "@/hooks/useAuth";
+import { useQueryClient } from "@tanstack/react-query";
+import "@/components/social/social-feed.css";
+import {
+  LoadingError,
+  LoadingRegion,
+} from "@/components/loading/LoadingRegion";
 
 const Feed = () => {
-  const [activeTab, setActiveTab] = useState("posts");
+  const client = useQueryClient();
+  const { user, loading: authLoading } = useAuth();
+  const reader = authLoading ? null : user?.id ?? null;
+  const viewKey = ["feed-view", reader];
+  const [selection, setSelection] = useState<{
+    reader: string | null;
+    tab: string;
+  }>({ reader, tab: client.getQueryData<string>(viewKey) ?? "posts" });
+  const activeTab =
+    selection.reader === reader
+      ? selection.tab
+      : client.getQueryData<string>(viewKey) ?? "posts";
+  const setActiveTab = (tab: string) => {
+    client.setQueryData(viewKey, tab);
+    setSelection({ reader, tab });
+  };
   const [createOpen, setCreateOpen] = useState(false);
   const createTriggerRef = useRef<HTMLButtonElement>(null);
   const isMobile = useIsMobile();
-  const { activities, loading: activityLoading, refetchFeed } = useSocialFeed();
+  const activityFeed = useSocialFeed();
+  const { refetchFeed, refetchFeedAfterWrite } = activityFeed;
   const {
     posts,
     loading: postsLoading,
@@ -33,137 +56,178 @@ const Feed = () => {
     caughtUp,
     feedMode,
     refetchPosts,
+    refetchPostsAfterWrite,
     retryLastRequest,
     loadMore,
     toggleLike,
+    pendingUpdates,
+    showUpdates,
   } = usePosts();
 
   const handleRefresh = async () => {
-    await Promise.all([refetchFeed(), refetchPosts()]);
+    return activeTab === "activity" ? refetchFeed() : refetchPosts();
   };
 
   const createAction = (
-    <CreatePostDialogTrigger ref={createTriggerRef} compact={isMobile} onClick={() => setCreateOpen(true)} />
+    <CreatePostDialogTrigger
+      ref={createTriggerRef}
+      compact={isMobile}
+      onClick={() => setCreateOpen(true)}
+    />
   );
 
   return (
-    <MobileLayout>
+    <MobileLayout
+      scrollRestoration={{
+        key: `/feed:${reader ?? "resolving"}:${activeTab}`,
+        ready: activeTab === "activity" ? activityFeed.hasLoaded : postsLoaded,
+      }}
+    >
       {isMobile ? (
-        <MobileHeader title="Activity" action={createAction} />
+        <MobileHeader title="Feed" action={createAction} />
       ) : (
         <NativeHeader
-          title="Activity Feed"
+          title="Feed"
           subtitle="Posts and reading updates from your community"
           action={createAction}
           showUtilityActions
         />
       )}
-      <CreatePostDialog open={createOpen} onOpenChange={setCreateOpen} trigger={null} returnFocusRef={createTriggerRef}
-        onPostCreated={() => { void refetchFeed(); void refetchPosts(); }} />
+      <CreatePostDialog
+        open={createOpen}
+        onOpenChange={setCreateOpen}
+        trigger={null}
+        returnFocusRef={createTriggerRef}
+        onPostCreated={() => {
+          void refetchFeedAfterWrite();
+          void refetchPostsAfterWrite();
+        }}
+      />
 
       <PullToRefresh onRefresh={handleRefresh}>
-        <main className="app-page">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <section className="min-w-0 space-y-4">
-              <Card>
-                <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="min-w-0">
-                      <h2 className="font-display text-xl font-semibold">Community pulse</h2>
-                      <p className="font-sans text-sm text-muted-foreground">
-                        Share a quick update or catch up on recent reading activity.
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="w-full sm:w-auto">
-                  <TabsTrigger value="posts" className="gap-2">
-                    Posts
-                  </TabsTrigger>
-                  <TabsTrigger value="activity" className="gap-2">
-                    Activity
-                  </TabsTrigger>
+        <div className="app-page feed-page">
+          <section className="feed-frame" aria-label="Community feed">
+            <Tabs
+              value={activeTab}
+              onValueChange={setActiveTab}
+              className="w-full"
+            >
+              <div className="feed-controls">
+                <TabsList className="feed-tabs" aria-label="Feed views">
+                  <TabsTrigger value="posts">Posts</TabsTrigger>
+                  <TabsTrigger value="activity">Activity</TabsTrigger>
                 </TabsList>
+                <Button
+                  variant="ghost"
+                  disabled={
+                    activeTab === "activity"
+                      ? activityFeed.loading
+                      : postsLoading
+                  }
+                  onClick={() => {
+                    void handleRefresh();
+                  }}
+                >
+                  Refresh
+                </Button>
+              </div>
+              <p className="feed-scope">
+                {activeTab === "activity"
+                  ? "Friends' reading updates."
+                  : feedMode === "discovery"
+                  ? "Discover conversations from other readers."
+                  : "Conversations from you and the readers you follow."}
+              </p>
 
-                <TabsContent value="posts" forceMount hidden={activeTab !== "posts"} className="mt-4 space-y-3">
-                  <LoadingRegion loading={postsLoading && !postsLoaded} refreshing={postsLoading && postsLoaded} label="Loading posts" className="space-y-3">
-                  {postsError && <LoadingError message={postsError} onRetry={retryLastRequest} />}
+              <TabsContent
+                value="posts"
+                data-social-timeline="posts"
+                forceMount
+                hidden={activeTab !== "posts"}
+                className="mt-4 space-y-3"
+              >
+                <LoadingRegion
+                  loading={postsLoading && !postsLoaded}
+                  refreshing={postsLoading && postsLoaded}
+                  label="Loading posts"
+                  className="space-y-3"
+                >
+                  {postsError && (
+                    <LoadingError
+                      message={postsError}
+                      onRetry={retryLastRequest}
+                    />
+                  )}
                   {postsLoading && !postsLoaded ? (
                     <>
                       <PostCardSkeleton />
                       <PostCardSkeleton />
                     </>
                   ) : !postsLoaded ? null : posts.length === 0 ? (
-                    <EmptyFeedState />
+                    pendingUpdates > 0 ? null : (
+                      <EmptyFeedState />
+                    )
                   ) : (
                     posts.map((post) => (
-                      <PostCard
-                        key={post.id}
-                        post={post}
-                        active={activeTab === "posts"}
-                        onLike={toggleLike}
-                        onDelete={refetchPosts}
-                        onBlocked={refetchPosts}
-                      />
+                      <div key={post.id} data-social-item={post.id}>
+                        <PostCard
+                          post={post}
+                          active={activeTab === "posts"}
+                          onLike={toggleLike}
+                          onDelete={refetchPosts}
+                          onBlocked={refetchPosts}
+                        />
+                      </div>
                     ))
                   )}
 
+                  {pendingUpdates > 0 && (
+                    <>
+                      <p role="status" className="sr-only">
+                        {pendingUpdates} new posts available.
+                      </p>
+                      <Button variant="outline" onClick={showUpdates}>
+                        Show {pendingUpdates} new{" "}
+                        {pendingUpdates === 1 ? "post" : "posts"}
+                      </Button>
+                    </>
+                  )}
                   {postsLoaded && posts.length > 0 && (
                     <FeedPaginationState
                       hasMore={postsHasMore}
-                      loading={postsLoadingMore}
+                      loading={
+                        postsLoadingMore || postsLoading || pendingUpdates > 0
+                      }
                       caughtUp={caughtUp}
                       feedMode={feedMode}
                       onLoadMore={loadMore}
                     />
                   )}
-                  </LoadingRegion>
-                </TabsContent>
+                </LoadingRegion>
+              </TabsContent>
 
-                <TabsContent value="activity" className="mt-4">
-                  <ActivityFeed />
-                </TabsContent>
-              </Tabs>
-            </section>
-
-            <aside className="hidden space-y-4 lg:block">
-              <Card>
-                <CardContent className="space-y-4 p-4">
-                  <div>
-                    <Badge variant="outline">Today</Badge>
-                    <h2 className="mt-3 font-display text-lg font-semibold">At a glance</h2>
-                  </div>
-                  <PulseMetric
-                    label="Posts"
-                    value={postsLoading ? "-" : posts.length.toString()}
-                  />
-                  <PulseMetric
-                    label="Activity updates"
-                    value={activityLoading ? "-" : activities.length.toString()}
-                  />
-                  <PulseMetric
-                    label="Live surface"
-                    value="Community"
-                  />
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardContent className="space-y-3 p-4">
-                  <h2 className="font-display text-lg font-semibold">Good post ideas</h2>
-                  <div className="space-y-2 font-sans text-sm text-muted-foreground">
-                    <p>What you just finished.</p>
-                    <p>A quote worth saving.</p>
-                    <p>A question for readers with similar taste.</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </aside>
-          </div>
-        </main>
+              <TabsContent
+                value="activity"
+                className="mt-4"
+                data-social-timeline="activity"
+              >
+                <ActivityFeedContent feed={activityFeed} />
+              </TabsContent>
+            </Tabs>
+            <details className="feed-help">
+              <summary>About your feed</summary>
+              <p>
+                Posts start with the readers you follow; discovery appears when
+                there is more to explore. Reading activity is shared by
+                mutual-follow friends with activity sharing enabled.
+              </p>
+              <p>
+                Share a passage, a reading update, or a question with other
+                readers.
+              </p>
+            </details>
+          </section>
+        </div>
       </PullToRefresh>
     </MobileLayout>
   );
@@ -210,21 +274,6 @@ const FeedPaginationState = ({
     />
   );
 };
-
-const PulseMetric = ({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) => (
-  <div className="flex items-center justify-between gap-3 rounded-md border border-border/70 p-3">
-    <div className="flex items-center gap-2">
-      <span className="font-sans text-sm text-muted-foreground">{label}</span>
-    </div>
-    <span className="font-sans text-sm font-semibold">{value}</span>
-  </div>
-);
 
 const EmptyFeedState = () => (
   <PremiumEmptyState

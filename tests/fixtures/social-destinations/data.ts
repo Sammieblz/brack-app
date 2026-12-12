@@ -2,7 +2,10 @@ export * from '../live-composers/data';
 const calls: string[] = [];
 export const actions = calls;
 export const isConnectivityAvailable = () => true;
-export const booksRepo = { get: async () => null, upsertRemote: async () => {} };
+export const booksRepo = { get: async () => null, upsertRemote: async () => {},
+  // BookDetail hydrates through the current ownership-preserving repository API.
+  // This fixture has no pending local edits; the synthetic remote rows are canonical.
+  upsertRemoteManyPreservingLocal: async (_reader: string, rows: unknown[]) => rows };
 export const sessionsRepo = { list: async () => [] };
 export const progressRepo = { listRecords: async () => [], upsertRemoteMany: async () => {} };
 export const createLocalId = () => crypto.randomUUID();

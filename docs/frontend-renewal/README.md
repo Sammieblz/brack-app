@@ -2,7 +2,7 @@
 
 Date: 2026-09-27. Baseline commit: `8d3b35ecd778f30d52e40498509dc4beab056e42`.
 
-Current checkpoint: **[F13d2 notebook/list and guarded deletion](47-book-notebook.md), implemented and browser-verified within scope; delivery in the commit containing47.** Final evidence is71 new plus195 existing distinct browser passes (266 total),88 intentional skips,70 units/7 files, actual client and four fixture type targets, clean scoped lint and production build. The save suite includes57 unchanged passes plus three wording-only corrected cases; original diagnostics are retained. [Manifest](evidence/f13d2/verification.json) owns exact hashes/counts/limits; Graphify/Obsidian/census are refreshed. Parent F13d1 is committed/pushed as43b4588. **Next: [F14 social source preparation](48-social-source-preparation.md)**, then remaining main F14-F21 and open corrective/native/AT/performance/release gates. Continuous implementation/commit/push authorization persists; preserve the three unrelated native wrapper edits. This is not whole-renewal completion.
+Current checkpoint: **[F14a Feed and activity](49-feed-and-activity.md), implemented/browser-verified within scope; delivery authorized.**63 distinct new plus69 existing browser passes,51 units,types/lint/build,18 before/60 after captures and local graph/Obsidian/census evidence are recorded in49 and its manifest. New-page and stale repository-mock failures remain documented with passing corrected reruns; retries are not extra cases. Next is [F14b shared post conversations](50-post-conversations.md), source preparation only. Preserve Feed read/task ownership and the three unrelated native wrapper edits. Remaining F14 families,F15-F21 and corrective/native/AT/performance/contrast/legal/release gates are open. Continuous implementation/commit/push permission persists; no routine approval stop.
 
 ## Outcome
 
@@ -72,6 +72,7 @@ The user's later instructions supersede this plan. The plan's proposed behavior 
 | [46 - F13d1 journal composers](46-journal-composers.md) | Committed full/quick writing-first composers and actual-entry verification |
 | [47 - F13d2 book notebook](47-book-notebook.md) | Verified notebook/list reconstruction and guarded deletion outcomes |
 | [48 - F14 source preparation](48-social-source-preparation.md) | Next main family; verified entry map and required consumer trace, no application edits yet |
+| [49 - F14a Feed/activity](49-feed-and-activity.md) | Current source/baseline investigation, one live activity owner and complete reading/return-state scope |
 | [Fixture evidence](evidence/README.md) | Limited current-state visual inspection with screenshots and explicit limitations |
 
 ## User requirement traceability

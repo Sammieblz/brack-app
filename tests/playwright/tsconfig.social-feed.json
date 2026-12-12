@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.social-destinations.json",
+  "include": [
+    "social-feed.config.ts",
+    "../e2e/social-feed.spec.ts",
+    "../fixtures/social-feed/**/*.ts",
+    "../fixtures/social-feed/**/*.tsx",
+    "../../apps/client/src/vite-env.d.ts"
+  ]
+}

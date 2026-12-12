@@ -1,0 +1,104 @@
+{
+  "captures": [
+    {
+      "name": "chromium-baseline-Posts-phone-native.png",
+      "test": "baseline Posts phone-native",
+      "sha256": "972bbda1d5315da218094e7a07d94dc335b5a1bea9f56e40422f79c24ce05194"
+    },
+    {
+      "name": "chromium-baseline-Activity-phone-native.png",
+      "test": "baseline Activity phone-native",
+      "sha256": "0e63123e80c73d1ecf1ed6948e1ea63ea4ca09c1d81b818b5659f7ee06dc3377"
+    },
+    {
+      "name": "chromium-baseline-Posts-phone-browser.png",
+      "test": "baseline Posts phone-browser",
+      "sha256": "7173785e2c7003b9ebefedd4285c81984af4ed61b9f6089893a7d5ade7ff427c"
+    },
+    {
+      "name": "chromium-baseline-Activity-phone-browser.png",
+      "test": "baseline Activity phone-browser",
+      "sha256": "cfbc65b6853cd5777884504f6a5d276415e6baa9089b4a89409c6759db0640e4"
+    },
+    {
+      "name": "chromium-baseline-Posts-tablet.png",
+      "test": "baseline Posts tablet",
+      "sha256": "43e85a0aa36a39fdafcf8529b9da78576fdafc5f5c313b80f7d9dce2f92cecc6"
+    },
+    {
+      "name": "chromium-baseline-Activity-tablet.png",
+      "test": "baseline Activity tablet",
+      "sha256": "071040c417819d62370c8d918f096783403db05523e1a6f2fdd57f6accb77837"
+    },
+    {
+      "name": "chromium-baseline-Posts-desktop.png",
+      "test": "baseline Posts desktop",
+      "sha256": "8db015a9b79fc52abdcbbae7d71b726a37a164e1951563f812e7b1b1c1ac5312"
+    },
+    {
+      "name": "chromium-baseline-Activity-desktop.png",
+      "test": "baseline Activity desktop",
+      "sha256": "0c96017aeb0aeddc1c47dbc9e48ec06ca8f8888656a5ed2dd7fb74fe211e7e8d"
+    },
+    {
+      "name": "chromium-baseline-Posts-compact200.png",
+      "test": "baseline Posts compact200",
+      "sha256": "c416acd12c11c869b3c090878d4ee9b59138cc101695796af520b6ca40ce0d83"
+    },
+    {
+      "name": "chromium-baseline-Activity-compact200.png",
+      "test": "baseline Activity compact200",
+      "sha256": "28023852b06bd25c63e4b0c312491252771dffbd847a215b8841f4c518344968"
+    },
+    {
+      "name": "chromium-baseline-Posts-tablet200.png",
+      "test": "baseline Posts tablet200",
+      "sha256": "ea5a88cc7f3346533ac62208e9cd67d6ebed40c4ae6af3c7ca01fd7b7abb6a33"
+    },
+    {
+      "name": "chromium-baseline-Activity-tablet200.png",
+      "test": "baseline Activity tablet200",
+      "sha256": "6729d459d296f811a3715ea669995dbd894ee34854cea0006cb421ec154a9216"
+    },
+    {
+      "name": "chromium-baseline-Posts-landscape.png",
+      "test": "baseline Posts landscape",
+      "sha256": "9ec72044b6f288590f35c6c5fae9cafdb13f8d08fccaacad8aa7166a24ecdd3e"
+    },
+    {
+      "name": "chromium-baseline-Activity-landscape.png",
+      "test": "baseline Activity landscape",
+      "sha256": "6325272c1347f4773e03aa895ae2506b45e3017f9263fc29047834099a829480"
+    },
+    {
+      "name": "chromium-baseline-Posts-dark.png",
+      "test": "baseline Posts dark",
+      "sha256": "f08704dd251848981a024d57bbe2dbac7bb8e85c12711169e0ce3d6f1bd81dca"
+    },
+    {
+      "name": "chromium-baseline-Activity-dark.png",
+      "test": "baseline Activity dark",
+      "sha256": "2bea2f7c7b7ee4f18a60801662203784af2b84b8bc749f9cf4dd54660e3c76fb"
+    },
+    {
+      "name": "chromium-baseline-Posts-paper.png",
+      "test": "baseline Posts paper",
+      "sha256": "ee717241da1fdc7f3d72ffa54b87a68130b7f59e589793809324678c30d9f69f"
+    },
+    {
+      "name": "chromium-baseline-Activity-paper.png",
+      "test": "baseline Activity paper",
+      "sha256": "fc039e8df604eaf976e2745f5135396f81374fb2df09a6eb9e8e7b534d97fa57"
+    }
+  ],
+  "raw": "test-results/f14a-baseline.json",
+  "counts": {
+    "startTime": "2026-12-12T07:29:26.939Z",
+    "duration": 103816.033,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "returnReport": "test-results/f14a-baseline-return.json"
+}

@@ -1,0 +1,30 @@
+# F14b - Shared post conversations
+
+Status: **next child; source preparation only, no F14b application edits**. F14a/checkpoint [49](49-feed-and-activity.md) reconstructs Feed/Activity and retains read windows; it does not reconstruct shared posts, profiles or reviews. Verify its final commit through Git before treating an uncommitted worktree as a new baseline. Continue under the user's commit/push authorization. Preserve the three unrelated native wrapper edits.
+
+## Actual owners and source findings
+
+PostCard has three production JSX owners: Feed, PostDetail and UserProfile. BookClubDetail is graph-related and does not mount it. Preserve Feed's hoisted create task, force-mounted visited comment owners, reader-specific windows and truthful refresh. Preserve the actual navigation destinations, independent content links, comments, ActionSheet return focus, themes/fonts and Iconoir. Use S14 in the screen specifications, the [Feed contract](../ui-social-feed.md), action feedback, Back, adaptive overlays and existing CR01/CR02/CR06 evidence.
+
+Source verified before this child's implementation:
+
+- PostCard still wraps the conversation in a shared Card with badges, repeated border/shadow treatment and compact count-only actions. Its AvatarFallback inherits white text on a pale background. F14a's local activity fix intentionally does not change this shared avatar primitive.
+- Its report action currently displays a success toast without calling a reporting service. Do not preserve a fabricated success or invent a backend endpoint. Trace available reporting/support contracts before selecting an honest frontend behavior.
+- PostCard owns share/delete/block handlers. Sharing increments through sharePost before native share/clipboard completion; cancellation, mutation confirmation and external delivery need distinct outcomes. Delete has no confirmation in this source; block uses window.confirm. Trace actual services and ActionSheet dismissal/pending behavior before changing them.
+- PostCard's book attachment points to /book/:id without a viewer-copy field. Trace Post payload and BookDetail ownership; activity/catalog semantics from F14a are a precedent, not proof that this payload supplies the same ownership information. Club attachment destinations and review-related rich content remain independent.
+- PostDetail keys reads only by postId. Its optimistic like callback lacks a synchronous pending/reader/route ownership guard and closes over a post snapshot. Audit auth loading, replacement, not-found and retained refresh states as well as the displayed card. It also has a nested main landmark in the source inspected here.
+- UserProfile maps each post to user_has_liked:false and supplies onLike={() => {}}. The old destination test explicitly records that no-op; do not mistake that test for functional reactions. Trace tab data contracts and mutations before implementing a real reaction state. Its post delete/block callbacks also need explicit consumer dispositions.
+- CommentThread already has revision-owned drafts and failure/retry semantics. Its actual owners passed the F14a affected regressions; preserve those contracts through the new presentation. Full media, replies, pending writes and departure guards still require their actual live-consumer checks.
+
+These are source findings, not yet observed F14b screenshots or verified mutation outcomes. Do not claim a service vulnerability, successful report, cross-window transaction or physical native behavior from this list.
+
+## Next coherent implementation boundary
+
+1. Query the existing graph for PostCard/PostDetail/UserProfile and read the generated Obsidian source links, then verify exact JSX, enclosing auth/tab owners and service methods. Inspect all PostCard helpers and actual mutation responses; only its first sections have been read so far.
+2. Establish a complete post/detail/profile state and action map, including feature disabled, account resolution, denied/unavailable content, empty/loading/error/retained/paging, long rich/plain text, book/club attachments, failed image/video, current reaction state, pending/rejected/confirmed actions and comments/replies.
+3. Capture branded loaded-font mobile browser/native, tablet, desktop, short window, enlarged text and theme baselines through actual owners before reconstructing them. Existing destination and composer fixtures can be extended; synthetic APIs must remain controlled and must not send live social writes.
+4. Reconstruct a calm, readable conversation article and the actual detail frame, with named44px actions, useful timestamps/metadata, explicit media/destination behavior and disclosure of secondary actions. Preserve rich links/spoilers and readable book typography. Do not introduce whole-card interactive wrapping or decorative motion that delays confirmed actions.
+5. Complete the selected slice's real mutations and ownership rather than only restyling controls. Replace false/no-op actions with supported, truthful behavior. Keep pending state, duplicate suppression, retry, confirmation, reader/route ownership and post-mutation refresh independent of animation. If the service contract cannot support an action within frontend scope, record and expose that limit honestly without backend/schema invention.
+6. Verify all three actual callers and affected existing comments/composer/destination suites with Playwright. Test actual touch, Enter, modifier/new-tab, focus return, large-text wrapping/action clearance and reader changes; inspect before/after images. Preserve raw failures and deduplicate retries. Finish types/lint/build, maintained docs/skill, census, local AST/Obsidian evidence and a precise handoff before commit/push.
+
+F14 clubs/discussions/members/admin, Readers/profile and reviews/detail/composition remain separate unless a complete verified ownership map supports including a coherent second child. F15-F21 and corrective/native/AT/IME/performance/contrast/legal/release gates remain open. The original user request remains the goal; useful shared repairs are not whole-frontend completion.

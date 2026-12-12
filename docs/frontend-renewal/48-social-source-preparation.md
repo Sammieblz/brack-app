@@ -1,8 +1,8 @@
 # F14 — Social source preparation
 
-Status: **next main family; source preparation only, no F14 application changes**. Finish [notebook47](47-book-notebook.md) verification/delivery first. The parent [execution ticket](09-execution-plan.md) and S14–S16 in [screen specifications](05-screen-specifications.md) remain authoritative. No representative Feed fixture closes clubs/readers/reviews/profile requirements.
+Status: **F14a is implemented/browser-verified in [49](49-feed-and-activity.md); the next child is [F14b50](50-post-conversations.md).** This document preserves the source-preparation baseline before F14a. No representative Feed fixture closes clubs/readers/reviews/profile requirements.
 
-## Verified entry map, pending detailed inspection
+## Initial source baseline, superseded within49 scope
 
 Scoped Graphify Feed/PostCard/CreatePostDialog/useSocialFeed query identifies related symbols; verify actual JSX rather than treating a community/edge as a mounted consumer. Current source search `<PostCard\b` across all production TSX finds **three owners**: Feed, PostDetail and UserProfile. BookClubDetail is graph-related but does not mount PostCard. Shared PostCard changes need all three actual consumers and their auth/state parents. Source is unchanged from43b4588 for these files.
 

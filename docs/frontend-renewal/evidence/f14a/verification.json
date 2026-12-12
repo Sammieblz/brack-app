@@ -1,0 +1,3472 @@
+{
+  "ticket": "F14a",
+  "date": "2026-12-12",
+  "timezone": "America/New_York",
+  "parent": "454d93c527e4bf58228d60e7c0db84cc9206f1be",
+  "status": "implemented and browser-verified within recorded scope; commit/push authorized",
+  "scope": "Actual Feed/ActivityFeedContent/FeedItem read/presentation ownership; shared PostCard reconstruction remains F14b.",
+  "browser": {
+    "distinct": 63,
+    "passed": 63,
+    "effectiveCases": [
+      {
+        "title": "composition phone-native",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition phone-browser",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition tablet",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition desktop",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition compact200",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition tablet200",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition landscape",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition dark",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition paper",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "Activity uses one controller and center-tap profile returns to the same tab",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "opaque pages and scroll survive actual post detail and Back",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "activity book links use catalog intent and review uses actual destination",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "refresh acts on the visible activity and retains rows on failure",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "refresh stages new posts without moving the reading position",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "access rejection removes cached rows; loading and a replacement reader mask old rows",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "social-off keeps the production gate",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "initial failure, explicit retry, loaded empty refresh and malformed activity stay distinct",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "posts retries its opaque failed page without duplicates and reaches the end",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "activity retries its opaque failed page without duplicates and reaches the end",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "comment task and post task keep their DOM and drafts through tabs and width changes; publish once refreshes visible activity",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition phone-native",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition phone-browser",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition tablet",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition desktop",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition compact200",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition tablet200",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition landscape",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition dark",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition paper",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "Activity uses one controller and center-tap profile returns to the same tab",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "opaque pages and scroll survive actual post detail and Back",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "activity book links use catalog intent and review uses actual destination",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "refresh acts on the visible activity and retains rows on failure",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "refresh stages new posts without moving the reading position",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "access rejection removes cached rows; loading and a replacement reader mask old rows",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "social-off keeps the production gate",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "initial failure, explicit retry, loaded empty refresh and malformed activity stay distinct",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "posts retries its opaque failed page without duplicates and reaches the end",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "activity retries its opaque failed page without duplicates and reaches the end",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "comment task and post task keep their DOM and drafts through tabs and width changes; publish once refreshes visible activity",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition phone-native",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition phone-browser",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition tablet",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition desktop",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition compact200",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition tablet200",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition landscape",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition dark",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "composition paper",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "Activity uses one controller and center-tap profile returns to the same tab",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "opaque pages and scroll survive actual post detail and Back",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "activity book links use catalog intent and review uses actual destination",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "refresh acts on the visible activity and retains rows on failure",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "refresh stages new posts without moving the reading position",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "access rejection removes cached rows; loading and a replacement reader mask old rows",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "social-off keeps the production gate",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "initial failure, explicit retry, loaded empty refresh and malformed activity stay distinct",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "posts retries its opaque failed page without duplicates and reaches the end",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "activity retries its opaque failed page without duplicates and reaches the end",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "comment task and post task keep their DOM and drafts through tabs and width changes; publish once refreshes visible activity",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "center tap and Enter activate the named profile without conflicting gesture handlers",
+        "engine": "chromium",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "center tap and Enter activate the named profile without conflicting gesture handlers",
+        "engine": "webkit",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "title": "center tap and Enter activate the named profile without conflicting gesture handlers",
+        "engine": "firefox",
+        "expected": "passed",
+        "outcomes": [
+          {
+            "status": "passed"
+          }
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "file": "test-results/f14a-final.json",
+        "sha256": "fef0e17336bf5d2f33fd1e3dc2c929852f6406e5a780bcc472069a7ba44532f0",
+        "stats": {
+          "startTime": "2026-12-12T08:00:51.967Z",
+          "duration": 199022.264,
+          "expected": 62,
+          "skipped": 63,
+          "unexpected": 1,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "baseline Posts phone-native",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity phone-native",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts phone-browser",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity phone-browser",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts tablet",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity tablet",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts desktop",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity desktop",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts compact200",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity compact200",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts tablet200",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity tablet200",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts landscape",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity landscape",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts dark",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity dark",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts paper",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity paper",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline observes a second activity read owner when the tab opens",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline observes Activity reset after an actual profile visit and Back",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline observes a loaded post window reset after actual detail and Back",
+            "engine": "chromium",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts phone-native",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity phone-native",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts phone-browser",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity phone-browser",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts tablet",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity tablet",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts desktop",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity desktop",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts compact200",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity compact200",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts tablet200",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity tablet200",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts landscape",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity landscape",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts dark",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity dark",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts paper",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity paper",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline observes a second activity read owner when the tab opens",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline observes Activity reset after an actual profile visit and Back",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline observes a loaded post window reset after actual detail and Back",
+            "engine": "webkit",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts phone-native",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity phone-native",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts phone-browser",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity phone-browser",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts tablet",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity tablet",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts desktop",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity desktop",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts compact200",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity compact200",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts tablet200",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity tablet200",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts landscape",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity landscape",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts dark",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity dark",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Posts paper",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline Activity paper",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline observes a second activity read owner when the tab opens",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline observes Activity reset after an actual profile visit and Back",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "baseline observes a loaded post window reset after actual detail and Back",
+            "engine": "firefox",
+            "expected": "skipped",
+            "outcomes": [
+              {
+                "status": "skipped"
+              }
+            ]
+          },
+          {
+            "title": "composition phone-native",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition phone-browser",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition desktop",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition compact200",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet200",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition landscape",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition dark",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition paper",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Activity uses one controller and center-tap profile returns to the same tab",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "opaque pages and scroll survive actual post detail and Back",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "activity book links use catalog intent and review uses actual destination",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "failed",
+                "error": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('html')\nExpected: \"true\"\nReceived: \"\"\nTimeout:  15000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('html') with timeout 15000ms\n  - waiting for locator('html')\n    - waiting for \"http://127.0.0.1:8117/add-book?query=A%20Room%20of%20One%27s%20Own%20Virginia%20Woolf\" navigation to finish...\n    - navigated to \"http://127.0.0.1:8117/add-book?query=A%20Room%20of%20One%27s%20Own%20Virginia%20Woolf\"\n    - waiting for \"http://127.0.0.1:8117/add-book?query=A%20Room%20of%20One%27s%20Own%20Virginia%20Woolf\" navigation to finish...\n"
+              }
+            ]
+          },
+          {
+            "title": "refresh acts on the visible activity and retains rows on failure",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "refresh stages new posts without moving the reading position",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "access rejection removes cached rows; loading and a replacement reader mask old rows",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "social-off keeps the production gate",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "initial failure, explicit retry, loaded empty refresh and malformed activity stay distinct",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "posts retries its opaque failed page without duplicates and reaches the end",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "activity retries its opaque failed page without duplicates and reaches the end",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "comment task and post task keep their DOM and drafts through tabs and width changes; publish once refreshes visible activity",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition phone-native",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition phone-browser",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition desktop",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition compact200",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet200",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition landscape",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition dark",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition paper",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Activity uses one controller and center-tap profile returns to the same tab",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "opaque pages and scroll survive actual post detail and Back",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "activity book links use catalog intent and review uses actual destination",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "refresh acts on the visible activity and retains rows on failure",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "refresh stages new posts without moving the reading position",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "access rejection removes cached rows; loading and a replacement reader mask old rows",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "social-off keeps the production gate",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "initial failure, explicit retry, loaded empty refresh and malformed activity stay distinct",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "posts retries its opaque failed page without duplicates and reaches the end",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "activity retries its opaque failed page without duplicates and reaches the end",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "comment task and post task keep their DOM and drafts through tabs and width changes; publish once refreshes visible activity",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition phone-native",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition phone-browser",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition desktop",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition compact200",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet200",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition landscape",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition dark",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition paper",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Activity uses one controller and center-tap profile returns to the same tab",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "opaque pages and scroll survive actual post detail and Back",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "activity book links use catalog intent and review uses actual destination",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "refresh acts on the visible activity and retains rows on failure",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "refresh stages new posts without moving the reading position",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "access rejection removes cached rows; loading and a replacement reader mask old rows",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "social-off keeps the production gate",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "initial failure, explicit retry, loaded empty refresh and malformed activity stay distinct",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "posts retries its opaque failed page without duplicates and reaches the end",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "activity retries its opaque failed page without duplicates and reaches the end",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "comment task and post task keep their DOM and drafts through tabs and width changes; publish once refreshes visible activity",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "center tap and Enter activate the named profile without conflicting gesture handlers",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "center tap and Enter activate the named profile without conflicting gesture handlers",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "center tap and Enter activate the named profile without conflicting gesture handlers",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "test-results/f14a-reading.json",
+        "sha256": "07b57814814875cbea98ca4326acaf7dd1670c8a5dfae2b46862660c7d14797e",
+        "stats": {
+          "startTime": "2026-12-12T08:08:17.432Z",
+          "duration": 103931.22,
+          "expected": 36,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "composition phone-native",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition phone-browser",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition desktop",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition compact200",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet200",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition landscape",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition dark",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition paper",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "opaque pages and scroll survive actual post detail and Back",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "refresh stages new posts without moving the reading position",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition phone-native",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition phone-browser",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition desktop",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition compact200",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet200",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition landscape",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition dark",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition paper",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "opaque pages and scroll survive actual post detail and Back",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "refresh stages new posts without moving the reading position",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition phone-native",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition phone-browser",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition desktop",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition compact200",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition tablet200",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition landscape",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition dark",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "composition paper",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "opaque pages and scroll survive actual post detail and Back",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "refresh stages new posts without moving the reading position",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "center tap and Enter activate the named profile without conflicting gesture handlers",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "center tap and Enter activate the named profile without conflicting gesture handlers",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "center tap and Enter activate the named profile without conflicting gesture handlers",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "test-results/f14a-catalog-ready.json",
+        "sha256": "6effb7da97a98d7a2b5713bfb592b65d7be4ef89aa3f76cd30ce75979d4bec79",
+        "stats": {
+          "startTime": "2026-12-12T08:07:01.393Z",
+          "duration": 21990.3,
+          "expected": 3,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "activity book links use catalog intent and review uses actual destination",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "activity book links use catalog intent and review uses actual destination",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "activity book links use catalog intent and review uses actual destination",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "regressions": [
+      {
+        "file": "test-results/f14a-responsive-verified.json",
+        "sha256": "57393e74836790968ab2ec229bcb23f28c280f9435d81deaa1e4e3d1e8c4801a",
+        "stats": {
+          "startTime": "2026-12-12T08:11:07.170Z",
+          "duration": 147920.376,
+          "expected": 24,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "Feed post: same task, draft, selection and files survive all responsive headers",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: dirty dismissal keeps the real task, discard resets and refocuses replacement header",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: upload and write failures preserve draft, block duplicates/dismissal and retry once",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: account abandonment cannot publish after an old upload completes",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: route abandonment cannot publish after an old upload completes",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: nested select and link tasks own Back/Escape across a header replacement",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at large-text",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at short-height",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: same task, draft, selection and files survive all responsive headers",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: dirty dismissal keeps the real task, discard resets and refocuses replacement header",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: upload and write failures preserve draft, block duplicates/dismissal and retry once",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: account abandonment cannot publish after an old upload completes",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: route abandonment cannot publish after an old upload completes",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: nested select and link tasks own Back/Escape across a header replacement",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at large-text",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at short-height",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: same task, draft, selection and files survive all responsive headers",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: dirty dismissal keeps the real task, discard resets and refocuses replacement header",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: upload and write failures preserve draft, block duplicates/dismissal and retry once",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: account abandonment cannot publish after an old upload completes",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: route abandonment cannot publish after an old upload completes",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: nested select and link tasks own Back/Escape across a header replacement",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at large-text",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed post: genre selector first and last options remain reachable at short-height",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "test-results/f14a-comments-verified.json",
+        "sha256": "98bd58ad1451aef726a5970015a1ac6ed7cbb909bc22f8e6cb43860d3dd59e40",
+        "stats": {
+          "startTime": "2026-12-12T08:13:37.543Z",
+          "duration": 82636.057,
+          "expected": 30,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "Feed: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: live comment keeps a newer draft through pending submission and local collapse",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: failed comments and replies keep named errors, retry and newer reply text",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "Feed: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: actual parent tabs retain the comment owner, pending outcome and newer draft",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostDetail: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "UserProfile: keyboard return clears the sticky header and preserves draft and native caret behavior",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "test-results/f14a-destinations-corrected.json",
+        "sha256": "ba319a0e6d3c4111cfb0a117d9225ee9d48acb4bce8cb23eeb137f401114c396",
+        "stats": {
+          "startTime": "2026-12-12T08:17:39.418Z",
+          "duration": 61525.074,
+          "expected": 15,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "social-disabled routes retain the production FeatureGate",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /feed",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /posts/post-reading",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /users/reader-one?tab=posts",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "post club attachment arrives at the actual club",
+            "engine": "chromium",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "social-disabled routes retain the production FeatureGate",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /feed",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /posts/post-reading",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /users/reader-one?tab=posts",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "post club attachment arrives at the actual club",
+            "engine": "webkit",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "social-disabled routes retain the production FeatureGate",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /feed",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /posts/post-reading",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "PostCard destinations and independent comments at /users/reader-one?tab=posts",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "title": "post club attachment arrives at the actual club",
+            "engine": "firefox",
+            "expected": "passed",
+            "outcomes": [
+              {
+                "status": "passed"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "staleBoundaryRun": {
+      "file": "test-results/f14a-destinations-verified.json",
+      "sha256": "3dc80c2231028c508393e0510e2c16a7ac5a86cbe37fb63ce3040a4bbf34061d",
+      "stats": {
+        "startTime": "2026-12-12T08:15:02.503Z",
+        "duration": 123649.841,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 9,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "social-disabled routes retain the production FeatureGate",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostCard destinations and independent comments at /feed",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "failed",
+              "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\n"
+            }
+          ]
+        },
+        {
+          "title": "PostCard destinations and independent comments at /posts/post-reading",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "failed",
+              "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\n"
+            }
+          ]
+        },
+        {
+          "title": "PostCard destinations and independent comments at /users/reader-one?tab=posts",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "failed",
+              "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\n"
+            }
+          ]
+        },
+        {
+          "title": "post club attachment arrives at the actual club",
+          "engine": "chromium",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "social-disabled routes retain the production FeatureGate",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostCard destinations and independent comments at /feed",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "failed",
+              "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\n"
+            }
+          ]
+        },
+        {
+          "title": "PostCard destinations and independent comments at /posts/post-reading",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "failed",
+              "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\n"
+            }
+          ]
+        },
+        {
+          "title": "PostCard destinations and independent comments at /users/reader-one?tab=posts",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "failed",
+              "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\n"
+            }
+          ]
+        },
+        {
+          "title": "post club attachment arrives at the actual club",
+          "engine": "webkit",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "social-disabled routes retain the production FeatureGate",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "title": "PostCard destinations and independent comments at /feed",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "failed",
+              "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\n"
+            }
+          ]
+        },
+        {
+          "title": "PostCard destinations and independent comments at /posts/post-reading",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "failed",
+              "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\n"
+            }
+          ]
+        },
+        {
+          "title": "PostCard destinations and independent comments at /users/reader-one?tab=posts",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "failed",
+              "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'A Room of One’s Own', exact: true }).first()\n"
+            }
+          ]
+        },
+        {
+          "title": "post club attachment arrives at the actual club",
+          "engine": "firefox",
+          "expected": "passed",
+          "outcomes": [
+            {
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "regressionDistinct": 69,
+    "retryAccounting": "Final raw matrix retains 62 passes/1 Chromium catalog readiness failure/63 historical baseline skips. Reading rerun replaces 36 existing cases; catalog-ready rerun replaces the same 3 destination cases. The original destination regression has 6 passes/9 missing-repository-method failures; the controlled boundary was corrected and the same 15 unchanged assertions rerun. Do not add reruns to distinct counts."
+  },
+  "checks": {
+    "units": 51,
+    "unitFiles": 3,
+    "logs": [
+      {
+        "file": "test-results/f14a-delivery-client-types.log",
+        "sha256": "bb631d2709a19aa869af67234a0c6f41ec667f518d693e5ce3fd5815b5e020bf"
+      },
+      {
+        "file": "test-results/f14a-final-test-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "test-results/f14a-responsive-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "test-results/f14a-live-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "test-results/f14a-destinations-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "test-results/f14a-destinations-boundary-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "test-results/f14a-feed-boundary-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "test-results/f14a-boundary-lint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "test-results/f14a-final-test-lint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "test-results/f14a-frozen-units.log",
+        "sha256": "e624babe7ca1e8e84553d60b6d122098b6d6796a1337b51d4550f1178390c1e4"
+      },
+      {
+        "file": "test-results/f14a-delivery-build.log",
+        "sha256": "aaf30b74f4a2ba0faea775d0ba59547d8a47cede6a92defc34805ca359771cee"
+      },
+      {
+        "file": "test-results/f14a-skills-final.log",
+        "sha256": "714842eb3d5c600eea79f9ef506514ae945b2f38cd021bfa6cd4866c4db7b790"
+      },
+      {
+        "file": "test-results/f14a-census-permitted.log",
+        "sha256": "a9dfe0827f8a7fa2af234511fe4420bcd40e510c145411e37d2cdaa20c366e0e"
+      },
+      {
+        "file": "test-results/f14a-graph-delivery-update.log",
+        "sha256": "e1351943c48843d8134506af6561ac7e6b9ddd7baa5ce3efed433ef5cedab6cb"
+      },
+      {
+        "file": "test-results/f14a-graph-delivery-cluster.log",
+        "sha256": "bfd96f6c00e058f20e09a5f973b4e9a106f3dd90e2f8fe24247b3accf33d46dc"
+      },
+      {
+        "file": "test-results/f14a-graph-delivery-obsidian.log",
+        "sha256": "55e4dd287d8732bc23707f75afdeccd3b24d2eabfce8187064d88932c76b17a4"
+      },
+      {
+        "file": "test-results/f14a-graph-delivery-html.log",
+        "sha256": "bf722842595612028729851e90cb244cbad72b9798d74ea7b59b74dc363ce084"
+      }
+    ],
+    "skillValidation": "Installed YAML parser metadata plus local-link checks; official Python validator unavailable because PyYAML is missing.",
+    "buildLimits": "Existing large-chunk, outdated browser-data and Tailwind ambiguity warnings retained; no dependency or native synchronization."
+  },
+  "captures": {
+    "before": 18,
+    "after": 60,
+    "measurements": 60,
+    "reviewedFinal": [
+      "chromium-composition-phone-native-after-Activity.png",
+      "chromium-composition-phone-browser-after-Posts.png",
+      "chromium-composition-compact200-after-Activity.png",
+      "webkit-composition-compact200-after-Activity-reading.png",
+      "firefox-composition-tablet200-after-Activity-reading.png",
+      "chromium-composition-desktop-after-Activity.png",
+      "chromium-composition-dark-after-Activity.png",
+      "webkit-composition-paper-after-Activity.png"
+    ],
+    "reviewedBaseline": [
+      "chromium-baseline-Posts-phone-native.png",
+      "chromium-baseline-Activity-phone-native.png",
+      "chromium-baseline-Activity-compact200.png"
+    ],
+    "reviewNotes": "Final foreground initials corrected locally; author first words verified whole at enlarged text; large-text catalog action centers clear shell chrome. Shared PostCard remains generic with its original avatar contrast debt. Large-text sticky-header density remains a broader shell acceptance item."
+  },
+  "census": {
+    "routes": 39,
+    "modules": 555,
+    "presentation": 339,
+    "screens": 33,
+    "components": 302,
+    "presentationWithoutSourcePath": 52
+  },
+  "graph": {
+    "nodes": 11595,
+    "edges": 25346,
+    "communities": 780,
+    "sha256": "9cada3e0b74f5014413646966b2273b42a55bc5f9e8057606cffbabe36a26f40",
+    "obsidianNotes": 12370,
+    "htmlCommunityEdges": 1704,
+    "limits": "Local AST only; no label/model processing, cloud extraction, live introspection, hooks or watchers. Three existing Gradle syntax warnings retained. Native update exit 0. Export filename collisions preserved; the living checkpoint records pruning/collision counts."
+  },
+  "source": [
+    {
+      "file": ".codex/skills/brack-frontend-delivery/SKILL.md",
+      "sha256": "3729742e28f1f8beec33da336a125649e49a4f204a9287b9599fa1489b20cb66",
+      "lfNormalizedSha256": "6dfba894604514f95f3171f43eeabf4208cf6903a53e74c8043620c69b146214"
+    },
+    {
+      "file": "apps/client/src/components/social/ActivityFeed.tsx",
+      "sha256": "22e2542cfe6c693186ba1ae6bbdfa9c880c4004f19d18e17a83d6935cea8f319",
+      "lfNormalizedSha256": "22e2542cfe6c693186ba1ae6bbdfa9c880c4004f19d18e17a83d6935cea8f319"
+    },
+    {
+      "file": "apps/client/src/components/social/FeedItem.tsx",
+      "sha256": "d79f564108cf69011fc57a1e100029a0127ef92f5315251b7f1bbe9afdabd451",
+      "lfNormalizedSha256": "d79f564108cf69011fc57a1e100029a0127ef92f5315251b7f1bbe9afdabd451"
+    },
+    {
+      "file": "apps/client/src/components/social/social-feed.css",
+      "sha256": "16b7f2c9c7e515a47ae7fcacffe43cb4d87364a1160dd414dec9ee86b89b269f",
+      "lfNormalizedSha256": "16b7f2c9c7e515a47ae7fcacffe43cb4d87364a1160dd414dec9ee86b89b269f"
+    },
+    {
+      "file": "apps/client/src/hooks/usePosts.ts",
+      "sha256": "648bf8bfa2954133c8b069632888b94508d3684560afd5419c5d0fd1e7bb51b9",
+      "lfNormalizedSha256": "648bf8bfa2954133c8b069632888b94508d3684560afd5419c5d0fd1e7bb51b9"
+    },
+    {
+      "file": "apps/client/src/hooks/useSocialFeed.ts",
+      "sha256": "3876ca8c63c1d9178ce102a38903108044cd8cee765c9b69557e4c568cb154fe",
+      "lfNormalizedSha256": "3876ca8c63c1d9178ce102a38903108044cd8cee765c9b69557e4c568cb154fe"
+    },
+    {
+      "file": "apps/client/src/hooks/useSocialTimeline.ts",
+      "sha256": "5de021dc4376db4e8fe6f07f209cd0309459237fc36b55f4629b0ca653378ce4",
+      "lfNormalizedSha256": "5de021dc4376db4e8fe6f07f209cd0309459237fc36b55f4629b0ca653378ce4"
+    },
+    {
+      "file": "apps/client/src/hooks/useSocialTimeline.test.tsx",
+      "sha256": "2d42e0bbb1be75c77952057d990cf30da354aa172a5408c1d8791398b9f7a374",
+      "lfNormalizedSha256": "2d42e0bbb1be75c77952057d990cf30da354aa172a5408c1d8791398b9f7a374"
+    },
+    {
+      "file": "apps/client/src/hooks/social-loading.test.tsx",
+      "sha256": "a849ece0c9395e41676f7c8f46edfe186708e72a5ed2de73ff207e336ea5fbdf",
+      "lfNormalizedSha256": "6d8381a9eca8619ba9d9790e4d98258080d1f6b419ef23cc350d7310a16ba71b"
+    },
+    {
+      "file": "apps/client/src/screens/Feed.tsx",
+      "sha256": "689cc998a395ece40622e7fc17c371ccd7f14433124325864e1530ca7561342e",
+      "lfNormalizedSha256": "689cc998a395ece40622e7fc17c371ccd7f14433124325864e1530ca7561342e"
+    },
+    {
+      "file": "apps/client/src/screens/social-loading.test.tsx",
+      "sha256": "69252be7f2dcd7f16ae6786ae90eb1b45c6c56fcc433787d64706b18f84dba11",
+      "lfNormalizedSha256": "157dc3f5a61659c837be94cd25db05a535429c2879d39ddd9f1b69ce2e8cbaa9"
+    },
+    {
+      "file": "tests/e2e/social-feed.spec.ts",
+      "sha256": "5535db2ebc0d32a138fc015b68aca264e9009033f8a1d216b9c3e4d51128783c",
+      "lfNormalizedSha256": "5535db2ebc0d32a138fc015b68aca264e9009033f8a1d216b9c3e4d51128783c"
+    },
+    {
+      "file": "tests/fixtures/social-feed/api.ts",
+      "sha256": "b13947c9254a5bed860307b3cd140346841aa43ea721deb301114e91af5b5794",
+      "lfNormalizedSha256": "b13947c9254a5bed860307b3cd140346841aa43ea721deb301114e91af5b5794"
+    },
+    {
+      "file": "tests/fixtures/social-feed/data.ts",
+      "sha256": "0b7175b48d2f4d24f47c8a067048f55951542aa14ae7a440d1491d1409aea574",
+      "lfNormalizedSha256": "0b7175b48d2f4d24f47c8a067048f55951542aa14ae7a440d1491d1409aea574"
+    },
+    {
+      "file": "tests/fixtures/social-feed/main.tsx",
+      "sha256": "fba5a14c9aaad73627d7f50c28bef6c5c4f13acfdf6b9ced0dd3b0b94de88d6c",
+      "lfNormalizedSha256": "fba5a14c9aaad73627d7f50c28bef6c5c4f13acfdf6b9ced0dd3b0b94de88d6c"
+    },
+    {
+      "file": "tests/fixtures/social-feed/vite.config.ts",
+      "sha256": "21e6d822651f320824bb1733ed79ac0cdc96e597977ea3854b3995df47eb3b7a",
+      "lfNormalizedSha256": "21e6d822651f320824bb1733ed79ac0cdc96e597977ea3854b3995df47eb3b7a"
+    },
+    {
+      "file": "tests/fixtures/social-feed/index.html",
+      "sha256": "1dc8e46da3cae2c04b7f33c6f06aaf5259a4db31b77f81a22f54f6f75404abcb",
+      "lfNormalizedSha256": "1dc8e46da3cae2c04b7f33c6f06aaf5259a4db31b77f81a22f54f6f75404abcb"
+    },
+    {
+      "file": "tests/playwright/social-feed.config.ts",
+      "sha256": "b63a62f6686067a81216720d6a1332f81d31556d8acaee0874ace851a65d7a6e",
+      "lfNormalizedSha256": "b63a62f6686067a81216720d6a1332f81d31556d8acaee0874ace851a65d7a6e"
+    },
+    {
+      "file": "tests/playwright/tsconfig.social-feed.json",
+      "sha256": "4f921a3b3b5cdd3606785d3598cdde44ede3429d542a1e07e772924284a64a6f",
+      "lfNormalizedSha256": "4f921a3b3b5cdd3606785d3598cdde44ede3429d542a1e07e772924284a64a6f"
+    },
+    {
+      "file": "tests/fixtures/social-destinations/data.ts",
+      "sha256": "e290985483effa1df82854601729b29c4b84d18e1134c2eb905bcca0a93600db",
+      "lfNormalizedSha256": "e290985483effa1df82854601729b29c4b84d18e1134c2eb905bcca0a93600db"
+    }
+  ],
+  "limits": [
+    "Controlled synthetic read/write boundaries; no live posts, reactions or moderation writes.",
+    "Catalog destination is a query-intent receipt; review/post/profile arrivals use actual screens.",
+    "Cache/read windows and selected view are process memory; app reload/cache expiry can require a new head window. No offline social mutation or cross-window transaction guarantee.",
+    "Physical iOS/Android/tablet/foldable, IME, assistive technology, full-theme contrast, performance and legal/release gates remain open.",
+    "Remaining F14 shared post/profile/club/review families, F15-F21 and corrective queue remain open.",
+    "Three unrelated native wrapper edits preserved outside the commit."
+  ]
+}

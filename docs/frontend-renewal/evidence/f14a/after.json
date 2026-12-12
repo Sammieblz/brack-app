@@ -1,0 +1,2149 @@
+{
+  "report": "test-results/f14a-reading.json",
+  "captures": [
+    {
+      "name": "chromium-composition-phone-native-after-Posts.png",
+      "test": "composition phone-native",
+      "engine": "chromium",
+      "sha256": "2a6e4161bf51fcfb93af25cd590be5f7d573b54b0625db21bd57448dccf2b79f"
+    },
+    {
+      "name": "chromium-composition-phone-native-after-Activity.png",
+      "test": "composition phone-native",
+      "engine": "chromium",
+      "sha256": "72819e971cbb57284bba2fdf63e3688e17c5d54f5aba223a12d2426bcb43e609"
+    },
+    {
+      "name": "chromium-composition-phone-browser-after-Posts.png",
+      "test": "composition phone-browser",
+      "engine": "chromium",
+      "sha256": "55a402f96e04938ec3e1466677211dd858d1b411fdd72821587087372e4a7ac3"
+    },
+    {
+      "name": "chromium-composition-phone-browser-after-Activity.png",
+      "test": "composition phone-browser",
+      "engine": "chromium",
+      "sha256": "4d3f4f88f594e55ad288fbe62eb92aebd5f6b0c0ffd5a09b84d9ffb3f11623a5"
+    },
+    {
+      "name": "chromium-composition-tablet-after-Posts.png",
+      "test": "composition tablet",
+      "engine": "chromium",
+      "sha256": "22dcddc255ddf405acb066d3d4d8b4a9023a5949b0830292cbfbdd6829d3abd5"
+    },
+    {
+      "name": "chromium-composition-tablet-after-Activity.png",
+      "test": "composition tablet",
+      "engine": "chromium",
+      "sha256": "e829aac7daf6ab362af77a6c752225464e4eda7322087fb12151997b52f1e1e8"
+    },
+    {
+      "name": "chromium-composition-desktop-after-Posts.png",
+      "test": "composition desktop",
+      "engine": "chromium",
+      "sha256": "badc33c581c1013d3b0484ec23bfbde2e39988eb861c01daa31b185f120a2d8d"
+    },
+    {
+      "name": "chromium-composition-desktop-after-Activity.png",
+      "test": "composition desktop",
+      "engine": "chromium",
+      "sha256": "571a4c6b45e4f3c82b05029269b3f886d47172d3ca26c898f32b17c60c8eb72d"
+    },
+    {
+      "name": "chromium-composition-compact200-after-Posts.png",
+      "test": "composition compact200",
+      "engine": "chromium",
+      "sha256": "5089aeaa1da17474bafe2bdc9a4099e3382fd321577b1f01ad8cc77b260a36ec"
+    },
+    {
+      "name": "chromium-composition-compact200-after-Activity.png",
+      "test": "composition compact200",
+      "engine": "chromium",
+      "sha256": "59c6ebeff66953b89811c23ae3e60f7ee41cf911f45e0260031904634b2005d3"
+    },
+    {
+      "name": "chromium-composition-compact200-after-Activity-reading.png",
+      "test": "composition compact200",
+      "engine": "chromium",
+      "sha256": "d786392f54a8e869d56ca870ce9e50529cf3bdf27f4a0d67a8a76408dba0cdbb"
+    },
+    {
+      "name": "chromium-composition-tablet200-after-Posts.png",
+      "test": "composition tablet200",
+      "engine": "chromium",
+      "sha256": "d1f8f7de5e13ad2756ca51911aaeb406141da6ba2100c6ab7cdef43ef31e6406"
+    },
+    {
+      "name": "chromium-composition-tablet200-after-Activity.png",
+      "test": "composition tablet200",
+      "engine": "chromium",
+      "sha256": "d884dd3d78cf03dd84934155f4dbb4bf32adb6d7ca11b4e0670209fa52af80f8"
+    },
+    {
+      "name": "chromium-composition-tablet200-after-Activity-reading.png",
+      "test": "composition tablet200",
+      "engine": "chromium",
+      "sha256": "2a1bcb483db330f9a92d5bb46648c0e1d904d21f7f02c0dcee7c81692b459c83"
+    },
+    {
+      "name": "chromium-composition-landscape-after-Posts.png",
+      "test": "composition landscape",
+      "engine": "chromium",
+      "sha256": "c7d1b97d0e4ee71fb84af3489a1912fff01b55079a7cb2a8681de5c1c40db3c1"
+    },
+    {
+      "name": "chromium-composition-landscape-after-Activity.png",
+      "test": "composition landscape",
+      "engine": "chromium",
+      "sha256": "3d5879313dd4cafef0dd04132e332339014f6d144b1a9e1ee61374b9b3c850a3"
+    },
+    {
+      "name": "chromium-composition-dark-after-Posts.png",
+      "test": "composition dark",
+      "engine": "chromium",
+      "sha256": "a6f76cdd1660b3b15bcd141d2323088481c2caaf0bae11ac9e96788a023c9f58"
+    },
+    {
+      "name": "chromium-composition-dark-after-Activity.png",
+      "test": "composition dark",
+      "engine": "chromium",
+      "sha256": "b1c02c7e682d0300aa40849ca8fd3e5da3fa1e36abddbc828b3808b4c4b0f6f6"
+    },
+    {
+      "name": "chromium-composition-paper-after-Posts.png",
+      "test": "composition paper",
+      "engine": "chromium",
+      "sha256": "120cdd04d3761b8afb8d6d11ccfa8f91ad479a5b3c9ed6e1e72be44edef74bc9"
+    },
+    {
+      "name": "chromium-composition-paper-after-Activity.png",
+      "test": "composition paper",
+      "engine": "chromium",
+      "sha256": "5faa41fbf515c2fd657303eb36a0d1ca9daf80d54459b6d68520b10e769d8179"
+    },
+    {
+      "name": "webkit-composition-phone-native-after-Posts.png",
+      "test": "composition phone-native",
+      "engine": "webkit",
+      "sha256": "ef25f9d533844af9af7db3bdebf7ced2722c425db2d5a1c4a16953221cc067a4"
+    },
+    {
+      "name": "webkit-composition-phone-native-after-Activity.png",
+      "test": "composition phone-native",
+      "engine": "webkit",
+      "sha256": "8da0a08ca25f9880ab55fd6137ed479b95c67b02ecac85c38e5c58b3880d1d82"
+    },
+    {
+      "name": "webkit-composition-phone-browser-after-Posts.png",
+      "test": "composition phone-browser",
+      "engine": "webkit",
+      "sha256": "1832795c325df903bf2951605373d01d1f058c7e9ab9e8e512e6ed972b2f8906"
+    },
+    {
+      "name": "webkit-composition-phone-browser-after-Activity.png",
+      "test": "composition phone-browser",
+      "engine": "webkit",
+      "sha256": "a30aed02f95ce6f060ead1af005949d8611aea07089a1fd025122a803189088c"
+    },
+    {
+      "name": "webkit-composition-tablet-after-Posts.png",
+      "test": "composition tablet",
+      "engine": "webkit",
+      "sha256": "d7a83810d122f4ca917f417883ba4e34e36c589c3b6a9a9f6a4a53aa22d7a691"
+    },
+    {
+      "name": "webkit-composition-tablet-after-Activity.png",
+      "test": "composition tablet",
+      "engine": "webkit",
+      "sha256": "4268d8f63d95b50cbe0efd50f7a33818c5680b63ebf055fe7835c41fa5d3f81c"
+    },
+    {
+      "name": "webkit-composition-desktop-after-Posts.png",
+      "test": "composition desktop",
+      "engine": "webkit",
+      "sha256": "c8b9a9c864f9bea7d59d268d4050ed412a98dc8a8f7b1b55197c83a0e3d09b2c"
+    },
+    {
+      "name": "webkit-composition-desktop-after-Activity.png",
+      "test": "composition desktop",
+      "engine": "webkit",
+      "sha256": "bafdd379d4ebfeb8851c1012bee633bff2cdc30256e602f32083fd5d74eb6b36"
+    },
+    {
+      "name": "webkit-composition-compact200-after-Posts.png",
+      "test": "composition compact200",
+      "engine": "webkit",
+      "sha256": "7fba55c30205bd9599135587ef7364292ea12c7758f7ee42a213bb588ba0905e"
+    },
+    {
+      "name": "webkit-composition-compact200-after-Activity.png",
+      "test": "composition compact200",
+      "engine": "webkit",
+      "sha256": "09f296428bc5de10616b35118f7624732a881bc1c01d23d30d894c30eade33a4"
+    },
+    {
+      "name": "webkit-composition-compact200-after-Activity-reading.png",
+      "test": "composition compact200",
+      "engine": "webkit",
+      "sha256": "a7af5266ccd928edeb326fa2fc068d24194276dea87a5f101fce3e5e30bf722a"
+    },
+    {
+      "name": "webkit-composition-tablet200-after-Posts.png",
+      "test": "composition tablet200",
+      "engine": "webkit",
+      "sha256": "a84021958ae7ccc1636b86ac1ceb12fcd7eeb1f0b6998af681f0db0a63d7eed3"
+    },
+    {
+      "name": "webkit-composition-tablet200-after-Activity.png",
+      "test": "composition tablet200",
+      "engine": "webkit",
+      "sha256": "a565c3d885af2a665b3e2d880028bcf3f140e0c8f43060ca1125be7aa02450eb"
+    },
+    {
+      "name": "webkit-composition-tablet200-after-Activity-reading.png",
+      "test": "composition tablet200",
+      "engine": "webkit",
+      "sha256": "0dda1c7acb6d1125c35a33bc19e5e44a71536cd18f7de3a10363ddc7ff5acfe2"
+    },
+    {
+      "name": "webkit-composition-landscape-after-Posts.png",
+      "test": "composition landscape",
+      "engine": "webkit",
+      "sha256": "05a1580b3e520d0ea78125fb5f6c9d3159189f57c3ac79c2e757c9b4962b9e2f"
+    },
+    {
+      "name": "webkit-composition-landscape-after-Activity.png",
+      "test": "composition landscape",
+      "engine": "webkit",
+      "sha256": "29bdeeb78e6d1aefd62ed1f5259456dfb46388b2e010356482cf13d8a58f0a74"
+    },
+    {
+      "name": "webkit-composition-dark-after-Posts.png",
+      "test": "composition dark",
+      "engine": "webkit",
+      "sha256": "dee038e7ebc066eb57f1dd2f7b1d44ed95fdabc0d7c6d07ed637ee9e01daa861"
+    },
+    {
+      "name": "webkit-composition-dark-after-Activity.png",
+      "test": "composition dark",
+      "engine": "webkit",
+      "sha256": "2e82965d37d62830119127d4eb6e5ecec7a72045b5cf3ea3e20bcb3d0afc5d6c"
+    },
+    {
+      "name": "webkit-composition-paper-after-Posts.png",
+      "test": "composition paper",
+      "engine": "webkit",
+      "sha256": "818e09a3a7329cea83d7e5c1407caf42f1e9a47e85366cbe63ce3eeb4767b96d"
+    },
+    {
+      "name": "webkit-composition-paper-after-Activity.png",
+      "test": "composition paper",
+      "engine": "webkit",
+      "sha256": "8666e1e0fcff5cde115bef6b15393c99635586218aecc61dac4abaf767e45b43"
+    },
+    {
+      "name": "firefox-composition-phone-native-after-Posts.png",
+      "test": "composition phone-native",
+      "engine": "firefox",
+      "sha256": "1e02f74bd5f42718ab936a1f9b9302d315765e099275cd07de5ad49e9281f9aa"
+    },
+    {
+      "name": "firefox-composition-phone-native-after-Activity.png",
+      "test": "composition phone-native",
+      "engine": "firefox",
+      "sha256": "7b26faacf2523a2f1362162c094376b29407cb4952e6448974517a95f09dba73"
+    },
+    {
+      "name": "firefox-composition-phone-browser-after-Posts.png",
+      "test": "composition phone-browser",
+      "engine": "firefox",
+      "sha256": "0b1f0440e15f07f5ddf4986ecc228ecbe540f5dd5100ab15368a2cc10ee0aecb"
+    },
+    {
+      "name": "firefox-composition-phone-browser-after-Activity.png",
+      "test": "composition phone-browser",
+      "engine": "firefox",
+      "sha256": "09eab028b6550e438b2f59f104492d45357175ee8341b49c143ecc90da72ab8d"
+    },
+    {
+      "name": "firefox-composition-tablet-after-Posts.png",
+      "test": "composition tablet",
+      "engine": "firefox",
+      "sha256": "a6e0bca8c3a810073e7048b7107cd6e0609739a40765127b3547a9525306fc26"
+    },
+    {
+      "name": "firefox-composition-tablet-after-Activity.png",
+      "test": "composition tablet",
+      "engine": "firefox",
+      "sha256": "51ab5fd2abda6a2641420c98439c35d9476e57b208f5dddb00fdb45cb2ef5653"
+    },
+    {
+      "name": "firefox-composition-desktop-after-Posts.png",
+      "test": "composition desktop",
+      "engine": "firefox",
+      "sha256": "086950d4fa46ffba99edf019083ac4591d5bd4fcc8fdde2c692912953fc03559"
+    },
+    {
+      "name": "firefox-composition-desktop-after-Activity.png",
+      "test": "composition desktop",
+      "engine": "firefox",
+      "sha256": "6e44a51d34d5c989cc5660cf6be6bd585d78a466ac89d1d4f07d6c1f0142f32a"
+    },
+    {
+      "name": "firefox-composition-compact200-after-Posts.png",
+      "test": "composition compact200",
+      "engine": "firefox",
+      "sha256": "d37f2cbaea65e39c1bae190f1eed88260692798572b7e81cc000ef19580f335f"
+    },
+    {
+      "name": "firefox-composition-compact200-after-Activity.png",
+      "test": "composition compact200",
+      "engine": "firefox",
+      "sha256": "bb0ad7d130f0f700e6838591a1cb3003e7a777ef9c9f8b2b57d642c046195ef6"
+    },
+    {
+      "name": "firefox-composition-compact200-after-Activity-reading.png",
+      "test": "composition compact200",
+      "engine": "firefox",
+      "sha256": "d6cf5133d1667d534164e7023b03ab8f847c440b30bcd6447646b4391b90faeb"
+    },
+    {
+      "name": "firefox-composition-tablet200-after-Posts.png",
+      "test": "composition tablet200",
+      "engine": "firefox",
+      "sha256": "84f91eea13ad5da153bd15ecd5037d3004c13436c2c92551b7c24b405ac5d121"
+    },
+    {
+      "name": "firefox-composition-tablet200-after-Activity.png",
+      "test": "composition tablet200",
+      "engine": "firefox",
+      "sha256": "837a76675878febf86e0eb11c4d1ba2d04900df03b1747c682c38ea765cf2ec2"
+    },
+    {
+      "name": "firefox-composition-tablet200-after-Activity-reading.png",
+      "test": "composition tablet200",
+      "engine": "firefox",
+      "sha256": "1e5ca872163140bf35461693e39c986c47622a882db067b3ff11839de275d769"
+    },
+    {
+      "name": "firefox-composition-landscape-after-Posts.png",
+      "test": "composition landscape",
+      "engine": "firefox",
+      "sha256": "f4e03210c7d0630fd79500b0e63bbacd4cfbec452439af6caa049663cb871e8b"
+    },
+    {
+      "name": "firefox-composition-landscape-after-Activity.png",
+      "test": "composition landscape",
+      "engine": "firefox",
+      "sha256": "5efe96549fe8680499d87fbdb912639b1be17a08660c0cf11df41b978a9b37a9"
+    },
+    {
+      "name": "firefox-composition-dark-after-Posts.png",
+      "test": "composition dark",
+      "engine": "firefox",
+      "sha256": "dbf93eb27d126ff800e372ddbe0193f0c8d2a161dbb0170dd2a223c05739224d"
+    },
+    {
+      "name": "firefox-composition-dark-after-Activity.png",
+      "test": "composition dark",
+      "engine": "firefox",
+      "sha256": "79c8c1d09d701fca5e685a088651cda8eb8a37f2c278b8a7b77be5aa7d37db42"
+    },
+    {
+      "name": "firefox-composition-paper-after-Posts.png",
+      "test": "composition paper",
+      "engine": "firefox",
+      "sha256": "c98402a31754f0f1d8c8658156bcdedc5597e2b0dcfad76561384a4a4cf130c4"
+    },
+    {
+      "name": "firefox-composition-paper-after-Activity.png",
+      "test": "composition paper",
+      "engine": "firefox",
+      "sha256": "c5d869a5b500f7fc8327d80cef40a8ffe495e93f98eef8a9958d4d0d2cb27936"
+    }
+  ],
+  "measurements": [
+    {
+      "test": "composition phone-native",
+      "engine": "chromium",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition phone-native",
+      "engine": "chromium",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition phone-browser",
+      "engine": "chromium",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition phone-browser",
+      "engine": "chromium",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition tablet",
+      "engine": "chromium",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition tablet",
+      "engine": "chromium",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition desktop",
+      "engine": "chromium",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          1280,
+          1280
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition desktop",
+      "engine": "chromium",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          1280,
+          1280
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition compact200",
+      "engine": "chromium",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          320,
+          320
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition compact200",
+      "engine": "chromium",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          320,
+          320
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "32px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "34px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "26px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition compact200",
+      "engine": "chromium",
+      "name": "large-text-reading-target",
+      "value": {
+        "height": 51.1875,
+        "clear": true
+      }
+    },
+    {
+      "test": "composition tablet200",
+      "engine": "chromium",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition tablet200",
+      "engine": "chromium",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "32px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "34px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "26px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition tablet200",
+      "engine": "chromium",
+      "name": "large-text-reading-target",
+      "value": {
+        "height": 51.1875,
+        "clear": true
+      }
+    },
+    {
+      "test": "composition landscape",
+      "engine": "chromium",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          844,
+          844
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition landscape",
+      "engine": "chromium",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          844,
+          844
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition dark",
+      "engine": "chromium",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition dark",
+      "engine": "chromium",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgb(46, 37, 31)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(184, 175, 148)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgb(46, 37, 31)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition paper",
+      "engine": "chromium",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition paper",
+      "engine": "chromium",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgb(243, 237, 221)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(117, 99, 82)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgb(243, 237, 221)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition phone-native",
+      "engine": "webkit",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition phone-native",
+      "engine": "webkit",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition phone-browser",
+      "engine": "webkit",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition phone-browser",
+      "engine": "webkit",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition tablet",
+      "engine": "webkit",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition tablet",
+      "engine": "webkit",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition desktop",
+      "engine": "webkit",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          1280,
+          1280
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition desktop",
+      "engine": "webkit",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          1280,
+          1280
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition compact200",
+      "engine": "webkit",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          320,
+          320
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition compact200",
+      "engine": "webkit",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          320,
+          320
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "32px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "34px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "26px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition compact200",
+      "engine": "webkit",
+      "name": "large-text-reading-target",
+      "value": {
+        "height": 51.1875,
+        "clear": true
+      }
+    },
+    {
+      "test": "composition tablet200",
+      "engine": "webkit",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition tablet200",
+      "engine": "webkit",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "32px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "34px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "26px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition tablet200",
+      "engine": "webkit",
+      "name": "large-text-reading-target",
+      "value": {
+        "height": 51.1875,
+        "clear": true
+      }
+    },
+    {
+      "test": "composition landscape",
+      "engine": "webkit",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          844,
+          844
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition landscape",
+      "engine": "webkit",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          844,
+          844
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition dark",
+      "engine": "webkit",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition dark",
+      "engine": "webkit",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgb(46, 37, 31)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(184, 175, 148)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgb(46, 37, 31)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition paper",
+      "engine": "webkit",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition paper",
+      "engine": "webkit",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgb(243, 237, 221)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(117, 99, 82)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgb(243, 237, 221)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition phone-native",
+      "engine": "firefox",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition phone-native",
+      "engine": "firefox",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition phone-browser",
+      "engine": "firefox",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition phone-browser",
+      "engine": "firefox",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition tablet",
+      "engine": "firefox",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition tablet",
+      "engine": "firefox",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition desktop",
+      "engine": "firefox",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          1280,
+          1280
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition desktop",
+      "engine": "firefox",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          1280,
+          1280
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition compact200",
+      "engine": "firefox",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          320,
+          320
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition compact200",
+      "engine": "firefox",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          320,
+          320
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "32px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "34px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "26px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition compact200",
+      "engine": "firefox",
+      "name": "large-text-reading-target",
+      "value": {
+        "height": 51.19999694824219,
+        "clear": true
+      }
+    },
+    {
+      "test": "composition tablet200",
+      "engine": "firefox",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition tablet200",
+      "engine": "firefox",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "32px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "34px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "26px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "28px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition tablet200",
+      "engine": "firefox",
+      "name": "large-text-reading-target",
+      "value": {
+        "height": 51.20001220703125,
+        "clear": true
+      }
+    },
+    {
+      "test": "composition landscape",
+      "engine": "firefox",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          844,
+          844
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition landscape",
+      "engine": "firefox",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          844,
+          844
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(124, 113, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(40, 38, 36)",
+            "background": "rgb(247, 246, 243)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition dark",
+      "engine": "firefox",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition dark",
+      "engine": "firefox",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          390,
+          390
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgb(46, 37, 31)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(184, 175, 148)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(255, 252, 245)",
+            "background": "rgb(46, 37, 31)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    },
+    {
+      "test": "composition paper",
+      "engine": "firefox",
+      "name": "Posts-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": []
+      }
+    },
+    {
+      "test": "composition paper",
+      "engine": "firefox",
+      "name": "Activity-measurement",
+      "value": {
+        "root": [
+          834,
+          834
+        ],
+        "rows": 7,
+        "overflow": [],
+        "typography": [
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgb(243, 237, 221)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          },
+          {
+            "selector": "activity-name",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "16px"
+          },
+          {
+            "selector": "activity-book-title",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "Merriweather, serif",
+            "size": "17px"
+          },
+          {
+            "selector": "",
+            "foreground": "rgb(117, 99, 82)",
+            "background": "rgba(0, 0, 0, 0)",
+            "font": "\"Inter\", system-ui, -apple-system, sans-serif",
+            "size": "13px"
+          },
+          {
+            "selector": "font-sans flex h-full w-full items-center justify-center rounded-full bg-muted text-white font-semibold text-sm transition-colors duration-200 activity-avatar-fallback",
+            "foreground": "rgb(50, 38, 26)",
+            "background": "rgb(243, 237, 221)",
+            "font": "Inter, system-ui, -apple-system, sans-serif",
+            "size": "14px"
+          }
+        ]
+      }
+    }
+  ]
+}

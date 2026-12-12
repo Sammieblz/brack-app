@@ -1,12 +1,12 @@
 {
-  "baseline": "43b4588d96dae55ce248cbee8232d5c490a0d983",
+  "baseline": "454d93c527e4bf58228d60e7c0db84cc9206f1be",
   "method": "TypeScript AST static local import/literal dynamic-import reachability, JSX Route declarations, git commit file lists. No runtime, branches, feature-gate, tree-shaking, fixture alias/mock or per-export analysis. Declaration-level type-only imports are excluded; inline named type imports can still contribute edges. Import references and changed files do not establish review, runtime execution or passing tests. Unreachable means no source import path from main.tsx; verify before deletion. routeImportReachability follows route JSX owners, not their App-owned global ancestors: an empty route list does not exclude global rendering (e.g. Toaster, JournalPromptHandler, JourneyLevelUpObserver).",
   "counts": {
     "routes": 39,
-    "modules": 553,
-    "presentation": 338,
+    "modules": 555,
+    "presentation": 339,
     "screens": 33,
-    "components": 301,
+    "components": 302,
     "presentationWithoutSourcePath": 52
   },
   "commits": {
@@ -2783,7 +2783,8 @@
       "directTestImporters": [
         "apps/client/src/screens/navigation-recovery.test.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
-        "tests/fixtures/social-destinations/main.tsx"
+        "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -7392,7 +7393,8 @@
         "tests/fixtures/responsive-composers/main.tsx",
         "tests/fixtures/route-recovery/main.tsx",
         "tests/fixtures/settings-continuity/main.tsx",
-        "tests/fixtures/social-destinations/main.tsx"
+        "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx"
       ],
       "changedIn": [
         "F09"
@@ -7953,16 +7955,14 @@
         "apps/client/src/components/loading/LoadingRegion.tsx",
         "apps/client/src/components/skeletons/FeedSkeleton.tsx",
         "apps/client/src/components/social/FeedItem.tsx",
-        "apps/client/src/components/ui/app-icon.tsx",
         "apps/client/src/components/ui/button.tsx",
-        "apps/client/src/config/iconography.ts",
         "apps/client/src/hooks/useSocialFeed.ts"
       ],
       "importedBy": [
         "apps/client/src/screens/Feed.tsx"
       ],
       "jsx": [
-        "AppIcon",
+        "ActivityFeedContent",
         "Button",
         "EmptyActivity",
         "FeedItem",
@@ -7970,8 +7970,7 @@
         "LoadingError",
         "LoadingRegion",
         "div",
-        "p",
-        "span"
+        "p"
       ],
       "directTestImporters": [
         "apps/client/src/screens/social-loading.test.tsx"
@@ -8106,10 +8105,9 @@
       "path": "apps/client/src/components/social/FeedItem.tsx",
       "role": "component",
       "imports": [
+        "apps/client/src/components/social/social-feed.css",
         "apps/client/src/components/ui/avatar.tsx",
-        "apps/client/src/components/ui/badge.tsx",
-        "apps/client/src/components/ui/card.tsx",
-        "apps/client/src/hooks/useSocialFeed.ts"
+        "apps/client/src/hooks/useAuth.ts"
       ],
       "importedBy": [
         "apps/client/src/components/social/ActivityFeed.tsx"
@@ -8118,18 +8116,15 @@
         "Avatar",
         "AvatarFallback",
         "AvatarImage",
-        "Badge",
-        "Book",
-        "Card",
-        "CardContent",
-        "List",
-        "Star",
-        "Trophy",
-        "UserPlus",
+        "Icon",
+        "Link",
+        "article",
         "div",
+        "header",
         "img",
         "p",
-        "span"
+        "span",
+        "time"
       ],
       "directTestImporters": [],
       "changedIn": [],
@@ -8395,6 +8390,22 @@
       "routeImportReachability": [
         "/book/:id",
         "/reviews"
+      ]
+    },
+    {
+      "path": "apps/client/src/components/social/social-feed.css",
+      "role": "component",
+      "imports": [],
+      "importedBy": [
+        "apps/client/src/components/social/FeedItem.tsx",
+        "apps/client/src/screens/Feed.tsx"
+      ],
+      "jsx": [],
+      "directTestImporters": [],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/feed"
       ]
     },
     {
@@ -9324,7 +9335,6 @@
         "apps/client/src/components/settings/DataBackupSettings.tsx",
         "apps/client/src/components/settings/ProfileSettings.tsx",
         "apps/client/src/components/settings/SupportContact.tsx",
-        "apps/client/src/components/social/ActivityFeed.tsx",
         "apps/client/src/components/social/PostCard.tsx",
         "apps/client/src/screens/BookClubs.tsx",
         "apps/client/src/screens/BookDetail.tsx",
@@ -9483,14 +9493,12 @@
         "apps/client/src/components/library/LibraryBookActions.tsx",
         "apps/client/src/components/messaging/ConversationsList.tsx",
         "apps/client/src/components/social/CreatePostDialog.tsx",
-        "apps/client/src/components/social/FeedItem.tsx",
         "apps/client/src/components/social/PostCard.tsx",
         "apps/client/src/components/social/ReviewCard.tsx",
         "apps/client/src/components/social/UserCard.tsx",
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/BookClubs.tsx",
         "apps/client/src/screens/BookDetail.tsx",
-        "apps/client/src/screens/Feed.tsx",
         "apps/client/src/screens/Onboarding.tsx",
         "apps/client/src/screens/Readers.tsx",
         "apps/client/src/screens/ReviewDetail.tsx",
@@ -9809,7 +9817,6 @@
         "apps/client/src/components/skeletons/SettingsSkeleton.tsx",
         "apps/client/src/components/skeletons/SocialProfileSkeleton.tsx",
         "apps/client/src/components/skeletons/StatCardSkeleton.tsx",
-        "apps/client/src/components/social/FeedItem.tsx",
         "apps/client/src/components/social/PostCard.tsx",
         "apps/client/src/components/social/ReviewCard.tsx",
         "apps/client/src/components/social/ReviewComments.tsx",
@@ -9819,7 +9826,6 @@
         "apps/client/src/screens/BookClubDetail.tsx",
         "apps/client/src/screens/BookClubs.tsx",
         "apps/client/src/screens/Dashboard.tsx",
-        "apps/client/src/screens/Feed.tsx",
         "apps/client/src/screens/PostDetail.tsx",
         "apps/client/src/screens/PostSignupPermissions.tsx",
         "apps/client/src/screens/Profile.tsx",
@@ -11471,7 +11477,8 @@
         "tests/fixtures/responsive-composers/main.tsx",
         "tests/fixtures/route-recovery/main.tsx",
         "tests/fixtures/settings-continuity/main.tsx",
-        "tests/fixtures/social-destinations/main.tsx"
+        "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -11785,7 +11792,8 @@
         "tests/fixtures/route-recovery/main.tsx",
         "tests/fixtures/settings-continuity/main.tsx",
         "tests/fixtures/shell-scroll/main.tsx",
-        "tests/fixtures/social-destinations/main.tsx"
+        "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -12068,7 +12076,6 @@
         "apps/client/src/components/settings/SupportContact.tsx",
         "apps/client/src/components/skeletons/AnalyticsSkeleton.tsx",
         "apps/client/src/components/skeletons/ReadingRouteSkeletons.tsx",
-        "apps/client/src/components/social/ActivityFeed.tsx",
         "apps/client/src/components/social/PostCard.tsx",
         "apps/client/src/components/social/UserCard.tsx",
         "apps/client/src/config/navigation.ts",
@@ -12324,7 +12331,8 @@
         "tests/fixtures/responsive-composers/main.tsx",
         "tests/fixtures/route-recovery/main.tsx",
         "tests/fixtures/settings-continuity/main.tsx",
-        "tests/fixtures/social-destinations/main.tsx"
+        "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx"
       ],
       "changedIn": [
         "F07"
@@ -12399,7 +12407,8 @@
         "tests/fixtures/route-recovery/main.tsx",
         "tests/fixtures/settings-continuity/main.tsx",
         "tests/fixtures/shell-scroll/main.tsx",
-        "tests/fixtures/social-destinations/main.tsx"
+        "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -13052,6 +13061,7 @@
         "tests/fixtures/settings-continuity/main.tsx",
         "tests/fixtures/shell-scroll/main.tsx",
         "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx",
         "tests/fixtures/ui-environment/main.tsx"
       ],
       "changedIn": [
@@ -13094,6 +13104,7 @@
         "apps/client/src/components/settings/SupportContact.tsx",
         "apps/client/src/components/social/CommentThread.tsx",
         "apps/client/src/components/social/CreatePostDialog.tsx",
+        "apps/client/src/components/social/FeedItem.tsx",
         "apps/client/src/components/social/FollowButton.tsx",
         "apps/client/src/components/social/PostCard.tsx",
         "apps/client/src/components/social/ReviewCard.tsx",
@@ -13109,12 +13120,11 @@
         "apps/client/src/hooks/useJournalEditor.ts",
         "apps/client/src/hooks/useMessages.ts",
         "apps/client/src/hooks/usePostComments.ts",
-        "apps/client/src/hooks/usePosts.ts",
         "apps/client/src/hooks/usePresenceHeartbeat.ts",
         "apps/client/src/hooks/useProgressLogs.ts",
         "apps/client/src/hooks/useReadingHistory.ts",
         "apps/client/src/hooks/useReviewsFeed.ts",
-        "apps/client/src/hooks/useSocialFeed.ts",
+        "apps/client/src/hooks/useSocialTimeline.ts",
         "apps/client/src/hooks/useUserNotifications.ts",
         "apps/client/src/hooks/useUserProfile.ts",
         "apps/client/src/hooks/useUserSearch.ts",
@@ -13128,6 +13138,7 @@
         "apps/client/src/screens/BookLists.tsx",
         "apps/client/src/screens/Dashboard.tsx",
         "apps/client/src/screens/EditBook.tsx",
+        "apps/client/src/screens/Feed.tsx",
         "apps/client/src/screens/GoalsManagement.tsx",
         "apps/client/src/screens/Messages.tsx",
         "apps/client/src/screens/MyBooks.tsx",
@@ -14347,8 +14358,7 @@
       "path": "apps/client/src/hooks/usePosts.ts",
       "role": "hook",
       "imports": [
-        "apps/client/src/hooks/useAuth.ts",
-        "apps/client/src/services/api/client.ts",
+        "apps/client/src/hooks/useSocialTimeline.ts",
         "apps/client/src/services/api/index.ts"
       ],
       "importedBy": [
@@ -14745,18 +14755,38 @@
       "path": "apps/client/src/hooks/useSocialFeed.ts",
       "role": "hook",
       "imports": [
-        "apps/client/src/hooks/useAuth.ts",
-        "apps/client/src/services/api/client.ts",
+        "apps/client/src/hooks/useSocialTimeline.ts",
         "apps/client/src/services/api/index.ts"
       ],
       "importedBy": [
         "apps/client/src/components/social/ActivityFeed.tsx",
-        "apps/client/src/components/social/FeedItem.tsx",
         "apps/client/src/screens/Feed.tsx"
       ],
       "jsx": [],
       "directTestImporters": [
-        "apps/client/src/hooks/social-loading.test.tsx"
+        "apps/client/src/hooks/social-loading.test.tsx",
+        "apps/client/src/hooks/useSocialTimeline.test.tsx"
+      ],
+      "changedIn": [],
+      "sourceReachable": true,
+      "routeImportReachability": [
+        "/feed"
+      ]
+    },
+    {
+      "path": "apps/client/src/hooks/useSocialTimeline.ts",
+      "role": "hook",
+      "imports": [
+        "apps/client/src/hooks/useAuth.ts",
+        "apps/client/src/services/api/client.ts"
+      ],
+      "importedBy": [
+        "apps/client/src/hooks/usePosts.ts",
+        "apps/client/src/hooks/useSocialFeed.ts"
+      ],
+      "jsx": [],
+      "directTestImporters": [
+        "apps/client/src/hooks/useSocialTimeline.test.tsx"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -15093,6 +15123,7 @@
         "tests/fixtures/settings-continuity/main.tsx",
         "tests/fixtures/shell-scroll/main.tsx",
         "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx",
         "tests/fixtures/ui-environment/main.tsx"
       ],
       "changedIn": [
@@ -16996,7 +17027,8 @@
         "tests/fixtures/library-tasks/main.tsx",
         "tests/fixtures/reading-progress/main.tsx",
         "tests/fixtures/reading-session/main.tsx",
-        "tests/fixtures/social-destinations/main.tsx"
+        "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -17318,11 +17350,11 @@
         "apps/client/src/components/social/ActivityFeed.tsx",
         "apps/client/src/components/social/CreatePostDialog.tsx",
         "apps/client/src/components/social/PostCard.tsx",
-        "apps/client/src/components/ui/badge.tsx",
+        "apps/client/src/components/social/social-feed.css",
         "apps/client/src/components/ui/button.tsx",
-        "apps/client/src/components/ui/card.tsx",
         "apps/client/src/components/ui/tabs.tsx",
         "apps/client/src/hooks/use-mobile.tsx",
+        "apps/client/src/hooks/useAuth.ts",
         "apps/client/src/hooks/usePosts.ts",
         "apps/client/src/hooks/useSocialFeed.ts"
       ],
@@ -17330,11 +17362,8 @@
         "apps/client/src/App.tsx"
       ],
       "jsx": [
-        "ActivityFeed",
-        "Badge",
+        "ActivityFeedContent",
         "Button",
-        "Card",
-        "CardContent",
         "CreatePostDialog",
         "CreatePostDialogTrigger",
         "EmptyFeedState",
@@ -17348,24 +17377,22 @@
         "PostCardSkeleton",
         "PremiumEmptyState",
         "PullToRefresh",
-        "PulseMetric",
         "Tabs",
         "TabsContent",
         "TabsList",
         "TabsTrigger",
-        "aside",
+        "details",
         "div",
-        "h2",
-        "main",
         "p",
         "section",
-        "span"
+        "summary"
       ],
       "directTestImporters": [
         "apps/client/src/screens/social-loading.test.tsx",
         "tests/fixtures/live-composers/main.tsx",
         "tests/fixtures/responsive-composers/main.tsx",
-        "tests/fixtures/social-destinations/main.tsx"
+        "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -17814,7 +17841,8 @@
       ],
       "directTestImporters": [
         "tests/fixtures/live-composers/main.tsx",
-        "tests/fixtures/social-destinations/main.tsx"
+        "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx"
       ],
       "changedIn": [],
       "sourceReachable": true,
@@ -18289,7 +18317,8 @@
       ],
       "directTestImporters": [
         "apps/client/src/components/ReaderSubmissionLoading.test.tsx",
-        "tests/fixtures/social-destinations/main.tsx"
+        "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx"
       ],
       "changedIn": [
         "F02/F03"
@@ -18678,7 +18707,8 @@
         "apps/client/src/screens/navigation-recovery.test.tsx",
         "tests/fixtures/frontend-semantics/main.tsx",
         "tests/fixtures/live-composers/main.tsx",
-        "tests/fixtures/social-destinations/main.tsx"
+        "tests/fixtures/social-destinations/main.tsx",
+        "tests/fixtures/social-feed/main.tsx"
       ],
       "changedIn": [
         "F02/F03",
@@ -19087,12 +19117,11 @@
         "apps/client/src/hooks/useJournalEntries.ts",
         "apps/client/src/hooks/useMessages.ts",
         "apps/client/src/hooks/usePostComments.ts",
-        "apps/client/src/hooks/usePosts.ts",
         "apps/client/src/hooks/useProgressLogs.ts",
         "apps/client/src/hooks/useReadingHistory.ts",
         "apps/client/src/hooks/useRetainedReaderResource.ts",
         "apps/client/src/hooks/useReviewsFeed.ts",
-        "apps/client/src/hooks/useSocialFeed.ts",
+        "apps/client/src/hooks/useSocialTimeline.ts",
         "apps/client/src/hooks/useUserProfile.ts",
         "apps/client/src/screens/PostDetail.tsx",
         "apps/client/src/screens/Profile.tsx",
@@ -20272,7 +20301,8 @@
         "apps/client/src/services/api/uploadMediaNormalization.test.ts",
         "tests/fixtures/live-composers/api.ts",
         "tests/fixtures/responsive-composers/api.ts",
-        "tests/fixtures/social-destinations/api.ts"
+        "tests/fixtures/social-destinations/api.ts",
+        "tests/fixtures/social-feed/api.ts"
       ],
       "changedIn": [],
       "sourceReachable": true,

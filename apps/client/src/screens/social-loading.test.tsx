@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { createElement, type ReactNode } from "react";
+import { fireEvent, render as renderBase, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -35,6 +36,11 @@ import Feed from "./Feed";
 import Messages from "./Messages";
 import { ActivityFeed } from "@/components/social/ActivityFeed";
 
+const render = (ui: ReactNode) => {
+  const client = new QueryClient();
+  return renderBase(ui, { wrapper: ({ children }: { children: ReactNode }) =>
+    createElement(QueryClientProvider, { client }, children) });
+};
 describe("social loading contracts", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -47,7 +53,7 @@ describe("social loading contracts", () => {
 
   it("keeps feed chrome and two inert initial-viewport post cards", () => {
     const { container } = render(<MemoryRouter><Feed /></MemoryRouter>);
-    expect(screen.getByRole("heading", { name: "Activity Feed" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Feed" })).toBeInTheDocument();
     expect(container.querySelectorAll('[data-skeleton="post"]')).toHaveLength(2);
     expect(container.querySelector('[aria-label="Loading posts"]')).toHaveAttribute("aria-busy", "true");
     expect(container.querySelector('[data-skeleton="post"] button')).toBeNull();
